@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>who-am-i</title>
+<style>
+:root {
+  --bg: #f6f5f2; --surface: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --faint: #9a9aa0;
+  --border: #e4e2dc; --track: #ecebe6; --accent: #4f46e5; --accent-soft: rgba(79, 70, 229, .12);
+  --quote: #f1f0eb; --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121214; --surface: #1b1b1f; --text: #ececf0; --muted: #a2a2aa; --faint: #74747c;
+    --border: #2c2c33; --track: #2a2a31; --accent: #8b8cf8; --accent-soft: rgba(139, 140, 248, .16); --quote: #232329;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121214; --surface: #1b1b1f; --text: #ececf0; --muted: #a2a2aa; --faint: #74747c;
+  --border: #2c2c33; --track: #2a2a31; --accent: #8b8cf8; --accent-soft: rgba(139, 140, 248, .16); --quote: #232329;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", sans-serif;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 72px; }
+header { margin-bottom: 36px; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 0 0 10px; }
+h1 { font-size: 34px; line-height: 1.3; margin: 0 0 16px; font-weight: 700; letter-spacing: -.01em; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.stats li { font-size: 13px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-top: 20px; }
+h2 { font-size: 20px; margin: 0 0 4px; }
+.sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+h3 { font-size: 16px; margin: 0 0 4px; }
+p { margin: 0 0 12px; }
+.portrait p { font-size: 17px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
+.label { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 12px; letter-spacing: .04em; }
+.item { padding: 14px 0; border-top: 1px solid var(--border); }
+.item:first-of-type { border-top: 0; padding-top: 0; }
+.item p { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
+blockquote { margin: 0; padding: 8px 12px; background: var(--quote); border-radius: 8px; font-size: 14px; color: var(--text); }
+blockquote::before { content: "“"; color: var(--faint); }
+blockquote::after { content: "”"; color: var(--faint); }
+ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+ol.steps > li { counter-increment: s; position: relative; padding: 0 0 18px 44px; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+ol.steps > li p { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
+.radar-row { display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: center; }
+.radar svg { width: 100%; height: auto; display: block; }
+.radar .grid { fill: none; stroke: var(--border); }
+.radar .axis { stroke: var(--border); }
+.radar .shape { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.radar .dot { fill: var(--accent); }
+.radar text { fill: var(--text); font-size: 13px; }
+.trait { padding: 10px 0; border-top: 1px solid var(--border); }
+.trait:first-child { border-top: 0; }
+.trait-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.trait-head strong { font-size: 15px; }
+.score { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
+.trait p { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+.bar { height: 6px; border-radius: 3px; background: var(--track); margin-top: 6px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.type { display: flex; gap: 8px; margin: 0 0 20px; }
+.type span { font-size: 30px; font-weight: 800; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
+.axis-row { padding: 16px 0; border-top: 1px solid var(--border); }
+.axis-row:first-of-type { border-top: 0; padding-top: 0; }
+.ends { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+.ends b { color: var(--text); }
+.ends .on { color: var(--accent); }
+.track { position: relative; height: 8px; background: var(--track); border-radius: 4px; margin: 8px 0 10px; }
+.track .mid { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--faint); }
+.track .fill { position: absolute; top: 0; bottom: 0; background: var(--accent); border-radius: 4px; }
+.axis-row p { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+details summary { cursor: pointer; font-size: 13px; color: var(--accent); list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 8px; }
+details blockquote + blockquote { margin-top: 6px; }
+.picker { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.types { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 12px 0 16px; }
+.types button { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 0; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.types button:hover { border-color: var(--accent); }
+.types button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.compare { background: var(--quote); border-radius: 10px; padding: 14px 16px; font-size: 15px; }
+.compare:empty { display: none; }
+.compare blockquote { background: var(--surface); }
+.compare .row { padding: 8px 0; border-top: 1px solid var(--border); }
+.compare .row:first-of-type { border-top: 0; }
+.compare p { margin: 0 0 6px; }
+.topic { padding: 12px 0; border-top: 1px solid var(--border); }
+.topic:first-child { border-top: 0; padding-top: 0; }
+.topic p { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+.timeline li { position: relative; padding: 0 0 20px 28px; }
+.timeline li::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.when { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.timeline p { color: var(--muted); font-size: 15px; margin: 2px 0 0; }
+.sources { list-style: none; margin: 0; padding: 0; }
+.sources li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 15px; }
+.sources li:first-child { border-top: 0; }
+.sources span { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.updates { margin-top: 16px; font-size: 14px; color: var(--muted); }
+footer { margin-top: 28px; font-size: 13px; color: var(--faint); text-align: center; }
+footer p { margin: 0 0 4px; }
+footer code { background: var(--surface); border: 1px solid var(--border); padding: 1px 6px; border-radius: 6px; color: var(--text); }
+.empty { padding: 80px 24px; text-align: center; color: var(--muted); }
+@media (max-width: 760px) {
+  .wrap { padding: 28px 16px 48px; }
+  h1 { font-size: 26px; }
+  section { padding: 20px 18px; }
+  .grid2, .radar-row { grid-template-columns: 1fr; }
+  .radar { max-width: 400px; margin: 0 auto; width: 100%; }
+  .types { grid-template-columns: repeat(4, 1fr); }
+  .sources li { flex-direction: column; gap: 0; }
+  .sources span { text-align: left; font-size: 14px; }
+  .type span { width: 46px; height: 46px; font-size: 26px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const DATA = /*__WHO_AM_I_DATA__*/null;
+
+const I18N = {
+  "zh-TW": {
+    eyebrow: "who-am-i · 從對話看見的你",
+    messages: n => `${n.toLocaleString()} 則你講的話`,
+    conversations: n => `${n.toLocaleString()} 段對話`,
+    range: (a, b) => `${a} ～ ${b}`,
+    portrait: "人格畫像", portraitSub: "從實際講過的話整理，不是自己填的問卷",
+    drivers: "內在驅動力", tensions: "真實張力",
+    decisions: "做決定的方式", decisionsSub: "遇到事情時，實際上是怎麼一步一步決定的",
+    bigFive: "五大人格", bigFiveSub: "心理學界最常用的人格模型，分數 0～100",
+    traits: { openness: "開放性", conscientiousness: "盡責性", extraversion: "外向性", agreeableness: "親和性", emotional_stability: "情緒穩定性" },
+    mbti: "MBTI", mbtiSub: "從對話推估每個面向偏哪一邊，旁邊是自己講過的原話",
+    letters: { E: "外向", I: "內向", S: "實感", N: "直覺", T: "思考", F: "情感", J: "判斷", P: "感知" },
+    evidence: n => `看原話（${n} 句）`,
+    picker: "你測出來是哪一型？", pickerSub: "點一下，看測驗結果跟對話裡的你差在哪",
+    same: t => `測出來是 ${t}，對話看起來也是 ${t}，四個面向都一樣。`,
+    diff: (t, u, n) => `測出來是 ${t}，對話看起來像 ${u}，差在 ${n} 個面向：`,
+    axisDiff: (a, b, s) => `測出來偏「${a}」，對話看起來偏「${b}」（${s}%）`,
+    topics: "最常聊的主題", topicsSub: "依照聊到的比例排序",
+    timeline: "編年史", timelineSub: "想法和人生的轉折",
+    sources: "這次讀了哪些", sourcesSub: "只讀自己講的話，不讀 AI 的回答",
+    msgs: n => `${n.toLocaleString()} 則`,
+    updates: "最近更新",
+    disclaimer: "這份是從對話推估的，不是正式的心理測驗。",
+    hint: "想加入 Claude、ChatGPT、Gemini 網頁版的對話，打 <code>/who-am-i</code> 選「自己選範圍」；之後更新打 <code>/who-am-i-sync</code>。",
+    empty: "還沒有資料。請在 AI 對話裡打 /who-am-i。"
+  },
+  en: {
+    eyebrow: "who-am-i · you, as your conversations show you",
+    messages: n => `${n.toLocaleString()} things you said`,
+    conversations: n => `${n.toLocaleString()} conversations`,
+    range: (a, b) => `${a} – ${b}`,
+    portrait: "Portrait", portraitSub: "Built from what you actually said, not from a questionnaire",
+    drivers: "What drives you", tensions: "Real tensions",
+    decisions: "How you decide", decisionsSub: "What you actually do, step by step, when something comes up",
+    bigFive: "Big Five", bigFiveSub: "The personality model psychologists use most, scored 0–100",
+    traits: { openness: "Openness", conscientiousness: "Conscientiousness", extraversion: "Extraversion", agreeableness: "Agreeableness", emotional_stability: "Emotional stability" },
+    mbti: "MBTI", mbtiSub: "Which side you lean on each axis, with your own words as evidence",
+    letters: { E: "Extravert", I: "Introvert", S: "Sensing", N: "Intuition", T: "Thinking", F: "Feeling", J: "Judging", P: "Perceiving" },
+    evidence: n => `Your words (${n})`,
+    picker: "What did your test say?", pickerSub: "Tap your type to see where the test and your conversations disagree",
+    same: t => `Your test says ${t} and your conversations say ${t} — all four axes match.`,
+    diff: (t, u, n) => `Your test says ${t}, your conversations look like ${u}. They differ on ${n} ${n > 1 ? "axes" : "axis"}:`,
+    axisDiff: (a, b, s) => `Test: ${a} · Conversations: ${b} (${s}%)`,
+    topics: "What you talk about most", topicsSub: "Sorted by share of your conversations",
+    timeline: "Timeline", timelineSub: "Turning points in how you think and live",
+    sources: "What was read", sourcesSub: "Only your own words, never the AI's replies",
+    msgs: n => `${n.toLocaleString()} messages`,
+    updates: "Recent updates",
+    disclaimer: "Estimated from conversations — this is not a clinical personality test.",
+    hint: "To add Claude, ChatGPT or Gemini web chats, run <code>/who-am-i</code> and choose “Choose what to read”. To update later, run <code>/who-am-i-sync</code>.",
+    empty: "No data yet. Type /who-am-i in your AI chat."
+  }
+};
+
+const TRAITS = ["openness", "conscientiousness", "extraversion", "agreeableness", "emotional_stability"];
+const AXES = ["EI", "SN", "TF", "JP"];
+const ALL_TYPES = ["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"];
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "html") el.innerHTML = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return el;
+}
+const quote = q => q ? h("blockquote", null, q) : null;
+const head = (title, sub) => [h("h2", null, title), sub ? h("p", { class: "sub" }, sub) : null];
+
+function radar(scores, L) {
+  const NS = "http://www.w3.org/2000/svg", cx = 210, cy = 150, R = 100;
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 420 300");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", L.bigFive);
+  const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  const add = (name, attrs) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); return e; };
+  for (const lv of [20, 40, 60, 80, 100]) add("polygon", { class: "grid", points: TRAITS.map((_, i) => pt(i, R * lv / 100).join(",")).join(" ") });
+  TRAITS.forEach((_, i) => { const [x, y] = pt(i, R); add("line", { class: "axis", x1: cx, y1: cy, x2: x, y2: y }); });
+  const vals = TRAITS.map(k => Math.max(0, Math.min(100, Number((scores[k] || {}).score) || 0)));
+  add("polygon", { class: "shape", points: vals.map((v, i) => pt(i, R * v / 100).join(",")).join(" ") });
+  vals.forEach((v, i) => { const [x, y] = pt(i, R * v / 100); add("circle", { class: "dot", cx: x, cy: y, r: 3.5 }); });
+  TRAITS.forEach((k, i) => {
+    const [x, y] = pt(i, R + 22);
+    const t = add("text", { x, y: y + 4, "text-anchor": Math.abs(x - cx) < 8 ? "middle" : x > cx ? "start" : "end" });
+    t.textContent = L.traits[k];
+  });
+  return svg;
+}
+
+function render() {
+  const app = document.getElementById("app");
+  if (!DATA) { app.append(h("div", { class: "empty" }, I18N.en.empty)); return; }
+  const lang = (DATA.lang || "en").toLowerCase().startsWith("zh") ? "zh-TW" : "en";
+  const L = I18N[lang];
+  document.documentElement.lang = DATA.lang || lang;
+  document.title = (DATA.subject ? DATA.subject + " · " : "") + "who-am-i";
+  const st = DATA.stats || {};
+
+  app.append(h("header", null,
+    h("p", { class: "eyebrow" }, L.eyebrow),
+    h("h1", null, DATA.headline || ""),
+    h("ul", { class: "stats" },
+      st.messages ? h("li", null, L.messages(st.messages)) : null,
+      st.conversations ? h("li", null, L.conversations(st.conversations)) : null,
+      st.from && st.to ? h("li", null, L.range(st.from, st.to)) : null)));
+
+  const list = (items) => (items || []).map(x => h("div", { class: "item" }, h("h3", null, x.title), x.body ? h("p", null, x.body) : null, quote(x.quote)));
+  app.append(h("section", { class: "portrait" }, head(L.portrait, L.portraitSub),
+    (DATA.portrait || []).map(p => h("p", null, p)),
+    h("div", { class: "grid2" },
+      h("div", null, h("p", { class: "label" }, L.drivers), list(DATA.drivers)),
+      h("div", null, h("p", { class: "label" }, L.tensions), list(DATA.tensions)))));
+
+  app.append(h("section", null, head(L.decisions, L.decisionsSub),
+    h("ol", { class: "steps" }, (DATA.decisions || []).map(d => h("li", null, h("h3", null, d.title), d.body ? h("p", null, d.body) : null, quote(d.quote))))));
+
+  const bf = DATA.big_five || {};
+  app.append(h("section", null, head(L.bigFive, L.bigFiveSub),
+    h("div", { class: "radar-row" },
+      h("div", { class: "radar" }, radar(bf, L)),
+      h("div", null, TRAITS.map(k => {
+        const t = bf[k] || {}, s = Math.round(Number(t.score) || 0);
+        return h("div", { class: "trait" },
+          h("div", { class: "trait-head" }, h("strong", null, L.traits[k]), h("span", { class: "score" }, s)),
+          h("div", { class: "bar" }, h("i", { style: `width:${s}%` })),
+          t.note ? h("p", null, t.note) : null);
+      })))));
+
+  const mb = DATA.mbti || {};
+  const axes = Object.fromEntries((mb.axes || []).map(a => [a.axis, a]));
+  const inferred = AXES.map(ax => (axes[ax] || {}).lean || "?").join("");
+  const compare = h("div", { class: "compare", "aria-live": "polite" });
+  const buttons = ALL_TYPES.map(t => h("button", { type: "button", "aria-pressed": "false", onclick: () => pick(t) }, t));
+  function pick(t) {
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.textContent === t)));
+    try { localStorage.setItem("who-am-i:tested", t); } catch (e) {}
+    compare.replaceChildren();
+    const diffs = AXES.map((ax, i) => ({ ax, test: t[i], conv: inferred[i] })).filter(d => d.test !== d.conv);
+    if (!diffs.length) { compare.append(h("p", null, L.same(t))); return; }
+    compare.append(h("p", null, L.diff(t, inferred, diffs.length)));
+    diffs.forEach(d => {
+      const a = axes[d.ax] || {};
+      compare.append(h("div", { class: "row" },
+        h("p", null, h("b", null, L.axisDiff(`${L.letters[d.test]} ${d.test}`, `${L.letters[d.conv]} ${d.conv}`, Math.round(a.strength || 50)))),
+        quote((a.quotes || [])[0])));
+    });
+  }
+  app.append(h("section", null, head(L.mbti, L.mbtiSub),
+    h("div", { class: "type", "aria-label": inferred }, inferred.split("").map(c => h("span", null, c))),
+    AXES.map(ax => {
+      const a = axes[ax] || {}, lean = a.lean || ax[0], s = Math.max(50, Math.min(100, Number(a.strength) || 50));
+      const leftSide = lean === ax[0], pct = s - 50;
+      const qs = a.quotes || [];
+      return h("div", { class: "axis-row" },
+        h("div", { class: "ends" },
+          h("span", { class: leftSide ? "on" : null }, h("b", null, ax[0]), " ", L.letters[ax[0]], leftSide ? ` ${Math.round(s)}%` : ""),
+          h("span", { class: leftSide ? null : "on" }, !leftSide ? `${Math.round(s)}% ` : "", L.letters[ax[1]], " ", h("b", null, ax[1]))),
+        h("div", { class: "track" }, h("i", { class: "mid" }),
+          h("i", { class: "fill", style: leftSide ? `right:50%;width:${pct}%` : `left:50%;width:${pct}%` })),
+        a.note ? h("p", null, a.note) : null,
+        qs.length ? h("details", null, h("summary", null, L.evidence(qs.length)), qs.map(quote)) : null);
+    }),
+    h("div", { class: "picker" }, h("h3", null, L.picker), h("p", { class: "sub" }, L.pickerSub),
+      h("div", { class: "types" }, buttons), compare)));
+  try { const saved = localStorage.getItem("who-am-i:tested"); if (saved && ALL_TYPES.includes(saved)) pick(saved); } catch (e) {}
+
+  const topics = (DATA.topics || []).slice().sort((a, b) => (b.share || 0) - (a.share || 0));
+  app.append(h("section", null, head(L.topics, L.topicsSub),
+    h("div", null, topics.map(t => h("div", { class: "topic" },
+      h("div", { class: "trait-head" }, h("strong", null, t.name), h("span", { class: "score" }, `${Math.round(t.share || 0)}%`)),
+      h("div", { class: "bar" }, h("i", { style: `width:${Math.min(100, t.share || 0)}%` })),
+      t.summary ? h("p", null, t.summary) : null)))));
+
+  app.append(h("section", null, head(L.timeline, L.timelineSub),
+    h("ol", { class: "timeline" }, (DATA.timeline || []).map(e => h("li", null,
+      h("div", { class: "when" }, e.when), h("h3", null, e.title), e.body ? h("p", null, e.body) : null)))));
+
+  app.append(h("section", null, head(L.sources, L.sourcesSub),
+    h("ul", { class: "sources" }, (DATA.sources || []).map(s => h("li", null, s.name,
+      h("span", null, [L.msgs(s.messages || 0), s.from && s.to ? L.range(s.from, s.to) : null].filter(Boolean).join(" · "))))),
+    (DATA.updates || []).length ? h("div", { class: "updates" }, h("p", { class: "label" }, L.updates),
+      DATA.updates.slice(-5).reverse().map(u => h("p", null, `${u.date} · ${u.summary}`))) : null));
+
+  app.append(h("footer", null, h("p", null, L.disclaimer), h("p", { html: L.hint })));
+}
+render();
+</script>
+</body>
+</html>

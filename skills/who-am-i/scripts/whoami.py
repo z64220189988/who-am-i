@@ -1,0 +1,1313 @@
+#!/usr/bin/env python3
+"""who-am-i helper — find AI chat logs, keep only the user's own words, render the profile page.
+
+Zero dependencies, Python 3.8+. Every command prints JSON so any AI agent can read the result.
+
+  python whoami.py discover               list chat sources found on this computer
+  python whoami.py find-exports           pick up web-chat export files from Downloads
+  python whoami.py import PATH            import an export zip or folder by hand
+  python whoami.py extract [--sources a,b] [--new]   write the user-words corpus
+  python whoami.py mark-done              remember what was read (for /who-am-i-sync)
+  python whoami.py validate               check data.json before rendering
+  python whoami.py render [--no-open]     build profile.html from data.json and open it
+  python whoami.py status                 show config, state and output paths
+
+Everything is written to ~/who-am-i (override with the WHO_AM_I_HOME environment variable).
+"""
+import argparse
+import codecs
+import datetime as dt
+import glob
+import hashlib
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sqlite3
+import sys
+import tempfile
+import webbrowser
+import zipfile
+from pathlib import Path
+
+# WHO_AM_I_SCAN_HOME: read chat logs from another home folder, e.g. a backup of an old computer
+HOME = Path(os.environ.get("WHO_AM_I_SCAN_HOME") or Path.home())
+WORK = Path(os.environ.get("WHO_AM_I_HOME") or (Path.home() / "who-am-i"))
+SKILL_DIR = Path(__file__).resolve().parent.parent
+TEMPLATE = SKILL_DIR / "assets" / "template.html"
+CONFIG = WORK / "config.json"
+STATE = WORK / "state.json"
+PENDING = WORK / ".pending-state.json"
+CORPUS = WORK / "corpus"
+IMPORTS = WORK / "imports"
+DATA = WORK / "data.json"
+PROFILE = WORK / "profile.html"
+
+LONG_MESSAGE = 1500      # longer than this is almost always a paste (logs, articles, code)
+KEEP_OF_LONG = 700
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+
+# ───────────────────────── helpers ─────────────────────────
+
+def out(obj):
+    print(json.dumps(obj, ensure_ascii=False, indent=2))
+
+
+def load_json(path, default=None):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def save_json(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, path)
+
+
+def iter_jsonl(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    yield json.loads(line)
+                except ValueError:
+                    continue
+    except OSError:
+        return
+
+
+def to_iso(value):
+    """Accept ISO strings, epoch seconds or epoch milliseconds; return ISO-8601 UTC or None."""
+    if value is None or value == "":
+        return None
+    if isinstance(value, (int, float)):
+        secs = value / 1000 if value > 1e11 else value
+        try:
+            return dt.datetime.fromtimestamp(secs, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        except (OverflowError, OSError, ValueError):
+            return None
+    s = str(value).strip()
+    if re.fullmatch(r"\d{10,13}(\.\d+)?", s):
+        return to_iso(float(s))
+    try:
+        d = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=dt.timezone.utc)
+        return d.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return None
+
+
+def app_data_dirs(app):
+    """Per-OS application-support folders, e.g. Cursor/User."""
+    other_home = bool(os.environ.get("WHO_AM_I_SCAN_HOME"))
+    dirs = [HOME / "AppData" / "Roaming" / app]
+    if os.name == "nt" and os.environ.get("APPDATA") and not other_home:
+        dirs.append(Path(os.environ["APPDATA"]) / app)
+    dirs.append(HOME / "Library" / "Application Support" / app)
+    dirs.append(Path((not other_home and os.environ.get("XDG_CONFIG_HOME")) or (HOME / ".config")) / app)
+    dirs = list(dict.fromkeys(dirs))
+    return [d for d in dirs if d.exists()]
+
+
+# ───────────────────────── cleaning ─────────────────────────
+
+def _luhn(digits):
+    total, alt = 0, False
+    for ch in reversed(digits):
+        d = int(ch)
+        if alt:
+            d = d * 2 - 9 if d > 4 else d * 2
+        total += d
+        alt = not alt
+    return total % 10 == 0
+
+
+def _card(m):
+    """Only numbers that pass the card checksum are cards; timestamps and order numbers stay."""
+    return "[number removed]" if _luhn(re.sub(r"\D", "", m.group(0))) else m.group(0)
+
+
+def _token(m):
+    s = m.group(0)
+    if re.fullmatch(r"[a-z0-9_]+", s) and s.count("_") >= 2:  # snake_case names are not secrets
+        return s
+    return "[token removed]"
+
+
+SECRET_PATTERNS = [
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----"), "[private key removed]"),
+    # NAME=VALUE where the name says it is secret: OPENAI_API_KEY=..., aws_secret_access_key = ..., token: ...
+    (re.compile(r"(?i)\b([A-Za-z0-9_]*(?:secret|token|api[_\-]?key|access[_\-]?key|password|passwd|pwd|passcode|credential)[A-Za-z0-9_]*)"
+                r"(\s*[:=：]\s*)[\"']?[^\s\"'\[]{3,}"), r"\1\2[removed]"),
+    (re.compile(r"(密碼|密码|パスワード)(\s*(?:是|為|为|[:=：])?\s*)[A-Za-z0-9!@#$%^&*._\-]{3,}"), r"\1\2[removed]"),
+    (re.compile(r"(?i)\b(password|passcode|pin)(\s+(?:is|was)\s+)\S{3,}"), r"\1\2[removed]"),
+    (re.compile(r"\beyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}"), "[token removed]"),
+    (re.compile(r"\b(?:sk|pk|rk)-[A-Za-z0-9_\-]{16,}"), "[key removed]"),
+    (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}"), "[key removed]"),
+    (re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}"), "[key removed]"),
+    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "[key removed]"),
+    (re.compile(r"\bAIza[0-9A-Za-z_\-]{30,}"), "[key removed]"),
+    (re.compile(r"\bxox[abprs]-[A-Za-z0-9\-]{10,}"), "[key removed]"),
+    (re.compile(r"[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)*\.(?!(?:png|jpe?g|gif|svg|webp|ico|bmp)\b)[A-Za-z]{2,}\b"), "[email removed]"),
+    (re.compile(r"(?<!\d)\d(?:[ \-]?\d){12,18}(?!\d)"), _card),
+    (re.compile(r"(?<![A-Za-z0-9])[A-Z][12]\d{8}(?!\d)"), "[id removed]"),  # Taiwan national ID
+    (re.compile(r"(?<!\d)(?:\+?886[\s\-]?|0)9\d{2}[\s\-]?\d{3}[\s\-]?\d{3}(?!\d)"), "[phone removed]"),
+    (re.compile(r"(?<![\w+])\+\d{1,3}[\s\-]?\(?\d{1,4}\)?[\s\-]?\d{3,4}[\s\-]?\d{3,4}(?!\d)"), "[phone removed]"),
+    # long random-looking strings: letters and digits mixed, 28+ chars
+    (re.compile(r"(?<![/\w])(?=[A-Za-z0-9_\-:]*\d)(?=[A-Za-z0-9_\-:]*[A-Za-z])[A-Za-z0-9_\-:]{28,}"), _token),
+]
+
+INJECTED_PREFIXES = (
+    "<command-message>", "<local-command-stdout>", "<local-command-stderr>", "<local-command-caveat>",
+    "<task-notification>", "<bash-input>", "<bash-stdout>", "<bash-stderr>", "<user-prompt-submit-hook>",
+    "<voice_instructions>", "<system-reminder>", "<environment_context>", "<user_instructions>",
+    "Caveat: The messages below were generated", "[Request interrupted", "Stop hook feedback",
+    "Base directory for this skill", "This session is being continued", "Tool loaded.", "<ide_opened_file>", "<ide_selection>",
+)
+
+TAG_BLOCKS = re.compile(
+    r"<(system-reminder|ADDITIONAL_METADATA|USER_SETTINGS_CHANGE|ide_opened_file|ide_selection|"
+    r"environment_context|user_instructions|EPHEMERAL_MESSAGE)\b[^>]*>[\s\S]*?</\1>",
+    re.I,
+)
+
+
+URL = re.compile(r"https?://[^\s<>\"'）)\]]+")
+
+
+def short_url(m):
+    """Keep only the site and the first path part: query strings and deep paths often hold tokens."""
+    rest = re.sub(r"^https?://", "", m.group(0)).split("?", 1)[0].split("#", 1)[0]
+    parts = [p for p in rest.split("/") if p]
+    if not parts:
+        return "[link]"
+    shown = parts[0] + ("/" + parts[1] if len(parts) > 1 and len(parts[1]) <= 24 else "")
+    return "[link " + shown + ("/…" if len(parts) > 2 else "") + "]"
+
+
+def clean_text(text):
+    """Return the user's own words, or '' when the message is machine-injected."""
+    if not isinstance(text, str):
+        return ""
+    t = text.replace("\r\n", "\n").strip()
+    if not t:
+        return ""
+    m = re.search(r"<USER_REQUEST>([\s\S]*?)</USER_REQUEST>", t)
+    if m:
+        t = m.group(1).strip()
+    if "<command-name>" in t:  # a slash command: keep its name and what the user typed after it
+        args = re.search(r"<command-args>([\s\S]*?)</command-args>", t)
+        name = re.search(r"<command-name>([\s\S]*?)</command-name>", t)
+        t = ((name.group(1).strip() + " ") if name else "") + (args.group(1).strip() if args else "")
+        t = t.strip()
+    t = TAG_BLOCKS.sub("", t).strip()
+    if not t or t.startswith(INJECTED_PREFIXES):
+        return ""
+    t = URL.sub(short_url, t)
+    for pat, rep in SECRET_PATTERNS:
+        t = pat.sub(rep, t)
+    if len(t) > LONG_MESSAGE:
+        t = t[:KEEP_OF_LONG].rstrip() + f" … [+{len(t) - KEEP_OF_LONG} chars of pasted text trimmed]"
+    return t
+
+
+def talker_lines(text):
+    """Antigravity voice mode wraps speech in <talker_agent_context>; keep only the user's lines."""
+    return [m.group(1) for m in re.finditer(r'\]\s*user:\s*"([\s\S]*?)"\s*(?=\n\[|\n?</|$)', text)]
+
+
+# ───────────────────────── sources ─────────────────────────
+# Each source returns a list of conversations:
+#   {"id": str, "title": str, "where": project folder if known, "messages": [(iso_ts or None, text), ...]}
+
+def _conv(cid, title, messages, where=""):
+    msgs, last = [], None
+    for ts, text in messages:
+        text = clean_text(text)
+        if text and text != last:
+            msgs.append((ts, text))
+            last = text
+    return {"id": cid, "title": (title or "").strip()[:120], "where": where or "", "messages": msgs} if msgs else None
+
+
+def claude_code_files():
+    roots = []
+    if os.environ.get("CLAUDE_CONFIG_DIR"):
+        roots.append(Path(os.environ["CLAUDE_CONFIG_DIR"]) / "projects")
+    roots.append(HOME / ".claude" / "projects")
+    files = []
+    for r in roots:
+        if r.exists():
+            files += [p for p in r.rglob("*.jsonl") if "subagents" not in p.parts]
+    return sorted(set(files))
+
+
+def claude_code_read(path):
+    title, project, msgs, where = "", path.parent.name, [], ""
+    for d in iter_jsonl(path):
+        typ = d.get("type")
+        where = where or d.get("cwd") or ""
+        if typ in ("ai-title", "summary") and not title:
+            title = d.get("aiTitle") or d.get("summary") or ""
+            continue
+        if typ != "user" or d.get("isMeta") or d.get("isSidechain") or d.get("toolUseResult") is not None:
+            continue
+        if str(d.get("entrypoint", "")).startswith("sdk"):
+            return [None]  # started by a script (claude -p / Agent SDK), not typed by the user
+        content = (d.get("message") or {}).get("content")
+        if isinstance(content, list):
+            parts = [c.get("text", "") for c in content if isinstance(c, dict) and c.get("type") == "text"]
+            if any(isinstance(c, dict) and c.get("type") == "tool_result" for c in content):
+                continue
+            content = "\n".join(parts)
+        msgs.append((to_iso(d.get("timestamp")), content))
+    return [_conv(path.stem, title or project, msgs, where or project)]
+
+
+def antigravity_files():
+    files = []
+    for base in (HOME / ".gemini" / "antigravity", HOME / ".gemini" / "antigravity-cli"):
+        files += glob.glob(str(base / "brain" / "*" / ".system_generated" / "logs" / "transcript.jsonl"))
+    return sorted(Path(f) for f in files)
+
+
+def antigravity_read(path):
+    cid = path.parents[2].name
+    base = path.parents[4]
+    title = ""
+    ann = base / "annotations" / f"{cid}.pbtxt"
+    if ann.exists():
+        m = re.search(r'title:"((?:[^"\\]|\\.)*)"', ann.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            raw = m.group(1)
+            try:
+                title = codecs.escape_decode(raw.encode("utf-8"))[0].decode("utf-8", "replace") if "\\" in raw else raw
+            except ValueError:
+                title = raw
+    msgs = []
+    for d in iter_jsonl(path):
+        if d.get("type") != "USER_INPUT":
+            continue
+        content = d.get("content") or ""
+        ts = to_iso(d.get("created_at"))
+        req = re.search(r"<USER_REQUEST>([\s\S]*?)</USER_REQUEST>", content)
+        body = req.group(1).strip() if req else content
+        if body.startswith("<talker_agent_context>"):
+            for line in talker_lines(body):
+                msgs.append((ts, line))
+        else:
+            msgs.append((ts, body))
+    return [_conv(cid, title, msgs)]
+
+
+def _zst_text(path):
+    """Codex compresses sessions older than 7 days to .jsonl.zst; Python 3.14+ reads them without extra packages."""
+    try:
+        from compression import zstd  # Python 3.14+
+    except ImportError:
+        return None
+    with zstd.open(path, "rt", encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def codex_files():
+    base = Path(os.environ.get("CODEX_HOME") or (HOME / ".codex"))
+    files = []
+    for sub in ("sessions", "archived_sessions"):
+        if (base / sub).exists():
+            files += list((base / sub).rglob("rollout-*.jsonl")) + list((base / sub).rglob("rollout-*.jsonl.zst"))
+    return sorted(files)
+
+
+def _codex_titles():
+    titles = {}
+    for d in iter_jsonl(Path(os.environ.get("CODEX_HOME") or (HOME / ".codex")) / "session_index.jsonl"):
+        if d.get("id"):
+            titles[d["id"]] = d.get("thread_name") or ""
+    return titles
+
+
+CODEX_TITLES = None
+
+
+def codex_read(path):
+    global CODEX_TITLES
+    if CODEX_TITLES is None:
+        CODEX_TITLES = _codex_titles()
+    if path.suffix == ".zst":
+        text = _zst_text(path)
+        if text is None:
+            sys.stderr.write(f"[who-am-i] {path.name} is compressed; Python 3.14+ is needed to read it\n")
+            return []
+        records = []
+        for line in text.splitlines():
+            try:
+                records.append(json.loads(line))
+            except ValueError:
+                pass
+    else:
+        records = iter_jsonl(path)
+    msgs, sid, where = [], path.stem, ""
+    for d in records:
+        p = d.get("payload") if isinstance(d.get("payload"), dict) else {}
+        if d.get("type") == "session_meta":
+            if p.get("parent_thread_id") or p.get("forked_from_id"):
+                return []  # sub-agent or fork: its "user" turns were not typed by the user
+            sid = p.get("id") or sid
+            where = p.get("cwd") or ""
+            continue
+        if d.get("type") != "event_msg":
+            continue
+        ts = to_iso(d.get("timestamp"))
+        if p.get("type") == "user_message":
+            text = p.get("message") or ""
+        elif p.get("type") == "item_completed" and (p.get("item") or {}).get("type") == "UserMessage":
+            text = "\n".join(c.get("text", "") for c in (p["item"].get("content") or []) if isinstance(c, dict) and c.get("type") == "text")
+        else:
+            continue
+        marker = "## My request for Codex:"
+        if marker in text:
+            text = text.split(marker, 1)[1]
+        msgs.append((ts, text))
+    return [_conv(sid, CODEX_TITLES.get(sid, ""), msgs, where)]
+
+
+def cursor_files():
+    files = []
+    for d in app_data_dirs("Cursor"):
+        f = d / "User" / "globalStorage" / "state.vscdb"
+        if f.exists():
+            files.append(f)
+    return files
+
+
+def _open_sqlite_copy(path):
+    tmpdir = Path(tempfile.mkdtemp(prefix="whoami-"))
+    for suffix in ("", "-wal", "-shm"):
+        src = Path(str(path) + suffix)
+        if src.exists():
+            shutil.copy2(src, tmpdir / (path.name + suffix))
+    return sqlite3.connect(str(tmpdir / path.name)), tmpdir
+
+
+def cursor_read(path):
+    """Walk each chat's own message list. Never scan every bubble: Cursor 3.x copies whole chats when agents branch."""
+    con, tmpdir = _open_sqlite_copy(path)
+    result = []
+    try:
+        for key, value in con.execute("select key, value from cursorDiskKV where key like 'composerData:%'").fetchall():
+            try:
+                d = json.loads(value)
+            except (TypeError, ValueError):
+                continue
+            cid = key.split(":", 1)[1]
+            msgs = []
+            for b in d.get("conversation") or []:  # older layout keeps messages inline
+                if isinstance(b, dict) and b.get("type") == 1:
+                    msgs.append((to_iso(b.get("createdAt") or d.get("createdAt")), b.get("text") or ""))
+            for head in d.get("fullConversationHeadersOnly") or []:
+                if not isinstance(head, dict) or head.get("type") != 1 or not head.get("bubbleId"):
+                    continue
+                row = con.execute("select value from cursorDiskKV where key = ?", (f"bubbleId:{cid}:{head['bubbleId']}",)).fetchone()
+                if not row:
+                    continue
+                try:
+                    b = json.loads(row[0])
+                except (TypeError, ValueError):
+                    continue
+                msgs.append((to_iso(b.get("createdAt") or d.get("createdAt")), b.get("text") or ""))
+            result.append(_conv(cid, d.get("name") or "", msgs))
+    except sqlite3.Error as e:
+        sys.stderr.write(f"[who-am-i] could not read Cursor history: {e}\n")
+    finally:
+        con.close()
+        shutil.rmtree(tmpdir, ignore_errors=True)
+    return result
+
+
+def gemini_cli_files():
+    roots = [HOME / ".gemini" / "tmp", HOME / ".cache" / "gemini" / "tmp"]
+    return sorted(Path(f) for r in roots for f in glob.glob(str(r / "*" / "logs.json")))
+
+
+def gemini_cli_read(path):
+    """logs.json holds only what the user typed; slash commands, '?' help and '!' shell lines are skipped."""
+    data = load_json(path, [])
+    sessions = {}
+    for d in data if isinstance(data, list) else []:
+        if not isinstance(d, dict) or d.get("type") != "user":
+            continue
+        text = (d.get("message") or "").strip()
+        if not text or text[0] in "/?!":
+            continue
+        sessions.setdefault(d.get("sessionId") or path.parent.name, []).append((to_iso(d.get("timestamp")), text))
+    root_file = path.parent / ".project_root"
+    where = root_file.read_text(encoding="utf-8", errors="replace").strip() if root_file.exists() else ""
+    name = Path(where).name if where else path.parent.name
+    return [_conv(sid, name, msgs, where) for sid, msgs in sessions.items()]
+
+
+# ── web exports (placed in ~/who-am-i/imports by find-exports / import) ──
+
+def import_files(provider):
+    root = IMPORTS / provider
+    if not root.exists():
+        return []
+    if provider == "gemini-web":
+        files = [p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in (".json", ".html")
+                 and any("gemini" in part.lower() for part in p.parts[len(root.parts):])]
+        with_json = {p.parent for p in files if p.suffix.lower() == ".json"}
+        return sorted(p for p in files if p.suffix.lower() == ".json" or p.parent not in with_json)
+    return sorted(root.rglob("conversations*.json"))
+
+
+def _json_list(path, key):
+    data = load_json(path, [])
+    if isinstance(data, dict):
+        data = data.get(key) or []
+    return data if isinstance(data, list) else []
+
+
+def claude_web_read(path):
+    result = []
+    for c in _json_list(path, "conversations"):
+        if not isinstance(c, dict):
+            continue
+        msgs = []
+        for m in c.get("chat_messages") or []:
+            if m.get("sender") != "human":
+                continue
+            # content[] is the source of truth; skip system-injected blocks and tool results
+            parts = [x.get("text", "") for x in m.get("content") or [] if isinstance(x, dict) and x.get("type") == "text"]
+            text = "\n".join(p for p in parts if p) or m.get("text") or ""
+            msgs.append((to_iso(m.get("created_at")), text))
+        msgs.sort(key=lambda x: x[0] or "")
+        result.append(_conv(c.get("uuid") or "", c.get("name") or (c.get("summary") or "")[:60], msgs))
+    return result
+
+
+CHATGPT_SKIP_TYPES = {"user_editable_context", "model_editable_context", "about_user_message", "about_model_message"}
+
+
+def chatgpt_read(path):
+    result = []
+    for c in _json_list(path, "conversations"):
+        if not isinstance(c, dict):
+            continue
+        mapping = c.get("mapping") or {}
+        # follow the branch the user last looked at: current_node → root
+        node_id = c.get("current_node")
+        if node_id not in mapping:
+            leaves = [k for k, v in mapping.items() if not any((w or {}).get("parent") == k for w in mapping.values())]
+            node_id = max(leaves, key=lambda k: ((mapping[k] or {}).get("message") or {}).get("create_time") or 0, default=None)
+        chain, seen = [], set()
+        while node_id and node_id in mapping and node_id not in seen:
+            seen.add(node_id)
+            chain.append(mapping[node_id] or {})
+            node_id = (mapping[node_id] or {}).get("parent")
+        msgs = []
+        for node in reversed(chain):
+            msg = node.get("message") or {}
+            if (msg.get("author") or {}).get("role") != "user":
+                continue
+            meta = msg.get("metadata") or {}
+            content = msg.get("content") or {}
+            if meta.get("is_visually_hidden_from_conversation") or meta.get("is_user_system_message") \
+                    or content.get("content_type") in CHATGPT_SKIP_TYPES:
+                continue
+            text = "\n".join(p for p in content.get("parts") or [] if isinstance(p, str))
+            msgs.append((to_iso(msg.get("create_time") or c.get("create_time")), text))
+        result.append(_conv(c.get("id") or c.get("conversation_id") or "", c.get("title") or "", msgs))
+    return result
+
+
+# Takeout writes "Prompted <text>" in English accounts; other languages use their own word.
+PROMPT_PREFIXES = ("Prompted", "已提示", "提示", "Eingegebener Prompt", "送信したメッセージ", "Branched")
+NBSP = (chr(0xA0), chr(0x202F))  # non-breaking spaces used by Takeout
+ZH_DATE = re.compile(r"(\d{4})年(\d{1,2})月(\d{1,2})日\s*(凌晨|清晨|早上|上午|中午|下午|傍晚|晚上)?\s*(\d{1,2}):(\d{2}):(\d{2})")
+ZH_PM = ("中午", "下午", "傍晚", "晚上")
+EN_DATE = re.compile(r"([A-Z][a-z]{2}) (\d{1,2}), (\d{4}),? (\d{1,2}):(\d{2}):(\d{2})\s*([AP]M)?")
+MONTHS = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
+
+
+def _plain(s):
+    s = s or ""
+    for ch in NBSP:
+        s = s.replace(ch, " ")
+    return s
+
+
+def _parse_activity_date(s):
+    s = _plain(s)
+    m = ZH_DATE.search(s)
+    if m:
+        y, mo, d, ap, h, mi, se = m.groups()
+        h = int(h)
+        if ap in ZH_PM and not (ap == "中午" and h == 11):
+            h = h % 12 + 12
+        elif ap and h == 12:
+            h = 0
+        return f"{y}-{int(mo):02d}-{int(d):02d}T{h:02d}:{mi}:{se}Z"
+    m = EN_DATE.search(s)
+    if m:
+        mon, d, y, h, mi, se, ap = m.groups()
+        h = int(h) % 12 + (12 if ap == "PM" else 0) if ap else int(h)
+        return f"{y}-{MONTHS.get(mon, 1):02d}-{int(d):02d}T{h:02d}:{mi}:{se}Z"
+    return None
+
+
+def _strip_prompt(title, extra_prefix=None):
+    title = _plain(title).strip()
+    for p in PROMPT_PREFIXES + ((extra_prefix,) if extra_prefix else ()):
+        if title.startswith(p):
+            rest = title[len(p):].lstrip(" :：")
+            return rest or None
+    return None
+
+
+def _common_prefix(titles):
+    """Unknown account language: use the word most titles start with, if it clearly dominates."""
+    words = [t.split(" ", 1)[0] for t in titles if " " in t]
+    if not words:
+        return None
+    word = max(set(words), key=words.count)
+    return word if words.count(word) >= 0.6 * len(titles) else None
+
+
+def gemini_web_read(path):
+    rows = []  # (ts, raw_title, conversation_url)
+    if path.suffix.lower() == ".json":
+        for d in _json_list(path, "items"):
+            if not isinstance(d, dict) or "gemini" not in str(d.get("header", "")).lower():
+                continue
+            url = next((x.get("url", "") for x in d.get("details") or [] if isinstance(x, dict) and "gemini.google.com/app/" in x.get("url", "")), "")
+            rows.append((to_iso(d.get("time")), _plain(d.get("title") or ""), url))
+    else:
+        raw = path.read_text(encoding="utf-8", errors="replace")
+        if "outer-cell" not in raw:
+            return []
+        for cell in raw.split('<div class="outer-cell')[1:]:
+            m = re.search(r'mdl-typography--body-1">([\s\S]*?)<br>', cell)
+            if not m:
+                continue
+            title = _plain(html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip()
+            # the date line follows the prompt, sometimes after an "Attached 1 file." line
+            ts = _parse_activity_date(re.sub(r"<[^>]+>", " ", cell[m.end(1):m.end(1) + 600]))
+            url = re.search(r"https://gemini\.google\.com/app/[0-9a-f]+", cell)
+            rows.append((ts, title, url.group(0) if url else ""))
+    extra = None
+    if rows and not any(_strip_prompt(t) for _, t, _ in rows):
+        extra = _common_prefix([t for _, t, _ in rows])
+    convs = {}
+    for ts, title, url in rows:
+        text = _strip_prompt(title, extra)
+        if text:
+            key = url.rsplit("/", 1)[-1] if url else (ts or "unknown")[:10]
+            convs.setdefault(key, []).append((ts, text))
+    result = []
+    for key, msgs in convs.items():
+        msgs.sort(key=lambda x: x[0] or "")
+        result.append(_conv(f"gemini-{key}", "", msgs))
+    return result
+
+
+SOURCES = {
+    "claude-code": {"label": "Claude Code", "files": claude_code_files, "read": claude_code_read},
+    "antigravity": {"label": "Antigravity", "files": antigravity_files, "read": antigravity_read},
+    "codex": {"label": "Codex CLI", "files": codex_files, "read": codex_read},
+    "cursor": {"label": "Cursor", "files": cursor_files, "read": cursor_read},
+    "gemini-cli": {"label": "Gemini CLI", "files": gemini_cli_files, "read": gemini_cli_read},
+    "claude-web": {"label": "Claude (web)", "files": lambda: import_files("claude-web"), "read": claude_web_read},
+    "chatgpt-web": {"label": "ChatGPT (web)", "files": lambda: import_files("chatgpt-web"), "read": chatgpt_read},
+    "gemini-web": {"label": "Gemini (web)", "files": lambda: import_files("gemini-web"), "read": gemini_web_read},
+}
+WEB_SOURCES = ("claude-web", "chatgpt-web", "gemini-web")
+
+
+def _excludes():
+    return [e.lower() for e in ((load_json(CONFIG, {}) or {}).get("exclude") or []) if e]
+
+
+def read_source(sid):
+    src = SOURCES[sid]
+    by_id, skip = {}, _excludes()
+    for f in src["files"]():
+        if any(e in str(f).lower() for e in skip):
+            continue
+        try:
+            for c in src["read"](Path(f)):
+                if not c or any(e in c["title"].lower() or e in c["where"].lower() for e in skip):
+                    continue
+                # the same conversation can arrive twice (an export downloaded again): keep the fuller copy
+                old = by_id.get(c["id"])
+                if old is None or len(c["messages"]) > len(old["messages"]):
+                    by_id[c["id"]] = c
+        except Exception as e:  # one broken file must not stop the rest
+            sys.stderr.write(f"[who-am-i] skipped {f}: {e}\n")
+    convs = list(by_id.values())
+    # resuming or forking a chat copies its earlier messages into a new file with the same time stamps
+    seen = set()
+    for c in convs:
+        kept = []
+        for ts, text in c["messages"]:
+            key = (ts, text) if ts else None
+            if key and key in seen:
+                continue
+            if key:
+                seen.add(key)
+            kept.append((ts, text))
+        c["messages"] = kept
+    return [c for c in convs if c["messages"]]
+
+
+def drop_automated(convs_by_source, min_convs=3, min_len=40):
+    """Scheduled jobs and scripts send the same long prompt again and again, each time at a new moment;
+    a person rarely does. Remove long messages sent word-for-word in 3+ different conversations."""
+    seen = {}
+    for sid, convs in convs_by_source.items():
+        for c in convs:
+            for _, text in c["messages"]:
+                if len(text) >= min_len:
+                    seen.setdefault(re.sub(r"\s+", " ", text[:300]), set()).add((sid, c["id"]))
+    repeated = {k for k, v in seen.items() if len(v) >= min_convs}
+    removed = 0
+    for sid in list(convs_by_source):
+        kept = []
+        for c in convs_by_source[sid]:
+            before = len(c["messages"])
+            c["messages"] = [(ts, t) for ts, t in c["messages"] if re.sub(r"\s+", " ", t[:300]) not in repeated]
+            removed += before - len(c["messages"])
+            if c["messages"]:
+                kept.append(c)
+        convs_by_source[sid] = kept
+    return removed
+
+
+def summarize(convs, since=None):
+    times = [ts for c in convs for ts, _ in c["messages"] if ts]
+    is_new = (lambda ts: True) if since is None else (lambda ts: bool(ts) and ts > since)
+    return {
+        "conversations": len(convs),
+        "messages": sum(len(c["messages"]) for c in convs),
+        "first": min(times)[:10] if times else None,
+        "last": max(times)[:10] if times else None,
+        # never read before: everything counts as new
+        "new_since_last_run": sum(1 for c in convs for ts, _ in c["messages"] if is_new(ts)),
+        "new_conversations": sum(1 for c in convs if any(is_new(ts) for ts, _ in c["messages"])),
+    }
+
+
+# ───────────────────────── commands ─────────────────────────
+
+def cmd_discover(args):
+    state = load_json(STATE, {}) or {}
+    found = []
+    every = {sid: read_source(sid) for sid in SOURCES}
+    drop_automated(every)
+    for sid, src in SOURCES.items():
+        convs = every.get(sid)
+        if not convs:
+            continue
+        chosen = (load_json(CONFIG, {}) or {}).get("sources")
+        info = {"id": sid, "label": src["label"], "web_export": sid in WEB_SOURCES,
+                "selected": (sid in chosen) if chosen else sid not in WEB_SOURCES}
+        info.update(summarize(convs, (state.get("sources") or {}).get(sid, {}).get("last_ts")))
+        found.append(info)
+    out({"work_dir": str(WORK), "sources": found,
+         "not_found": [s for s in SOURCES if s not in {f["id"] for f in found}],
+         "previous_run": state.get("finished_at")})
+
+
+def _sniff(text):
+    """Tell Claude and ChatGPT exports apart by what their conversation records contain."""
+    if '"chat_messages"' in text:
+        return "claude-web"
+    if '"mapping"' in text:
+        return "chatgpt-web"
+    return None
+
+
+def _classify_zip(path):
+    try:
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist()
+            for n in names:
+                if re.search(r"(^|/)conversations(-\d+)?\.json$", n):
+                    with z.open(n) as f:
+                        kind = _sniff(f.read(400000).decode("utf-8", "replace"))
+                    if kind:
+                        return kind
+    except (zipfile.BadZipFile, OSError):
+        return None
+    if any("gemini" in n.lower() for n in names):  # folder names follow the account language
+        return "gemini-web"
+    if any(n.endswith(".zip") for n in names):
+        return "nested"
+    return None
+
+
+def _classify_dir(path):
+    for f in path.rglob("conversations*.json"):
+        with open(f, encoding="utf-8", errors="replace") as fh:
+            kind = _sniff(fh.read(400000))
+        if kind:
+            return kind
+    if any("gemini" in p.name.lower() for p in path.rglob("*")):
+        return "gemini-web"
+    return None
+
+
+def _extract_zip(path, dest):
+    with zipfile.ZipFile(path) as z:
+        for member in z.namelist():
+            target = (dest / member).resolve()
+            if os.path.commonpath([str(target), str(dest.resolve())]) != str(dest.resolve()):
+                continue  # refuse paths that point outside the import folder
+            if member.endswith("/"):
+                target.mkdir(parents=True, exist_ok=True)
+                continue
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with z.open(member) as src, open(target, "wb") as dst:
+                shutil.copyfileobj(src, dst)
+    # some exports ship a zip inside the zip
+    for inner in list(dest.rglob("*.zip")):
+        sub = inner.with_suffix("")
+        if not sub.exists():
+            sub.mkdir(parents=True)
+            _extract_zip(inner, sub)
+
+
+def _fingerprint(path):
+    """Short hash of the file (or of every file in a folder): same content = same import."""
+    h = hashlib.sha1()
+    files = sorted(p for p in Path(path).rglob("*") if p.is_file()) if Path(path).is_dir() else [Path(path)]
+    for f in files:
+        with open(f, "rb") as fh:
+            for block in iter(lambda: fh.read(1 << 20), b""):
+                h.update(block)
+    return h.hexdigest()[:10]
+
+
+SHELL_FOLDERS = chr(92).join(["Software", "Microsoft", "Windows", "CurrentVersion", "Explorer", "User Shell Folders"])
+DOWNLOADS_GUID = "{374DE290-123F-4565-9164-39C4925E467B}"
+
+
+def _downloads_folders():
+    folders = [Path.home() / "Downloads", Path.home() / "下載", Path.home() / "ダウンロード"]
+    if os.name == "nt":  # Downloads may have been moved, or put in OneDrive
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, SHELL_FOLDERS) as k:
+                folders.insert(0, Path(os.path.expandvars(winreg.QueryValueEx(k, DOWNLOADS_GUID)[0])))
+        except OSError:
+            pass
+    else:
+        try:
+            found = subprocess.run(["xdg-user-dir", "DOWNLOAD"], capture_output=True, text=True, timeout=5).stdout.strip()
+            if found:
+                folders.insert(0, Path(found))
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return list(dict.fromkeys(folders))
+
+
+def _import(path, provider=None):
+    path = Path(path)
+    if path.is_dir():
+        kind = provider or _classify_dir(path)
+        if not kind:
+            return None, str(path), "not a recognised Claude / ChatGPT / Gemini export"
+        dest = IMPORTS / kind / (path.name + "-" + _fingerprint(path))
+        if dest.exists():
+            return kind, str(dest), "already imported"
+        shutil.copytree(path, dest)
+        return kind, str(dest), "copied"
+    kind = provider or _classify_zip(path)
+    if not kind:
+        return None, str(path), "not a recognised Claude / ChatGPT / Gemini export"
+    if kind == "nested":
+        tmp = Path(tempfile.mkdtemp(prefix="whoami-"))
+        _extract_zip(path, tmp)
+        kind = _classify_dir(tmp)
+        if not kind:
+            shutil.rmtree(tmp, ignore_errors=True)
+            return None, str(path), "not a recognised Claude / ChatGPT / Gemini export"
+        dest = IMPORTS / kind / (path.stem + "-" + _fingerprint(path))
+        if dest.exists():
+            shutil.rmtree(tmp, ignore_errors=True)
+            return kind, str(dest), "already imported"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(tmp), str(dest))
+        return kind, str(dest), "extracted"
+    dest = IMPORTS / kind / (path.stem + "-" + _fingerprint(path))
+    if dest.exists():
+        return kind, str(dest), "already imported"
+    dest.mkdir(parents=True)
+    _extract_zip(path, dest)
+    return kind, str(dest), "extracted"
+
+
+def cmd_find_exports(args):
+    folders = [Path(p) for p in (args.folder or [])] or _downloads_folders()
+    results = []
+    for folder in folders:
+        if not folder.exists():
+            continue
+        for z in sorted(folder.glob("*.zip"), key=lambda p: p.stat().st_mtime, reverse=True):
+            if z.stat().st_size > 8 * 1024 ** 3:
+                continue
+            kind = _classify_zip(z)
+            if kind == "nested" and not re.search(r"chatgpt|openai|claude|anthropic|takeout|^data-", z.name, re.I):
+                continue  # an unrelated zip that happens to contain zips
+            if kind:
+                k, dest, status = _import(z, kind)
+                results.append({"file": str(z), "provider": k, "imported_to": dest, "status": status})
+    out({"searched": [str(f) for f in folders if f.exists()], "imports": results})
+
+
+def cmd_import(args):
+    kind, dest, status = _import(args.path, args.provider)
+    out({"provider": kind, "imported_to": dest, "status": status})
+
+
+def _month_files(convs_by_source, since_by_source):
+    months = {}
+    for sid, convs in convs_by_source.items():
+        label = SOURCES[sid]["label"]
+        since = since_by_source.get(sid)
+        for c in convs:
+            msgs = [(ts, t) for ts, t in c["messages"] if since is None or (ts and ts > since)]
+            if not msgs:
+                continue
+            first = next((ts for ts, _ in msgs if ts), None)
+            key = (first or "unknown")[:7]
+            months.setdefault(key, []).append((first or "", label, c["title"], msgs))
+    return months
+
+
+CHUNK_CHARS = 60000  # one chunk is about what an agent can read and digest in one go
+NL = "\n"
+
+
+def _write_corpus(folder, months):
+    """Write one markdown file per month, split into ~60k-char parts along conversation boundaries."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("*.md"):  # clear the old corpus (the folder itself may be open in a shell)
+        old.unlink()
+    report = []
+    for month in sorted(months):
+        blocks = []
+        for first, label, title, msgs in sorted(months[month], key=lambda x: x[0]):
+            head = f"## {first[:10] or '?'} · {label}" + (f" · {title}" if title else "")
+            lines = []
+            for ts, text in msgs:
+                stamp = ts[5:16].replace("T", " ") if ts else "--"
+                lines.append(f"[{stamp}] " + text.replace(NL, NL + "    "))
+            # a single huge conversation is cut into several blocks; later blocks say "(cont.)"
+            cur, size, cont = [], 0, False
+            for line in lines:
+                if cur and size + len(line) > CHUNK_CHARS:
+                    blocks.append((head + (" (cont.)" if cont else ""), cur, cont))
+                    cur, size, cont = [], 0, True
+                cur.append(line)
+                size += len(line) + 1
+            if cur:
+                blocks.append((head + (" (cont.)" if cont else ""), cur, cont))
+        parts, cur, size = [], [], 0
+        for head, lines, cont in blocks:
+            text = head + NL + NL.join(lines) + NL
+            if cur and size + len(text) > CHUNK_CHARS:
+                parts.append(cur)
+                cur, size = [], 0
+            cur.append((text, len(lines), cont))
+            size += len(text)
+        if cur:
+            parts.append(cur)
+        for i, part in enumerate(parts, 1):
+            name = f"{month}.md" if len(parts) == 1 else f"{month}-part{i}.md"
+            title = f"# {month}" + (f" (part {i}/{len(parts)})" if len(parts) > 1 else "")
+            body = title + NL + NL + NL.join(t for t, _, _ in part)
+            (folder / name).write_text(body, encoding="utf-8")
+            report.append({"file": str(folder / name), "chars": len(body), "approx_tokens": _approx_tokens(len(body), body[:20000]),
+                           "conversations": sum(1 for _, _, c in part if not c),
+                           "messages": sum(n for _, n, _ in part)})
+    return report
+
+TEXT_EXT = {".md", ".txt", ".markdown", ".docx", ".json", ".csv"}
+
+
+def _docx_text(path):
+    with zipfile.ZipFile(path) as z:
+        xml = z.read("word/document.xml").decode("utf-8", "replace")
+    xml = re.sub(r"</w:p>", NL, xml)
+    return html.unescape(re.sub(r"<[^>]+>", "", xml))
+
+
+def extra_documents(folders):
+    """Text from folders the user chose to add (notes, CV...). PDFs and images are listed for the agent to read itself."""
+    docs, other = [], []
+    for folder in folders:
+        root = Path(folder).expanduser()
+        if not root.exists():
+            continue
+        for f in sorted(root.rglob("*")):
+            if not f.is_file() or any(part.startswith(".") for part in f.relative_to(root).parts):
+                continue
+            if f.stat().st_size > 2 * 1024 ** 2:
+                continue
+            ext = f.suffix.lower()
+            if ext in TEXT_EXT:
+                try:
+                    text = _docx_text(f) if ext == ".docx" else f.read_text(encoding="utf-8", errors="replace")
+                except (OSError, KeyError, zipfile.BadZipFile):
+                    continue
+                for pat, rep in SECRET_PATTERNS:
+                    text = pat.sub(rep, text)
+                stamp = dt.datetime.fromtimestamp(f.stat().st_mtime, dt.timezone.utc).strftime("%Y-%m-%d")
+                docs.append((stamp, str(f), text.strip()))
+            elif ext in (".pdf", ".png", ".jpg", ".jpeg", ".pptx", ".xlsx"):
+                other.append(str(f))
+    return docs, other
+
+
+def _write_extra(folder, docs):
+    folder.mkdir(parents=True, exist_ok=True)
+    report, part, size, n = [], [], 0, 1
+    def flush():
+        nonlocal part, size, n
+        if part:
+            name = folder / f"documents-part{n}.md"
+            body = "# Documents the user added" + NL + NL + NL.join(part)
+            name.write_text(body, encoding="utf-8")
+            report.append({"file": str(name), "chars": len(body), "documents": len(part)})
+            part, size, n = [], 0, n + 1
+    for stamp, path, text in docs:
+        block = f"## {stamp} · {path}" + NL + text[:CHUNK_CHARS] + NL
+        if size + len(block) > CHUNK_CHARS:
+            flush()
+        part.append(block)
+        size += len(block)
+    flush()
+    return report
+
+
+def _approx_tokens(chars, sample):
+    cjk = len(re.findall(r"[぀-ヿ㐀-鿿가-힯]", sample))
+    ratio = cjk / max(len(sample), 1)
+    return int(chars * (ratio * 1.0 + (1 - ratio) * 0.3))
+
+
+def detect_language(convs_by_source):
+    sample = "".join(t for convs in convs_by_source.values() for c in convs for _, t in c["messages"][:20])[:200000]
+    if not sample:
+        return "en"
+    cjk = len(re.findall(r"[㐀-鿿]", sample))
+    kana = len(re.findall(r"[぀-ヿ]", sample))
+    hangul = len(re.findall(r"[가-힯]", sample))
+    latin = len(re.findall(r"[A-Za-z]", sample))
+    if cjk + kana + hangul < latin * 0.25:
+        return "en"
+    if kana > cjk * 0.2:
+        return "ja"
+    if hangul > cjk:
+        return "ko"
+    simplified = len(re.findall(r"[们这说时对还没为么吗个来过会让发现问题应该开]", sample))
+    traditional = len(re.findall(r"[們這說時對還沒為麼嗎個來過會讓發現問題應該開]", sample))
+    return "zh-CN" if simplified > traditional * 1.5 else "zh-TW"
+
+
+def cmd_extract(args):
+    config = load_json(CONFIG, {}) or {}
+    state = load_json(STATE, {}) or {}
+    wanted = [s.strip() for s in (args.sources or ",".join(config.get("sources") or [])).split(",") if s.strip()] or list(SOURCES)
+    unknown = [s for s in wanted if s not in SOURCES]
+    if unknown:
+        out({"error": f"unknown source id(s): {unknown}", "valid": list(SOURCES)})
+        sys.exit(2)
+    # the full corpus always covers every configured source (quotes are checked against it);
+    # with --new only the chosen sources are read for new messages and remembered by mark-done
+    every = list(dict.fromkeys((config.get("sources") or []) + wanted)) if args.new else wanted
+    convs_by_source = {sid: read_source(sid) for sid in every}
+    automated = drop_automated(convs_by_source)
+    convs_by_source = {k: v for k, v in convs_by_source.items() if v}
+    full_report = _write_corpus(CORPUS / "all", _month_files(convs_by_source, {}))
+    docs, unreadable = extra_documents(config.get("include") or [])
+    extra_report = _write_extra(CORPUS / "all", docs) if docs else []
+    full_report += extra_report
+    new_report = None
+    chosen = {k: v for k, v in convs_by_source.items() if k in wanted}
+    if args.new:
+        since = {sid: (state.get("sources") or {}).get(sid, {}).get("last_ts") for sid in chosen}
+        new_report = _write_corpus(CORPUS / "new", _month_files(chosen, since))
+    pending = {"sources": {}, "finished_at": None}
+    for sid, convs in chosen.items():
+        times = [ts for c in convs for ts, _ in c["messages"] if ts]
+        pending["sources"][sid] = {"last_ts": max(times) if times else None, "messages": sum(len(c["messages"]) for c in convs)}
+    save_json(PENDING, pending)
+    lang = config.get("lang") or detect_language(convs_by_source)
+    sample = (CORPUS / "all" / Path(full_report[0]["file"]).name).read_text(encoding="utf-8")[:20000] if full_report else ""
+    total = sum(r["chars"] for r in full_report)
+    result = {
+        "language_detected": lang,
+        "automated_messages_removed": automated,
+        "sources": {sid: summarize(c) for sid, c in convs_by_source.items()},
+        # ready to copy into data.json
+        "page_sources": [{"name": SOURCES[sid]["label"], "messages": sum(len(c["messages"]) for c in convs),
+                          "from": summarize(convs)["first"], "to": summarize(convs)["last"]}
+                         for sid, convs in convs_by_source.items()],
+        "page_stats": {"messages": sum(len(c["messages"]) for v in convs_by_source.values() for c in v),
+                       "conversations": sum(len(v) for v in convs_by_source.values()),
+                       "from": min((summarize(v)["first"] for v in convs_by_source.values() if summarize(v)["first"]), default=None),
+                       "to": max((summarize(v)["last"] for v in convs_by_source.values() if summarize(v)["last"]), default=None)},
+        "corpus_dir": str(CORPUS / "all"),
+        "months": full_report,
+        "agent_should_read_itself": unreadable,
+        "total_chars": total,
+        "approx_tokens": _approx_tokens(total, sample),
+    }
+    if new_report is not None:
+        new_total = sum(r["chars"] for r in new_report)
+        result.update({"new_dir": str(CORPUS / "new"), "new_months": new_report, "new_chars": new_total,
+                       "new_approx_tokens": _approx_tokens(new_total, sample)})
+    out(result)
+
+
+def cmd_configure(args):
+    config = load_json(CONFIG, {}) or {}
+    if args.sources is not None:
+        config["sources"] = [x.strip() for x in args.sources.split(",") if x.strip()]
+    if args.lang:
+        config["lang"] = args.lang
+    if args.include is not None:
+        config["include"] = [x for x in args.include if x]
+    if args.exclude is not None:
+        config["exclude"] = [x for x in args.exclude if x]
+    config.setdefault("created_at", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    save_json(CONFIG, config)
+    out({"saved": str(CONFIG), "config": config})
+
+
+def cmd_mark_done(args):
+    pending = load_json(PENDING)
+    if not pending:
+        out({"error": "nothing to mark — run extract first"})
+        sys.exit(2)
+    state = load_json(STATE, {}) or {}
+    state.setdefault("sources", {}).update(pending["sources"])
+    state["finished_at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    save_json(STATE, state)
+    PENDING.unlink(missing_ok=True)
+    out({"saved": str(STATE), "state": state})
+
+
+BIG_FIVE = ("openness", "conscientiousness", "extraversion", "agreeableness", "emotional_stability")
+MBTI_AXES = ("EI", "SN", "TF", "JP")
+
+
+def _norm(s):
+    return re.sub(r"\s+", "", s if isinstance(s, str) else "").lower()
+
+
+def _is_text(v):
+    return isinstance(v, str) and v.strip() != ""
+
+
+def validate_data(data, corpus_text):
+    errors, warnings = [], []
+
+    def need(cond, msg):
+        if not cond:
+            errors.append(msg)
+
+    if not isinstance(data, dict):
+        return ["data.json must be a JSON object"], warnings
+    for key in ("lang", "headline", "portrait", "drivers", "tensions", "decisions", "big_five", "mbti", "topics", "timeline", "sources", "stats"):
+        need(key in data, f"missing field: {key}")
+    need(_is_text(data.get("headline")), "headline must be a sentence")
+    portrait = data.get("portrait")
+    need(isinstance(portrait, list) and portrait and all(_is_text(p) for p in portrait), "portrait must be a non-empty list of paragraphs")
+    for group, lo, hi in (("drivers", 2, 4), ("tensions", 2, 4), ("decisions", 3, 5)):
+        items = data.get(group)
+        if not isinstance(items, list):
+            errors.append(f"{group} must be a list")
+            continue
+        need(lo <= len(items) <= hi, f"{group}: give {lo}-{hi} items")
+        for i, x in enumerate(items):
+            need(isinstance(x, dict) and _is_text(x.get("title")) and _is_text(x.get("quote")),
+                 f"{group}[{i}] needs a title and a quote")
+    bf = data.get("big_five") if isinstance(data.get("big_five"), dict) else {}
+    for k in BIG_FIVE:
+        t = bf.get(k) if isinstance(bf.get(k), dict) else {}
+        v = t.get("score")
+        need(isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 100, f"big_five.{k}.score must be a number 0-100")
+    mbti = data.get("mbti") if isinstance(data.get("mbti"), dict) else {}
+    axes = {a.get("axis"): a for a in mbti.get("axes") or [] if isinstance(a, dict)}
+    need(set(axes) == set(MBTI_AXES), "mbti.axes must have exactly EI, SN, TF, JP")
+    letters = ""
+    for ax in MBTI_AXES:
+        a = axes.get(ax) or {}
+        lean = a.get("lean")
+        need(lean in (ax[0], ax[1]), f"mbti {ax}: lean must be {ax[0]} or {ax[1]}")
+        s = a.get("strength")
+        need(isinstance(s, (int, float)) and not isinstance(s, bool) and 50 <= s <= 100,
+             f"mbti {ax}: strength must be 50-100 (percent toward the lean)")
+        qs = a.get("quotes")
+        need(isinstance(qs, list) and 2 <= len(qs) <= 3 and all(_is_text(q) for q in qs), f"mbti {ax}: give 2-3 quotes")
+        letters += lean if lean in (ax[0], ax[1]) else "?"
+    need(mbti.get("type") == letters, f"mbti.type should be {letters} to match the axes")
+    topics = data.get("topics") if isinstance(data.get("topics"), list) else []
+    need(3 <= len(topics) <= 10, "topics: give 3-10 topics")
+    need(all(isinstance(t, dict) and _is_text(t.get("name")) and isinstance(t.get("share"), (int, float)) for t in topics),
+         "every topic needs a name and a numeric share")
+    timeline = data.get("timeline") if isinstance(data.get("timeline"), list) else []
+    need(3 <= len(timeline) <= 10, "timeline: give 3-10 turning points")
+    need(all(isinstance(t, dict) and _is_text(t.get("when")) and _is_text(t.get("title")) for t in timeline),
+         "every timeline item needs when and title")
+    # every quote must be the user's real words
+    if corpus_text:
+        corpus = _norm(corpus_text)
+        quotes = []
+        for group in ("drivers", "tensions", "decisions"):
+            quotes += [(group, x.get("quote")) for x in data.get(group) or [] if isinstance(x, dict) and _is_text(x.get("quote"))]
+        for ax in axes.values():
+            quotes += [("mbti " + str(ax.get("axis")), q) for q in ax.get("quotes") or [] if _is_text(q)]
+        for where, q in quotes:
+            if _norm(q) not in corpus:
+                errors.append(f"{where}: quote not found word-for-word in the user's messages - copy their exact words: {q[:60]}")
+    else:
+        warnings.append("corpus not found; quotes were not checked")
+    return errors, warnings
+
+
+def _corpus_text():
+    """Only the user's message lines: headings hold titles that an AI wrote, so they are not quotable."""
+    folder = CORPUS / "all"
+    if not folder.exists():
+        return ""
+    lines = []
+    for p in sorted(folder.glob("*.md")):
+        lines += [l for l in p.read_text(encoding="utf-8").splitlines() if not l.startswith("#")]
+    return "\n".join(lines)
+
+
+def cmd_validate(args):
+    data = load_json(Path(args.data) if args.data else DATA)
+    if data is None:
+        out({"ok": False, "errors": [f"cannot read {args.data or DATA}"]})
+        sys.exit(1)
+    errors, warnings = validate_data(data, "" if args.skip_quotes else _corpus_text())
+    out({"ok": not errors, "errors": errors, "warnings": warnings})
+    sys.exit(0 if not errors else 1)
+
+
+def render(data, out_path):
+    tpl = TEMPLATE.read_text(encoding="utf-8")
+    # "<" written as its JSON escape: no chat text can close the script tag or open an HTML comment
+    payload = json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")
+    marker = "/*__WHO_AM_I_DATA__*/null"
+    if marker not in tpl:
+        raise SystemExit("template marker missing")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(tpl.replace(marker, payload), encoding="utf-8")
+
+
+def for_ai_markdown(data):
+    """A short profile any AI can read at the start of a new conversation."""
+    zh = str(data.get("lang", "")).lower().startswith("zh")
+    t = (lambda a, b: a if zh else b)
+    lines = [f"# {t('關於我（給 AI 讀）', 'About me (for AI assistants)')}", "",
+             t("由 who-am-i 從我跟 AI 的對話整理。開新對話時先讀這份，照這個人的習慣合作。",
+               "Generated by who-am-i from my own AI conversations. Read this first and work with me the way it describes."), "",
+             f"## {t('一句話', 'In one line')}", data.get("headline", ""), ""]
+    lines += [f"## {t('人格畫像', 'Portrait')}"] + list(data.get("portrait") or []) + [""]
+    for key, title in (("drivers", t("內在驅動力", "What drives me")), ("tensions", t("真實張力", "Real tensions")),
+                       ("decisions", t("做決定的方式", "How I decide"))):
+        lines.append(f"## {title}")
+        for x in data.get(key) or []:
+            lines.append(f"- **{x.get('title', '')}**：{x.get('body', '')}" if zh else f"- **{x.get('title', '')}**: {x.get('body', '')}")
+        lines.append("")
+    mbti = data.get("mbti") or {}
+    bf = data.get("big_five") or {}
+    lines.append(f"## {t('人格指標', 'Personality markers')}")
+    lines.append(f"- MBTI: {mbti.get('type', '?')}")
+    lines.append("- Big Five: " + ", ".join(f"{k} {round((bf.get(k) or {}).get('score', 0))}" for k in BIG_FIVE))
+    lines.append("")
+    lines.append(f"## {t('最常聊的主題', 'Topics I talk about most')}")
+    lines += [f"- {x.get('name', '')}: {x.get('summary', '')}" for x in data.get("topics") or []]
+    return "\n".join(lines).strip() + "\n"
+
+
+def cmd_render(args):
+    data_path = Path(args.data) if args.data else DATA
+    data = load_json(data_path)
+    if data is None:
+        out({"ok": False, "error": f"cannot read {data_path}"})
+        sys.exit(1)
+    errors, warnings = validate_data(data, "" if args.skip_quotes else _corpus_text())
+    if errors and not args.force:
+        out({"ok": False, "errors": errors, "hint": "fix data.json, then render again"})
+        sys.exit(1)
+    target = Path(args.out) if args.out else PROFILE
+    render(data, target)
+    for_ai = target.with_name("for-ai.md" if target.name == PROFILE.name else target.stem + ".for-ai.md")
+    for_ai.write_text(for_ai_markdown(data), encoding="utf-8")
+    if not args.no_open:
+        webbrowser.open(target.resolve().as_uri())
+    out({"ok": True, "profile": str(target), "for_ai": str(for_ai), "warnings": warnings})
+
+
+def cmd_status(args):
+    out({"work_dir": str(WORK), "config": load_json(CONFIG), "state": load_json(STATE),
+         "data": DATA.exists(), "profile": str(PROFILE) if PROFILE.exists() else None,
+         "notes": sorted(p.name for p in (WORK / "notes").glob("*.md")) if (WORK / "notes").exists() else []})
+
+
+def main():
+    ap = argparse.ArgumentParser(description="who-am-i helper")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("discover")
+    p = sub.add_parser("find-exports")
+    p.add_argument("--folder", action="append")
+    p = sub.add_parser("import")
+    p.add_argument("path")
+    p.add_argument("--provider", choices=list(WEB_SOURCES))
+    p = sub.add_parser("extract")
+    p.add_argument("--sources")
+    p.add_argument("--new", action="store_true", help="also write only-new messages to corpus/new")
+    sub.add_parser("mark-done")
+    p = sub.add_parser("validate")
+    p.add_argument("--data")
+    p.add_argument("--skip-quotes", action="store_true")
+    p = sub.add_parser("render")
+    p.add_argument("--data")
+    p.add_argument("--out")
+    p.add_argument("--no-open", action="store_true")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--skip-quotes", action="store_true")
+    sub.add_parser("status")
+    p = sub.add_parser("configure")
+    p.add_argument("--sources", help="comma-separated source ids to read")
+    p.add_argument("--lang", help="language of the page, e.g. en, zh-TW, ja")
+    p.add_argument("--include", nargs="*", help="extra folders with the user's own documents")
+    p.add_argument("--exclude", nargs="*", help="skip files or conversations whose path/title contains any of these")
+    args = ap.parse_args()
+    {"discover": cmd_discover, "find-exports": cmd_find_exports, "import": cmd_import, "extract": cmd_extract,
+     "mark-done": cmd_mark_done, "configure": cmd_configure, "validate": cmd_validate, "render": cmd_render, "status": cmd_status}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()

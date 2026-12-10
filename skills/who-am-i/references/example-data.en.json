@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "lang": "en",
+  "generated_at": "2026-12-10",
+  "subject": "Mira (demo)",
+  "headline": "A builder who trusts systems more than motivation — and keeps redesigning her own life like a product.",
+  "portrait": [
+    "Mira thinks in pipelines. Whether it is a deploy script, a sourdough schedule or a trip to Lisbon, she first asks what the whole flow looks like, then hunts for the one step that makes everything else slow. She would rather rebuild something from the root than patch it a third time.",
+    "She is blunt with tools and patient with people. Most of her frustration is aimed at things that waste her attention — popups, repeated questions, vague answers — not at the people around her. When she is in flow she forgets to eat, and she knows it."
+  ],
+  "drivers": [
+    {
+      "title": "Removing friction for good",
+      "body": "A problem is only solved when it cannot come back. She keeps asking for the version where the step disappears.",
+      "quote": "don't fix it again, make it impossible to break"
+    },
+    {
+      "title": "Owning the whole picture",
+      "body": "She wants to understand every layer — design, code, money, deployment — so nobody can hand her a black box.",
+      "quote": "I want to know why, not just that it works"
+    },
+    {
+      "title": "Building something that outlives the job",
+      "body": "Side projects are her way of having a future that a manager cannot cancel.",
+      "quote": "this one is mine, nobody can sunset it"
+    }
+  ],
+  "tensions": [
+    {
+      "title": "Big vision vs. finite evenings",
+      "body": "Every project grows a roadmap within a week; she then has to cut it back herself.",
+      "quote": "ok I'm doing it again, scope is exploding"
+    },
+    {
+      "title": "Wants speed, hates sloppiness",
+      "body": "She asks for things to be done fast, then rejects anything that skipped a check.",
+      "quote": "fast is fine, half-done is not"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Start from what it should be",
+      "body": "Before any option, she describes the ideal outcome in her own words and ignores how hard it looks.",
+      "quote": "forget legacy, what should it look like"
+    },
+    {
+      "title": "Look for someone who solved it",
+      "body": "She checks how other products or people handled the same thing before inventing anything.",
+      "quote": "has anyone done this already? find me examples"
+    },
+    {
+      "title": "Try it, then judge",
+      "body": "She would rather see a rough version than read a long proposal.",
+      "quote": "just build a quick one and I'll tell you"
+    },
+    {
+      "title": "Cut ruthlessly",
+      "body": "Once it works, she removes every option, label and step that needs explaining.",
+      "quote": "if it needs a tooltip to explain, the UI is wrong"
+    }
+  ],
+  "big_five": {
+    "openness": {
+      "score": 88,
+      "note": "Jumps between film photography, geopolitics and compiler internals in one evening."
+    },
+    "conscientiousness": {
+      "score": 71,
+      "note": "Extremely strict about checks and finished work, loose about her own sleep schedule."
+    },
+    "extraversion": {
+      "score": 38,
+      "note": "Recharges alone; talks a lot, but mostly to ideas and tools."
+    },
+    "agreeableness": {
+      "score": 46,
+      "note": "Warm to friends, zero patience for answers that dodge the question."
+    },
+    "emotional_stability": {
+      "score": 58,
+      "note": "Flares up fast when interrupted, cools down just as fast once the fix is real."
+    }
+  },
+  "mbti": {
+    "type": "INTJ",
+    "axes": [
+      {
+        "axis": "EI",
+        "lean": "I",
+        "strength": 68,
+        "note": "Plans weekends around quiet build sessions.",
+        "quotes": [
+          "cancel brunch, I'm finally in flow",
+          "I think better when nobody's around"
+        ]
+      },
+      {
+        "axis": "SN",
+        "lean": "N",
+        "strength": 81,
+        "note": "Starts from patterns and the big picture, fills in facts later.",
+        "quotes": [
+          "it's the same problem as the textile mill and the steam engine",
+          "zoom out, what is this really about"
+        ]
+      },
+      {
+        "axis": "TF",
+        "lean": "T",
+        "strength": 74,
+        "note": "Judges by whether something works, not how it feels.",
+        "quotes": [
+          "I don't need it to be nice, I need it to be right",
+          "stop telling me it's fine, tell me what's broken"
+        ]
+      },
+      {
+        "axis": "JP",
+        "lean": "J",
+        "strength": 57,
+        "note": "Wants a plan and a finish line, but happily throws the plan away when a better root fix shows up.",
+        "quotes": [
+          "give me the whole plan, not the diff",
+          "ok new idea, scrap the old structure"
+        ]
+      }
+    ]
+  },
+  "topics": [
+    {
+      "name": "Side projects & tooling",
+      "share": 34,
+      "summary": "A travel planner, a budget tracker and a puzzle game, rebuilt more than once."
+    },
+    {
+      "name": "How to work with AI",
+      "share": 21,
+      "summary": "Rules, workflows and checks so assistants stop asking and start finishing."
+    },
+    {
+      "name": "Markets & world events",
+      "share": 16,
+      "summary": "Supply chains, interest rates and why chips move like they do."
+    },
+    {
+      "name": "Travel",
+      "share": 12,
+      "summary": "Japan and Portugal itineraries, menus, where to eat."
+    },
+    {
+      "name": "Career & money",
+      "share": 10,
+      "summary": "Whether to go independent, and what that would really cost."
+    },
+    {
+      "name": "Film photography",
+      "share": 7,
+      "summary": "Scanning, film stocks, a slow hobby she protects."
+    }
+  ],
+  "timeline": [
+    {
+      "when": "2024-02",
+      "title": "First real project",
+      "body": "Uses AI to understand a course assignment and realises she can ship things alone."
+    },
+    {
+      "when": "2025-09",
+      "title": "From scripts to products",
+      "body": "The budget spreadsheet becomes a real web app with login and backups."
+    },
+    {
+      "when": "2026-03",
+      "title": "Travel planner goes multi-user",
+      "body": "Friends start editing trips with her; she redesigns sharing from scratch twice."
+    },
+    {
+      "when": "2026-07",
+      "title": "Rules for working with AI",
+      "body": "Writes down how assistants should behave, after one too many half-finished jobs."
+    },
+    {
+      "when": "2026-11",
+      "title": "Thinking about going independent",
+      "body": "Starts treating side projects as a possible income, not just a hobby."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Claude Code",
+      "messages": 1840,
+      "from": "2025-08-02",
+      "to": "2026-12-09"
+    },
+    {
+      "name": "ChatGPT (web)",
+      "messages": 2410,
+      "from": "2024-02-11",
+      "to": "2026-11-30"
+    },
+    {
+      "name": "Cursor",
+      "messages": 310,
+      "from": "2026-01-14",
+      "to": "2026-06-21"
+    }
+  ],
+  "stats": {
+    "messages": 4560,
+    "conversations": 612,
+    "from": "2024-02-11",
+    "to": "2026-12-09"
+  },
+  "updates": [
+    {
+      "date": "2026-12-10",
+      "summary": "First profile created."
+    }
+  ]
+}

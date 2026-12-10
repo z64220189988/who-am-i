@@ -1,0 +1,143 @@
+"""Reader tests with small sample exports. Run: python tests/test_readers.py"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / "skills" / "who-am-i" / "scripts" / "whoami.py"
+
+
+def run(env, *args):
+    r = subprocess.run([sys.executable, str(SCRIPT), *args], env=env, capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr + r.stdout
+    return json.loads(r.stdout)
+
+
+def main():
+    tmp = Path(tempfile.mkdtemp(prefix="whoami-test-"))
+    dl = tmp / "dl"
+    dl.mkdir()
+
+    # ChatGPT, sharded export, with an edited branch, custom instructions and a hidden message
+    conv = {"id": "c1", "title": "Trip", "create_time": 1733800000, "current_node": "n5", "mapping": {
+        "root": {"id": "root", "parent": None, "message": None},
+        "n0": {"id": "n0", "parent": "root", "message": {"author": {"role": "user"}, "content": {"content_type": "user_editable_context", "parts": ["about me"]}, "metadata": {}}},
+        "n1": {"id": "n1", "parent": "n0", "message": {"author": {"role": "user"}, "create_time": 1733800001, "content": {"content_type": "text", "parts": ["plan a trip to Lisbon"]}, "metadata": {}}},
+        "n2": {"id": "n2", "parent": "n1", "message": {"author": {"role": "assistant"}, "create_time": 1733800002, "content": {"content_type": "text", "parts": ["sure"]}, "metadata": {}}},
+        "n3": {"id": "n3", "parent": "n2", "message": {"author": {"role": "user"}, "create_time": 1733800003, "content": {"content_type": "text", "parts": ["old branch text"]}, "metadata": {}}},
+        "n4": {"id": "n4", "parent": "n2", "message": {"author": {"role": "user"}, "create_time": 1733800004, "content": {"content_type": "multimodal_text", "parts": [{"asset": "img"}, "edited: only 3 days"]}, "metadata": {}}},
+        "n5": {"id": "n5", "parent": "n4", "message": {"author": {"role": "user"}, "create_time": 1733800005, "content": {"content_type": "text", "parts": ["hidden"]}, "metadata": {"is_visually_hidden_from_conversation": True}}}}}
+    with zipfile.ZipFile(dl / "chatgpt-export.zip", "w") as z:
+        z.writestr("conversations-000.json", json.dumps([conv]))
+        z.writestr("export_manifest.json", "{}")
+
+    # Claude, newer per-part zip; system-injected block must be ignored
+    claude = [{"uuid": "u1", "name": "", "summary": "Budget app", "created_at": "2026-11-01T02:00:00Z", "chat_messages": [
+        {"sender": "human", "text": "ignored", "content": [{"type": "injected_prompt_block", "text": "memory"}, {"type": "text", "text": "my budget sheet keeps breaking, password: hunter2"}], "created_at": "2026-11-01T02:00:01Z"},
+        {"sender": "assistant", "text": "ok", "content": [{"type": "text", "text": "ok"}], "created_at": "2026-11-01T02:00:02Z"}]}]
+    with zipfile.ZipFile(dl / "conversations-000.zip", "w") as z:
+        z.writestr("conversations.json", json.dumps(claude))
+
+    # Gemini Takeout, JSON; "Created" is not a prompt
+    act = [{"header": "Gemini Apps", "title": "Prompted how do tariffs hit chips", "time": "2026-10-01T08:00:00.000Z", "details": [{"name": "x", "url": "https://gemini.google.com/app/0123456789abcdef"}]},
+           {"header": "Gemini Apps", "title": "Created Gem", "time": "2026-10-01T08:01:00.000Z"},
+           {"header": "Gemini Apps", "title": "Prompted and memory too?", "time": "2026-10-01T08:02:00.000Z", "details": [{"name": "x", "url": "https://gemini.google.com/app/0123456789abcdef"}]}]
+    with zipfile.ZipFile(dl / "takeout-20261201T000000Z-001.zip", "w") as z:
+        z.writestr("Takeout/My Activity/Gemini Apps/MyActivity.json", json.dumps(act))
+    with zipfile.ZipFile(dl / "photos.zip", "w") as z:
+        z.writestr("a.txt", "not an export")
+
+    # Codex CLI: injected context must be skipped, IDE prefix stripped, sub-agent session ignored
+    day = tmp / "codex" / "sessions" / "2026" / "12" / "01"
+    day.mkdir(parents=True)
+    main_rec = [{"timestamp": "2026-12-01T03:04:05Z", "type": "session_meta", "payload": {"id": "s1"}},
+                {"timestamp": "2026-12-01T03:04:05Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "<environment_context>x</environment_context>"}]}},
+                {"timestamp": "2026-12-01T03:04:06Z", "type": "event_msg", "payload": {"type": "user_message", "message": "fix the login bug"}},
+                {"timestamp": "2026-12-01T03:05:06Z", "type": "event_msg", "payload": {"type": "user_message", "message": "ctx\n## My request for Codex:\nadd a test"}}]
+    sub_rec = [{"timestamp": "2026-12-01T04:00:00Z", "type": "session_meta", "payload": {"id": "s2", "parent_thread_id": "s1"}},
+               {"timestamp": "2026-12-01T04:00:01Z", "type": "event_msg", "payload": {"type": "user_message", "message": "subagent prompt"}}]
+    (day / "rollout-2026-12-01T03-04-05-s1.jsonl").write_text("\n".join(json.dumps(r) for r in main_rec), encoding="utf-8")
+    (day / "rollout-2026-12-01T04-00-00-s2.jsonl").write_text("\n".join(json.dumps(r) for r in sub_rec), encoding="utf-8")
+    (tmp / "codex" / "session_index.jsonl").write_text(json.dumps({"id": "s1", "thread_name": "Login bug"}), encoding="utf-8")
+
+    # Gemini Takeout from an account in another language
+    zh = [{"header": "Gemini Apps", "title": "已提示 早安，今天要做什麼", "time": "2026-10-02T08:00:00.000Z"}]
+    with zipfile.ZipFile(dl / "takeout-20261202T000000Z-001.zip", "w") as z:
+        z.writestr("Takeout/我的活動/Gemini 應用程式/我的活動.json", json.dumps(zh, ensure_ascii=False))
+
+    # Claude Code, in a fake home folder so the developer's own logs are never read
+    proj = tmp / "scan" / ".claude" / "projects" / "C--work"
+    proj.mkdir(parents=True)
+
+    def session(name, rows, cwd="C:/work/budget", entry="cli"):
+        lines = [{"type": "user", "isSidechain": False, "cwd": cwd, "entrypoint": entry, "timestamp": ts,
+                  "message": {"role": "user", "content": text}} for ts, text in rows]
+        (proj / f"{name}.jsonl").write_text("\n".join(json.dumps(x) for x in lines), encoding="utf-8")
+
+    first = ("2026-11-01T10:00:00.000Z", "rebuild the budget app so the totals never drift again")
+    session("a", [first,
+                  ("2026-11-01T10:05:00.000Z", "<command-message>fix-bug is running</command-message>\n<command-name>/fix-bug</command-name>\n<command-args>the save button does nothing on mobile</command-args>"),
+                  ("2026-11-01T10:09:00.000Z", "my phone is 0912-345-678 and the key is sk-abcdefghijklmnopqrstuvwxyz")])
+    session("b", [first, ("2026-11-02T09:00:00.000Z", "now add a monthly chart")])  # resumed chat: history copied
+    for i, name in enumerate(("c", "d", "e")):  # a scheduled job sending the same prompt every day
+        session(name, [(f"2026-11-0{i + 3}T07:56:00.000Z", "Run the nightly market report for today and post it to the channel, no questions")])
+    session("f", [("2026-11-05T01:00:00.000Z", "reply OK only, this is a health check of the scheduler")], entry="sdk-cli")
+    session("g", [("2026-11-06T01:00:00.000Z", "notes about the secret project roadmap")], cwd="C:/work/secret-proj")
+
+    env = {k: v for k, v in os.environ.items() if k != "CLAUDE_CONFIG_DIR"}
+    env.update(WHO_AM_I_HOME=str(tmp / "home"), WHO_AM_I_SCAN_HOME=str(tmp / "scan"), CODEX_HOME=str(tmp / "codex"))
+    found = run(env, "find-exports", "--folder", str(dl))
+    kinds = sorted(i["provider"] for i in found["imports"])
+    assert kinds == ["chatgpt-web", "claude-web", "gemini-web", "gemini-web"], kinds
+
+    run(env, "configure", "--sources", "claude-code,codex,chatgpt-web,claude-web,gemini-web", "--exclude", "secret-proj")
+    run(env, "extract")
+    corpus = "\n".join(p.read_text(encoding="utf-8") for p in sorted((tmp / "home" / "corpus" / "all").glob("*.md")))
+    for want in ("plan a trip to Lisbon", "edited: only 3 days", "how do tariffs hit chips", "and memory too?",
+                 "my budget sheet keeps breaking", "fix the login bug", "add a test", "Login bug", "早安，今天要做什麼",
+                 "/fix-bug the save button does nothing on mobile", "now add a monthly chart", "[phone removed]", "[key removed]"):
+        assert want in corpus, f"missing: {want}"
+    for bad in ("old branch text", "hidden", "about me", "memory\n", "Created Gem", "environment_context",
+                "subagent prompt", "hunter2", "sure", "## My request", "nightly market report", "health check",
+                "0912", "sk-abc", "secret project"):
+        assert bad not in corpus, f"should not be there: {bad}"
+    assert corpus.count("rebuild the budget app") == 1, "a resumed chat must not double the old messages"
+
+    # the same Claude export downloaded again with one more message: imported, and counted once
+    claude[0]["chat_messages"].append({"sender": "human", "content": [{"type": "text", "text": "and split it by month"}],
+                                       "created_at": "2026-11-01T02:00:05Z"})
+    with zipfile.ZipFile(dl / "conversations-000 (1).zip", "w") as z:
+        z.writestr("conversations.json", json.dumps(claude))
+    again = run(env, "find-exports", "--folder", str(dl))
+    assert any(i["status"] == "extracted" and "(1)" in i["file"] for i in again["imports"]), again
+    web = next(s for s in run(env, "discover")["sources"] if s["id"] == "claude-web")
+    assert web["conversations"] == 1 and web["messages"] == 2, web
+    run(env, "extract")
+
+    # sync: nothing new until something is added
+    run(env, "mark-done")
+    found = run(env, "discover")
+    mine = [s for s in found["sources"] if s["id"] in ("codex", "chatgpt-web", "claude-web", "gemini-web")]
+    assert len(mine) == 4 and all(s["new_since_last_run"] == 0 and s["selected"] for s in mine), mine
+    # sync: a new Codex message shows up as new; reading only Codex keeps the other sources in the full corpus
+    with open(day / "rollout-2026-12-01T03-04-05-s1.jsonl", "a", encoding="utf-8") as f:
+        f.write("\n" + json.dumps({"timestamp": "2026-12-05T09:00:00Z", "type": "event_msg", "payload": {"type": "user_message", "message": "ship it today"}}))
+    found = run(env, "discover")
+    assert next(s for s in found["sources"] if s["id"] == "codex")["new_since_last_run"] == 1
+    res = run(env, "extract", "--sources", "codex", "--new")
+    new = "\n".join(p.read_text(encoding="utf-8") for p in sorted(Path(res["new_dir"]).glob("*.md")))
+    assert "ship it today" in new and "fix the login bug" not in new, new
+    full = "\n".join(p.read_text(encoding="utf-8") for p in sorted((tmp / "home" / "corpus" / "all").glob("*.md")))
+    assert "my budget sheet keeps breaking" in full
+    run(env, "mark-done")
+    state = json.loads((tmp / "home" / "state.json").read_text(encoding="utf-8"))
+    assert state["sources"]["codex"]["last_ts"].startswith("2026-12-05")
+    print("all reader tests passed")
+
+
+if __name__ == "__main__":
+    main()
