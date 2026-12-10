@@ -6,20 +6,26 @@ Personality tests ask who you *think* you are. **who-am-i reads what you actuall
 
 One command. Nothing is uploaded anywhere except to the AI assistant you run it in. Out comes a page like this:
 
-![Demo profile — portrait, what drives you, real tensions](docs/hero.en.png)
+![Your universe: every dot is something you said](docs/hero.en.png)
 
-And the part people screenshot — your MBTI from your conversations, with your own words as proof, next to what your test told you:
+It plays like a story, one full screen at a time — your topics orbiting you, what drives you, your real tensions, how you decide, a Big Five radar that grows, and four MBTI cards that flip one by one with your own words as proof:
 
-![MBTI from conversations vs. the test](docs/mbti.en.png)
+![MBTI cards flipping, with your own words as evidence](docs/mbti.en.png)
+
+It ends with a card you can save and post:
+
+<img src="docs/card.en.png" alt="Shareable card" width="360">
 
 *(Demo data for a made-up person. [Open the full demo page](examples/demo.en.html) after cloning.)*
 
 ## What you get
 
+- **Your conversation universe** — a 3D galaxy where every dot is something you said, oldest at the centre. Drag it to spin it.
 - **Portrait** — what drives you, the tensions you live with, how you actually decide, step by step.
 - **Big Five radar** — the personality model psychologists use most.
 - **MBTI from behaviour, not self-report** — each axis with a lean, a strength and quotes. Pick the type your test gave you and see exactly where they disagree.
 - **Topics and timeline** — what you talk about most, and the turning points.
+- **A share card** — a nickname, your type, your radar and three keywords, saved as a phone-size image.
 - **`for-ai.md`** — a one-page profile you can hand to any new AI chat so it already knows how you work.
 - **Topic notes** — a searchable history of what you tried, what broke and what you changed your mind about.
 

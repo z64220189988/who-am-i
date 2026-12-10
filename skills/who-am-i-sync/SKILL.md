@@ -42,8 +42,8 @@ Compare the new notes with `~/who-am-i/data.json`. Change the page **only** when
 - the evidence now clearly moves a Big Five score by 10 or more, or flips an MBTI lean
 - topic shares changed noticeably (a new topic entered the top list)
 
-If something changed: edit only those fields (the quality rules of `/who-am-i` Step 7 apply, including keeping the page safe to share), replace `sources` and `stats` with `page_sources` and `page_stats` from the extract output, update `generated_at`, add `{"date": today, "summary": "what changed"}` to `updates`, then `PY SCRIPT validate` (fix until ok) and `PY SCRIPT render`.
-If nothing changed: still replace `sources` and `stats` the same way and update `generated_at`, then `PY SCRIPT render --no-open`.
+If something changed: edit only those fields (the quality rules of `/who-am-i` Step 7 apply, including keeping the page safe to share), replace `activity`, `sources` and `stats` with `page_activity`, `page_sources` and `page_stats` from the extract output, update `generated_at`, add `{"date": today, "summary": "what changed"}` to `updates`, then `PY SCRIPT validate` (fix until ok) and `PY SCRIPT render`.
+If nothing changed: still replace `activity`, `sources` and `stats` the same way and update `generated_at`, then `PY SCRIPT render --no-open`.
 
 ## Step 7 — remember and report
 

@@ -3,6 +3,12 @@
   "lang": "en",
   "generated_at": "2026-12-10",
   "subject": "Mira (demo)",
+  "title": "The root-cause builder",
+  "keywords": [
+    "one-and-done",
+    "systems",
+    "no shortcuts"
+  ],
   "headline": "A builder who trusts systems more than motivation — and keeps redesigning her own life like a product.",
   "portrait": [
     "Mira thinks in pipelines. Whether it is a deploy script, a sourdough schedule or a trip to Lisbon, she first asks what the whole flow looks like, then hunts for the one step that makes everything else slow. She would rather rebuild something from the root than patch it a third time.",
@@ -215,6 +221,148 @@
     {
       "date": "2026-12-10",
       "summary": "First profile created."
+    }
+  ],
+  "activity": [
+    {
+      "month": "2024-02",
+      "messages": 82
+    },
+    {
+      "month": "2024-03",
+      "messages": 21
+    },
+    {
+      "month": "2024-04",
+      "messages": 21
+    },
+    {
+      "month": "2024-05",
+      "messages": 23
+    },
+    {
+      "month": "2024-06",
+      "messages": 24
+    },
+    {
+      "month": "2024-07",
+      "messages": 88
+    },
+    {
+      "month": "2024-08",
+      "messages": 29
+    },
+    {
+      "month": "2024-09",
+      "messages": 33
+    },
+    {
+      "month": "2024-10",
+      "messages": 36
+    },
+    {
+      "month": "2024-11",
+      "messages": 41
+    },
+    {
+      "month": "2024-12",
+      "messages": 107
+    },
+    {
+      "month": "2025-01",
+      "messages": 51
+    },
+    {
+      "month": "2025-02",
+      "messages": 56
+    },
+    {
+      "month": "2025-03",
+      "messages": 63
+    },
+    {
+      "month": "2025-04",
+      "messages": 69
+    },
+    {
+      "month": "2025-05",
+      "messages": 138
+    },
+    {
+      "month": "2025-06",
+      "messages": 84
+    },
+    {
+      "month": "2025-07",
+      "messages": 93
+    },
+    {
+      "month": "2025-08",
+      "messages": 101
+    },
+    {
+      "month": "2025-09",
+      "messages": 111
+    },
+    {
+      "month": "2025-10",
+      "messages": 181
+    },
+    {
+      "month": "2025-11",
+      "messages": 131
+    },
+    {
+      "month": "2025-12",
+      "messages": 141
+    },
+    {
+      "month": "2026-01",
+      "messages": 153
+    },
+    {
+      "month": "2026-02",
+      "messages": 164
+    },
+    {
+      "month": "2026-03",
+      "messages": 238
+    },
+    {
+      "month": "2026-04",
+      "messages": 189
+    },
+    {
+      "month": "2026-05",
+      "messages": 202
+    },
+    {
+      "month": "2026-06",
+      "messages": 216
+    },
+    {
+      "month": "2026-07",
+      "messages": 230
+    },
+    {
+      "month": "2026-08",
+      "messages": 306
+    },
+    {
+      "month": "2026-09",
+      "messages": 260
+    },
+    {
+      "month": "2026-10",
+      "messages": 276
+    },
+    {
+      "month": "2026-11",
+      "messages": 292
+    },
+    {
+      "month": "2026-12",
+      "messages": 309
     }
   ]
 }

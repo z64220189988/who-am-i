@@ -10,6 +10,8 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
   "lang": "en",
   "generated_at": "2026-12-10",
   "subject": "Optional display name for the browser tab",
+  "title": "A short nickname, at most 24 characters, e.g. 'The root-cause shepherd'",
+  "keywords": ["three", "short", "words"],
   "headline": "One sentence, the sharpest true thing about this person.",
 
   "portrait": ["2–3 short paragraphs: how they think and what they are like to work with."],
@@ -39,7 +41,8 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
   "topics":   [{ "name": "topic", "share": 34, "summary": "one sentence" }],        // 3–10, shares add up to about 100
   "timeline": [{ "when": "2024-02", "title": "turning point", "body": "one sentence" }],   // 3–10, oldest first
 
-  // sources and stats: copy page_sources and page_stats from the extract output
+  // activity, sources and stats: copy page_activity, page_sources and page_stats from the extract output
+  "activity": [{ "month": "2026-03", "messages": 788 }],
   "sources": [{ "name": "Claude Code", "messages": 1840, "from": "2025-08-02", "to": "2026-12-09" }],
   "stats":   { "messages": 4560, "conversations": 612, "from": "2024-02-11", "to": "2026-12-09" },
   "updates": [{ "date": "2026-12-10", "summary": "First profile created." }]

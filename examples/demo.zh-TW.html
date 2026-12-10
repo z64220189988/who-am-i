@@ -2,189 +2,264 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>who-am-i</title>
 <style>
 :root {
-  --bg: #f6f5f2; --surface: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --faint: #9a9aa0;
-  --border: #e4e2dc; --track: #ecebe6; --accent: #4f46e5; --accent-soft: rgba(79, 70, 229, .12);
-  --quote: #f1f0eb; --radius: 14px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #121214; --surface: #1b1b1f; --text: #ececf0; --muted: #a2a2aa; --faint: #74747c;
-    --border: #2c2c33; --track: #2a2a31; --accent: #8b8cf8; --accent-soft: rgba(139, 140, 248, .16); --quote: #232329;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #121214; --surface: #1b1b1f; --text: #ececf0; --muted: #a2a2aa; --faint: #74747c;
-  --border: #2c2c33; --track: #2a2a31; --accent: #8b8cf8; --accent-soft: rgba(139, 140, 248, .16); --quote: #232329;
+  --h1: 250; --h2: 300; --h3: 190;
+  --bg: #06060c; --ink: #f3f2f8; --dim: rgba(243, 242, 248, .66); --faint: rgba(243, 242, 248, .4);
+  --line: rgba(255, 255, 255, .12); --glass: rgba(16, 16, 28, .62);
+  --a1: hsl(var(--h1) 90% 70%); --a2: hsl(var(--h2) 85% 68%); --a3: hsl(var(--h3) 85% 64%);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", sans-serif;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", sans-serif;
-}
-.wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 72px; }
-header { margin-bottom: 36px; }
-.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 0 0 10px; }
-h1 { font-size: 34px; line-height: 1.3; margin: 0 0 16px; font-weight: 700; letter-spacing: -.01em; }
-.stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.stats li { font-size: 13px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; }
-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-top: 20px; }
-h2 { font-size: 20px; margin: 0 0 4px; }
-.sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
-h3 { font-size: 16px; margin: 0 0 4px; }
-p { margin: 0 0 12px; }
-.portrait p { font-size: 17px; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
-.label { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 12px; letter-spacing: .04em; }
-.item { padding: 14px 0; border-top: 1px solid var(--border); }
-.item:first-of-type { border-top: 0; padding-top: 0; }
-.item p { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
-blockquote { margin: 0; padding: 8px 12px; background: var(--quote); border-radius: 8px; font-size: 14px; color: var(--text); }
-blockquote::before { content: "“"; color: var(--faint); }
-blockquote::after { content: "”"; color: var(--faint); }
-ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
-ol.steps > li { counter-increment: s; position: relative; padding: 0 0 18px 44px; }
-ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
-ol.steps > li p { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
-.radar-row { display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: center; }
-.radar svg { width: 100%; height: auto; display: block; }
-.radar .grid { fill: none; stroke: var(--border); }
-.radar .axis { stroke: var(--border); }
-.radar .shape { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
-.radar .dot { fill: var(--accent); }
-.radar text { fill: var(--text); font-size: 13px; }
-.trait { padding: 10px 0; border-top: 1px solid var(--border); }
-.trait:first-child { border-top: 0; }
-.trait-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.trait-head strong { font-size: 15px; }
-.score { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
-.trait p { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
-.bar { height: 6px; border-radius: 3px; background: var(--track); margin-top: 6px; overflow: hidden; }
-.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
-.type { display: flex; gap: 8px; margin: 0 0 20px; }
-.type span { font-size: 30px; font-weight: 800; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
-.axis-row { padding: 16px 0; border-top: 1px solid var(--border); }
-.axis-row:first-of-type { border-top: 0; padding-top: 0; }
-.ends { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
-.ends b { color: var(--text); }
-.ends .on { color: var(--accent); }
-.track { position: relative; height: 8px; background: var(--track); border-radius: 4px; margin: 8px 0 10px; }
-.track .mid { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--faint); }
-.track .fill { position: absolute; top: 0; bottom: 0; background: var(--accent); border-radius: 4px; }
-.axis-row p { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
-details summary { cursor: pointer; font-size: 13px; color: var(--accent); list-style: none; }
-details summary::-webkit-details-marker { display: none; }
-details[open] summary { margin-bottom: 8px; }
-details blockquote + blockquote { margin-top: 6px; }
-.picker { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
-.types { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 12px 0 16px; }
-.types button { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 0; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
-.types button:hover { border-color: var(--accent); }
-.types button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.compare { background: var(--quote); border-radius: 10px; padding: 14px 16px; font-size: 15px; }
-.compare:empty { display: none; }
-.compare blockquote { background: var(--surface); }
-.compare .row { padding: 8px 0; border-top: 1px solid var(--border); }
-.compare .row:first-of-type { border-top: 0; }
-.compare p { margin: 0 0 6px; }
-.topic { padding: 12px 0; border-top: 1px solid var(--border); }
-.topic:first-child { border-top: 0; padding-top: 0; }
-.topic p { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
-.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
-.timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
-.timeline li { position: relative; padding: 0 0 20px 28px; }
-.timeline li::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
-.when { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.timeline p { color: var(--muted); font-size: 15px; margin: 2px 0 0; }
-.sources { list-style: none; margin: 0; padding: 0; }
-.sources li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 15px; }
-.sources li:first-child { border-top: 0; }
-.sources span { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.updates { margin-top: 16px; font-size: 14px; color: var(--muted); }
-footer { margin-top: 28px; font-size: 13px; color: var(--faint); text-align: center; }
-footer p { margin: 0 0 4px; }
-footer code { background: var(--surface); border: 1px solid var(--border); padding: 1px 6px; border-radius: 6px; color: var(--text); }
-.empty { padding: 80px 24px; text-align: center; color: var(--muted); }
+html { scroll-snap-type: y proximity; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.7 var(--font); overflow-x: hidden; }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; transition: opacity 1.2s ease, filter 1.2s ease; touch-action: pan-y; }
+body.deep #sky { opacity: .3; filter: blur(1px); }
+.glow { position: fixed; inset: -20%; z-index: 0; pointer-events: none;
+  background: radial-gradient(40% 35% at 70% 30%, hsl(var(--h1) 80% 45% / .18), transparent 70%),
+              radial-gradient(35% 30% at 25% 75%, hsl(var(--h2) 80% 45% / .14), transparent 70%); }
+main { position: relative; z-index: 1; pointer-events: none; }
+main .inner { pointer-events: auto; }
+.slide { min-height: 100vh; min-height: 100svh; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; padding: 80px 24px; }
+.inner { width: 100%; max-width: 980px; }
+.kicker { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--a3); margin: 0 0 14px; font-weight: 700; }
+h2 { font-size: clamp(30px, 4.6vw, 54px); line-height: 1.2; margin: 0 0 36px; font-weight: 800; letter-spacing: -.01em; }
+.grad { background: linear-gradient(100deg, var(--a1), var(--a2) 55%, var(--a3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* each part appears when it scrolls into view */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 140ms); }
+.on .rv { opacity: 1; transform: none; }
+
+/* intro */
+.intro { text-align: center; position: relative; }
+.intro .inner { pointer-events: none; }
+.count { font-size: clamp(64px, 13vw, 168px); font-weight: 900; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.count-label { font-size: clamp(18px, 2.4vw, 26px); color: var(--ink); margin: 12px 0 6px; font-weight: 600; }
+.span { color: var(--faint); font-size: 15px; }
+.badge { display: inline-block; margin: 42px 0 18px; padding: 8px 22px; border-radius: 999px; border: 1px solid hsl(var(--h2) 85% 68% / .6); background: var(--glass); font-weight: 800; letter-spacing: .06em; color: var(--a2); }
+.headline { font-size: clamp(22px, 3.4vw, 40px); font-weight: 800; line-height: 1.5; max-width: 900px; margin: 0 auto; min-height: 3em; text-shadow: 0 2px 24px #000; }
+.headline .caret { color: var(--a2); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.down { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); color: var(--dim); font-size: 13px; text-align: center; animation: bob 2.2s ease-in-out infinite; z-index: 2; }
+.down::after { content: ""; display: block; width: 12px; height: 12px; margin: 8px auto 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+@keyframes bob { 50% { transform: translate(-50%, 8px); } }
+.drag { position: absolute; right: 26px; bottom: 26px; font-size: 12px; color: var(--faint); }
+
+/* portrait */
+.portrait p { font-size: clamp(18px, 2.1vw, 23px); line-height: 1.9; margin: 0 0 22px; }
+
+/* topics orbit */
+.orbit { position: relative; width: min(720px, 100%, 74vh); aspect-ratio: 1; margin: 0 auto; }
+.core { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--a1) 45%, hsl(var(--h1) 70% 25%)); box-shadow: 0 0 70px var(--a1); display: grid; place-items: center; font-weight: 900; color: #0b0b14; font-size: 22px; z-index: 2; }
+.ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, .14); transform: translate(-50%, -50%); }
+.spin { position: absolute; inset: 0; animation: spin var(--dur) linear infinite; animation-delay: var(--del); }
+.planet { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.unspin { animation: unspin var(--dur) linear infinite; animation-delay: var(--del); }
+.ball { border-radius: 50%; margin: 0 auto; }
+.tag { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); white-space: nowrap; font-size: 14px; font-weight: 800; margin-top: 6px; text-shadow: 0 1px 10px #000, 0 0 4px #000; text-align: center; }
+.tag small { display: block; font-weight: 600; color: var(--dim); font-size: 12px; }
+@keyframes spin { from { transform: rotate(var(--a0)); } to { transform: rotate(calc(var(--a0) + 360deg)); } }
+@keyframes unspin { from { transform: rotate(calc(var(--a0) * -1)); } to { transform: rotate(calc(var(--a0) * -1 - 360deg)); } }
+
+/* cards */
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.card { background: var(--glass); border: 1px solid var(--line); border-radius: 20px; padding: 24px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.card h3 { margin: 0 0 8px; font-size: 21px; }
+.card p { margin: 0 0 14px; color: var(--dim); font-size: 15.5px; }
+.quote { font-size: 17px; font-weight: 600; line-height: 1.6; padding-left: 14px; border-left: 3px solid var(--a2); }
+.quote::before { content: "“"; color: var(--a2); } .quote::after { content: "”"; color: var(--a2); }
+.vs { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 20px; font-weight: 800; margin: 0 0 10px; }
+.vs i { font-style: normal; font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--a2); color: var(--a2); }
+
+/* decisions */
+.steps { position: relative; padding-left: 66px; }
+.steps::before, .steps .fill { content: ""; position: absolute; left: 23px; top: 8px; width: 2px; }
+.steps::before { bottom: 8px; background: var(--line); }
+.steps .fill { height: 0; background: linear-gradient(var(--a1), var(--a2)); transition: height 2.4s ease .3s; }
+.on .steps .fill { height: calc(100% - 16px); }
+.step { position: relative; margin-bottom: 26px; }
+.step .n { position: absolute; left: -66px; top: -2px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 18px;
+  background: var(--bg); border: 2px solid var(--line); color: var(--faint); transition: all .6s ease; transition-delay: calc(var(--i) * 420ms + .3s); }
+.on .step .n { border-color: var(--a2); color: var(--ink); box-shadow: 0 0 22px var(--a2); }
+.step h3 { margin: 4px 0 4px; font-size: 22px; }
+.step p { margin: 0 0 10px; color: var(--dim); }
+
+/* big five */
+.five { display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center; }
+.radar svg { width: 100%; height: auto; overflow: visible; }
+.radar .grid { fill: none; stroke: rgba(255, 255, 255, .13); }
+.radar .axis { stroke: rgba(255, 255, 255, .13); }
+.radar .shape { fill: url(#rg); stroke: var(--a2); stroke-width: 2.5; transform-origin: 210px 160px; transform: scale(0); transition: transform 1.6s cubic-bezier(.2, .9, .2, 1.15) .3s; filter: drop-shadow(0 0 14px hsl(var(--h2) 85% 60% / .6)); }
+.on .radar .shape { transform: scale(1); }
+.radar text { fill: var(--ink); font-size: 14px; font-weight: 700; }
+.trait { margin-bottom: 18px; }
+.trait-head { display: flex; justify-content: space-between; align-items: baseline; }
+.trait-head b { font-size: 17px; }
+.trait-head span { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: rgba(255, 255, 255, .1); border-radius: 3px; overflow: hidden; margin: 4px 0 6px; }
+.bar i { display: block; height: 100%; width: var(--w, 0); background: linear-gradient(90deg, var(--a1), var(--a2)); border-radius: 3px; transition: width 1.4s ease; transition-delay: calc(var(--i) * 150ms + .4s); }
+.trait p { margin: 0; font-size: 14px; color: var(--dim); }
+
+/* MBTI flip cards */
+.flips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; perspective: 1200px; }
+.flip { position: relative; aspect-ratio: 3 / 4.2; cursor: pointer; }
+.flip .face { position: absolute; inset: 0; border-radius: 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 1s cubic-bezier(.3, 1.4, .4, 1); transition-delay: calc(var(--i) * 450ms + .4s);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px; border: 1px solid var(--line); }
+.flip .front { background: var(--glass); font-size: 54px; font-weight: 900; color: var(--faint); }
+.flip .back { transform: rotateY(180deg); background: linear-gradient(160deg, hsl(var(--h1) 70% 24%), hsl(var(--h2) 65% 14%)); box-shadow: 0 0 40px hsl(var(--h2) 80% 50% / .35); }
+.on .flip .front { transform: rotateY(-180deg); }
+.on .flip .back { transform: rotateY(0); }
+.flip.sel .back { border-color: var(--a3); box-shadow: 0 0 0 2px var(--a3), 0 0 40px hsl(var(--h3) 80% 50% / .5); }
+.flip .L { font-size: clamp(56px, 7vw, 86px); font-weight: 900; line-height: 1; }
+.flip .word { font-size: 17px; font-weight: 800; margin-top: 6px; }
+.flip .pct { font-size: 13px; color: var(--dim); margin-top: 2px; }
+.flip .meter { width: 70%; height: 4px; background: rgba(255, 255, 255, .15); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+.flip .meter i { display: block; height: 100%; background: var(--a3); }
+.flip .other { font-size: 12px; color: var(--faint); margin-top: 10px; }
+.type-line { text-align: center; margin-top: 30px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 800; }
+.type-line .grad { font-size: 1.5em; letter-spacing: .08em; }
+.note { text-align: center; color: var(--dim); font-size: 14px; margin: 4px 0 0; }
+.axis-quotes { margin-top: 18px; }
+.axis-quotes .card p { margin: 6px 0 10px; }
+.axis-quotes .quote + .quote { margin-top: 10px; }
+
+/* test picker */
+.types { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-bottom: 24px; }
+.types button { font: 800 15px var(--font); padding: 14px 0; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); color: var(--ink); cursor: pointer; transition: all .2s; }
+.types button:hover { border-color: var(--a2); }
+.types button[aria-pressed="true"] { background: linear-gradient(135deg, var(--a1), var(--a2)); border-color: transparent; color: #0b0b14; }
+.verdict:empty { display: none; }
+.verdict .big { font-size: clamp(22px, 3vw, 32px); font-weight: 800; margin: 0 0 16px; }
+.verdict .card { margin-bottom: 12px; }
+.verdict .card b { display: block; margin-bottom: 8px; }
+
+/* timeline */
+.tl { position: relative; padding-left: 42px; }
+.tl::before, .tl .fill { content: ""; position: absolute; left: 11px; top: 6px; width: 2px; }
+.tl::before { bottom: 6px; background: var(--line); }
+.tl .fill { height: 0; background: linear-gradient(var(--a3), var(--a2)); transition: height 3s ease .2s; }
+.on .tl .fill { height: calc(100% - 12px); }
+.st { position: relative; margin-bottom: 22px; }
+.st::before { content: ""; position: absolute; left: -38px; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); transition: all .5s; transition-delay: calc(var(--i) * 300ms + .3s); }
+.on .st::before { border-color: var(--a3); background: var(--a3); box-shadow: 0 0 18px var(--a3); }
+.st .when { font-size: 13px; color: var(--a3); font-weight: 800; font-variant-numeric: tabular-nums; }
+.st h3 { margin: 0; font-size: 20px; }
+.st p { margin: 2px 0 0; color: var(--dim); font-size: 15px; }
+
+/* share card */
+.share { display: grid; grid-template-columns: auto 1fr; gap: 44px; align-items: center; }
+#card { width: min(340px, 74vw); aspect-ratio: 9 / 16; border-radius: 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 60px hsl(var(--h2) 80% 50% / .25); display: block; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 800 17px var(--font); padding: 15px 30px; border-radius: 999px; border: 0; cursor: pointer; color: #0b0b14; background: linear-gradient(135deg, var(--a1), var(--a2)); box-shadow: 0 10px 30px hsl(var(--h2) 80% 50% / .4); }
+.share p { color: var(--dim); font-size: 18px; margin: 0 0 22px; }
+
+/* full details */
+details.full { background: var(--glass); border: 1px solid var(--line); border-radius: 20px; padding: 20px 24px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+details.full summary { cursor: pointer; font-weight: 800; font-size: 18px; list-style: none; }
+details.full summary::-webkit-details-marker { display: none; }
+details.full summary::after { content: "  +"; color: var(--a2); }
+details.full[open] summary::after { content: "  −"; }
+details.full h3 { font-size: 16px; margin: 20px 0 4px; color: var(--a3); }
+details.full p { color: var(--dim); margin: 0 0 6px; }
+.src { list-style: none; padding: 0; margin: 4px 0; }
+.src li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.src li span { color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.foot { text-align: center; color: var(--faint); font-size: 13px; margin-top: 28px; }
+.foot p { margin: 0 0 4px; }
+.foot code { color: var(--ink); background: rgba(255, 255, 255, .08); padding: 1px 6px; border-radius: 6px; }
+.dots { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; gap: 10px; }
+.dots a { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .25); transition: all .3s; }
+.dots a.cur { background: var(--a2); transform: scale(1.5); box-shadow: 0 0 10px var(--a2); }
+.empty { min-height: 100vh; display: grid; place-items: center; color: var(--dim); }
+
 @media (max-width: 760px) {
-  .wrap { padding: 28px 16px 48px; }
-  h1 { font-size: 26px; }
-  section { padding: 20px 18px; }
-  .grid2, .radar-row { grid-template-columns: 1fr; }
-  .radar { max-width: 400px; margin: 0 auto; width: 100%; }
+  body { font-size: 16px; }
+  .slide { padding: 64px 20px; }
+  h2 { margin-bottom: 26px; }
+  .cards, .five, .share { grid-template-columns: 1fr; }
+  .five { gap: 18px; }
+  .flips { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .flip { aspect-ratio: 3 / 3.3; }
   .types { grid-template-columns: repeat(4, 1fr); }
-  .sources li { flex-direction: column; gap: 0; }
-  .sources span { text-align: left; font-size: 14px; }
-  .type span { width: 46px; height: 46px; font-size: 26px; }
+  .tag { font-size: 12px; }
+  .share { justify-items: center; text-align: center; gap: 28px; }
+  .dots { right: 6px; gap: 8px; }
+  .dots a { width: 6px; height: 6px; }
+  .drag { display: none; }
+  .steps { padding-left: 56px; }
+  .step .n { left: -56px; width: 40px; height: 40px; font-size: 16px; }
+  .steps::before, .steps .fill { left: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv, .flip .face, .radar .shape, .bar i, .steps .fill, .tl .fill, .step .n, .st::before { transition: none !important; }
+  .spin, .unspin, .down { animation: none !important; }
 }
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="glow"></div>
+<main id="app"></main>
+<nav class="dots" id="dots" aria-hidden="true"></nav>
 <script>
-const DATA = {"schema": 1, "lang": "zh-TW", "generated_at": "2026-12-10", "subject": "小米（範例）", "headline": "比起靠意志力，更相信一套好的流程；把自己的生活也當成產品一直改版的人。", "portrait": ["小米習慣用流程想事情。不管是部署程式、養酸種麵包，還是排一趟里斯本的行程，她都先看整條流程長怎樣，再找出拖慢一切的那一步。同一個問題補第三次之前，她寧可從根本重做。", "她對工具很直接，對人很有耐心。讓她煩躁的多半是浪費注意力的東西：一直跳出來的視窗、重複的問題、講不清楚的回答，而不是身邊的人。進入心流就會忘記吃飯，她自己也知道。"], "drivers": [{"title": "讓麻煩永遠不再出現", "body": "問題要做到不會再發生才算解決，她一直在找那個「這一步根本不用做」的版本。", "quote": "不要再修一次，要讓它不可能壞"}, {"title": "整件事都要看得懂", "body": "設計、程式、錢、上線，每一層她都想弄懂，不想讓任何人丟一個黑盒子給她。", "quote": "我要知道為什麼，不是只知道會動"}, {"title": "做出比工作更長久的東西", "body": "側邊專案是她給自己的退路，一個主管關不掉的未來。", "quote": "這個是我的，沒有人可以把它收掉"}], "tensions": [{"title": "想做的很大，晚上的時間很少", "body": "每個專案不到一週就長出一整份藍圖，最後還是要她自己砍掉。", "quote": "好我又來了，範圍又爆掉了"}, {"title": "要快，但受不了隨便", "body": "她會催著要快點做完，但只要少檢查一步就整個退回。", "quote": "快可以，做一半不行"}], "decisions": [{"title": "先講它應該長怎樣", "body": "還沒看選項，她先用自己的話講理想的結果，不管看起來多難做。", "quote": "先不管舊的，它應該長怎樣"}, {"title": "找有沒有人做過", "body": "自己發明之前，先看別的產品或別人怎麼處理同一件事。", "quote": "有沒有人做過？找幾個例子給我看"}, {"title": "先做出來再判斷", "body": "比起看一份長長的提案，她寧可先看到粗略的版本。", "quote": "你先做一個我看看再說"}, {"title": "能砍就砍", "body": "能動之後，把每個需要解釋的選項、標籤、步驟都拿掉。", "quote": "需要說明才看得懂，就是畫面做錯了"}], "big_five": {"openness": {"score": 88, "note": "一個晚上可以從底片攝影跳到國際局勢，再跳到編譯器怎麼運作。"}, "conscientiousness": {"score": 71, "note": "對檢查和做完整非常嚴格，對自己的作息很隨便。"}, "extraversion": {"score": 38, "note": "一個人的時候才充得了電；話很多，但多半是對著點子和工具講。"}, "agreeableness": {"score": 46, "note": "對朋友很溫暖，對閃避問題的回答完全沒耐心。"}, "emotional_stability": {"score": 58, "note": "被打斷時火氣上來很快，問題真的解決了也消得很快。"}}, "mbti": {"type": "INTJ", "axes": [{"axis": "EI", "lean": "I", "strength": 68, "note": "週末會為了安靜寫程式的時間推掉別的行程。", "quotes": ["早午餐取消，我終於進入狀況了", "沒人在旁邊我比較想得清楚"]}, {"axis": "SN", "lean": "N", "strength": 81, "note": "先看規律和全貌，細節之後再補。", "quotes": ["這跟紡織廠導入蒸汽機是同一個問題", "拉遠一點看，這件事到底在講什麼"]}, {"axis": "TF", "lean": "T", "strength": 74, "note": "判斷的標準是有沒有用，不是感覺好不好。", "quotes": ["不用講得好聽，要講對", "不要跟我說沒問題，告訴我哪裡壞了"]}, {"axis": "JP", "lean": "J", "strength": 57, "note": "要有計劃、有終點，但一看到更根本的做法，舊計劃說丟就丟。", "quotes": ["給我整份計劃，不是改了哪裡", "好新想法，舊的架構全部不要了"]}]}, "topics": [{"name": "側邊專案與工具", "share": 34, "summary": "旅遊規劃、記帳網站、拼圖遊戲，每個都重做過不只一次。"}, {"name": "怎麼跟 AI 合作", "share": 21, "summary": "定規矩、定流程、加檢查，讓 AI 少問一點、做到完。"}, {"name": "股市與國際局勢", "share": 16, "summary": "供應鏈、利率，還有晶片股為什麼會這樣漲跌。"}, {"name": "旅遊", "share": 12, "summary": "日本和葡萄牙的行程、菜單、要去哪裡吃。"}, {"name": "工作與錢", "share": 10, "summary": "要不要出來自己做，真正的代價是什麼。"}, {"name": "底片攝影", "share": 7, "summary": "掃描、選底片，一個她刻意保留的慢嗜好。"}], "timeline": [{"when": "2024-02", "title": "第一個真正的專案", "body": "用 AI 搞懂課堂作業，發現自己一個人也做得出東西。"}, {"when": "2025-09", "title": "從小工具變成產品", "body": "記帳試算表變成有登入、有備份的網站。"}, {"when": "2026-03", "title": "旅遊規劃開放多人", "body": "朋友開始一起編行程，分享功能她從頭重想了兩次。"}, {"when": "2026-07", "title": "寫下跟 AI 合作的規矩", "body": "被做一半的東西搞煩太多次，把 AI 該怎麼做事寫成規則。"}, {"when": "2026-11", "title": "開始考慮出來自己做", "body": "把側邊專案當成可能的收入，不再只是興趣。"}], "sources": [{"name": "Claude Code", "messages": 1840, "from": "2025-08-02", "to": "2026-12-09"}, {"name": "ChatGPT（網頁版）", "messages": 2410, "from": "2024-02-11", "to": "2026-11-30"}, {"name": "Cursor", "messages": 310, "from": "2026-01-14", "to": "2026-06-21"}], "stats": {"messages": 4560, "conversations": 612, "from": "2024-02-11", "to": "2026-12-09"}, "updates": [{"date": "2026-12-10", "summary": "第一次建立。"}]};
+const DATA = {"schema": 1, "lang": "zh-TW", "generated_at": "2026-12-10", "subject": "小米（範例）", "title": "拆到根本的工匠", "keywords": ["一勞永逸", "流程控", "不抄捷徑"], "headline": "比起靠意志力，更相信一套好的流程；把自己的生活也當成產品一直改版的人。", "portrait": ["小米習慣用流程想事情。不管是部署程式、養酸種麵包，還是排一趟里斯本的行程，她都先看整條流程長怎樣，再找出拖慢一切的那一步。同一個問題補第三次之前，她寧可從根本重做。", "她對工具很直接，對人很有耐心。讓她煩躁的多半是浪費注意力的東西：一直跳出來的視窗、重複的問題、講不清楚的回答，而不是身邊的人。進入心流就會忘記吃飯，她自己也知道。"], "drivers": [{"title": "讓麻煩永遠不再出現", "body": "問題要做到不會再發生才算解決，她一直在找那個「這一步根本不用做」的版本。", "quote": "不要再修一次，要讓它不可能壞"}, {"title": "整件事都要看得懂", "body": "設計、程式、錢、上線，每一層她都想弄懂，不想讓任何人丟一個黑盒子給她。", "quote": "我要知道為什麼，不是只知道會動"}, {"title": "做出比工作更長久的東西", "body": "側邊專案是她給自己的退路，一個主管關不掉的未來。", "quote": "這個是我的，沒有人可以把它收掉"}], "tensions": [{"title": "想做的很大，晚上的時間很少", "body": "每個專案不到一週就長出一整份藍圖，最後還是要她自己砍掉。", "quote": "好我又來了，範圍又爆掉了"}, {"title": "要快，但受不了隨便", "body": "她會催著要快點做完，但只要少檢查一步就整個退回。", "quote": "快可以，做一半不行"}], "decisions": [{"title": "先講它應該長怎樣", "body": "還沒看選項，她先用自己的話講理想的結果，不管看起來多難做。", "quote": "先不管舊的，它應該長怎樣"}, {"title": "找有沒有人做過", "body": "自己發明之前，先看別的產品或別人怎麼處理同一件事。", "quote": "有沒有人做過？找幾個例子給我看"}, {"title": "先做出來再判斷", "body": "比起看一份長長的提案，她寧可先看到粗略的版本。", "quote": "你先做一個我看看再說"}, {"title": "能砍就砍", "body": "能動之後，把每個需要解釋的選項、標籤、步驟都拿掉。", "quote": "需要說明才看得懂，就是畫面做錯了"}], "big_five": {"openness": {"score": 88, "note": "一個晚上可以從底片攝影跳到國際局勢，再跳到編譯器怎麼運作。"}, "conscientiousness": {"score": 71, "note": "對檢查和做完整非常嚴格，對自己的作息很隨便。"}, "extraversion": {"score": 38, "note": "一個人的時候才充得了電；話很多，但多半是對著點子和工具講。"}, "agreeableness": {"score": 46, "note": "對朋友很溫暖，對閃避問題的回答完全沒耐心。"}, "emotional_stability": {"score": 58, "note": "被打斷時火氣上來很快，問題真的解決了也消得很快。"}}, "mbti": {"type": "INTJ", "axes": [{"axis": "EI", "lean": "I", "strength": 68, "note": "週末會為了安靜寫程式的時間推掉別的行程。", "quotes": ["早午餐取消，我終於進入狀況了", "沒人在旁邊我比較想得清楚"]}, {"axis": "SN", "lean": "N", "strength": 81, "note": "先看規律和全貌，細節之後再補。", "quotes": ["這跟紡織廠導入蒸汽機是同一個問題", "拉遠一點看，這件事到底在講什麼"]}, {"axis": "TF", "lean": "T", "strength": 74, "note": "判斷的標準是有沒有用，不是感覺好不好。", "quotes": ["不用講得好聽，要講對", "不要跟我說沒問題，告訴我哪裡壞了"]}, {"axis": "JP", "lean": "J", "strength": 57, "note": "要有計劃、有終點，但一看到更根本的做法，舊計劃說丟就丟。", "quotes": ["給我整份計劃，不是改了哪裡", "好新想法，舊的架構全部不要了"]}]}, "topics": [{"name": "側邊專案與工具", "share": 34, "summary": "旅遊規劃、記帳網站、拼圖遊戲，每個都重做過不只一次。"}, {"name": "怎麼跟 AI 合作", "share": 21, "summary": "定規矩、定流程、加檢查，讓 AI 少問一點、做到完。"}, {"name": "股市與國際局勢", "share": 16, "summary": "供應鏈、利率，還有晶片股為什麼會這樣漲跌。"}, {"name": "旅遊", "share": 12, "summary": "日本和葡萄牙的行程、菜單、要去哪裡吃。"}, {"name": "工作與錢", "share": 10, "summary": "要不要出來自己做，真正的代價是什麼。"}, {"name": "底片攝影", "share": 7, "summary": "掃描、選底片，一個她刻意保留的慢嗜好。"}], "timeline": [{"when": "2024-02", "title": "第一個真正的專案", "body": "用 AI 搞懂課堂作業，發現自己一個人也做得出東西。"}, {"when": "2025-09", "title": "從小工具變成產品", "body": "記帳試算表變成有登入、有備份的網站。"}, {"when": "2026-03", "title": "旅遊規劃開放多人", "body": "朋友開始一起編行程，分享功能她從頭重想了兩次。"}, {"when": "2026-07", "title": "寫下跟 AI 合作的規矩", "body": "被做一半的東西搞煩太多次，把 AI 該怎麼做事寫成規則。"}, {"when": "2026-11", "title": "開始考慮出來自己做", "body": "把側邊專案當成可能的收入，不再只是興趣。"}], "sources": [{"name": "Claude Code", "messages": 1840, "from": "2025-08-02", "to": "2026-12-09"}, {"name": "ChatGPT（網頁版）", "messages": 2410, "from": "2024-02-11", "to": "2026-11-30"}, {"name": "Cursor", "messages": 310, "from": "2026-01-14", "to": "2026-06-21"}], "stats": {"messages": 4560, "conversations": 612, "from": "2024-02-11", "to": "2026-12-09"}, "updates": [{"date": "2026-12-10", "summary": "第一次建立。"}], "activity": [{"month": "2024-02", "messages": 82}, {"month": "2024-03", "messages": 21}, {"month": "2024-04", "messages": 21}, {"month": "2024-05", "messages": 23}, {"month": "2024-06", "messages": 24}, {"month": "2024-07", "messages": 88}, {"month": "2024-08", "messages": 29}, {"month": "2024-09", "messages": 33}, {"month": "2024-10", "messages": 36}, {"month": "2024-11", "messages": 41}, {"month": "2024-12", "messages": 107}, {"month": "2025-01", "messages": 51}, {"month": "2025-02", "messages": 56}, {"month": "2025-03", "messages": 63}, {"month": "2025-04", "messages": 69}, {"month": "2025-05", "messages": 138}, {"month": "2025-06", "messages": 84}, {"month": "2025-07", "messages": 93}, {"month": "2025-08", "messages": 101}, {"month": "2025-09", "messages": 111}, {"month": "2025-10", "messages": 181}, {"month": "2025-11", "messages": 131}, {"month": "2025-12", "messages": 141}, {"month": "2026-01", "messages": 153}, {"month": "2026-02", "messages": 164}, {"month": "2026-03", "messages": 238}, {"month": "2026-04", "messages": 189}, {"month": "2026-05", "messages": 202}, {"month": "2026-06", "messages": 216}, {"month": "2026-07", "messages": 230}, {"month": "2026-08", "messages": 306}, {"month": "2026-09", "messages": 260}, {"month": "2026-10", "messages": 276}, {"month": "2026-11", "messages": 292}, {"month": "2026-12", "messages": 309}]};
 
 const I18N = {
   "zh-TW": {
-    eyebrow: "who-am-i · 從對話看見的你",
-    messages: n => `${n.toLocaleString()} 則你講的話`,
-    conversations: n => `${n.toLocaleString()} 段對話`,
-    range: (a, b) => `${a} ～ ${b}`,
-    portrait: "人格畫像", portraitSub: "從實際講過的話整理，不是自己填的問卷",
-    drivers: "內在驅動力", tensions: "真實張力",
-    decisions: "做決定的方式", decisionsSub: "遇到事情時，實際上是怎麼一步一步決定的",
-    bigFive: "五大人格", bigFiveSub: "心理學界最常用的人格模型，分數 0～100",
+    said: "句你跟 AI 講過的話", span: (a, b, n) => `${a} ～ ${b}，${n} 段對話`, down: "往下滑", drag: "拖曳轉動你的對話宇宙",
+    portraitK: "看完這些話", portraitH: "你是這樣的人",
+    topicsK: "你最常聊的", topicsH: "你的世界繞著這些轉", you: "你",
+    driversK: "推著你往前的", driversH: "你的內在驅動力",
+    tensionsK: "在你身上拉扯的", tensionsH: "你的真實張力",
+    decisionsK: "遇到事情的時候", decisionsH: "你實際上這樣做決定",
+    fiveK: "五大人格", fiveH: "心理學界最常用的人格模型",
     traits: { openness: "開放性", conscientiousness: "盡責性", extraversion: "外向性", agreeableness: "親和性", emotional_stability: "情緒穩定性" },
-    mbti: "MBTI", mbtiSub: "從對話推估每個面向偏哪一邊，旁邊是自己講過的原話",
+    mbtiK: "從對話看出來的", mbtiH: "你的 MBTI", typeLine: "對話裡的你是", tapHint: "點一張卡片，看你講過的原話",
     letters: { E: "外向", I: "內向", S: "實感", N: "直覺", T: "思考", F: "情感", J: "判斷", P: "感知" },
-    evidence: n => `看原話（${n} 句）`,
-    picker: "你測出來是哪一型？", pickerSub: "點一下，看測驗結果跟對話裡的你差在哪",
-    same: t => `測出來是 ${t}，對話看起來也是 ${t}，四個面向都一樣。`,
-    diff: (t, u, n) => `測出來是 ${t}，對話看起來像 ${u}，差在 ${n} 個面向：`,
-    axisDiff: (a, b, s) => `測出來偏「${a}」，對話看起來偏「${b}」（${s}%）`,
-    topics: "最常聊的主題", topicsSub: "依照聊到的比例排序",
-    timeline: "編年史", timelineSub: "想法和人生的轉折",
-    sources: "這次讀了哪些", sourcesSub: "只讀自己講的話，不讀 AI 的回答",
-    msgs: n => `${n.toLocaleString()} 則`,
-    updates: "最近更新",
+    lean: s => `偏向 ${s}%`,
+    pickK: "跟測驗對一下", pickH: "你測出來是哪一型？",
+    same: t => `測出來是 ${t}，對話裡的你也是 ${t}。四個面向都一樣，你很了解自己。`,
+    diff: (t, u, n) => `測出來是 ${t}，對話裡的你像 ${u}，差在 ${n} 個面向`,
+    axisDiff: (a, b, s) => `測驗說你偏「${a}」，對話裡你偏「${b}」（${s}%）`,
+    tlK: "一路走來", tlH: "你的轉折點",
+    shareK: "最後", shareH: "你的分享卡", save: "存成圖片", shareTip: "存下來貼到限動，讓朋友猜猜看準不準。",
+    fullSum: "看完整資料", sources: "這次讀了哪些", msgs: n => `${n.toLocaleString()} 則`, updates: "最近更新",
     disclaimer: "這份是從對話推估的，不是正式的心理測驗。",
     hint: "想加入 Claude、ChatGPT、Gemini 網頁版的對話，打 <code>/who-am-i</code> 選「自己選範圍」；之後更新打 <code>/who-am-i-sync</code>。",
-    empty: "還沒有資料。請在 AI 對話裡打 /who-am-i。"
+    cardSaid: n => `從 ${n.toLocaleString()} 句話看出來的我`, empty: "還沒有資料。請在 AI 對話裡打 /who-am-i。"
   },
   en: {
-    eyebrow: "who-am-i · you, as your conversations show you",
-    messages: n => `${n.toLocaleString()} things you said`,
-    conversations: n => `${n.toLocaleString()} conversations`,
-    range: (a, b) => `${a} – ${b}`,
-    portrait: "Portrait", portraitSub: "Built from what you actually said, not from a questionnaire",
-    drivers: "What drives you", tensions: "Real tensions",
-    decisions: "How you decide", decisionsSub: "What you actually do, step by step, when something comes up",
-    bigFive: "Big Five", bigFiveSub: "The personality model psychologists use most, scored 0–100",
+    said: "things you said to AI", span: (a, b, n) => `${a} – ${b} · ${n} conversations`, down: "Scroll", drag: "Drag to spin your universe",
+    portraitK: "After reading all of it", portraitH: "This is you",
+    topicsK: "What you talk about", topicsH: "Your world orbits these", you: "you",
+    driversK: "What pushes you forward", driversH: "What drives you",
+    tensionsK: "What pulls you apart", tensionsH: "Your real tensions",
+    decisionsK: "When something comes up", decisionsH: "How you actually decide",
+    fiveK: "Big Five", fiveH: "The model psychologists use most",
     traits: { openness: "Openness", conscientiousness: "Conscientiousness", extraversion: "Extraversion", agreeableness: "Agreeableness", emotional_stability: "Emotional stability" },
-    mbti: "MBTI", mbtiSub: "Which side you lean on each axis, with your own words as evidence",
+    mbtiK: "Read from your conversations", mbtiH: "Your MBTI", typeLine: "In your conversations you are", tapHint: "Tap a card to see your own words",
     letters: { E: "Extravert", I: "Introvert", S: "Sensing", N: "Intuition", T: "Thinking", F: "Feeling", J: "Judging", P: "Perceiving" },
-    evidence: n => `Your words (${n})`,
-    picker: "What did your test say?", pickerSub: "Tap your type to see where the test and your conversations disagree",
-    same: t => `Your test says ${t} and your conversations say ${t} — all four axes match.`,
-    diff: (t, u, n) => `Your test says ${t}, your conversations look like ${u}. They differ on ${n} ${n > 1 ? "axes" : "axis"}:`,
+    lean: s => `${s}% lean`,
+    pickK: "Check it against your test", pickH: "What did your test say?",
+    same: t => `Your test says ${t}, and so do your conversations. All four axes match — you know yourself.`,
+    diff: (t, u, n) => `Your test says ${t}. In your conversations you look like ${u} — they differ on ${n} ${n > 1 ? "axes" : "axis"}`,
     axisDiff: (a, b, s) => `Test: ${a} · Conversations: ${b} (${s}%)`,
-    topics: "What you talk about most", topicsSub: "Sorted by share of your conversations",
-    timeline: "Timeline", timelineSub: "Turning points in how you think and live",
-    sources: "What was read", sourcesSub: "Only your own words, never the AI's replies",
-    msgs: n => `${n.toLocaleString()} messages`,
-    updates: "Recent updates",
+    tlK: "How you got here", tlH: "Your turning points",
+    shareK: "Finally", shareH: "Your card", save: "Save image", shareTip: "Post it and let your friends guess how accurate it is.",
+    fullSum: "All the details", sources: "What was read", msgs: n => `${n.toLocaleString()} messages`, updates: "Recent updates",
     disclaimer: "Estimated from conversations — this is not a clinical personality test.",
     hint: "To add Claude, ChatGPT or Gemini web chats, run <code>/who-am-i</code> and choose “Choose what to read”. To update later, run <code>/who-am-i-sync</code>.",
-    empty: "No data yet. Type /who-am-i in your AI chat."
+    cardSaid: n => `me, from ${n.toLocaleString()} things I said`, empty: "No data yet. Type /who-am-i in your AI chat."
   }
 };
-
 const TRAITS = ["openness", "conscientiousness", "extraversion", "agreeableness", "emotional_stability"];
 const AXES = ["EI", "SN", "TF", "JP"];
 const ALL_TYPES = ["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"];
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CJK = /[぀-ヿ㐀-鿿가-힯]/;
 
 function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
@@ -192,131 +267,267 @@ function h(tag, attrs, ...kids) {
     if (v == null || v === false) continue;
     if (k === "class") el.className = v;
     else if (k === "html") el.innerHTML = v;
+    else if (k === "style") el.style.cssText = v;
     else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
     else el.setAttribute(k, v);
   }
   for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
   return el;
 }
-const quote = q => q ? h("blockquote", null, q) : null;
-const head = (title, sub) => [h("h2", null, title), sub ? h("p", { class: "sub" }, sub) : null];
+const q = text => text ? h("div", { class: "quote" }, text) : null;
+const num = v => Math.max(0, Math.min(100, Number(v) || 0));
 
-function radar(scores, L) {
-  const NS = "http://www.w3.org/2000/svg", cx = 210, cy = 150, R = 100;
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", "0 0 420 300");
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", L.bigFive);
+/* every person gets their own colours, worked out from their scores */
+function palette(bf) {
+  const s = k => num((bf[k] || {}).score);
+  const h1 = Math.round((200 + s("openness") * 1.1 - s("extraversion") * .6 + s("agreeableness") * .4) % 360);
+  return [h1, (h1 + 48 + Math.round(s("conscientiousness") / 5)) % 360, (h1 + 300 - Math.round(s("emotional_stability") / 4)) % 360];
+}
+
+/* the galaxy: one dot per thing you said, oldest at the centre, coloured by topic */
+function galaxy(canvas, total, activity, topics, hues) {
+  const ctx = canvas.getContext("2d");
+  const N = Math.max(600, Math.min(total || 3000, innerWidth < 760 ? 5000 : 9000));
+  const weights = (topics.length ? topics : [{ share: 1 }]).map(t => Math.max(1, Number(t.share) || 1));
+  const wsum = weights.reduce((a, b) => a + b, 0);
+  const colors = weights.map((_, i) => `hsl(${(hues[0] + i * 47) % 360} 85% ${64 + (i % 3) * 6}%)`);
+  const months = (activity || []).filter(a => a && a.messages > 0);
+  const msum = months.reduce((a, b) => a + b.messages, 0) || 1;
+  let seed = 7; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const P = new Float32Array(N * 5);
+  for (let i = 0; i < N; i++) {
+    let t = i / N;
+    if (months.length) { let acc = 0; const target = rand() * msum; for (let m = 0; m < months.length; m++) { acc += months[m].messages; if (acc >= target) { t = (m + rand()) / months.length; break; } } }
+    const arm = Math.floor(rand() * 3), r = Math.min(1.05, .04 + .96 * (.55 * t + .45 * Math.pow(rand(), .8))), th = r * 7.5 + arm * 2.094 + (rand() - .5) * (.25 + r * .5);
+    let pick = rand() * wsum, ci = 0; while (pick > weights[ci] && ci < weights.length - 1) { pick -= weights[ci]; ci++; }
+    P[i * 5] = Math.cos(th) * r; P[i * 5 + 1] = (rand() - .5) * .16 * (1.1 - r); P[i * 5 + 2] = Math.sin(th) * r; P[i * 5 + 3] = ci; P[i * 5 + 4] = .9 + rand() * 1.9;
+  }
+  let W, H, dpr, rot = 0, tilt = 1.05, drag = null, running = true;
+  const born = performance.now();
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = canvas.width = innerWidth * dpr; H = canvas.height = innerHeight * dpr; };
+  size(); addEventListener("resize", size);
+  canvas.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, rot, tilt }; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => { if (!drag) return; rot = drag.rot + (e.clientX - drag.x) * .006; tilt = Math.max(.25, Math.min(1.45, drag.tilt + (e.clientY - drag.y) * .004)); });
+  canvas.addEventListener("pointerup", () => { drag = null; });
+  document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) requestAnimationFrame(frame); });
+  function frame(now) {
+    if (!running) return;
+    const grow = REDUCED ? 1 : Math.min(1, (now - born) / 2600), ease = 1 - Math.pow(1 - grow, 3);
+    if (!drag && !REDUCED) rot += .0009;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    const R = Math.min(W, H) * (innerWidth < 760 ? .62 : .46) * ease, cx = W / 2, cy = H / 2;
+    const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+    for (let i = 0; i < N; i++) {
+      const x = P[i * 5], y = P[i * 5 + 1], z = P[i * 5 + 2];
+      const x1 = x * cr - z * sr, z1 = x * sr + z * cr, y2 = y * ct - z1 * st, z2 = y * st + z1 * ct;
+      const s = 2.4 / (2.4 + z2), sz = P[i * 5 + 4] * s * dpr;
+      ctx.globalAlpha = Math.max(.12, Math.min(1, .7 - z2 * .35));
+      ctx.fillStyle = colors[P[i * 5 + 3]];
+      ctx.fillRect(cx + x1 * R * s, cy + y2 * R * s, sz, sz);
+    }
+    const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, R * .3));
+    core.addColorStop(0, `hsla(${hues[0]}, 90%, 85%, ${.5 * ease})`); core.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = 1; ctx.fillStyle = core; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "source-over";
+    if (!REDUCED || grow < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function countUp(el, to, ms) {
+  if (REDUCED) { el.textContent = to.toLocaleString(); return; }
+  const t0 = performance.now();
+  (function step(now) { const p = Math.min(1, (now - t0) / ms); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))).toLocaleString(); if (p < 1) requestAnimationFrame(step); })(t0);
+}
+function typeOut(el, text, ms) {
+  if (REDUCED) { el.textContent = text; return; }
+  const chars = [...text], caret = h("span", { class: "caret" }, "▍");
+  el.textContent = ""; el.append(caret);
+  let i = 0; const tick = () => { if (i < chars.length) { caret.before(chars[i++]); setTimeout(tick, ms); } else setTimeout(() => caret.remove(), 1600); }; tick();
+}
+
+function radarSvg(bf, L) {
+  const NS = "http://www.w3.org/2000/svg", cx = 210, cy = 160, R = 125;
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 -10 420 340"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", L.fiveK);
+  const add = (n, a, p = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; };
+  const g = add("radialGradient", { id: "rg" }, add("defs", {}));
+  add("stop", { offset: "0%", "stop-color": "var(--a1)", "stop-opacity": ".8" }, g); add("stop", { offset: "100%", "stop-color": "var(--a2)", "stop-opacity": ".25" }, g);
   const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
-  const add = (name, attrs) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); return e; };
   for (const lv of [20, 40, 60, 80, 100]) add("polygon", { class: "grid", points: TRAITS.map((_, i) => pt(i, R * lv / 100).join(",")).join(" ") });
   TRAITS.forEach((_, i) => { const [x, y] = pt(i, R); add("line", { class: "axis", x1: cx, y1: cy, x2: x, y2: y }); });
-  const vals = TRAITS.map(k => Math.max(0, Math.min(100, Number((scores[k] || {}).score) || 0)));
-  add("polygon", { class: "shape", points: vals.map((v, i) => pt(i, R * v / 100).join(",")).join(" ") });
-  vals.forEach((v, i) => { const [x, y] = pt(i, R * v / 100); add("circle", { class: "dot", cx: x, cy: y, r: 3.5 }); });
-  TRAITS.forEach((k, i) => {
-    const [x, y] = pt(i, R + 22);
-    const t = add("text", { x, y: y + 4, "text-anchor": Math.abs(x - cx) < 8 ? "middle" : x > cx ? "start" : "end" });
-    t.textContent = L.traits[k];
-  });
+  add("polygon", { class: "shape", points: TRAITS.map((k, i) => pt(i, R * num((bf[k] || {}).score) / 100).join(",")).join(" ") });
+  TRAITS.forEach((k, i) => { const [x, y] = pt(i, R + 24); const t = add("text", { x, y: y + 5, "text-anchor": Math.abs(x - cx) < 8 ? "middle" : x > cx ? "start" : "end" }); t.textContent = L.traits[k]; });
   return svg;
+}
+
+/* the share card is drawn on a canvas, so what you see is exactly the image you save */
+function drawCard(canvas, d, L, hues, inferred) {
+  const W = 1080, H = 1920, c = canvas.getContext("2d"); canvas.width = W; canvas.height = H;
+  const fam = getComputedStyle(document.body).fontFamily, font = (w, px) => `${w} ${px}px ${fam}`;
+  const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, `hsl(${hues[0]} 60% 17%)`); g.addColorStop(.55, "#07070d"); g.addColorStop(1, `hsl(${hues[1]} 55% 15%)`);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  let seed = 3; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  c.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 1600; i++) { const t = rand(), th = t * 9 + Math.floor(rand() * 3) * 2.09, r = 40 + t * 520; c.fillStyle = `hsla(${(hues[0] + (i % 5) * 47) % 360}, 85%, 70%, ${.12 + rand() * .5})`; c.fillRect(W / 2 + Math.cos(th) * r, 430 + Math.sin(th) * r * .42, 3, 3); }
+  c.globalCompositeOperation = "source-over";
+  const wrap = (text, x, y, maxW, lh, maxLines) => {
+    const parts = CJK.test(text) ? [...text] : text.split(/(\s+)/);
+    let line = "", lines = [];
+    for (const p of parts) { if (line && c.measureText(line + p).width > maxW) { lines.push(line); line = p.trimStart(); } else line += p; }
+    lines.push(line);
+    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + "…"; }
+    lines.forEach((l, i) => c.fillText(l, x, y + i * lh)); return y + lines.length * lh;
+  };
+  c.textAlign = "center";
+  c.fillStyle = "rgba(255,255,255,.55)"; c.font = font(700, 32); c.fillText("WHO-AM-I", W / 2, 120);
+  c.fillStyle = "#fff"; c.font = font(800, 42); c.fillText(L.cardSaid((d.stats || {}).messages || 0), W / 2, 186);
+  const tg = c.createLinearGradient(220, 0, 860, 0); tg.addColorStop(0, `hsl(${hues[0]} 90% 74%)`); tg.addColorStop(1, `hsl(${hues[1]} 90% 74%)`);
+  c.font = font(900, 220); c.fillStyle = tg; c.fillText(inferred, W / 2, 520);
+  let y = 620;
+  if (d.title) { c.font = font(800, 56); c.fillStyle = "#fff"; c.fillText(d.title, W / 2, y); y += 40; }
+  c.textAlign = "left"; c.font = font(700, 44); c.fillStyle = "rgba(255,255,255,.9)";
+  y = wrap(d.headline || "", 100, y + 80, 880, 66, 5);
+  const cx = W / 2, cy = Math.max(y + 290, 1260), R = 200;
+  const P = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  c.strokeStyle = "rgba(255,255,255,.18)"; c.lineWidth = 2;
+  for (const lv of [.5, 1]) { c.beginPath(); TRAITS.forEach((_, i) => { const [x, yy] = P(i, R * lv); i ? c.lineTo(x, yy) : c.moveTo(x, yy); }); c.closePath(); c.stroke(); }
+  c.beginPath(); TRAITS.forEach((k, i) => { const [x, yy] = P(i, R * num(((d.big_five || {})[k] || {}).score) / 100); i ? c.lineTo(x, yy) : c.moveTo(x, yy); }); c.closePath();
+  c.fillStyle = `hsla(${hues[1]}, 85%, 65%, .45)`; c.fill(); c.strokeStyle = `hsl(${hues[1]} 85% 72%)`; c.lineWidth = 5; c.stroke();
+  c.textAlign = "center"; c.font = font(700, 30); c.fillStyle = "rgba(255,255,255,.85)";
+  TRAITS.forEach((k, i) => { const [x, yy] = P(i, R + 48); c.fillText(L.traits[k], x, yy + 10); });
+  const kws = (d.keywords || []).slice(0, 3), ky = Math.min(cy + R + 150, H - 190);
+  c.font = font(800, 40);
+  const widths = kws.map(k => c.measureText(k).width + 70), total = widths.reduce((a, b) => a + b, 0) + Math.max(0, kws.length - 1) * 22;
+  let kx = W / 2 - total / 2;
+  kws.forEach((k, i) => { const bw = widths[i]; c.beginPath(); if (c.roundRect) c.roundRect(kx, ky - 56, bw, 80, 40); else c.rect(kx, ky - 56, bw, 80);
+    c.fillStyle = "rgba(255,255,255,.1)"; c.fill(); c.strokeStyle = `hsl(${hues[2]} 85% 66%)`; c.lineWidth = 3; c.stroke(); c.fillStyle = "#fff"; c.fillText(k, kx + bw / 2, ky); kx += bw + 22; });
+  c.font = font(600, 30); c.fillStyle = "rgba(255,255,255,.5)"; c.fillText("github.com/z64220189988/who-am-i", W / 2, H - 80);
 }
 
 function render() {
   const app = document.getElementById("app");
   if (!DATA) { app.append(h("div", { class: "empty" }, I18N.en.empty)); return; }
-  const lang = (DATA.lang || "en").toLowerCase().startsWith("zh") ? "zh-TW" : "en";
-  const L = I18N[lang];
-  document.documentElement.lang = DATA.lang || lang;
-  document.title = (DATA.subject ? DATA.subject + " · " : "") + "who-am-i";
-  const st = DATA.stats || {};
+  const L = I18N[(DATA.lang || "en").toLowerCase().startsWith("zh") ? "zh-TW" : "en"];
+  document.documentElement.lang = DATA.lang || "en";
+  document.title = [DATA.title || DATA.subject, "who-am-i"].filter(Boolean).join(" · ");
+  const bf = DATA.big_five || {}, st = DATA.stats || {};
+  const topics = (DATA.topics || []).slice().sort((a, b) => (b.share || 0) - (a.share || 0));
+  const hues = palette(bf);
+  ["--h1", "--h2", "--h3"].forEach((v, i) => document.documentElement.style.setProperty(v, hues[i]));
+  galaxy(document.getElementById("sky"), st.messages, DATA.activity, topics, hues);
+  const slides = [];
+  const slide = (cls, ...kids) => { const s = h("section", { class: "slide " + (cls || "") }, h("div", { class: "inner" }, ...kids)); slides.push(s); app.append(s); return s; };
+  const head = (k, t) => [h("p", { class: "kicker rv" }, k), h("h2", { class: "rv", style: "--i:1" }, h("span", { class: "grad" }, t))];
 
-  app.append(h("header", null,
-    h("p", { class: "eyebrow" }, L.eyebrow),
-    h("h1", null, DATA.headline || ""),
-    h("ul", { class: "stats" },
-      st.messages ? h("li", null, L.messages(st.messages)) : null,
-      st.conversations ? h("li", null, L.conversations(st.conversations)) : null,
-      st.from && st.to ? h("li", null, L.range(st.from, st.to)) : null)));
+  // intro: the number, then the one sentence
+  const countEl = h("span", null, "0"), headEl = h("p", { class: "headline" });
+  const intro = slide("intro", h("div", { class: "count grad rv" }, countEl), h("div", { class: "count-label rv", style: "--i:1" }, L.said),
+    st.from ? h("div", { class: "span rv", style: "--i:2" }, L.span(st.from, st.to, (st.conversations || 0).toLocaleString())) : null,
+    DATA.title ? h("div", { class: "badge rv", style: "--i:5" }, DATA.title) : null, headEl);
+  intro.append(h("div", { class: "down" }, L.down), h("div", { class: "drag" }, L.drag));
+  intro.onEnter = () => { countUp(countEl, st.messages || 0, 2200); setTimeout(() => typeOut(headEl, DATA.headline || "", 55), 1400); };
 
-  const list = (items) => (items || []).map(x => h("div", { class: "item" }, h("h3", null, x.title), x.body ? h("p", null, x.body) : null, quote(x.quote)));
-  app.append(h("section", { class: "portrait" }, head(L.portrait, L.portraitSub),
-    (DATA.portrait || []).map(p => h("p", null, p)),
-    h("div", { class: "grid2" },
-      h("div", null, h("p", { class: "label" }, L.drivers), list(DATA.drivers)),
-      h("div", null, h("p", { class: "label" }, L.tensions), list(DATA.tensions)))));
+  slide("portrait", head(L.portraitK, L.portraitH), (DATA.portrait || []).map((p, i) => h("p", { class: "rv", style: `--i:${i + 2}` }, p)));
 
-  app.append(h("section", null, head(L.decisions, L.decisionsSub),
-    h("ol", { class: "steps" }, (DATA.decisions || []).map(d => h("li", null, h("h3", null, d.title), d.body ? h("p", null, d.body) : null, quote(d.quote))))));
+  // topics orbiting "you"
+  const orbit = h("div", { class: "orbit rv", style: "--i:2" }, h("div", { class: "core" }, L.you));
+  const maxShare = Math.max(1, ...topics.map(t => t.share || 0));
+  topics.forEach((t, i) => {
+    const ring = i % 2 ? 41 : 27, dur = 150, a0 = Math.round(i * 360 / Math.max(1, topics.length) - 90);
+    const size = 16 + 40 * Math.sqrt((t.share || 0) / maxShare), color = `hsl(${(hues[0] + i * 47) % 360} 85% 66%)`;
+    const vars = `--dur:${dur}s;--a0:${a0}deg;--del:0s`;
+    if (i < 2) orbit.append(h("div", { class: "ring", style: `width:${ring * 2}%;height:${ring * 2}%` }));
+    orbit.append(h("div", { class: "spin", style: vars },
+        h("div", { class: "planet", style: `left:${50 + ring}%` },
+          h("div", { class: "unspin", style: vars },
+            h("div", { class: "ball", style: `width:${size}px;height:${size}px;background:radial-gradient(circle at 35% 30%,#fff,${color} 55%);box-shadow:0 0 ${size * .8}px ${color}` }),
+            h("div", { class: "tag" }, t.name, h("small", null, `${Math.round(t.share || 0)}%`))))));
+  });
+  slide("", head(L.topicsK, L.topicsH), orbit);
 
-  const bf = DATA.big_five || {};
-  app.append(h("section", null, head(L.bigFive, L.bigFiveSub),
-    h("div", { class: "radar-row" },
-      h("div", { class: "radar" }, radar(bf, L)),
-      h("div", null, TRAITS.map(k => {
-        const t = bf[k] || {}, s = Math.round(Number(t.score) || 0);
-        return h("div", { class: "trait" },
-          h("div", { class: "trait-head" }, h("strong", null, L.traits[k]), h("span", { class: "score" }, s)),
-          h("div", { class: "bar" }, h("i", { style: `width:${s}%` })),
-          t.note ? h("p", null, t.note) : null);
-      })))));
+  slide("", head(L.driversK, L.driversH), h("div", { class: "cards" }, (DATA.drivers || []).map((x, i) =>
+    h("div", { class: "card rv", style: `--i:${i + 2}` }, h("h3", null, x.title), x.body ? h("p", null, x.body) : null, q(x.quote)))));
+  slide("", head(L.tensionsK, L.tensionsH), h("div", { class: "cards" }, (DATA.tensions || []).map((x, i) => {
+    const parts = String(x.title || "").split(/\s+vs\.?\s+/i);
+    return h("div", { class: "card rv", style: `--i:${i + 2}` }, parts.length === 2 ? h("div", { class: "vs" }, parts[0], h("i", null, "vs"), parts[1]) : h("h3", null, x.title),
+      x.body ? h("p", null, x.body) : null, q(x.quote));
+  })));
 
-  const mb = DATA.mbti || {};
-  const axes = Object.fromEntries((mb.axes || []).map(a => [a.axis, a]));
+  slide("", head(L.decisionsK, L.decisionsH), h("div", { class: "steps" }, h("i", { class: "fill" }), (DATA.decisions || []).map((x, i) =>
+    h("div", { class: "step rv", style: `--i:${i}` }, h("div", { class: "n", style: `--i:${i}` }, i + 1), h("h3", null, x.title), x.body ? h("p", null, x.body) : null, q(x.quote)))));
+
+  const traitRows = TRAITS.map((k, i) => {
+    const t = bf[k] || {}, s = Math.round(num(t.score)), n = h("span", { class: "grad" }, "0"), bar = h("i", { style: `--i:${i}` });
+    const row = h("div", { class: "trait rv", style: `--i:${i + 2}` }, h("div", { class: "trait-head" }, h("b", null, L.traits[k]), n), h("div", { class: "bar" }, bar), t.note ? h("p", null, t.note) : null);
+    row.grow = () => { countUp(n, s, 1400); bar.style.setProperty("--w", s + "%"); };
+    return row;
+  });
+  const five = slide("", head(L.fiveK, L.fiveH), h("div", { class: "five" }, h("div", { class: "radar rv", style: "--i:2" }, radarSvg(bf, L)), h("div", null, traitRows)));
+  five.onEnter = () => traitRows.forEach(r => r.grow());
+
+  // MBTI: four cards flip one by one
+  const mb = DATA.mbti || {}, axes = Object.fromEntries((mb.axes || []).map(a => [a.axis, a]));
   const inferred = AXES.map(ax => (axes[ax] || {}).lean || "?").join("");
-  const compare = h("div", { class: "compare", "aria-live": "polite" });
+  const quotesBox = h("div", { class: "axis-quotes" });
+  const flips = AXES.map((ax, i) => {
+    const a = axes[ax] || {}, lean = a.lean || ax[0], other = lean === ax[0] ? ax[1] : ax[0], s = Math.round(Math.max(50, Math.min(100, Number(a.strength) || 50)));
+    const show = () => { flips.forEach(f => f.classList.toggle("sel", f === card)); quotesBox.replaceChildren(h("div", { class: "card" }, h("b", null, `${lean} · ${L.letters[lean] || ""}`), a.note ? h("p", null, a.note) : null, (a.quotes || []).map(q))); };
+    const card = h("div", { class: "flip", role: "button", tabindex: "0", onclick: show, onkeydown: e => { if (e.key === "Enter") show(); } },
+      h("div", { class: "face front", style: `--i:${i}` }, "?"),
+      h("div", { class: "face back", style: `--i:${i}` }, h("div", { class: "L grad" }, lean), h("div", { class: "word" }, L.letters[lean]), h("div", { class: "pct" }, L.lean(s)),
+        h("div", { class: "meter" }, h("i", { style: `width:${s}%` })), h("div", { class: "other" }, `${other} ${L.letters[other]} ${100 - s}%`)));
+    return card;
+  });
+  slide("", head(L.mbtiK, L.mbtiH), h("div", { class: "flips" }, flips),
+    h("div", { class: "type-line rv", style: "--i:8" }, L.typeLine + " ", h("span", { class: "grad" }, inferred)), h("p", { class: "note rv", style: "--i:9" }, L.tapHint), quotesBox);
+
+  const verdict = h("div", { class: "verdict", "aria-live": "polite" });
   const buttons = ALL_TYPES.map(t => h("button", { type: "button", "aria-pressed": "false", onclick: () => pick(t) }, t));
   function pick(t) {
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.textContent === t)));
     try { localStorage.setItem("who-am-i:tested", t); } catch (e) {}
-    compare.replaceChildren();
+    verdict.replaceChildren();
     const diffs = AXES.map((ax, i) => ({ ax, test: t[i], conv: inferred[i] })).filter(d => d.test !== d.conv);
-    if (!diffs.length) { compare.append(h("p", null, L.same(t))); return; }
-    compare.append(h("p", null, L.diff(t, inferred, diffs.length)));
-    diffs.forEach(d => {
-      const a = axes[d.ax] || {};
-      compare.append(h("div", { class: "row" },
-        h("p", null, h("b", null, L.axisDiff(`${L.letters[d.test]} ${d.test}`, `${L.letters[d.conv]} ${d.conv}`, Math.round(a.strength || 50)))),
-        quote((a.quotes || [])[0])));
-    });
+    if (!diffs.length) { verdict.append(h("p", { class: "big" }, L.same(t))); return; }
+    verdict.append(h("p", { class: "big" }, L.diff(t, inferred, diffs.length)));
+    diffs.forEach(d => { const a = axes[d.ax] || {};
+      verdict.append(h("div", { class: "card" }, h("b", null, L.axisDiff(`${L.letters[d.test]} ${d.test}`, `${L.letters[d.conv]} ${d.conv}`, Math.round(a.strength || 50))), q((a.quotes || [])[0]))); });
   }
-  app.append(h("section", null, head(L.mbti, L.mbtiSub),
-    h("div", { class: "type", "aria-label": inferred }, inferred.split("").map(c => h("span", null, c))),
-    AXES.map(ax => {
-      const a = axes[ax] || {}, lean = a.lean || ax[0], s = Math.max(50, Math.min(100, Number(a.strength) || 50));
-      const leftSide = lean === ax[0], pct = s - 50;
-      const qs = a.quotes || [];
-      return h("div", { class: "axis-row" },
-        h("div", { class: "ends" },
-          h("span", { class: leftSide ? "on" : null }, h("b", null, ax[0]), " ", L.letters[ax[0]], leftSide ? ` ${Math.round(s)}%` : ""),
-          h("span", { class: leftSide ? null : "on" }, !leftSide ? `${Math.round(s)}% ` : "", L.letters[ax[1]], " ", h("b", null, ax[1]))),
-        h("div", { class: "track" }, h("i", { class: "mid" }),
-          h("i", { class: "fill", style: leftSide ? `right:50%;width:${pct}%` : `left:50%;width:${pct}%` })),
-        a.note ? h("p", null, a.note) : null,
-        qs.length ? h("details", null, h("summary", null, L.evidence(qs.length)), qs.map(quote)) : null);
-    }),
-    h("div", { class: "picker" }, h("h3", null, L.picker), h("p", { class: "sub" }, L.pickerSub),
-      h("div", { class: "types" }, buttons), compare)));
+  slide("", head(L.pickK, L.pickH), h("div", { class: "types rv", style: "--i:2" }, buttons), verdict);
   try { const saved = localStorage.getItem("who-am-i:tested"); if (saved && ALL_TYPES.includes(saved)) pick(saved); } catch (e) {}
 
-  const topics = (DATA.topics || []).slice().sort((a, b) => (b.share || 0) - (a.share || 0));
-  app.append(h("section", null, head(L.topics, L.topicsSub),
-    h("div", null, topics.map(t => h("div", { class: "topic" },
-      h("div", { class: "trait-head" }, h("strong", null, t.name), h("span", { class: "score" }, `${Math.round(t.share || 0)}%`)),
-      h("div", { class: "bar" }, h("i", { style: `width:${Math.min(100, t.share || 0)}%` })),
-      t.summary ? h("p", null, t.summary) : null)))));
+  slide("", head(L.tlK, L.tlH), h("div", { class: "tl" }, h("i", { class: "fill" }), (DATA.timeline || []).map((e, i) =>
+    h("div", { class: "st rv", style: `--i:${i}` }, h("div", { class: "when" }, e.when), h("h3", null, e.title), e.body ? h("p", null, e.body) : null))));
 
-  app.append(h("section", null, head(L.timeline, L.timelineSub),
-    h("ol", { class: "timeline" }, (DATA.timeline || []).map(e => h("li", null,
-      h("div", { class: "when" }, e.when), h("h3", null, e.title), e.body ? h("p", null, e.body) : null)))));
+  const card = h("canvas", { id: "card", role: "img", "aria-label": L.shareH });
+  const draw = () => drawCard(card, DATA, L, hues, inferred);
+  const save = () => card.toBlob(b => { const a = h("a", { href: URL.createObjectURL(b), download: "who-am-i.png" }); document.body.append(a); a.click(); a.remove(); });
+  slide("", head(L.shareK, L.shareH), h("div", { class: "share" }, h("div", { class: "rv", style: "--i:2" }, card),
+    h("div", { class: "rv", style: "--i:3" }, h("p", null, L.shareTip), h("button", { class: "btn", type: "button", onclick: save }, "⤓ ", L.save))));
+  draw(); if (document.fonts) document.fonts.ready.then(draw);
 
-  app.append(h("section", null, head(L.sources, L.sourcesSub),
-    h("ul", { class: "sources" }, (DATA.sources || []).map(s => h("li", null, s.name,
-      h("span", null, [L.msgs(s.messages || 0), s.from && s.to ? L.range(s.from, s.to) : null].filter(Boolean).join(" · "))))),
-    (DATA.updates || []).length ? h("div", { class: "updates" }, h("p", { class: "label" }, L.updates),
-      DATA.updates.slice(-5).reverse().map(u => h("p", null, `${u.date} · ${u.summary}`))) : null));
+  slide("", h("div", { class: "rv" }, h("details", { class: "full" }, h("summary", null, L.fullSum),
+    h("h3", null, L.sources), h("ul", { class: "src" }, (DATA.sources || []).map(s => h("li", null, s.name, h("span", null, [L.msgs(s.messages || 0), s.from && s.to ? `${s.from} ～ ${s.to}` : ""].filter(Boolean).join(" · "))))),
+    (DATA.updates || []).length ? [h("h3", null, L.updates), DATA.updates.slice(-5).reverse().map(u => h("p", null, `${u.date} · ${u.summary}`))] : null)),
+    h("div", { class: "foot rv", style: "--i:1" }, h("p", null, L.disclaimer), h("p", { html: L.hint })));
 
-  app.append(h("footer", null, h("p", null, L.disclaimer), h("p", { html: L.hint })));
+  const dots = document.getElementById("dots");
+  slides.forEach((s, i) => { s.id = "s" + i; dots.append(h("a", { href: "#s" + i, "aria-label": String(i + 1) })); });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const s = e.target, i = slides.indexOf(s);
+    if (!s.classList.contains("on")) { s.classList.add("on"); if (s.onEnter) s.onEnter(); }
+    [...dots.children].forEach((d, j) => d.classList.toggle("cur", j === i));
+    document.body.classList.toggle("deep", i > 0);
+  }), { threshold: .3 });
+  slides.forEach(s => io.observe(s));
+  addEventListener("keydown", e => {
+    if (!["ArrowDown", "ArrowUp", "PageDown", "PageUp"].includes(e.key)) return;
+    const cur = slides.findIndex(s => s.getBoundingClientRect().bottom > innerHeight * .5);
+    const next = slides[Math.max(0, Math.min(slides.length - 1, cur + (e.key === "ArrowUp" || e.key === "PageUp" ? -1 : 1)))];
+    if (next) { e.preventDefault(); next.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); }
+  });
 }
 render();
 </script>

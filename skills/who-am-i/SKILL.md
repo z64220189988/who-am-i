@@ -102,10 +102,11 @@ Write `~/who-am-i/data.json` exactly as described in `references/data-schema.md`
 - **Keep the page safe to share** — people screenshot it. Leave out health and mental-health details, self-harm, sex, religion, legal trouble, exact money amounts or account details, and other people's names (write "a friend", "a coworker"). Pick quotes that are fine for a stranger to read. Private context may go into the topic notes in neutral words, only when it matters for understanding the person.
 - **Every quote** in drivers, tensions, decisions and MBTI must be copied word-for-word from the corpus. The validator checks this.
 - **Scores** come from the evidence you collected, not from a stereotype of the MBTI type. MBTI `strength` is 50–100 (how clearly they lean). Big Five `score` is 0–100.
+- **title** and **keywords**: a short nickname someone would happily put on their profile (at most 24 characters, in their own vocabulary, not a cliché) and exactly 3 short keywords. They go on the shareable card.
 - **MBTI**: 2–3 quotes per axis.
 - **Topics**: 3–10, `share` = rough percent of their conversations, adding up to about 100.
 - **Timeline**: 3–10 turning points, oldest first.
-- `sources` and `stats`: copy `page_sources` and `page_stats` from the `extract` output as they are.
+- `activity`, `sources` and `stats`: copy `page_activity`, `page_sources` and `page_stats` from the `extract` output as they are.
 - Add `{"date": today, "summary": "..."}` to `updates`.
 
 ## Step 8 — check, render, remember
