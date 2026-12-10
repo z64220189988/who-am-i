@@ -20,7 +20,7 @@ body.deep #sky { opacity: .3; filter: blur(1px); }
 .glow { position: fixed; inset: -20%; z-index: 0; pointer-events: none;
   background: radial-gradient(40% 35% at 70% 30%, hsl(var(--h1) 80% 45% / .18), transparent 70%),
               radial-gradient(35% 30% at 25% 75%, hsl(var(--h2) 80% 45% / .14), transparent 70%); }
-main { position: relative; z-index: 1; pointer-events: none; }
+main { position: relative; z-index: 1; pointer-events: none; overflow-x: clip; }  /* the turning orbit must never widen the page */
 main .inner { pointer-events: auto; }
 .slide { min-height: 100vh; min-height: 100svh; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; padding: 80px 24px; }
 .inner { width: 100%; max-width: 980px; }
@@ -34,10 +34,11 @@ h2 { font-size: clamp(30px, 4.6vw, 54px); line-height: 1.2; margin: 0 0 36px; fo
 
 /* intro */
 .intro { text-align: center; position: relative; }
-.intro .inner { pointer-events: none; }
+.intro .inner { pointer-events: none; position: relative; }
+.intro .inner::before { content: ""; position: absolute; inset: -6% -4%; z-index: -1; background: radial-gradient(closest-side, rgba(6, 6, 12, .72), rgba(6, 6, 12, .35) 60%, transparent); }
 .count { font-size: clamp(64px, 13vw, 168px); font-weight: 900; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .count-label { font-size: clamp(18px, 2.4vw, 26px); color: var(--ink); margin: 12px 0 6px; font-weight: 600; }
-.span { color: var(--faint); font-size: 15px; }
+.span { color: var(--dim); font-size: 15px; }
 .badge { display: inline-block; margin: 42px 0 18px; padding: 8px 22px; border-radius: 999px; border: 1px solid hsl(var(--h2) 85% 68% / .6); background: var(--glass); font-weight: 800; letter-spacing: .06em; color: var(--a2); }
 .headline { font-size: clamp(22px, 3.4vw, 40px); font-weight: 800; line-height: 1.5; max-width: 900px; margin: 0 auto; min-height: 3em; text-shadow: 0 2px 24px #000; }
 .headline .caret { color: var(--a2); animation: blink 1s steps(1) infinite; }
@@ -271,7 +272,7 @@ function h(tag, attrs, ...kids) {
     else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
     else el.setAttribute(k, v);
   }
-  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
   return el;
 }
 const q = text => text ? h("div", { class: "quote" }, text) : null;
@@ -321,7 +322,7 @@ function galaxy(canvas, total, activity, topics, hues) {
     for (let i = 0; i < N; i++) {
       const x = P[i * 5], y = P[i * 5 + 1], z = P[i * 5 + 2];
       const x1 = x * cr - z * sr, z1 = x * sr + z * cr, y2 = y * ct - z1 * st, z2 = y * st + z1 * ct;
-      const s = 2.4 / (2.4 + z2), sz = P[i * 5 + 4] * s * dpr;
+      const s = 2.4 / (2.4 + z2), sz = P[i * 5 + 4] * s * dpr * (innerWidth < 760 ? .7 : 1);
       ctx.globalAlpha = Math.max(.12, Math.min(1, .7 - z2 * .35));
       ctx.fillStyle = colors[P[i * 5 + 3]];
       ctx.fillRect(cx + x1 * R * s, cy + y2 * R * s, sz, sz);
