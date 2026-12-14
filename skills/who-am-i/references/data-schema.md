@@ -22,20 +22,21 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
   "aphorisms": [{ "context": "one-line situational setup", "text": "director-cut real quote in natural speech", "tag": "2-4 char tag" }], // optional 6–12 items
 
   "big_five": {
-    "openness":            { "score": 0-100, "note": "one sentence of evidence" },
-    "conscientiousness":   { "score": 0-100, "note": "..." },
-    "extraversion":        { "score": 0-100, "note": "..." },
-    "agreeableness":       { "score": 0-100, "note": "..." },
-    "emotional_stability": { "score": 0-100, "note": "..." }   // high = calm, low = reactive
+    "openness":            { "score": 0-100, "note": "one sentence of evidence", "checks": [{ "item": "rubric check", "score": 0, "evidence": "observed pattern" }] },
+    "conscientiousness":   { "score": 0-100, "note": "...", "checks": [] },
+    "extraversion":        { "score": 0-100, "note": "...", "checks": [] },
+    "agreeableness":       { "score": 0-100, "note": "...", "checks": [] },
+    "emotional_stability": { "score": 0-100, "note": "...", "checks": [] }   // high = calm, low = reactive; score = sum(5 checks) * 10
   },
 
   "mbti": {
     "type": "INTJ",                       // must equal the four leans below
+    "image": "optional base64 data URI or URL for archetype badge",
     "axes": [
-      { "axis": "EI", "lean": "I", "strength": 50-100, "note": "one polished sentence" },
-      { "axis": "SN", "lean": "N", "strength": 50-100, "note": "..." },
-      { "axis": "TF", "lean": "T", "strength": 50-100, "note": "..." },
-      { "axis": "JP", "lean": "J", "strength": 50-100, "note": "..." }
+      { "axis": "EI", "lean": "I", "strength": 50-100, "note": "one polished sentence", "checks": [{ "item": "rubric check", "lean": -1, "evidence": "observed pattern" }] },
+      { "axis": "SN", "lean": "N", "strength": 50-100, "note": "...", "checks": [] },
+      { "axis": "TF", "lean": "T", "strength": 50-100, "note": "...", "checks": [] },
+      { "axis": "JP", "lean": "J", "strength": 50-100, "note": "...", "checks": [] }
     ]
   },
 

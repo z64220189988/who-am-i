@@ -30,7 +30,7 @@ Milo 是做獨立遊戲戰鬥與經濟系統的策劃，過日子跟打理登山
 
 ## 人格指標
 - MBTI: ISTP
-- Big Five: openness 88, conscientiousness 81, extraversion 30, agreeableness 41, emotional_stability 66
+- Big Five: openness 90, conscientiousness 80, extraversion 30, agreeableness 40, emotional_stability 70
 
 ## 最常聊的主題
 - 遊戲戰鬥手感與經濟系統: 

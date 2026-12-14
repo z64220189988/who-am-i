@@ -15,6 +15,7 @@ Zero dependencies, Python 3.8+. Every command prints JSON so any AI agent can re
 Everything is written to ~/who-am-i (override with the WHO_AM_I_HOME environment variable).
 """
 import argparse
+import base64
 import codecs
 import datetime as dt
 import glob
@@ -1311,6 +1312,20 @@ def validate_data(data, corpus_text):
         t = bf.get(k) if isinstance(bf.get(k), dict) else {}
         v = t.get("score")
         need(isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 100, f"big_five.{k}.score must be a number 0-100")
+        checks = t.get("checks")
+        if checks is not None:
+            need(isinstance(checks, list) and len(checks) == 5, f"big_five.{k}.checks must have exactly 5 items")
+            if isinstance(checks, list):
+                valid_items = True
+                for i, c in enumerate(checks):
+                    ok_c = (isinstance(c, dict) and _is_text(c.get("item")) and _is_text(c.get("evidence"))
+                            and isinstance(c.get("score"), int) and not isinstance(c.get("score"), bool) and c.get("score") in (0, 1, 2))
+                    need(ok_c, f"big_five.{k}.checks[{i}] needs item, evidence, and score in (0, 1, 2)")
+                    if not ok_c:
+                        valid_items = False
+                if valid_items and len(checks) == 5:
+                    expected = sum(c["score"] for c in checks) * 10
+                    need(v == expected, f"big_five.{k}.score ({v}) must match rubric sum*10 ({expected})")
     mbti = data.get("mbti") if isinstance(data.get("mbti"), dict) else {}
     axes = {a.get("axis"): a for a in mbti.get("axes") or [] if isinstance(a, dict)}
     need(set(axes) == set(MBTI_AXES), "mbti.axes must have exactly EI, SN, TF, JP")
@@ -1322,6 +1337,25 @@ def validate_data(data, corpus_text):
         s = a.get("strength")
         need(isinstance(s, (int, float)) and not isinstance(s, bool) and 50 <= s <= 100,
              f"mbti {ax}: strength must be 50-100 (percent toward the lean)")
+        ax_checks = a.get("checks")
+        if ax_checks is not None:
+            need(isinstance(ax_checks, list) and len(ax_checks) == 5, f"mbti {ax}: checks must have exactly 5 items")
+            if isinstance(ax_checks, list):
+                valid_ax = True
+                for i, c in enumerate(ax_checks):
+                    ok_c = (isinstance(c, dict) and _is_text(c.get("item")) and _is_text(c.get("evidence"))
+                            and isinstance(c.get("lean"), int) and not isinstance(c.get("lean"), bool) and c.get("lean") in (-1, 0, 1))
+                    need(ok_c, f"mbti {ax}: checks[{i}] needs item, evidence, and lean in (-1, 0, 1)")
+                    if not ok_c:
+                        valid_ax = False
+                if valid_ax and len(ax_checks) == 5:
+                    tot = sum(c["lean"] for c in ax_checks)
+                    exp_s = 50 + abs(tot) * 10
+                    need(s == exp_s, f"mbti {ax}: strength ({s}) must match 50+abs(sum)*10 ({exp_s})")
+                    if tot < 0:
+                        need(lean == ax[0], f"mbti {ax}: rubric sum ({tot}) implies lean {ax[0]}, got {lean}")
+                    elif tot > 0:
+                        need(lean == ax[1], f"mbti {ax}: rubric sum ({tot}) implies lean {ax[1]}, got {lean}")
         qs = a.get("quotes")
         if qs is not None and qs != []:
             need(isinstance(qs, list) and 1 <= len(qs) <= 3 and all(_is_text(q) for q in qs),
@@ -1417,6 +1451,29 @@ def for_ai_markdown(data):
     return "\n".join(lines).strip() + "\n"
 
 
+MBTI_IMAGE_TYPES = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg"}
+
+
+def with_mbti_image(data):
+    # Only the measured type's picture goes into the page; data.json on disk is left as it is
+    mbti = data.get("mbti")
+    if not isinstance(mbti, dict) or mbti.get("image") or not isinstance(mbti.get("type"), str):
+        return data
+    code = mbti["type"].strip().upper()
+    if not code:
+        return data
+    for ext, mime in MBTI_IMAGE_TYPES.items():
+        path = SKILL_DIR / "assets" / "mbti" / (code + ext)
+        try:
+            raw = path.read_bytes()
+        except OSError:
+            continue
+        rendered = dict(data)
+        rendered["mbti"] = {**mbti, "image": f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")}
+        return rendered
+    return data
+
+
 def cmd_render(args):
     data_path = Path(args.data) if args.data else DATA
     data = load_json(data_path)
@@ -1428,7 +1485,7 @@ def cmd_render(args):
         out({"ok": False, "errors": errors, "hint": "fix data.json, then render again"})
         sys.exit(1)
     target = Path(args.out) if args.out else PROFILE
-    render(data, target)
+    render(with_mbti_image(data), target)
     for_ai = target.with_name("for-ai.md" if target.name == PROFILE.name else target.stem + ".for-ai.md")
     for_ai.write_text(for_ai_markdown(data), encoding="utf-8")
     if not args.no_open:

@@ -1,6 +1,8 @@
 """Reader tests with small sample exports. Run: python tests/test_readers.py"""
+import base64
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -140,7 +142,39 @@ def main():
     run(env, "mark-done")
     state = json.loads((tmp / "home" / "state.json").read_text(encoding="utf-8"))
     assert state["sources"]["codex"]["last_ts"].startswith("2026-12-05")
+    test_render_mbti_image(tmp)
     print("all reader tests passed")
+
+
+def test_render_mbti_image(tmp):
+    # a copy of the skill folder, so the picture lookup runs against throwaway assets
+    skill = tmp / "skill-copy"
+    (skill / "scripts").mkdir(parents=True)
+    (skill / "assets" / "mbti").mkdir(parents=True)
+    shutil.copy(SCRIPT, skill / "scripts" / "whoami.py")
+    shutil.copy(SCRIPT.parent.parent / "assets" / "template.html", skill / "assets" / "template.html")
+    types = [a + b + c + d for a in "EI" for b in "SN" for c in "TF" for d in "JP"]
+    for code in types:
+        ext = ".webp" if code == "INTJ" else ".png"
+        (skill / "assets" / "mbti" / (code + ext)).write_bytes(f"picture-of-{code}".encode())
+    data_file = tmp / "render-data.json"
+    data_file.write_text(json.dumps({"mbti": {"type": " intj "}}), encoding="utf-8")
+    before = data_file.read_bytes()
+    env = {k: v for k, v in os.environ.items() if k != "CLAUDE_CONFIG_DIR"}
+    env.update(WHO_AM_I_HOME=str(tmp / "render-home"))
+    page = tmp / "render-out" / "profile.html"
+    r = subprocess.run([sys.executable, str(skill / "scripts" / "whoami.py"), "render", "--data", str(data_file),
+                        "--out", str(page), "--no-open", "--force", "--skip-quotes"],
+                       env=env, capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr + r.stdout
+    html_text = page.read_text(encoding="utf-8")
+    want = "data:image/webp;base64," + base64.b64encode(b"picture-of-INTJ").decode("ascii")
+    assert want in html_text, "the INTJ picture should be inside the page"
+    for code in types:
+        if code != "INTJ":
+            assert base64.b64encode(f"picture-of-{code}".encode()).decode("ascii") not in html_text, code
+    assert data_file.read_bytes() == before, "render must not change data.json"
+    assert "base64" not in (page.with_name("for-ai.md")).read_text(encoding="utf-8")
 
 
 if __name__ == "__main__":

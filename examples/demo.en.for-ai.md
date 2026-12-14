@@ -30,7 +30,7 @@ He takes mechanical watches apart on Sundays, maintains a self-hosted media serv
 
 ## Personality markers
 - MBTI: ISTP
-- Big Five: openness 88, conscientiousness 81, extraversion 30, agreeableness 41, emotional_stability 66
+- Big Five: openness 90, conscientiousness 80, extraversion 30, agreeableness 40, emotional_stability 70
 
 ## Topics I talk about most
 - Combat Feel & Game Systems: 
