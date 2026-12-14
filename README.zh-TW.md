@@ -10,7 +10,7 @@
 
 ![紫色星系首頁預覽](docs/hero.zh-TW.png)
 
-## 一行指令安裝
+## 安裝
 
 **macOS / Linux**
 
@@ -26,7 +26,7 @@ irm https://raw.githubusercontent.com/z64220189988/who-am-i/main/install.ps1 | i
 
 只要有 Python 3.8 以上就能跑，不用另外裝任何套件。支援 **Claude Code、Codex CLI、Gemini CLI、Google Antigravity、Cursor、GitHub Copilot CLI**。
 
-## 怎麼用
+## 使用方式
 
 ```text
 /who-am-i
@@ -34,7 +34,7 @@ irm https://raw.githubusercontent.com/z64220189988/who-am-i/main/install.ps1 | i
 
 *（Codex CLI 請輸入 `$who-am-i`。）*
 
-啟動後只問一題：要直接掃電腦裡全部本機對話，還是順便匯入 Claude／ChatGPT／Gemini 網頁版紀錄或指定筆記資料夾。跑完幾分鐘後，瀏覽器會自動打開成品頁。
+啟動後只問一題：要直接掃電腦裡全部本機對話，還是順便匯入 Claude／ChatGPT／Gemini 網頁版紀錄或指定資料夾。跑完幾分鐘後，瀏覽器會自動打開成品頁。
 
 之後累積了新對話，想只補讀新增的部分：
 
@@ -42,10 +42,10 @@ irm https://raw.githubusercontent.com/z64220189988/who-am-i/main/install.ps1 | i
 /who-am-i-sync
 ```
 
-## 跑完會拿到什麼
+## 產出內容
 
 - **零 AI 額度本機統計**：純 Python 先算出 24 小時出沒曲線、夜貓比例、主題分布，以及跨整句與空白切詞的真實高頻口頭禪。
-- **情境＋金句牆**：完整讀過所有對話後，挑出最有代表性的原話，配上「當時在講什麼」的一句短情境。
+- **情境＋金句牆**：讀過所有對話後，挑出最有代表性的原話，配上「當時在講什麼」的一句短情境。
 
 ![情境與哲理金句牆](docs/quotes.zh-TW.png)
 
@@ -57,9 +57,9 @@ irm https://raw.githubusercontent.com/z64220189988/who-am-i/main/install.ps1 | i
 
 <img src="docs/card.zh-TW.png" alt="分享海報卡" width="360">
 
-- **`for-ai.md` 與主題筆記**：以後新開 AI 對話直接丟這份自我介紹，不用每次從頭解釋你在意什麼。
+- **給 AI 看的個人說明書**：順手產出一份純文字的自我介紹，新開別家 AI 對話時直接貼過去，就不用每次從頭解釋你在意什麼、習慣怎麼合作。
 
-## 讀取來源
+## 支援來源
 
 | 來源 | 讀取方式 |
 |---|---|
@@ -67,18 +67,18 @@ irm https://raw.githubusercontent.com/z64220189988/who-am-i/main/install.ps1 | i
 | Claude、ChatGPT、Gemini 網頁版 | 匯入官方匯出壓縮檔 |
 | 個人筆記或專案資料夾 | 你有指定才讀 |
 
-## 隱私怎麼保
+## 隱私
 
 - 全部在本機執行，產出都存在 `~/who-am-i/`。
 - **只抓你的發言**：AI 回覆、工具輸出與貼上的大段 log 都會在進分析前被濾掉。
 - API 金鑰、密碼、token、email、卡號會先自動遮罩。
 - 哪些來源或專案不想算進去，開跑前隨時排除。
 
-## 背後怎麼運作
+## 運作方式
 
-1. `whoami.py`（純 Python 標準函式庫）抽出使用者的對話、過濾敏感字詞、本機算好統計數據，按月份切好純文字檔。
-2. AI 逐份深讀全部月份檔案（不用關鍵字偷懶跳過），整理出 `data.json` 並核對原話出處。
-3. 單一高質感靜態樣板把資料直接渲染成 `profile.html` 跟 `for-ai.md`。
+1. `whoami.py`（純 Python 標準函式庫）抽出使用者的對話、過濾敏感字詞、本機算好統計數據，按月份整理成純文字檔。
+2. AI 從頭讀過每一份紀錄，整理出 `data.json` 並核對原話出處。
+3. 單一靜態樣板把資料直接渲染成 `profile.html`。
 
 ## 測試
 

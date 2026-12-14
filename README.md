@@ -57,7 +57,7 @@ When you want to pull in newer chats later without re-reading everything:
 
 <img src="docs/card.en.png" alt="4:5 cosmic share poster" width="360">
 
-- **`for-ai.md` & topic notes** — a single markdown brief you can hand to any new chat so it stops wasting time misunderstanding how you work.
+- **A plain-text brief for other AIs** — outputs a concise intro alongside the page so you can paste it into any new AI chat and skip repeating how you like to work.
 
 ## Supported sources
 
@@ -76,9 +76,9 @@ When you want to pull in newer chats later without re-reading everything:
 
 ## How it works
 
-1. `whoami.py` (standard-library Python only) extracts your messages, strips secrets/noise, calculates activity & catchphrases locally, and writes clean monthly chunks.
-2. Your AI reads every chunk in full (never regex-skimming), distills patterns into `data.json`, and checks quotes against the real logs.
-3. A single self-contained HTML template renders `profile.html` + `for-ai.md`.
+1. `whoami.py` (standard-library Python only) extracts your messages, scrubs secrets and pasted logs, computes stats locally, and writes clean monthly chunks.
+2. Your AI reads through every chunk in full, distills patterns into `data.json`, and checks direct evidence against your logs.
+3. A single self-contained HTML template renders `profile.html`.
 
 ## Tests
 
