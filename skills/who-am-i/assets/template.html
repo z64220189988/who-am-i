@@ -750,7 +750,7 @@
       line-height: 1.55;
     }
 
-    .mbti-head-row {
+    .mbti-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -758,9 +758,27 @@
       margin-bottom: 24px;
     }
 
+    .mbti-top-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .mbti-top-left .card-title {
+      margin-bottom: 10px;
+    }
+
+    .mbti-code-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
     .mbti-code {
       font-family: var(--mono);
-      font-size: clamp(48px, 6vw, 72px);
+      font-size: clamp(46px, 5.6vw, 72px);
       font-weight: 800;
       letter-spacing: 0.08em;
       line-height: 1;
@@ -772,15 +790,31 @@
       filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.35));
     }
 
+    .mbti-archetype {
+      font-size: clamp(16px, 1.8vw, 20px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(238, 240, 255, 0.88);
+    }
+
     .mbti-art {
-      width: 104px;
-      height: 104px;
-      border-radius: 18px;
-      object-fit: cover;
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      box-shadow: 0 0 28px rgba(168, 85, 247, 0.25);
-      background: #05050b;
+      height: 158px;
+      width: auto;
+      max-width: 170px;
+      object-fit: contain;
       flex-shrink: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 8px 20px rgba(168, 85, 247, 0.32));
+    }
+
+    @media (max-width: 560px) {
+      .mbti-art {
+        height: 128px;
+        max-width: 138px;
+      }
     }
 
     .traits-sub-row {
@@ -1527,10 +1561,15 @@
           </article>
 
           <article class="glass-card reveal">
-            <p class="card-kicker">MBTI</p>
-            <h3 class="card-title" data-i18n="mbtiTitle">認知傾向</h3>
-            <div class="mbti-head-row">
-              <div class="mbti-code" id="mbti-code"></div>
+            <div class="mbti-top">
+              <div class="mbti-top-left">
+                <p class="card-kicker">MBTI</p>
+                <h3 class="card-title" data-i18n="mbtiTitle">認知傾向</h3>
+                <div class="mbti-code-row">
+                  <div class="mbti-code" id="mbti-code"></div>
+                  <span class="mbti-archetype" id="mbti-archetype" hidden></span>
+                </div>
+              </div>
               <img class="mbti-art" id="mbti-art" alt="MBTI Archetype" hidden />
             </div>
             <div class="mbti-axes" id="mbti-axes"></div>
@@ -2088,8 +2127,34 @@
       });
 
       // MBTI
+      const MBTI_ARCHETYPES = {
+        INTJ: ['建築師', 'Architect'],
+        INTP: ['邏輯學家', 'Logician'],
+        ENTJ: ['指揮官', 'Commander'],
+        ENTP: ['辯論家', 'Debater'],
+        INFJ: ['提倡者', 'Advocate'],
+        INFP: ['調停者', 'Mediator'],
+        ENFJ: ['主人公', 'Protagonist'],
+        ENFP: ['競選者', 'Campaigner'],
+        ISTJ: ['物流師', 'Logistician'],
+        ISFJ: ['守衛者', 'Defender'],
+        ESTJ: ['總經理', 'Executive'],
+        ESFJ: ['執政官', 'Consul'],
+        ISTP: ['鑑賞家', 'Virtuoso'],
+        ISFP: ['探險家', 'Adventurer'],
+        ESTP: ['企業家', 'Entrepreneur'],
+        ESFP: ['表演者', 'Entertainer'],
+      };
       const mbti = DATA.mbti || {};
-      setText('mbti-code', mbti.type || '');
+      const mbtiCode = String(mbti.type || '').trim().toUpperCase();
+      setText('mbti-code', mbtiCode);
+      const mbtiArchEl = document.getElementById('mbti-archetype');
+      const archPair = MBTI_ARCHETYPES[mbtiCode];
+      if (mbtiArchEl && archPair) {
+        const langStr = String(DATA.language || document.documentElement.lang || '').toLowerCase();
+        mbtiArchEl.textContent = langStr.startsWith('zh') ? archPair[0] : archPair[1];
+        mbtiArchEl.hidden = false;
+      }
       const mbtiArt = document.getElementById('mbti-art');
       if (mbtiArt && mbti.image) {
         mbtiArt.src = mbti.image;
