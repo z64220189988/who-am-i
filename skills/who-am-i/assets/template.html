@@ -688,11 +688,22 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
+      align-items: stretch;
+    }
+
+    .traits-grid > .glass-card {
+      display: flex;
+      flex-direction: column;
     }
 
     .radar-box {
       max-width: 440px;
+      min-height: 276px;
+      width: 100%;
       margin: 4px auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .radar-box svg {
@@ -707,6 +718,8 @@
       gap: 14px;
       border-top: 1px solid var(--line);
       padding-top: 20px;
+      flex: 1;
+      justify-content: space-between;
     }
 
     .bf-head {
@@ -750,39 +763,30 @@
       line-height: 1.55;
     }
 
-    .mbti-top {
+    .mbti-hero {
+      min-height: 276px;
+      margin: 4px 0 20px;
+      padding: 4px 2px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
     }
 
-    .mbti-top-left {
+    .mbti-hero-left {
       display: flex;
       flex-direction: column;
       justify-content: center;
       min-width: 0;
     }
 
-    .mbti-top-left .card-title {
-      margin-bottom: 10px;
-    }
-
-    .mbti-code-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-    }
-
     .mbti-code {
       font-family: var(--mono);
-      font-size: clamp(46px, 5.6vw, 72px);
+      font-size: clamp(48px, 5.8vw, 74px);
       font-weight: 800;
       letter-spacing: 0.08em;
       line-height: 1;
-      margin: 0;
+      margin: 0 0 10px;
       background: var(--grad-neon);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -791,30 +795,125 @@
     }
 
     .mbti-archetype {
-      font-size: clamp(16px, 1.8vw, 20px);
-      font-weight: 700;
+      font-size: clamp(20px, 2vw, 25px);
+      font-weight: 800;
       letter-spacing: 0.08em;
-      color: rgba(238, 240, 255, 0.88);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .mbti-tagline {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #c4b5fd;
     }
 
     .mbti-art {
-      height: 158px;
+      height: 232px;
       width: auto;
-      max-width: 170px;
+      max-width: 215px;
       object-fit: contain;
       flex-shrink: 0;
       background: transparent;
       border: none;
       border-radius: 0;
       box-shadow: none;
-      filter: drop-shadow(0 8px 20px rgba(168, 85, 247, 0.32));
+      filter: drop-shadow(0 12px 26px rgba(168, 85, 247, 0.36));
     }
 
     @media (max-width: 560px) {
-      .mbti-art {
-        height: 128px;
-        max-width: 138px;
+      .radar-box,
+      .mbti-hero {
+        min-height: 196px;
       }
+      .mbti-art {
+        height: 168px;
+        max-width: 158px;
+      }
+    }
+
+    /* Share Card Preview Modal */
+    .share-modal {
+      width: min(680px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background: #0d0c18;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .share-preview-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 5, 11, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .share-preview-stage img {
+      display: block;
+      max-height: 60vh;
+      width: auto;
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(168, 85, 247, 0.25);
+    }
+
+    .share-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .share-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-dim);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .share-toggle input {
+      accent-color: #a855f7;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .share-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .btn-ghost {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f7f5ff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(192, 132, 252, 0.55);
     }
 
     .traits-sub-row {
@@ -959,7 +1058,11 @@
     .mbti-axes {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 22px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      flex: 1;
     }
 
     .axis-head {
@@ -1561,14 +1664,13 @@
           </article>
 
           <article class="glass-card reveal">
-            <div class="mbti-top">
-              <div class="mbti-top-left">
-                <p class="card-kicker">MBTI</p>
-                <h3 class="card-title" data-i18n="mbtiTitle">認知傾向</h3>
-                <div class="mbti-code-row">
-                  <div class="mbti-code" id="mbti-code"></div>
-                  <span class="mbti-archetype" id="mbti-archetype" hidden></span>
-                </div>
+            <p class="card-kicker">MBTI</p>
+            <h3 class="card-title" data-i18n="mbtiTitle">認知傾向</h3>
+            <div class="mbti-hero">
+              <div class="mbti-hero-left">
+                <div class="mbti-code" id="mbti-code"></div>
+                <div class="mbti-archetype" id="mbti-archetype" hidden></div>
+                <div class="mbti-tagline" id="mbti-tagline" hidden></div>
               </div>
               <img class="mbti-art" id="mbti-art" alt="MBTI Archetype" hidden />
             </div>
@@ -1628,6 +1730,28 @@
     </div>
   </footer>
 
+  <div class="rubric-modal-backdrop" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="share-modal">
+      <div class="rubric-modal-head">
+        <h3 class="rubric-modal-title" id="share-modal-title">分享卡預覽</h3>
+        <button type="button" class="rubric-close" id="share-close-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="share-preview-stage">
+        <img id="share-preview-img" alt="Share Card Preview" />
+      </div>
+      <div class="share-actions">
+        <label class="share-toggle" id="share-catch-wrap" hidden>
+          <input type="checkbox" id="share-catch-toggle" checked />
+          <span id="share-catch-label">顯示最常講口頭禪</span>
+        </label>
+        <div class="share-btns">
+          <button type="button" class="btn-ghost" id="share-copy-btn">複製圖片</button>
+          <button type="button" class="btn-neon" id="share-dl-btn">下載圖片</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="rubric-modal-backdrop" id="rubric-modal" role="dialog" aria-modal="true" aria-labelledby="rubric-modal-title">
     <div class="rubric-modal">
       <div class="rubric-modal-head">
@@ -1656,7 +1780,13 @@
         navDecisions: '決策',
         navAphorisms: '金句',
         navTimeline: '脈絡',
-        shareBtn: '下載分享卡',
+        shareBtn: '分享卡',
+        shareModalTitle: '分享卡預覽',
+        shareToggleCatch: '顯示最常講口頭禪',
+        shareCopy: '複製圖片',
+        shareCopied: '已複製 ✓',
+        shareDownload: '下載圖片',
+        shareCardCatchTitle: '高頻口頭禪',
         scrollDown: '往下滑',
         heroUnit: '則真實提問',
         convsUnit: '段對話',
@@ -1719,6 +1849,12 @@
         navAphorisms: 'Quotes',
         navTimeline: 'Timeline',
         shareBtn: 'Share Card',
+        shareModalTitle: 'Share Card Preview',
+        shareToggleCatch: 'Include catchphrases',
+        shareCopy: 'Copy Image',
+        shareCopied: 'Copied ✓',
+        shareDownload: 'Download PNG',
+        shareCardCatchTitle: 'TOP VOICE',
         scrollDown: 'Scroll',
         heroUnit: 'Real Prompts',
         convsUnit: 'Conversations',
@@ -2128,32 +2264,40 @@
 
       // MBTI
       const MBTI_ARCHETYPES = {
-        INTJ: ['建築師', 'Architect'],
-        INTP: ['邏輯學家', 'Logician'],
-        ENTJ: ['指揮官', 'Commander'],
-        ENTP: ['辯論家', 'Debater'],
-        INFJ: ['提倡者', 'Advocate'],
-        INFP: ['調停者', 'Mediator'],
-        ENFJ: ['主人公', 'Protagonist'],
-        ENFP: ['競選者', 'Campaigner'],
-        ISTJ: ['物流師', 'Logistician'],
-        ISFJ: ['守衛者', 'Defender'],
-        ESTJ: ['總經理', 'Executive'],
-        ESFJ: ['執政官', 'Consul'],
-        ISTP: ['鑑賞家', 'Virtuoso'],
-        ISFP: ['探險家', 'Adventurer'],
-        ESTP: ['企業家', 'Entrepreneur'],
-        ESFP: ['表演者', 'Entertainer'],
+        INTJ: ['建築師', 'Architect', '策略推演・系統建構', 'Strategic · Systems-First'],
+        INTP: ['邏輯學家', 'Logician', '拆解本質・概念推演', 'Analytical · First-Principles'],
+        ENTJ: ['指揮官', 'Commander', '目標導向・全盤統籌', 'Decisive · Execution-Driven'],
+        ENTP: ['辯論家', 'Debater', '逆向思辨・破框實驗', 'Inventive · Contrarian'],
+        INFJ: ['提倡者', 'Advocate', '洞察人心・長期理想', 'Perceptive · Principle-Led'],
+        INFP: ['調停者', 'Mediator', '忠於價值・內心敘事', 'Idealistic · Value-Anchored'],
+        ENFJ: ['主人公', 'Protagonist', '凝聚共識・帶動推進', 'Catalytic · People-Centered'],
+        ENFP: ['競選者', 'Campaigner', '靈感串聯・高能量探索', 'Curious · High-Energy'],
+        ISTJ: ['物流師', 'Logistician', '紀律核對・零容錯落地', 'Disciplined · Zero-Drift'],
+        ISFJ: ['守衛者', 'Defender', '細緻守護・穩妥交付', 'Steadfast · Detail-Care'],
+        ESTJ: ['總經理', 'Executive', '秩序立規・高效推進', 'Structured · Results-First'],
+        ESFJ: ['執政官', 'Consul', '關照全局・凝聚場域', 'Warm · Community-Minded'],
+        ISTP: ['鑑賞家', 'Virtuoso', '冷靜拆解・實測手感', 'Hands-On · Precision-First'],
+        ISFP: ['探險家', 'Adventurer', '直覺美感・當下實作', 'Tactile · Aesthetic-Driven'],
+        ESTP: ['企業家', 'Entrepreneur', '果斷試錯・現場反應', 'Bold · Action-Bias'],
+        ESFP: ['表演者', 'Entertainer', '感染現場・即興張力', 'Vibrant · Expressive'],
       };
       const mbti = DATA.mbti || {};
       const mbtiCode = String(mbti.type || '').trim().toUpperCase();
       setText('mbti-code', mbtiCode);
       const mbtiArchEl = document.getElementById('mbti-archetype');
-      const archPair = MBTI_ARCHETYPES[mbtiCode];
-      if (mbtiArchEl && archPair) {
+      const mbtiTagEl = document.getElementById('mbti-tagline');
+      const archInfo = MBTI_ARCHETYPES[mbtiCode];
+      if (archInfo) {
         const langStr = String(DATA.language || document.documentElement.lang || '').toLowerCase();
-        mbtiArchEl.textContent = langStr.startsWith('zh') ? archPair[0] : archPair[1];
-        mbtiArchEl.hidden = false;
+        const zhUI = langStr.startsWith('zh');
+        if (mbtiArchEl) {
+          mbtiArchEl.textContent = zhUI ? archInfo[0] : archInfo[1];
+          mbtiArchEl.hidden = false;
+        }
+        if (mbtiTagEl) {
+          mbtiTagEl.textContent = zhUI ? archInfo[2] : archInfo[3];
+          mbtiTagEl.hidden = false;
+        }
       }
       const mbtiArt = document.getElementById('mbti-art');
       if (mbtiArt && mbti.image) {
@@ -2349,6 +2493,24 @@
         });
       });
 
+      // In-page links scroll here instead of navigating: when this page is embedded as an iframe srcdoc,
+      // a "#id" link resolves against the parent page's address and would load the parent site in its place
+      document.addEventListener('click', (e) => {
+        const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+        if (!link) return;
+        e.preventDefault();
+        const id = decodeURIComponent(link.getAttribute('href').slice(1));
+        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        if (!id || id === 'top') {
+          window.scrollTo({ top: 0, behavior });
+        } else {
+          const target = document.getElementById(id);
+          if (!target) return;
+          target.scrollIntoView({ behavior, block: 'start' });
+        }
+        if (location.protocol !== 'about:') history.replaceState(null, '', '#' + id);
+      });
+
       // Scroll Dots
       const stages = Array.from(document.querySelectorAll('[data-stage]'));
       const dotsWrap = document.getElementById('scroll-dots');
@@ -2388,8 +2550,18 @@
         reveals.forEach((el) => el.classList.add('in'));
       }
 
-      // Cosmic Poster Share Card PNG Generator (1080x1350 visual poster)
-      const renderShareCardDataUrl = () => {
+      // Collector Character Share Card Generator (1080x1350 visual card + live preview modal)
+      const loadImg = (src) => new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = src;
+      });
+
+      const renderShareCardDataUrl = async (opts = {}) => {
+        const HERO_MAX = 640;
+        const showCatch = opts.showCatchphrases !== false;
         const W = 1080, H = 1350;
         const canvas = document.createElement('canvas');
         canvas.width = W;
@@ -2397,36 +2569,75 @@
         const ctx = canvas.getContext('2d');
         if (!ctx) return '';
 
-        const wrapText = (str, maxW, maxLines) => {
+        // Line wrapping: CJK breaks per character, Latin per word; closing punctuation never starts a line
+        const closingPunct = /^[。，！？；：、」』）】,.!?;:)]/;
+        const lineWidth = (toks) => ctx.measureText(toks.join('').trim()).width;
+        const wrapTokens = (str, maxW) => {
           const tokens = (str || '').match(/[A-Za-z0-9.,!?;:'"()-]+\s*|./gu) || [];
           const lines = [];
-          let cur = '';
-          const punctuation = /^[。，！？；：、」』）】]/;
+          let cur = [];
           for (const tok of tokens) {
-            const candidate = cur + tok;
-            if (cur && ctx.measureText(candidate.trimEnd()).width > maxW && !punctuation.test(tok)) {
-              lines.push(cur.trimEnd());
-              cur = tok.trimStart();
+            if (cur.length && lineWidth([...cur, tok]) > maxW && !closingPunct.test(tok)) {
+              lines.push(cur);
+              cur = tok.trim() ? [tok.trimStart()] : [];
             } else {
-              cur = candidate;
+              cur.push(tok);
             }
           }
-          if (cur.trim()) lines.push(cur.trim());
-          return lines.slice(0, maxLines);
+          if (cur.length) lines.push(cur);
+          return lines;
+        };
+        // A last line with only 1-2 CJK characters (punctuation not counted) or a single Latin word is a widow
+        const isWidow = (toks) => {
+          const visible = toks.join('').replace(/[\s。，！？；：、「」『』（）【】,.!?;:'"()-]/g, '');
+          if (/[A-Za-z]/.test(visible)) return toks.filter((t) => t.trim()).length < 2;
+          return [...visible].length <= 2;
+        };
+        // Pull characters down from the line above until the widow is gone; null when that cannot fit
+        const fixWidow = (lines, maxW) => {
+          const prev = [...lines[lines.length - 2]];
+          const last = [...lines[lines.length - 1]];
+          while (isWidow(last) && prev.length > 2) {
+            last.unshift(prev.pop());
+            while (prev.length > 2 && (closingPunct.test(last[0]) || !last[0].trim())) last.unshift(prev.pop());
+          }
+          if (isWidow(last) || isWidow(prev) || lineWidth(last) > maxW) return null;
+          return [...lines.slice(0, -2), prev, last];
+        };
+        // Largest font (stepping down 2px) that fits maxLines with no widow
+        const fitText = (str, weight, sizes, maxW, maxLines) => {
+          for (const size of sizes) {
+            ctx.font = `${weight} ${size}px ${fontBase}`;
+            let lines = wrapTokens(str, maxW);
+            if (lines.length > maxLines) continue;
+            if (lines.length > 1 && isWidow(lines[lines.length - 1])) lines = fixWidow(lines, maxW);
+            if (lines) return { size, lines: lines.map((l) => l.join('').trim()) };
+          }
+          // Still too long at the smallest size: cut the last line with an ellipsis
+          const size = sizes[sizes.length - 1];
+          ctx.font = `${weight} ${size}px ${fontBase}`;
+          const all = wrapTokens(str, maxW);
+          const lines = all.slice(0, maxLines);
+          if (all.length > maxLines) {
+            const tail = lines[lines.length - 1];
+            while (tail.length > 1 && lineWidth([...tail, '…']) > maxW) tail.pop();
+            tail.push('…');
+          }
+          return { size, lines: lines.map((l) => l.join('').trim()) };
         };
 
         // Deep cosmic background & ambient nebulae
         ctx.fillStyle = '#05050b';
         ctx.fillRect(0, 0, W, H);
 
-        const nb1 = ctx.createRadialGradient(W * 0.78, H * 0.16, 20, W * 0.78, H * 0.16, 520);
-        nb1.addColorStop(0, 'rgba(168, 85, 247, 0.28)');
+        const nb1 = ctx.createRadialGradient(W * 0.72, H * 0.30, 20, W * 0.72, H * 0.30, 520);
+        nb1.addColorStop(0, 'rgba(168, 85, 247, 0.34)');
         nb1.addColorStop(1, 'rgba(5, 5, 11, 0)');
         ctx.fillStyle = nb1;
         ctx.fillRect(0, 0, W, H);
 
-        const nb2 = ctx.createRadialGradient(W * 0.2, H * 0.75, 20, W * 0.2, H * 0.75, 520);
-        nb2.addColorStop(0, 'rgba(244, 63, 142, 0.22)');
+        const nb2 = ctx.createRadialGradient(W * 0.24, H * 0.78, 20, W * 0.24, H * 0.78, 520);
+        nb2.addColorStop(0, 'rgba(244, 63, 142, 0.24)');
         nb2.addColorStop(1, 'rgba(5, 5, 11, 0)');
         ctx.fillStyle = nb2;
         ctx.fillRect(0, 0, W, H);
@@ -2435,12 +2646,12 @@
         const dotColors = ['#ff5ca8', '#c084fc', '#60a5fa', '#f472b6', '#38bdf8'];
         for (let i = 0; i < 650; i++) {
           const arm = i % 3;
-          const dist = 50 + (i / 650) * 480;
-          const a = arm * ((2 * Math.PI) / 3) + dist * 0.015 + ((i * 29) % 100) * 0.008;
-          const px = W * 0.54 + Math.cos(a) * dist * 1.1;
-          const py = H * 0.28 + Math.sin(a) * dist * 0.68;
+          const dist = 50 + (i / 650) * 520;
+          const a = arm * ((2 * Math.PI) / 3) + dist * 0.014 + ((i * 29) % 100) * 0.008;
+          const px = W * 0.56 + Math.cos(a) * dist * 1.05;
+          const py = H * 0.36 + Math.sin(a) * dist * 0.72;
           ctx.fillStyle = dotColors[i % dotColors.length];
-          ctx.globalAlpha = 0.18 + ((i * 17) % 7) * 0.05;
+          ctx.globalAlpha = 0.16 + ((i * 17) % 7) * 0.045;
           ctx.beginPath();
           ctx.arc(px, py, (i % 3) * 0.65 + 0.9, 0, Math.PI * 2);
           ctx.fill();
@@ -2448,97 +2659,136 @@
         ctx.globalAlpha = 1;
 
         const fontBase = '-apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
-        const pad = 68;
+        const pad = 64;
 
-        // Top eyebrow + date span
-        const eyGrad = ctx.createLinearGradient(pad, 0, 520, 0);
+        // Outer Collector Card Frame
+        const frameGrad = ctx.createLinearGradient(pad, pad, W - pad, H - pad);
+        frameGrad.addColorStop(0, 'rgba(255, 92, 168, 0.45)');
+        frameGrad.addColorStop(0.5, 'rgba(168, 85, 247, 0.35)');
+        frameGrad.addColorStop(1, 'rgba(56, 189, 248, 0.45)');
+        ctx.fillStyle = 'rgba(11, 10, 22, 0.76)';
+        ctx.strokeStyle = frameGrad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(40, 40, W - 80, H - 80, 32);
+        ctx.fill();
+        ctx.stroke();
+
+        // Top Bar: Identity + Conversation Count Pill
+        const eyGrad = ctx.createLinearGradient(84, 0, 500, 0);
         eyGrad.addColorStop(0, '#ff5ca8');
         eyGrad.addColorStop(1, '#c084fc');
         ctx.fillStyle = eyGrad;
-        ctx.font = `700 22px ${fontBase}`;
-        ctx.fillText(DATA.title || 'Who Am I', pad, 86);
+        ctx.font = `800 28px ${fontBase}`;
+        ctx.fillText(DATA.subject || DATA.title || 'Who Am I', 84, 118);
 
-        ctx.fillStyle = '#7b7796';
-        ctx.font = `600 18px ui-monospace, monospace`;
-        const span = stats.from && stats.to ? `${stats.from} — ${stats.to}` : '';
+        const countChip = `${fmtNum(totalMsgs)} ${L.heroUnit} · ${fmtNum(stats.conversations)} ${L.convsUnit}`;
+        ctx.font = `600 18px ${fontBase}`;
+        const chipW = ctx.measureText(countChip).width + 34;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+        ctx.strokeStyle = 'rgba(192, 132, 252, 0.35)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(W - 84 - chipW, 88, chipW, 38, 19);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#e9d5ff';
         ctx.textAlign = 'right';
-        ctx.fillText(span, W - pad, 86);
+        ctx.fillText(countChip, W - 101, 114);
         ctx.textAlign = 'left';
 
-        // Giant Neon Message Count
-        const cntGrad = ctx.createLinearGradient(pad, 110, pad + 420, 210);
-        cntGrad.addColorStop(0, '#ff4d8d');
-        cntGrad.addColorStop(0.55, '#ec4899');
-        cntGrad.addColorStop(1, '#a855f7');
-        ctx.fillStyle = cntGrad;
-        ctx.font = `800 96px ${fontBase}`;
-        ctx.fillText(fmtNum(totalMsgs), pad, 198);
+        // Vertical layout: quote, pills and catchphrases keep their own height, the hero takes what is left
+        // (within limits) and any remainder is spread evenly over the gaps, so nothing piles up above the footer
+        const footY = H - 92;
+        const dividerY = footY - 28;
+        const heroY = 158;
+        const quoteX = 114;
+        const quoteMaxW = W - 80 - 34 - quoteX; // same inner padding on both sides of the quote box
+        const quoteFit = fitText(DATA.headline || '', 800, [34, 32, 30, 28, 26], quoteMaxW, 3);
+        const quoteLH = Math.round(quoteFit.size * 1.45);
+        const quoteBoxH = Math.max(124, 56 + quoteFit.lines.length * quoteLH);
+        const pillH = 48;
+        const catchH = 40;
+        const topCatch = (Array.isArray(DATA.catchphrases) ? DATA.catchphrases : []).slice(0, 3);
+        const catchShown = showCatch && topCatch.length > 0;
+        const baseGaps = catchShown ? [44, 36, 28, 52] : [44, 36, 52];
+        const fixedH = quoteBoxH + pillH + (catchShown ? catchH : 0) + baseGaps.reduce((a, b) => a + b, 0);
+        const heroH = Math.max(540, Math.min(HERO_MAX, dividerY - heroY - fixedH));
+        const extraGap = Math.max(0, Math.floor((dividerY - heroY - fixedH - heroH) / baseGaps.length));
+        const gaps = baseGaps.map((g) => g + extraGap);
+        const quoteY = heroY + heroH + gaps[0];
+        const pillY = quoteY + quoteBoxH + gaps[1];
+        const catchY = pillY + pillH + (catchShown ? gaps[2] : 0);
 
-        ctx.fillStyle = '#b4b0cc';
-        ctx.font = `600 22px ${fontBase}`;
-        ctx.fillText(`${L.heroUnit} · ${fmtNum(stats.conversations)} ${L.convsUnit}`, pad, 238);
+        // Hero Showcase Panel (MBTI + Archetype + Radar Left | Huge Transparent Chibi Right)
+        ctx.fillStyle = 'rgba(18, 16, 36, 0.84)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(80, heroY, W - 160, heroH, 26);
+        ctx.fill();
+        ctx.stroke();
 
-        // Hero Headline
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `800 38px ${fontBase}`;
-        const hLines = wrapText(DATA.headline || '', W - pad * 2, 2);
-        hLines.forEach((ln, idx) => ctx.fillText(ln, pad, 314 + idx * 52));
+        // Chibi backdrop spotlight on right side
+        const spotY = heroY + Math.round(heroH / 2);
+        const spotR = Math.round(heroH * 0.46);
+        const spot = ctx.createRadialGradient(775, spotY, 20, 775, spotY, spotR);
+        spot.addColorStop(0, 'rgba(168, 85, 247, 0.36)');
+        spot.addColorStop(0.55, 'rgba(56, 189, 248, 0.14)');
+        spot.addColorStop(1, 'rgba(18, 16, 36, 0)');
+        ctx.fillStyle = spot;
+        ctx.beginPath();
+        ctx.arc(775, spotY, spotR, 0, Math.PI * 2);
+        ctx.fill();
 
-        // Featured Aphorism Box (if present)
-        let nextY = hLines.length === 1 ? 386 : 434;
-        const firstAph = (DATA.aphorisms && DATA.aphorisms[0] && DATA.aphorisms[0].text) || '';
-        if (firstAph) {
-          ctx.font = `600 20px ${fontBase}`;
-          const qLines = wrapText(`「${firstAph}」`, W - pad * 2 - 52, 2);
-          const boxH = 34 + qLines.length * 32;
-          ctx.fillStyle = 'rgba(20, 18, 34, 0.82)';
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-          ctx.beginPath();
-          ctx.roundRect(pad, nextY, W - pad * 2, boxH, 16);
-          ctx.fill();
-          ctx.stroke();
-
-          // Left neon accent stripe
-          const barG = ctx.createLinearGradient(0, nextY, 0, nextY + boxH);
-          barG.addColorStop(0, '#ff5ca8');
-          barG.addColorStop(1, '#38bdf8');
-          ctx.fillStyle = barG;
-          ctx.beginPath();
-          ctx.roundRect(pad, nextY, 5, boxH, 3);
-          ctx.fill();
-
-          ctx.fillStyle = '#e9e4ff';
-          qLines.forEach((ql, idx) => ctx.fillText(ql, pad + 26, nextY + 40 + idx * 32));
-          nextY += boxH + 28;
+        const chibi = await loadImg(mbti.image || '');
+        if (chibi && chibi.naturalWidth > 0) {
+          const maxH = heroH - 100;
+          const maxW = 360;
+          const sc = Math.min(maxH / chibi.naturalHeight, maxW / chibi.naturalWidth);
+          const dw = Math.round(chibi.naturalWidth * sc);
+          const dh = Math.round(chibi.naturalHeight * sc);
+          const dx = 775 - Math.round(dw / 2);
+          const dy = heroY + Math.round((heroH - dh) / 2);
+          ctx.save();
+          ctx.shadowColor = 'rgba(168, 85, 247, 0.45)';
+          ctx.shadowBlur = 32;
+          ctx.drawImage(chibi, dx, dy, dw, dh);
+          ctx.restore();
         }
 
-        // Row of 2 Frosted Data Cards: Big Five Radar (left) + MBTI & Stats (right)
-        const cardGap = 24;
-        const cardW = (W - pad * 2 - cardGap) / 2;
-        const cardH = 390;
+        // Left Column of Hero: MBTI Code + Archetype + Tagline + Compact Big Five Radar
+        const lx0 = 124;
+        ctx.fillStyle = '#9ca3c9';
+        ctx.font = `700 15px ui-monospace, monospace`;
+        ctx.fillText('MBTI · COGNITIVE ARCHETYPE', lx0, heroY + 48);
 
-        const drawGlassPanel = (x, y, w, h) => {
-          ctx.fillStyle = 'rgba(15, 14, 26, 0.84)';
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.roundRect(x, y, w, h, 22);
-          ctx.fill();
-          ctx.stroke();
-        };
+        const mGrad = ctx.createLinearGradient(lx0, heroY + 60, lx0 + 260, heroY + 140);
+        mGrad.addColorStop(0, '#ff5ca8');
+        mGrad.addColorStop(0.55, '#c084fc');
+        mGrad.addColorStop(1, '#38bdf8');
+        ctx.fillStyle = mGrad;
+        ctx.font = `800 84px ui-monospace, monospace`;
+        ctx.fillText(mbtiCode || '--', lx0, heroY + 132);
 
-        // Left Card: Big Five Pentagon Radar
-        drawGlassPanel(pad, nextY, cardW, cardH);
-        ctx.fillStyle = '#b4b0cc';
-        ctx.font = `700 15px ${fontBase}`;
-        ctx.fillText('BIG FIVE', pad + 26, nextY + 36);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `700 22px ${fontBase}`;
-        ctx.fillText(L.bigFiveTitle, pad + 26, nextY + 66);
+        if (archInfo) {
+          const archTitle = isZh ? archInfo[0] : archInfo[1];
+          const archSub = isZh ? archInfo[2] : archInfo[3];
+          ctx.font = `800 84px ui-monospace, monospace`;
+          const codeWExact = ctx.measureText(mbtiCode || '--').width;
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `800 30px ${fontBase}`;
+          ctx.fillText(archTitle, lx0 + codeWExact + 18, heroY + 130);
 
-        const rcx = pad + cardW / 2;
-        const rcy = nextY + 234;
-        const rMax = 104;
+          ctx.fillStyle = '#c4b5fd';
+          ctx.font = `600 18px ${fontBase}`;
+          ctx.fillText(archSub, lx0, heroY + 168);
+        }
+
+        // Compact Pentagon Radar inside bottom-left of Hero panel
+        const rcx = 316;
+        const rcy = heroY + Math.round(200 + (heroH - 200) / 2);
+        const rMax = Math.min(108, 96 + Math.round((heroH - 540) * 0.15));
         const pPt = (idx, rad) => {
           const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
           return [rcx + rad * Math.cos(ang), rcy + rad * Math.sin(ang)];
@@ -2552,7 +2802,7 @@
             else ctx.lineTo(vx, vy);
           });
           ctx.closePath();
-          ctx.strokeStyle = s === 1 ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0.09)';
+          ctx.strokeStyle = s === 1 ? 'rgba(255, 255, 255, 0.24)' : 'rgba(255, 255, 255, 0.1)';
           ctx.lineWidth = 1;
           ctx.stroke();
         });
@@ -2565,11 +2815,11 @@
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
           ctx.stroke();
 
-          const [lx, ly] = pPt(idx, rMax + 26);
+          const [plx, ply] = pPt(idx, rMax + 24);
           ctx.fillStyle = '#e9e4ff';
           ctx.font = `600 14px ${fontBase}`;
-          ctx.textAlign = Math.abs(lx - rcx) < 12 ? 'center' : lx > rcx ? 'left' : 'right';
-          ctx.fillText(`${L.bfNames[k]} ${Math.round(Number((bf[k] || {}).score) || 0)}`, lx, ly + 5);
+          ctx.textAlign = Math.abs(plx - rcx) < 14 ? 'center' : plx > rcx ? 'left' : 'right';
+          ctx.fillText(`${L.bfNames[k]} ${Math.round(Number((bf[k] || {}).score) || 0)}`, plx, ply + 5);
         });
         ctx.textAlign = 'left';
 
@@ -2584,8 +2834,8 @@
         });
         ctx.closePath();
         const polyG = ctx.createLinearGradient(rcx - rMax, rcy - rMax, rcx + rMax, rcy + rMax);
-        polyG.addColorStop(0, 'rgba(255, 77, 141, 0.5)');
-        polyG.addColorStop(1, 'rgba(168, 85, 247, 0.25)');
+        polyG.addColorStop(0, 'rgba(255, 77, 141, 0.52)');
+        polyG.addColorStop(1, 'rgba(168, 85, 247, 0.26)');
         ctx.fillStyle = polyG;
         ctx.fill();
         ctx.strokeStyle = '#ff5ca8';
@@ -2601,134 +2851,101 @@
           ctx.stroke();
         });
 
-        // Right Card: MBTI + Mini Bars + Peak/Nightowl
-        const rx = pad + cardW + cardGap;
-        drawGlassPanel(rx, nextY, cardW, cardH);
-        ctx.fillStyle = '#b4b0cc';
-        ctx.font = `700 15px ${fontBase}`;
-        ctx.fillText('MBTI', rx + 26, nextY + 36);
+        // Signature Core Statement (Hero Headline)
+        ctx.fillStyle = 'rgba(20, 18, 36, 0.72)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(80, quoteY, W - 160, quoteBoxH, 20);
+        ctx.fill();
+        ctx.stroke();
 
-        const mGrad = ctx.createLinearGradient(rx + 26, nextY + 45, rx + 220, nextY + 100);
-        mGrad.addColorStop(0, '#ff5ca8');
-        mGrad.addColorStop(0.55, '#c084fc');
-        mGrad.addColorStop(1, '#60a5fa');
-        ctx.fillStyle = mGrad;
-        ctx.font = `800 54px ui-monospace, monospace`;
-        ctx.fillText((DATA.mbti || {}).type || '--', rx + 26, nextY + 102);
+        const barG = ctx.createLinearGradient(0, quoteY, 0, quoteY + quoteBoxH);
+        barG.addColorStop(0, '#ff5ca8');
+        barG.addColorStop(1, '#38bdf8');
+        ctx.fillStyle = barG;
+        ctx.beginPath();
+        ctx.roundRect(80, quoteY, 6, quoteBoxH, 3);
+        ctx.fill();
 
-        (mbti.axes || []).slice(0, 4).forEach((ax, idx) => {
-          const ay = nextY + 132 + idx * 44;
-          const pct = Math.max(50, Math.min(100, Math.round(Number(ax.strength) || 50)));
-          const poles = L.axes[ax.axis] || [ax.axis?.[0] || '', ax.axis?.[1] || ''];
-          ctx.fillStyle = '#f7f5ff';
-          ctx.font = `600 14px ${fontBase}`;
-          ctx.fillText(`${poles[0]} — ${poles[1]}`, rx + 26, ay);
-          ctx.fillStyle = '#c084fc';
-          ctx.textAlign = 'right';
-          ctx.fillText(`${ax.lean} ${pct}%`, rx + cardW - 26, ay);
-          ctx.textAlign = 'left';
-
-          const bw = cardW - 52;
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-          ctx.beginPath();
-          ctx.roundRect(rx + 26, ay + 8, bw, 7, 4);
-          ctx.fill();
-
-          const bGrad = ctx.createLinearGradient(rx + 26, 0, rx + 26 + bw, 0);
-          bGrad.addColorStop(0, '#f43f8e');
-          bGrad.addColorStop(1, '#60a5fa');
-          ctx.fillStyle = bGrad;
-          const fw = (bw * pct) / 100;
-          const fx = ax.lean === (ax.axis || '')[0] ? rx + 26 : rx + 26 + (bw - fw);
-          ctx.beginPath();
-          ctx.roundRect(fx, ay + 8, fw, 7, 4);
-          ctx.fill();
-        });
-
-        // Bottom Badges in Right Card: Peak Hour + Night Owl
-        ctx.fillStyle = '#7b7796';
-        ctx.font = `600 14px ${fontBase}`;
-        ctx.fillText(L.peakHourLabel, rx + 26, nextY + 332);
-        ctx.fillText(L.nightOwlLabel, rx + 230, nextY + 332);
-        ctx.fillStyle = '#ff5ca8';
-        ctx.font = `800 28px ui-monospace, monospace`;
-        ctx.fillText(`${String(peakHour).padStart(2, '0')}:00`, rx + 26, nextY + 366);
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillText(`${nightPct}%`, rx + 230, nextY + 366);
-
-        // Full-width Mini 24h Spectrum Bar Chart Card
-        const chartY = nextY + cardH + 24;
-        const chartCardH = 228;
-        drawGlassPanel(pad, chartY, W - pad * 2, chartCardH);
         ctx.fillStyle = '#ffffff';
-        ctx.font = `700 20px ${fontBase}`;
-        ctx.fillText(L.hoursTitle, pad + 26, chartY + 38);
-        ctx.fillStyle = '#7b7796';
-        ctx.font = `600 14px ui-monospace, monospace`;
-        ctx.textAlign = 'right';
-        ctx.fillText(hoursData.tz || 'Local Time', W - pad - 26, chartY + 38);
-        ctx.textAlign = 'left';
-
-        const cInnerX = pad + 26;
-        const cInnerW = W - (pad + 26) * 2;
-        const cBaseY = chartY + 186;
-        const cMaxH = 114;
-        const slot = cInnerW / 24;
-        bins.forEach((val, h) => {
-          const bh = Math.max(6, Math.round((val / maxBin) * cMaxH));
-          const bx = cInnerX + h * slot + 4;
-          const bw = slot - 8;
-          const by = cBaseY - bh;
-          const isPeak = h === peakHour;
-          const isNight = h === 23 || h < 5;
-          if (isPeak) {
-            const pg = ctx.createLinearGradient(0, by, 0, cBaseY);
-            pg.addColorStop(0, '#ff4d8d');
-            pg.addColorStop(1, '#a855f7');
-            ctx.fillStyle = pg;
-          } else if (isNight) {
-            const ng = ctx.createLinearGradient(0, by, 0, cBaseY);
-            ng.addColorStop(0, '#38bdf8');
-            ng.addColorStop(1, '#818cf8');
-            ctx.fillStyle = ng;
-          } else {
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-          }
-          ctx.beginPath();
-          ctx.roundRect(bx, by, bw, bh, 4);
-          ctx.fill();
-
-          if (h === 0 || h === 6 || h === 12 || h === 18 || h === 23) {
-            ctx.fillStyle = '#7b7796';
-            ctx.font = `600 13px ui-monospace, monospace`;
-            ctx.textAlign = 'center';
-            ctx.fillText(String(h).padStart(2, '0'), bx + bw / 2, cBaseY + 22);
-          }
+        ctx.font = `800 ${quoteFit.size}px ${fontBase}`;
+        ctx.textBaseline = 'middle';
+        const qMidY = quoteY + quoteBoxH / 2;
+        quoteFit.lines.forEach((ln, idx) => {
+          ctx.fillText(ln, quoteX, Math.round(qMidY + (idx - (quoteFit.lines.length - 1) / 2) * quoteLH));
         });
-        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
 
-        // Footer: Keyword pills + date
-        const footY = chartY + chartCardH + 34;
-        let kx = pad;
-        ctx.font = `600 18px ${fontBase}`;
+        // Trait Pills + Optional Catchphrases Bar
+        let kx = 80;
+        ctx.font = `700 20px ${fontBase}`;
         (DATA.keywords || []).slice(0, 3).forEach((kw) => {
-          const pw = ctx.measureText(kw).width + 36;
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+          const pw = ctx.measureText(kw).width + 44;
+          ctx.fillStyle = 'rgba(168, 85, 247, 0.14)';
           ctx.strokeStyle = 'rgba(255, 92, 168, 0.45)';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.roundRect(kx, footY, pw, 40, 20);
+          ctx.roundRect(kx, pillY, pw, pillH, pillH / 2);
           ctx.fill();
           ctx.stroke();
           ctx.fillStyle = '#f7f5ff';
-          ctx.fillText(kw, kx + 18, footY + 27);
-          kx += pw + 12;
+          ctx.fillText(kw, kx + 22, pillY + 31);
+          kx += pw + 14;
         });
 
+        // Optional Catchphrases Strip
+        if (catchShown) {
+          ctx.fillStyle = '#9ca3c9';
+          ctx.font = `700 15px ${fontBase}`;
+          ctx.fillText(L.shareCardCatchTitle, 80, catchY + 26);
+          let cxPos = 80 + ctx.measureText(L.shareCardCatchTitle).width + 18;
+          ctx.font = `600 18px ${fontBase}`;
+          topCatch.forEach((c) => {
+            const label = `${c.phrase || ''} ×${c.count || 0}`;
+            const cw = ctx.measureText(label).width + 32;
+            if (cxPos + cw > W - 80) return;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.roundRect(cxPos, catchY, cw, catchH, catchH / 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#f9a8d4';
+            ctx.fillText(label, cxPos + 16, catchY + 26);
+            cxPos += cw + 12;
+          });
+        }
+
+        // Minimal Footer Inside Frame
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(80, dividerY);
+        ctx.lineTo(W - 80, dividerY);
+        ctx.stroke();
+
+        let sx = 80;
+        ctx.font = `600 15px ${fontBase}`;
+        (DATA.sources || []).slice(0, 4).forEach((s) => {
+          const stxt = `${s.name || ''} ${fmtNum(s.messages)}`;
+          const sw = ctx.measureText(stxt).width + 24;
+          if (sx + sw > W - 360) return;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+          ctx.beginPath();
+          ctx.roundRect(sx, footY - 12, sw, 30, 15);
+          ctx.fill();
+          ctx.fillStyle = '#9ca3c9';
+          ctx.fillText(stxt, sx + 12, footY + 8);
+          sx += sw + 10;
+        });
+
+        const span = stats.from && stats.to ? `${stats.from} — ${stats.to}` : (DATA.generated_at || '');
         ctx.fillStyle = '#7b7796';
-        ctx.font = `600 16px ${fontBase}`;
+        ctx.font = `600 16px ui-monospace, monospace`;
         ctx.textAlign = 'right';
-        ctx.fillText(`${L.generatedPrefix}${DATA.generated_at || ''}`, W - pad, footY + 26);
+        ctx.fillText(`who-am-i · ${span}`, W - 80, footY + 8);
         ctx.textAlign = 'left';
 
         return canvas.toDataURL('image/png');
@@ -2736,17 +2953,72 @@
 
       window.__renderShareCardDataUrl = renderShareCardDataUrl;
 
-      const exportShareCard = () => {
-        const url = renderShareCardDataUrl();
-        if (!url) return;
-        const a = document.createElement('a');
-        a.download = `who-am-i-${DATA.generated_at || 'card'}.png`;
-        a.href = url;
-        a.click();
+      const shareModal = document.getElementById('share-modal');
+      const shareImg = document.getElementById('share-preview-img');
+      const shareCatchWrap = document.getElementById('share-catch-wrap');
+      const shareCatchToggle = document.getElementById('share-catch-toggle');
+      const shareCopyBtn = document.getElementById('share-copy-btn');
+      const shareDlBtn = document.getElementById('share-dl-btn');
+      let lastShareDataUrl = '';
+
+      setText('share-modal-title', L.shareModalTitle);
+      setText('share-catch-label', L.shareToggleCatch);
+      if (shareCopyBtn) shareCopyBtn.textContent = L.shareCopy;
+      if (shareDlBtn) shareDlBtn.textContent = L.shareDownload;
+
+      const hasAnyCatch = Array.isArray(DATA.catchphrases) && DATA.catchphrases.length > 0;
+      if (shareCatchWrap) shareCatchWrap.hidden = !hasAnyCatch;
+
+      const refreshSharePreview = async () => {
+        const showCatch = hasAnyCatch && shareCatchToggle ? shareCatchToggle.checked : false;
+        lastShareDataUrl = await renderShareCardDataUrl({ showCatchphrases: showCatch });
+        if (shareImg && lastShareDataUrl) shareImg.src = lastShareDataUrl;
       };
 
-      document.getElementById('share-btn').addEventListener('click', exportShareCard);
-      document.getElementById('share-btn-footer').addEventListener('click', exportShareCard);
+      const openShareModal = async () => {
+        if (!shareModal) return;
+        shareModal.classList.add('open');
+        await refreshSharePreview();
+      };
+
+      document.getElementById('share-btn').addEventListener('click', openShareModal);
+      document.getElementById('share-btn-footer').addEventListener('click', openShareModal);
+      if (shareCatchToggle) shareCatchToggle.addEventListener('change', refreshSharePreview);
+      if (shareDlBtn) {
+        shareDlBtn.addEventListener('click', async () => {
+          if (!lastShareDataUrl) await refreshSharePreview();
+          if (!lastShareDataUrl) return;
+          const a = document.createElement('a');
+          a.download = `who-am-i-${DATA.generated_at || 'card'}.png`;
+          a.href = lastShareDataUrl;
+          a.click();
+        });
+      }
+      if (shareCopyBtn) {
+        shareCopyBtn.addEventListener('click', async () => {
+          if (!lastShareDataUrl) await refreshSharePreview();
+          if (!lastShareDataUrl) return;
+          try {
+            const res = await fetch(lastShareDataUrl);
+            const blob = await res.blob();
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            shareCopyBtn.textContent = L.shareCopied;
+            setTimeout(() => { shareCopyBtn.textContent = L.shareCopy; }, 1800);
+          } catch {
+            // Fallback: trigger download if clipboard write is blocked
+            shareDlBtn?.click();
+          }
+        });
+      }
+      if (shareModal) {
+        document.getElementById('share-close-btn')?.addEventListener('click', () => shareModal.classList.remove('open'));
+        shareModal.addEventListener('click', (e) => {
+          if (e.target === shareModal) shareModal.classList.remove('open');
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && shareModal.classList.contains('open')) shareModal.classList.remove('open');
+        });
+      }
 
       // Rubric Modal
       const hasRubric = bfKeys.some((k) => Array.isArray((bf[k] || {}).checks)) || (mbti.axes || []).some((a) => Array.isArray(a.checks));
