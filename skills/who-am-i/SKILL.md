@@ -71,16 +71,15 @@ Use `language_detected` (or the user's language) for everything you write.
 
 ## Step 5 — read every chunk and take notes
 
-Read **every** corpus file — do not sample. For each file write `~/who-am-i/notes/_chunks/<file name>.md` with:
+Read **every** corpus file — do not sample. **Filter out non-public sensitivity as you read:** automatically skip private emotional vulnerability, health/legal/financial specifics, personal relationships, or sensitive insecurities unsuitable for a public profile page (use general public-shareability judgment; never rely on hardcoded keyword lists). Do **not** sanitize away profanity, blunt humor, or authentic colloquial catchphrases — keep the user's real voice intact while skipping private distress. For each file write `~/who-am-i/notes/_chunks/<file name>.md` with:
 
 - **Topics**: name · what the user was trying to do · what happened · dates.
 - **Decisions**: moments where they chose, changed or reversed something — what, why, date.
 - **Drivers and tensions**: what they keep pushing for; where two wants pull against each other.
 - **Personality signals**: evidence for each Big Five trait and each MBTI axis (both directions).
 - **Turning points**: changes in life, work, beliefs or habits, with dates.
-- **Quotes**: copy 5–15 short lines **exactly as written** (same characters, same typos, no translation), each under 120 characters, each with the file it came from.
 
-Notes are short bullet points in the user's language. Keep the user's own terms for things; do not rename their concepts.
+Notes are short bullet points in the user's language. Summarize calmly and clearly; do not copy raw angry lines or unedited private phrasing.
 
 **If you can start sub-agents, do it**: give each one about 100k tokens of chunk files (each file's `approx_tokens` is in the `extract` output) plus these instructions, run them in parallel, and wait for all notes files. Otherwise go through the files one by one, writing each notes file before reading the next so nothing is lost if the context fills up.
 
@@ -98,16 +97,32 @@ These are a record of cause and effect that a future AI can search ("what did I 
 Write `~/who-am-i/data.json` exactly as described in `references/data-schema.md`. The bar:
 
 - **Portrait, drivers, tensions, decisions** describe the inner engine: what they want, what pulls against it, the loop they use to decide, where their life turned. Never a résumé, never a list of possessions, products or achievements.
-- **Write like a sharp friend who read everything**, not a therapist or a teacher. No lecturing, no advice, no compliments for their own sake. Do not explain basics to them.
-- **Keep the page safe to share** — people screenshot it. Leave out health and mental-health details, self-harm, sex, religion, legal trouble, exact money amounts or account details, and other people's names (write "a friend", "a coworker"). Pick quotes that are fine for a stranger to read. Private context may go into the topic notes in neutral words, only when it matters for understanding the person.
-- **Every quote** in drivers, tensions, decisions and MBTI must be copied word-for-word from the corpus. The validator checks this.
+- **Write like a sharp editor presenting a public profile**, natural, calm and understated — never a therapist, never a hype-man, no lecturing, no flattery for its own sake, no LinkedIn/interview cliché tone, no résumé/bio openings (age, career-switch clichés), and no forced name-dropping parallelisms ("from X, Y, to Z..."). Speak plainly about how they actually think and get things done.
+- **Keep the page dignified yet authentic** — people screenshot and publish it. Leave out health and mental-health details, vulnerable personal insecurities, self-harm, sex, religion, legal trouble, exact money amounts or account details, and other people's names (write "a friend", "a coworker"). Keep profanity and blunt humor in `catchphrases` if authentic to the user's real voice.
+- **Do NOT paste raw chat transcripts or unedited quotes onto the public page** — omit `quote` and `quotes` (or leave them out of the rendered showcase) and express every insight cleanly in your own polished editorial voice.
 - **Scores** come from the evidence you collected, not from a stereotype of the MBTI type. MBTI `strength` is 50–100 (how clearly they lean). Big Five `score` is 0–100.
-- **title** and **keywords**: a short nickname someone would happily put on their profile (at most 24 characters, in their own vocabulary, not a cliché) and exactly 3 short keywords. They go on the shareable card.
-- **MBTI**: 2–3 quotes per axis.
+- **title**, **headline** and **keywords**: an understated, composed positioning label (at most 24 characters — avoid cringe nicknames or grandiose titles), a high-level `headline` stating the person's overarching personality and thinking direction (never biographical details, job history, or specific hobbies — keep those for portrait and timeline), and exactly 3 concise keywords.
+- **MBTI**: focus each axis `note` on concrete observable work/decision patterns.
 - **Topics**: 3–10, `share` = rough percent of their conversations, adding up to about 100.
 - **Timeline**: 3–10 turning points, oldest first.
-- `activity`, `sources` and `stats`: copy `page_activity`, `page_sources` and `page_stats` from the `extract` output as they are.
+- **Aphorisms (situational quote cards, keep `哲理金句` heading intact)**: pick 6–12 genuinely high-signal lines across the corpus (never invent lines). Every selection must obey these 5 calibrated rules:
+  1. **Full deep corpus read — NEVER regex/keyword pre-filter**: read every extracted corpus file in full and never skip rough/profane messages ("話糙理不糙" often hides the sharpest insights).
+  2. **Two-layer card (`context` + `text` + 2–4 char `tag`)**: give each card a one-line situational `context` (when/why this was said) above the main quote `text`. Reject lines that still need half a page of backstory or narrow domain-specific jargon to land.
+  3. **Strong contrast, imagery, or genuine personal reflection**: favor cross-domain laws, stark comparisons, or authentic worldview lines (reject generic clichés, hostile/vengeful venting, narrow AI-prompting scolding, or niche trading mechanics).
+  4. **One strongest card per concept**: merge overlapping ideas and keep only the sharpest version.
+  5. **Natural spoken phrasing (never force single-line compression)**: clean up typos, filler, mixed-language clutter, and profanity into smooth spoken language matching the user's region (e.g. for Traditional Chinese in Taiwan, NEVER use Mainland phrasing like「智能」— always use「AI」).
+- **Tensions poles**: for each item in `tensions`, provide short `left` and `right` pole labels so the UI can show the opposing pull clearly.
+- `activity`, `hours`, `catchphrases`, `sources` and `stats`: copy `page_activity`, `page_hours`, `page_sources` and `page_stats` from the `extract` output as they are; for `catchphrases`, start from `page_catchphrases` and keep the user's authentic top spoken phrases (including profanity), removing only non-conversational table headers or system noise.
 - Add `{"date": today, "summary": "..."}` to `updates`.
+
+## Step 7.5 — polish and public-safety check
+
+Before validating and rendering, re-read every string in `~/who-am-i/data.json` from the perspective of a stranger opening the public page:
+
+1. Rewrite any stiff, overly literal, résumé-like, name-dropping, or cringe sentence into natural, understated prose in the user's language.
+2. Confirm no private emotional vulnerability, personal relationships, or raw conversational quote leaked into the public data (authentic profanity inside `catchphrases` is intentional and stays).
+3. Confirm `title` and `headline` express high-level personality direction cleanly rather than bio details or parody nicknames.
+4. **Public-showcase Stranger Test for every aphorism**: ask of each card, *"If a sharp stranger or hiring manager saw this on GitHub, would they think 'this person has genuine depth and taste'?"* Replace any quote that feels hostile, narrow, or embarrassing before running `render`.
 
 ## Step 8 — check, render, remember
 

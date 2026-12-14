@@ -1,90 +1,145 @@
 {
   "schema": 1,
   "lang": "en",
-  "generated_at": "2026-12-10",
-  "subject": "Mira (demo)",
-  "title": "The root-cause builder",
+  "generated_at": "2026-12-14",
+  "subject": "Kai · Demo",
+  "title": "Root-Cause Builder",
   "keywords": [
-    "one-and-done",
-    "systems",
-    "no shortcuts"
+    "Root Cause",
+    "No Shortcuts",
+    "Local-First"
   ],
-  "headline": "A builder who trusts systems more than motivation — and keeps redesigning her own life like a product.",
+  "headline": "Strip every problem to how it works, then build one clean fix for the whole class.",
   "portrait": [
-    "Mira thinks in pipelines. Whether it is a deploy script, a sourdough schedule or a trip to Lisbon, she first asks what the whole flow looks like, then hunts for the one step that makes everything else slow. She would rather rebuild something from the root than patch it a third time.",
-    "She is blunt with tools and patient with people. Most of her frustration is aimed at things that waste her attention — popups, repeated questions, vague answers — not at the people around her. When she is in flow she forgets to eat, and she knows it."
+    "Kai distrusts defaults and never accepts \"that's just how people do it\" as an answer. Whether dialing in espresso extraction curves, wiring a home lab, or structuring software, he traces every symptom back to its root cause before touching a single line.",
+    "He treats AI like a fast co-builder that still needs clear specs and zero fluff. He wants the goal aligned up front, skips polite hedging, and personally clicks through every finished flow before calling anything done."
   ],
   "drivers": [
     {
-      "title": "Removing friction for good",
-      "body": "A problem is only solved when it cannot come back. She keeps asking for the version where the step disappears.",
-      "quote": "don't fix it again, make it impossible to break"
+      "title": "Find the real cause, not the patch",
+      "body": "If something breaks twice, fixing the symptom is a waste of time. He keeps digging until the failure mode cannot repeat.",
+      "quote": "stop patching it, tell me why it actually broke"
     },
     {
-      "title": "Owning the whole picture",
-      "body": "She wants to understand every layer — design, code, money, deployment — so nobody can hand her a black box.",
-      "quote": "I want to know why, not just that it works"
+      "title": "Automate anything done twice",
+      "body": "Doing the same manual checklist a second time irritates him, so he turns boring chores into small local scripts.",
+      "quote": "if I have to click this again tomorrow, script it"
     },
     {
-      "title": "Building something that outlives the job",
-      "body": "Side projects are her way of having a future that a manager cannot cancel.",
-      "quote": "this one is mine, nobody can sunset it"
+      "title": "Keep the steering wheel local",
+      "body": "From self-hosted tools to independent side bets, he prefers setups where no platform update can pull the rug out.",
+      "quote": "I want the version that still runs if their servers go down"
     }
   ],
   "tensions": [
     {
-      "title": "Big vision vs. finite evenings",
-      "body": "Every project grows a roadmap within a week; she then has to cut it back herself.",
-      "quote": "ok I'm doing it again, scope is exploding"
+      "title": "Obsessed with simplicity vs. new ideas daily",
+      "left": "One shared rule for everything",
+      "right": "A dozen new UX ideas overnight",
+      "body": "He fights to keep every tool stripped down to essentials, yet keeps sketching extra flows whenever a real annoyance sparks an idea."
     },
     {
-      "title": "Wants speed, hates sloppiness",
-      "body": "She asks for things to be done fast, then rejects anything that skipped a check.",
-      "quote": "fast is fine, half-done is not"
+      "title": "Zero tolerance for sloppy details vs. finite nights",
+      "left": "Polish every pixel until clean",
+      "right": "Only a few focused hours after work",
+      "body": "Noticeable misalignment bothers him right away, forcing him to decide what actually ships tonight versus what gets cut completely."
+    },
+    {
+      "title": "Wants to delegate vs. intercepts fast",
+      "left": "Hand off the brief and walk away",
+      "right": "Step back in the second it drifts",
+      "body": "He wants an assistant to finish an entire task end-to-end without hand-holding, but catches drift in the first paragraph and takes back control."
     }
   ],
   "decisions": [
     {
-      "title": "Start from what it should be",
-      "body": "Before any option, she describes the ideal outcome in her own words and ignores how hard it looks.",
-      "quote": "forget legacy, what should it look like"
+      "title": "Define the end state in plain words",
+      "body": "Before touching libraries or code, he writes down who uses it, where they open it, and what frustration disappears.",
+      "quote": "skip the stack debate, what is the user trying to finish?"
     },
     {
-      "title": "Look for someone who solved it",
-      "body": "She checks how other products or people handled the same thing before inventing anything.",
-      "quote": "has anyone done this already? find me examples"
+      "title": "Verify hard constraints first",
+      "body": "Latency, budget, API limits, and real edge cases get checked upfront instead of guessing from memory.",
+      "quote": "don't assume from docs — check what the endpoint actually returns"
     },
     {
-      "title": "Try it, then judge",
-      "body": "She would rather see a rough version than read a long proposal.",
-      "quote": "just build a quick one and I'll tell you"
+      "title": "Unify shared parts & test every flow",
+      "body": "Repeated logic gets merged into one source of truth, then he walks through desktop and mobile views himself.",
+      "quote": "same behavior on both screens, no special cases"
     },
     {
-      "title": "Cut ruthlessly",
-      "body": "Once it works, she removes every option, label and step that needs explaining.",
-      "quote": "if it needs a tooltip to explain, the UI is wrong"
+      "title": "Nuke wrong turns early",
+      "body": "Once an approach feels bloated or brittle, he deletes it cleanly and restarts from the cleaner premise.",
+      "quote": "don't salvage this, scrap it and start from scratch"
+    }
+  ],
+  "aphorisms": [
+    {
+      "tag": "Zero to One",
+      "context": "Talking about where humans still matter when AI codes so fast",
+      "text": "AI is ruthless at going from 1 to 100, and weak at 0 to 1. Our job is spotting the next 0 to 1 and letting AI grind the rest."
+    },
+    {
+      "tag": "Experience",
+      "context": "Debating whether users care about clever architecture",
+      "text": "Nobody using your product cares about your tech stack. They only care whether it saves them headache."
+    },
+    {
+      "tag": "Self-Evident",
+      "context": "Seeing a form cluttered with three lines of helper text",
+      "text": "If you need a paragraph to explain how the screen works, the interface failed. When it's built right, you get it in one glance."
+    },
+    {
+      "tag": "Clean Base",
+      "context": "Refusing to stack another special-case flag on messy code",
+      "text": "Adding patch rules onto a messy core is just trying to grow a tree out of weeds."
+    },
+    {
+      "tag": "Multiplier",
+      "context": "On how AI changes the bottleneck for solo builders",
+      "text": "AI multiplies people who already have clear ideas. Once execution isn't gated by typing speed, everything accelerates."
+    },
+    {
+      "tag": "Make It Last",
+      "context": "Choosing between a quick band-aid and fixing the root flow",
+      "text": "I don't want the fastest fix. I want the fix I never have to touch again."
+    },
+    {
+      "tag": "Cross-Domain",
+      "context": "Comparing minimalist car engineering with clean software",
+      "text": "Strip weight, minimize moving parts, never duplicate the same logic — good cars and good code obey the exact same rule."
+    },
+    {
+      "tag": "Keep Moving",
+      "context": "Overanalyzing worst-case scenarios before shipping anything",
+      "text": "Every deep analysis has at least one branch leading to disaster. If you wait for zero risk, nothing ever ships."
+    },
+    {
+      "tag": "Move First",
+      "context": "Weighing an uncertain leap against staying put",
+      "text": "The risk of moving forward is uncertain. The cost of standing still is guaranteed."
     }
   ],
   "big_five": {
     "openness": {
-      "score": 88,
-      "note": "Jumps between film photography, geopolitics and compiler internals in one evening."
+      "score": 89,
+      "note": "Dives deep across domains—roasting thermodynamics, local AI pipelines, acoustics, and indie web tooling."
     },
     "conscientiousness": {
-      "score": 71,
-      "note": "Extremely strict about checks and finished work, loose about her own sleep schedule."
+      "score": 77,
+      "note": "Strict about architectural consistency and visual polish, automating repetitive workflows wherever possible."
     },
     "extraversion": {
-      "score": 38,
-      "note": "Recharges alone; talks a lot, but mostly to ideas and tools."
+      "score": 32,
+      "note": "Prefers solo deep-work blocks late at night and small-group technical talks over noisy networking."
     },
     "agreeableness": {
-      "score": 46,
-      "note": "Warm to friends, zero patience for answers that dodge the question."
+      "score": 38,
+      "note": "Direct and allergic to vague polite hedging; loyal and generous once expectations and facts are shared."
     },
     "emotional_stability": {
-      "score": 58,
-      "note": "Flares up fast when interrupted, cools down just as fast once the fix is real."
+      "score": 61,
+      "note": "Flashes impatience fast when tools hallucinate or repeat mistakes, and drops it the second the issue is solved."
     }
   },
   "mbti": {
@@ -93,276 +148,145 @@
       {
         "axis": "EI",
         "lean": "I",
-        "strength": 68,
-        "note": "Plans weekends around quiet build sessions.",
+        "strength": 78,
+        "note": "Recharges through uninterrupted late-night solo building and reading.",
         "quotes": [
-          "cancel brunch, I'm finally in flow",
-          "I think better when nobody's around"
+          "let me think through the full flow alone first"
         ]
       },
       {
         "axis": "SN",
         "lean": "N",
-        "strength": 81,
-        "note": "Starts from patterns and the big picture, fills in facts later.",
+        "strength": 85,
+        "note": "Connects patterns across coffee roasting, hardware design, and software systems.",
         "quotes": [
-          "it's the same problem as the textile mill and the steam engine",
-          "zoom out, what is this really about"
+          "good cars and good code obey the exact same rule"
         ]
       },
       {
         "axis": "TF",
         "lean": "T",
-        "strength": 74,
-        "note": "Judges by whether something works, not how it feels.",
+        "strength": 84,
+        "note": "Evaluates choices by leverage, friction, and root cause rather than social comfort.",
         "quotes": [
-          "I don't need it to be nice, I need it to be right",
-          "stop telling me it's fine, tell me what's broken"
+          "stop patching it, tell me why it actually broke"
         ]
       },
       {
         "axis": "JP",
         "lean": "J",
-        "strength": 57,
-        "note": "Wants a plan and a finish line, but happily throws the plan away when a better root fix shows up.",
+        "strength": 70,
+        "note": "Locks clear specs upfront, yet scraps entire drafts without hesitation when a cleaner path appears.",
         "quotes": [
-          "give me the whole plan, not the diff",
-          "ok new idea, scrap the old structure"
+          "don't salvage this, scrap it and start from scratch"
         ]
       }
     ]
   },
   "topics": [
     {
-      "name": "Side projects & tooling",
+      "name": "Local-First Software & AI Workflows",
       "share": 34,
-      "summary": "A travel planner, a budget tracker and a puzzle game, rebuilt more than once."
+      "note": "Turning multi-step annoyances into single-command local tools, rules, and agent specs."
     },
     {
-      "name": "How to work with AI",
-      "share": 21,
-      "summary": "Rules, workflows and checks so assistants stop asking and start finishing."
+      "name": "Tech Cycles & Capital Allocation",
+      "share": 24,
+      "note": "Tracking semiconductor supply chains, hardware bottlenecks, and long-horizon index sizing."
     },
     {
-      "name": "Markets & world events",
-      "share": 16,
-      "summary": "Supply chains, interest rates and why chips move like they do."
+      "name": "Specialty Coffee & Extraction Craft",
+      "share": 15,
+      "note": "Dialing pressure profiles, water chemistry, and thermal stability on modified home machines."
     },
     {
-      "name": "Travel",
+      "name": "UI Polish & Visual Systems",
       "share": 12,
-      "summary": "Japan and Portugal itineraries, menus, where to eat."
+      "note": "Stripping clutter, fixing alignment, and enforcing responsive parity across desktop and mobile."
     },
     {
-      "name": "Career & money",
-      "share": 10,
-      "summary": "Whether to go independent, and what that would really cost."
+      "name": "Solo Travel Logistics",
+      "share": 9,
+      "note": "Building zero-friction offline trip maps, food pins, and backup transit routes."
     },
     {
-      "name": "Film photography",
-      "share": 7,
-      "summary": "Scanning, film stocks, a slow hobby she protects."
+      "name": "Keyboards & Desk Hardware",
+      "share": 6,
+      "note": "Tactile switches, monitor ergonomics, and clean single-cable desk setups."
     }
   ],
   "timeline": [
     {
-      "when": "2024-02",
-      "title": "First real project",
-      "body": "Uses AI to understand a course assignment and realises she can ship things alone."
+      "when": "2024-11",
+      "title": "Left specialty coffee bar management for engineering",
+      "body": "Built internal inventory and roast-log scripts for his shop, realized he loved designing systems more than managing shifts, and switched full-time."
     },
     {
-      "when": "2025-09",
-      "title": "From scripts to products",
-      "body": "The budget spreadsheet becomes a real web app with login and backups."
+      "when": "2025-07",
+      "title": "Built his first personal offline travel & food map",
+      "body": "Replaced scattered spreadsheets with a fast mobile-first trip tracker tailored to how he actually explores cities."
     },
     {
       "when": "2026-03",
-      "title": "Travel planner goes multi-user",
-      "body": "Friends start editing trips with her; she redesigns sharing from scratch twice."
+      "title": "Moved investment tracking to a self-hosted dashboard",
+      "body": "Stopped trusting fragile formulas and built a unified ledger with automated market briefs and clean alerts."
     },
     {
-      "when": "2026-07",
-      "title": "Rules for working with AI",
-      "body": "Writes down how assistants should behave, after one too many half-finished jobs."
+      "when": "2026-08",
+      "title": "Standardized personal rules & QA verification loops",
+      "body": "Turned repeated AI mistakes into written guardrails and automated checks across desktop and mobile viewports."
     },
     {
-      "when": "2026-11",
-      "title": "Thinking about going independent",
-      "body": "Starts treating side projects as a possible income, not just a hobby."
-    }
-  ],
-  "sources": [
-    {
-      "name": "Claude Code",
-      "messages": 1840,
-      "from": "2025-08-02",
-      "to": "2026-12-09"
-    },
-    {
-      "name": "ChatGPT (web)",
-      "messages": 2410,
-      "from": "2024-02-11",
-      "to": "2026-11-30"
-    },
-    {
-      "name": "Cursor",
-      "messages": 310,
-      "from": "2026-01-14",
-      "to": "2026-06-21"
-    }
-  ],
-  "stats": {
-    "messages": 4560,
-    "conversations": 612,
-    "from": "2024-02-11",
-    "to": "2026-12-09"
-  },
-  "updates": [
-    {
-      "date": "2026-12-10",
-      "summary": "First profile created."
+      "when": "2026-12",
+      "title": "Separated planning & execution for multi-agent builds",
+      "body": "Split architecture review from heavy implementation and open-sourced local developer tooling built around his own workflow."
     }
   ],
   "activity": [
-    {
-      "month": "2024-02",
-      "messages": 82
-    },
-    {
-      "month": "2024-03",
-      "messages": 21
-    },
-    {
-      "month": "2024-04",
-      "messages": 21
-    },
-    {
-      "month": "2024-05",
-      "messages": 23
-    },
-    {
-      "month": "2024-06",
-      "messages": 24
-    },
-    {
-      "month": "2024-07",
-      "messages": 88
-    },
-    {
-      "month": "2024-08",
-      "messages": 29
-    },
-    {
-      "month": "2024-09",
-      "messages": 33
-    },
-    {
-      "month": "2024-10",
-      "messages": 36
-    },
-    {
-      "month": "2024-11",
-      "messages": 41
-    },
-    {
-      "month": "2024-12",
-      "messages": 107
-    },
-    {
-      "month": "2025-01",
-      "messages": 51
-    },
-    {
-      "month": "2025-02",
-      "messages": 56
-    },
-    {
-      "month": "2025-03",
-      "messages": 63
-    },
-    {
-      "month": "2025-04",
-      "messages": 69
-    },
-    {
-      "month": "2025-05",
-      "messages": 138
-    },
-    {
-      "month": "2025-06",
-      "messages": 84
-    },
-    {
-      "month": "2025-07",
-      "messages": 93
-    },
-    {
-      "month": "2025-08",
-      "messages": 101
-    },
-    {
-      "month": "2025-09",
-      "messages": 111
-    },
-    {
-      "month": "2025-10",
-      "messages": 181
-    },
-    {
-      "month": "2025-11",
-      "messages": 131
-    },
-    {
-      "month": "2025-12",
-      "messages": 141
-    },
-    {
-      "month": "2026-01",
-      "messages": 153
-    },
-    {
-      "month": "2026-02",
-      "messages": 164
-    },
-    {
-      "month": "2026-03",
-      "messages": 238
-    },
-    {
-      "month": "2026-04",
-      "messages": 189
-    },
-    {
-      "month": "2026-05",
-      "messages": 202
-    },
-    {
-      "month": "2026-06",
-      "messages": 216
-    },
-    {
-      "month": "2026-07",
-      "messages": 230
-    },
-    {
-      "month": "2026-08",
-      "messages": 306
-    },
-    {
-      "month": "2026-09",
-      "messages": 260
-    },
-    {
-      "month": "2026-10",
-      "messages": 276
-    },
-    {
-      "month": "2026-11",
-      "messages": 292
-    },
-    {
-      "month": "2026-12",
-      "messages": 309
-    }
+    { "month": "2025-09", "messages": 210 },
+    { "month": "2025-10", "messages": 340 },
+    { "month": "2025-11", "messages": 420 },
+    { "month": "2025-12", "messages": 510 },
+    { "month": "2026-01", "messages": 480 },
+    { "month": "2026-02", "messages": 620 },
+    { "month": "2026-03", "messages": 710 },
+    { "month": "2026-04", "messages": 690 },
+    { "month": "2026-05", "messages": 830 },
+    { "month": "2026-06", "messages": 920 },
+    { "month": "2026-07", "messages": 1040 },
+    { "month": "2026-08", "messages": 890 },
+    { "month": "2026-09", "messages": 960 },
+    { "month": "2026-10", "messages": 1120 },
+    { "month": "2026-11", "messages": 1390 },
+    { "month": "2026-12", "messages": 810 }
+  ],
+  "hours": {
+    "hours": [640, 610, 520, 290, 140, 90, 110, 180, 260, 310, 290, 340, 210, 190, 280, 330, 410, 520, 740, 690, 460, 580, 810, 760],
+    "peak_hour": 22,
+    "night_owl_pct": 36,
+    "tz": "UTC-08:00"
+  },
+  "catchphrases": [
+    { "phrase": "not like that", "count": 318 },
+    { "phrase": "why did it do that", "count": 194 },
+    { "phrase": "you didn't check", "count": 142 },
+    { "phrase": "make sense?", "count": 116 },
+    { "phrase": "scrap it", "count": 88 }
+  ],
+  "sources": [
+    { "name": "Claude Code", "messages": 2410, "from": "2025-11-04", "to": "2026-12-13" },
+    { "name": "Codex CLI", "messages": 640, "from": "2026-04-12", "to": "2026-12-10" },
+    { "name": "Cursor", "messages": 1120, "from": "2025-09-02", "to": "2026-08-19" },
+    { "name": "Claude (web)", "messages": 3480, "from": "2025-09-01", "to": "2026-12-12" },
+    { "name": "Gemini (web)", "messages": 4280, "from": "2025-10-08", "to": "2026-12-14" }
+  ],
+  "stats": {
+    "messages": 11930,
+    "conversations": 942,
+    "from": "2025-09-01",
+    "to": "2026-12-14"
+  },
+  "updates": [
+    { "date": "2026-12-14", "summary": "Generated demo profile for the cosmic galaxy showcase." }
   ]
 }

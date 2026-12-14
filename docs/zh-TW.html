@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Who Am I</title>
+  <style>
+    :root {
+      --bg: #05050b;
+      --glass: rgba(15, 14, 26, 0.72);
+      --glass-strong: rgba(20, 18, 34, 0.86);
+      --line: rgba(255, 255, 255, 0.11);
+      --line-glow: rgba(236, 72, 153, 0.42);
+      --ink: #f7f5ff;
+      --ink-dim: #b4b0cc;
+      --ink-muted: #7b7796;
+      --pink: #f43f8e;
+      --magenta: #ec4899;
+      --violet: #a855f7;
+      --blue: #60a5fa;
+      --cyan: #38bdf8;
+      --grad-neon: linear-gradient(120deg, #ff5ca8 0%, #c084fc 52%, #60a5fa 100%);
+      --grad-bar: linear-gradient(90deg, #f43f8e 0%, #a855f7 60%, #60a5fa 100%);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --container: 1080px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Ambient Nebulae & 3D Spiral Galaxy Canvas */
+    .cosmos-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(168, 85, 247, 0.16), transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(244, 63, 142, 0.14), transparent 46%),
+        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.06), transparent 60%),
+        #05050b;
+    }
+
+    #galaxy-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Right Scroll Dots */
+    .scroll-dots {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scroll-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .scroll-dot.active {
+      background: #ff5ca8;
+      transform: scale(1.45);
+      box-shadow: 0 0 12px rgba(255, 92, 168, 0.9);
+    }
+
+    /* Sticky Frosted Topbar */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(5, 5, 11, 0.58);
+      backdrop-filter: saturate(160%) blur(18px);
+      -webkit-backdrop-filter: saturate(160%) blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      color: var(--ink-dim);
+    }
+
+    .nav-links a {
+      padding: 8px 2px;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 92, 168, 0.5);
+      background: linear-gradient(120deg, rgba(244, 63, 142, 0.28), rgba(168, 85, 247, 0.28));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-neon:hover {
+      border-color: rgba(255, 92, 168, 0.9);
+      box-shadow: 0 0 28px rgba(236, 72, 153, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .btn-neon:active {
+      transform: scale(0.98);
+    }
+
+    main, footer {
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Section & Typography */
+    .stage {
+      padding: 112px 24px;
+    }
+
+    .wrap {
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--grad-neon);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0 0 10px;
+      display: inline-block;
+    }
+
+    .stage-title {
+      font-size: clamp(32px, 4.4vw, 54px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 0 0 14px;
+      background: var(--grad-neon);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stage-sub {
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: var(--ink-dim);
+      margin: 0 0 44px;
+      max-width: 640px;
+    }
+
+    /* Hero Stage */
+    .hero-stage {
+      min-height: 100svh;
+      padding: 88px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      cursor: grab;
+    }
+
+    .hero-stage:active {
+      cursor: grabbing;
+    }
+
+    .hero-stage .wrap {
+      padding: 28px 32px;
+      border-radius: 32px;
+      background: radial-gradient(ellipse at 50% 52%, rgba(5, 5, 11, 0.58) 0%, rgba(5, 5, 11, 0.22) 55%, transparent 78%);
+    }
+
+    .hero-count {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(62px, 11vw, 132px);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      background: linear-gradient(125deg, #ff4d8d 0%, #ec4899 45%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 36px rgba(236, 72, 153, 0.35));
+      margin: 0;
+    }
+
+    .hero-unit {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 10px 0 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-span {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0 0 28px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 92, 168, 0.45);
+      background: rgba(255, 92, 168, 0.1);
+      color: #ff85bc;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 24px;
+      box-shadow: 0 0 24px rgba(244, 63, 142, 0.16);
+    }
+
+    .hero-headline {
+      font-size: clamp(28px, 4.4vw, 52px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 28px;
+      text-wrap: balance;
+      text-shadow: 0 4px 32px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .tag-pill {
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-dim);
+      backdrop-filter: blur(10px);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      animation: float-cue 2.4s ease-in-out infinite;
+    }
+
+    @keyframes float-cue {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.6; }
+      50% { transform: translate(-50%, 6px); opacity: 1; }
+    }
+
+    /* Cosmic Glass Cards with Spotlight */
+    .glass-card {
+      position: relative;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      overflow: hidden;
+      transition: border-color 0.22s ease;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(420px circle at var(--mx, -50%) var(--my, -50%), rgba(236, 72, 153, 0.14), transparent 60%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 92, 168, 0.34);
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Portrait */
+    .portrait-card {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 44px 48px;
+    }
+
+    .portrait-lead {
+      font-size: clamp(21px, 2.5vw, 28px);
+      font-weight: 700;
+      line-height: 1.5;
+      color: #ffffff;
+      margin: 0 0 22px;
+    }
+
+    .portrait-body {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--ink-dim);
+      margin: 0 0 16px;
+    }
+
+    .portrait-body:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Orbital Topics Galaxy */
+    .orbit-stage {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      height: 590px;
+      margin: 0 auto 28px;
+      user-select: none;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(168, 85, 247, 0.16);
+      pointer-events: none;
+    }
+
+    .orbit-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+      background: radial-gradient(circle at 32% 30%, #f9a8d4 0%, #d946ef 42%, #6d28d9 100%);
+      box-shadow: 0 0 48px rgba(217, 70, 239, 0.65), inset 0 0 24px rgba(255, 255, 255, 0.25);
+      z-index: 3;
+    }
+
+    .planet-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: none;
+      border: 0;
+      padding: 8px;
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 4;
+      transition: transform 0.2s ease;
+    }
+
+    .planet-btn:hover,
+    .planet-btn.active {
+      transform: translate(-50%, -50%) scale(1.1);
+      z-index: 6;
+    }
+
+    .planet-orb {
+      border-radius: 50%;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .planet-btn.active .planet-orb {
+      outline: 2px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 4px;
+    }
+
+    .planet-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    .planet-pct {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-dim);
+      margin-top: -4px;
+    }
+
+    .topic-readout {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 26px;
+      border-radius: var(--radius-md);
+      background: var(--glass-strong);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .topic-readout-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .topic-readout-share {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      background: var(--grad-neon);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-left: 10px;
+    }
+
+    .topic-readout-desc {
+      font-size: 15px;
+      color: var(--ink-dim);
+      margin: 6px 0 0;
+    }
+
+    .topic-mobile-list {
+      display: none;
+    }
+
+    /* Bento Rhythm + Catchphrases */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+
+    .card-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 6px;
+    }
+
+    .card-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 18px;
+      color: #ffffff;
+    }
+
+    .hours-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hours-stats {
+      display: flex;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .hstat-val {
+      font-family: var(--mono);
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .hstat-val.neon {
+      background: linear-gradient(120deg, #ff4d8d, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hstat-val.cyan {
+      color: var(--cyan);
+    }
+
+    .hstat-lbl {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .hours-hover-bar {
+      min-height: 22px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #ff85bc;
+      margin-bottom: 8px;
+    }
+
+    .hours-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hours-svg rect.hbar {
+      cursor: pointer;
+      transition: opacity 0.15s ease, filter 0.15s ease;
+    }
+
+    .hours-svg rect.hbar:hover {
+      filter: brightness(1.3);
+    }
+
+    /* Catchphrases */
+    .phrase-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phrase-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .phrase-row:first-child {
+      border-color: rgba(255, 92, 168, 0.42);
+      background: linear-gradient(90deg, rgba(244, 63, 142, 0.16), rgba(168, 85, 247, 0.08));
+    }
+
+    .phrase-rank {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff5ca8;
+      min-width: 24px;
+    }
+
+    .phrase-text {
+      flex: 1;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .phrase-count {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-dim);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* Big Five + MBTI */
+    .traits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .radar-box {
+      max-width: 440px;
+      margin: 4px auto 20px;
+    }
+
+    .radar-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .bf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    .bf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .bf-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .bf-score {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: #ff5ca8;
+    }
+
+    .neon-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .neon-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--grad-bar);
+    }
+
+    .bf-note {
+      font-size: 13.5px;
+      color: var(--ink-dim);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .mbti-code {
+      font-family: var(--mono);
+      font-size: clamp(48px, 6vw, 72px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      margin: 0 0 28px;
+      background: var(--grad-neon);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.35));
+    }
+
+    .mbti-axes {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .axis-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .axis-poles { color: #ffffff; }
+    .axis-strength { font-family: var(--mono); color: #c084fc; }
+
+    .axis-bar {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .axis-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: var(--grad-bar);
+    }
+
+    .axis-note {
+      font-size: 14px;
+      color: var(--ink-dim);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Decisions, Drivers & Tensions */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+
+    .step-card {
+      padding: 26px;
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ff5ca8;
+      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 8px;
+    }
+
+    .step-body {
+      font-size: 14.5px;
+      color: var(--ink-dim);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .dt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .dt-heading {
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 16px;
+    }
+
+    .dt-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dt-card {
+      padding: 24px 26px;
+      position: relative;
+    }
+
+    .dt-card-driver {
+      border-top: 2px solid rgba(244, 63, 142, 0.55);
+      background: linear-gradient(160deg, rgba(244, 63, 142, 0.08), rgba(15, 14, 26, 0.78) 55%);
+    }
+
+    .dt-driver-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .dt-num-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(120deg, #f43f8e, #a855f7);
+      box-shadow: 0 0 14px rgba(244, 63, 142, 0.4);
+      flex: none;
+    }
+
+    .dt-driver-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+      background: linear-gradient(90deg, #ffffff 0%, #fbcfe8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .dt-card-tension {
+      border-top: 2px solid rgba(96, 165, 250, 0.45);
+      background: linear-gradient(160deg, rgba(168, 85, 247, 0.08), rgba(15, 14, 26, 0.78) 55%);
+    }
+
+    .tension-poles {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pole-left,
+    .pole-right {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .pole-left {
+      color: #ff85bc;
+      background: rgba(244, 63, 142, 0.14);
+      border: 1px solid rgba(244, 63, 142, 0.42);
+    }
+
+    .pole-right {
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+    }
+
+    .pole-beam {
+      flex: 1;
+      min-width: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(244, 63, 142, 0.65), rgba(56, 189, 248, 0.65));
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pole-swap {
+      padding: 0 6px;
+      background: #100f1c;
+      color: #c084fc;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .dt-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e9e4ff;
+      margin: 0 0 6px;
+    }
+
+    .dt-body {
+      font-size: 14.5px;
+      color: var(--ink-dim);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Aphorisms */
+    .aphorism-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .aphorism-card {
+      padding: 26px 24px 22px 26px;
+      border-left: 3px solid transparent;
+      background:
+        linear-gradient(155deg, rgba(26, 20, 44, 0.78), rgba(12, 11, 22, 0.86)) padding-box,
+        linear-gradient(180deg, #ff5ca8, #a855f7, #38bdf8) border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .aphorism-mark {
+      font-family: Georgia, serif;
+      font-size: 38px;
+      line-height: 0.7;
+      font-weight: 800;
+      background: var(--grad-neon);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0.75;
+      margin-bottom: 10px;
+    }
+
+    .aphorism-context {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: rgba(208, 200, 232, 0.74);
+      margin: 0 0 10px 0;
+    }
+
+    .aphorism-text {
+      font-size: clamp(16px, 1.35vw, 18.5px);
+      font-weight: 700;
+      line-height: 1.7;
+      color: #ffffff;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .aphorism-tag {
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #c084fc;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+    }
+
+    /* Timeline */
+    .tl-rail {
+      position: relative;
+      padding-left: 26px;
+      border-left: 2px solid rgba(192, 132, 252, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tl-card {
+      position: relative;
+      padding: 22px 26px;
+      overflow: visible;
+    }
+
+    .tl-card::before {
+      display: none;
+    }
+
+    .tl-card::after {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 28px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ff5ca8;
+      box-shadow: 0 0 14px rgba(255, 92, 168, 0.9);
+      border: 2px solid #05050b;
+    }
+
+    .tl-when {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #c084fc;
+      margin-bottom: 6px;
+    }
+
+    .tl-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 6px;
+    }
+
+    .tl-body {
+      font-size: 14.5px;
+      color: var(--ink-dim);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line);
+      background: rgba(5, 5, 11, 0.85);
+      padding: 52px 24px 68px;
+    }
+
+    .footer-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-inner > div:first-child {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .sources-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .source-pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+      color: var(--ink-dim);
+    }
+
+    .source-pill strong {
+      color: #ffffff;
+    }
+
+    .footer-meta {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+      .scroll-cue { animation: none; }
+    }
+
+    @media (max-width: 1100px) {
+      .aphorism-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links,
+      .scroll-dots {
+        display: none;
+      }
+      .btn-neon {
+        min-height: 44px;
+        padding: 0 18px;
+        font-size: 14px;
+      }
+      .stage {
+        padding: 68px 18px;
+      }
+      .portrait-card {
+        padding: 28px 22px;
+      }
+      .glass-card {
+        padding: 24px 20px;
+      }
+      .col-7, .col-5, .col-6 {
+        grid-column: span 12;
+      }
+      .traits-grid,
+      .dt-grid,
+      .aphorism-grid {
+        grid-template-columns: 1fr;
+      }
+      .orbit-stage,
+      .topic-readout {
+        display: none;
+      }
+      .topic-mobile-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .topic-m-card {
+        padding: 18px 20px;
+        border-radius: 16px;
+        background: var(--glass);
+        border: 1px solid var(--line);
+      }
+      .topic-m-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .topic-m-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+      .topic-m-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        flex: none;
+      }
+      .topic-m-pct {
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 700;
+        color: #ff5ca8;
+      }
+      .topic-m-desc {
+        font-size: 14px;
+        color: var(--ink-dim);
+        margin: 0;
+        line-height: 1.55;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cosmos-bg" aria-hidden="true"></div>
+  <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand" id="nav-brand">Who Am I</a>
+      <div class="nav-links">
+        <a href="#portrait" data-i18n="navPortrait">簡介</a>
+        <a href="#topics" data-i18n="navTopics">領域</a>
+        <a href="#rhythm" data-i18n="navRhythm">節奏</a>
+        <a href="#traits" data-i18n="navTraits">人格</a>
+        <a href="#decisions" data-i18n="navDecisions">決策</a>
+        <a href="#aphorisms" data-i18n="navAphorisms">金句</a>
+        <a href="#timeline" data-i18n="navTimeline">脈絡</a>
+      </div>
+      <button type="button" class="btn-neon" id="share-btn">下載分享卡</button>
+    </div>
+  </nav>
+
+  <div class="scroll-dots" id="scroll-dots" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero-stage" id="top" data-stage="0">
+      <div class="wrap">
+        <div class="hero-count" id="hero-count">0</div>
+        <div class="hero-unit" id="hero-unit">則真實提問</div>
+        <div class="hero-span" id="hero-span"></div>
+        <div class="hero-badge" id="hero-title"></div>
+        <h1 class="hero-headline" id="hero-headline"></h1>
+        <div class="hero-tags" id="hero-tags"></div>
+      </div>
+      <div class="scroll-cue" id="scroll-cue">
+        <span data-i18n="scrollDown">往下滑</span>
+        <span>⌄</span>
+      </div>
+    </section>
+
+    <section class="stage" id="portrait" data-stage="1">
+      <div class="wrap">
+        <div class="glass-card portrait-card reveal" id="portrait-card">
+          <span class="eyebrow" data-i18n="portraitEyebrow">人格畫像</span>
+          <div id="portrait-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="topics" data-stage="2">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="topicsEyebrow">關注領域</span>
+        <h2 class="stage-title" data-i18n="topicsTitle">最常聊的主題</h2>
+        <p class="stage-sub" data-i18n="topicsSub">點選或滑過項目查看說明。</p>
+
+        <div class="orbit-stage reveal" id="orbit-stage">
+          <div class="orbit-ring" style="width:290px;height:290px"></div>
+          <div class="orbit-ring" style="width:510px;height:510px"></div>
+          <div class="orbit-core" id="orbit-core">我</div>
+        </div>
+
+        <div class="topic-readout reveal" id="topic-readout">
+          <div>
+            <div>
+              <span class="topic-readout-name" id="ro-name"></span>
+              <span class="topic-readout-share" id="ro-share"></span>
+            </div>
+            <p class="topic-readout-desc" id="ro-desc"></p>
+          </div>
+        </div>
+
+        <div class="topic-mobile-list" id="topic-mobile-list"></div>
+      </div>
+    </section>
+
+    <section class="stage" id="rhythm" data-stage="3">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="rhythmEyebrow">行為節奏與真實語氣</span>
+        <h2 class="stage-title" data-i18n="rhythmTitle">對話時鐘與口頭禪</h2>
+        <p class="stage-sub" data-i18n="rhythmSub">直接由真實對話時間戳記與高頻字句統計產生。</p>
+
+        <div class="bento-grid">
+          <article class="glass-card col-7 reveal">
+            <div class="hours-head">
+              <div>
+                <p class="card-kicker" id="hours-tz"></p>
+                <h3 class="card-title" style="margin:0" data-i18n="hoursTitle">最常出沒時段</h3>
+              </div>
+              <div class="hours-stats">
+                <div>
+                  <div class="hstat-val neon" id="peak-hour-val">--</div>
+                  <div class="hstat-lbl" data-i18n="peakHourLabel">最活躍時刻</div>
+                </div>
+                <div>
+                  <div class="hstat-val cyan" id="night-owl-val">--</div>
+                  <div class="hstat-lbl" data-i18n="nightOwlLabel">深夜時段佔比</div>
+                </div>
+              </div>
+            </div>
+            <div class="hours-hover-bar" id="hours-hover"></div>
+            <svg class="hours-svg" id="hours-svg" viewBox="0 0 640 210" role="img" aria-label="24-hour distribution"></svg>
+          </article>
+
+          <article class="glass-card col-5 reveal">
+            <p class="card-kicker" data-i18n="phrasesKicker">高頻語氣</p>
+            <h3 class="card-title" data-i18n="phrasesTitle">最常講的詞</h3>
+            <ul class="phrase-list" id="phrase-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="traits" data-stage="4">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="traitsEyebrow">人格幾何</span>
+        <h2 class="stage-title" data-i18n="traitsTitle">五大人格與認知傾向</h2>
+        <p class="stage-sub" data-i18n="traitsSub">從長期真實行為與選擇梳理出的思考輪廓。</p>
+
+        <div class="traits-grid">
+          <article class="glass-card reveal">
+            <p class="card-kicker">Big Five</p>
+            <h3 class="card-title" data-i18n="bigFiveTitle">五大人格維度</h3>
+            <div class="radar-box">
+              <svg id="radar-svg" viewBox="-56 0 472 320" role="img" aria-label="Big Five Radar"></svg>
+            </div>
+            <div class="bf-list" id="bf-list"></div>
+          </article>
+
+          <article class="glass-card reveal">
+            <p class="card-kicker">MBTI</p>
+            <h3 class="card-title" data-i18n="mbtiTitle">認知傾向</h3>
+            <div class="mbti-code" id="mbti-code"></div>
+            <div class="mbti-axes" id="mbti-axes"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="decisions" data-stage="5">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="decisionsEyebrow">思考迴圈與驅動引擎</span>
+        <h2 class="stage-title" data-i18n="decisionsTitle">決策節奏與內在拉扯</h2>
+        <p class="stage-sub" data-i18n="decisionsSub">遇到問題時反覆出現的判斷順序與核心動力。</p>
+
+        <div class="steps-grid" id="decisions-grid"></div>
+
+        <div class="dt-grid">
+          <div>
+            <h3 class="dt-heading" data-i18n="driversTitle">核心驅動力</h3>
+            <div class="dt-stack" id="drivers-list"></div>
+          </div>
+          <div>
+            <h3 class="dt-heading" data-i18n="tensionsTitle">內在張力</h3>
+            <div class="dt-stack" id="tensions-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="aphorisms" data-stage="6">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="aphorismsEyebrow">想法精華</span>
+        <h2 class="stage-title" data-i18n="aphorismsTitle">哲理金句</h2>
+        <p class="stage-sub" data-i18n="aphorismsSub">直接從過往真實對話裡挑出來、保留原味的幾句話。</p>
+        <div class="aphorism-grid" id="aphorisms-grid"></div>
+      </div>
+    </section>
+
+    <section class="stage" id="timeline" data-stage="7">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="timelineEyebrow">演變軌跡</span>
+        <h2 class="stage-title" data-i18n="timelineTitle">關鍵轉折點</h2>
+        <p class="stage-sub" data-i18n="timelineSub">把想法一步步做進現實的時間脈絡。</p>
+        <div class="tl-rail reveal" id="timeline-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="sources-pills" id="sources-pills"></div>
+        <div class="footer-meta" id="footer-meta"></div>
+      </div>
+      <button type="button" class="btn-neon" id="share-btn-footer">下載分享卡</button>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = {"schema": 1, "lang": "zh-TW", "generated_at": "2026-12-14", "subject": "Kai · Demo", "title": "人格與思維檔案", "keywords": ["第一性原理", "省心優先", "自己動手做"], "headline": "先把問題拆到本質，再用一套乾淨的做法解決整類事。", "portrait": ["Kai 很不喜歡聽「大家平常都這樣做」，凡事一定要搞清楚背後真正的因果才肯動手。以前烘焙咖啡豆時研究熱傳導與萃取曲線，轉行寫程式後看系統架構與投資配置也一樣，先抓底層規律，再找最不折騰人的解法。", "平常把 AI 當主力搭檔，要求先講清楚目標跟限制再動工，不愛聽空泛客套或硬和稀泥。比起堆滿花俏功能，更在意順不順手、有沒有一勞永逸，做完也一定親自從頭點過一遍才算數。"], "drivers": [{"title": "拆出真正的根因", "body": "同一種錯只要出現第二次，補洞就沒有意義；一定要追到結構源頭，讓它不可能再重演。"}, {"title": "把重複的煩事變成工具", "body": "凡事只要手動做超過兩次就想寫成小腳本或固定規則，把注意力留給真正需要判斷的地方。"}, {"title": "主導權留在自己手上", "body": "習慣自己查證、自己搭建核心工具、自己承擔選擇結果，不把判斷交給別人的黑盒子。"}], "tensions": [{"title": "想要極簡到極致，點子卻一直冒出來", "left": "一套共用邏輯撐全場", "right": "新體驗點子不斷冒出來", "body": "心裡追求最少元件與零特例，實際使用卻總能發現新的痛點與體驗想法，靠明確規格幫自己收斂範圍。"}, {"title": "細節標準極高跟有限的下班時間", "left": "每張畫面對齊到挑不出刺", "right": "工作日晚上有限的專注時間", "body": "看到文字沒對齊或按鈕位置卡手就會想修到底，只能在有限時間裡優先處理最影響體感的核心動線。"}, {"title": "想徹底放手交辦，又不放心直接上線", "left": "講完規則一路做到好", "right": "發現歪掉立刻喊停重來", "body": "希望 AI 照著規則一路做到完，但只要抓到一步偷懶或猜錯，就寧可叫停講清楚條件再繼續。"}], "decisions": [{"title": "先用白話講完使用情境", "body": "不先談技術名詞，先把誰在什麼情境下要完成哪件事講清楚，再決定畫面跟流程該長怎樣。"}, {"title": "拿真實限制對過一遍", "body": "效能邊界、成本上限與實際資料格式先查清楚，只做落地用得到的方案，不做看起來很美卻用不到的空架子。"}, {"title": "同類抽成同一套並排實測", "body": "功能盡量共用同一個底座，完成後在電腦與手機上親自點過每一個步驟、跟既有畫面並排對照。"}, {"title": "方向錯了就直接砍掉重練", "body": "只要確認原本的結構只是在疊床架屋，不繼續打補丁，直接回到根因換更乾淨的做法。"}], "aphorisms": [{"tag": "從零到一", "context": "聊到 AI 寫程式這麼強，人的價值還剩什麼", "text": "AI 從一做到一百很強，從零到一卻很弱。往後人的價值，就是不斷想出新的零到一，剩下的一到一百交給 AI。"}, {"tag": "體驗優先", "context": "討論做產品該先衝技術還是先顧體驗", "text": "用的人根本不在乎你用什麼技術，只在乎省不省心。體驗永遠擺第一。"}, {"tag": "一看就懂", "context": "嫌介面塞了一堆使用說明跟提示字", "text": "需要寫一堆說明文字，就代表介面做爛了。真的做得好，一看就懂。"}, {"tag": "雜草成樹", "context": "談為什麼不肯在混亂的舊程式上一直硬補規則", "text": "架構不乾淨，就像想在一堆雜草裡，把雜草種成一棵樹。"}, {"tag": "乘法放大", "context": "討論 AI 時代會不會加速新科技誕生", "text": "AI 是有想法的人的乘法放大器。效率不再被腦力的上限卡住，新突破只會來得越來越快。"}, {"tag": "一勞永逸", "context": "要在「求快湊合」跟「一次打好底」之間做選擇", "text": "我不要最快，我要一勞永逸。"}, {"tag": "少即是多", "context": "把工業設計哲學拿來跟寫程式的原則對照", "text": "減輕重量、把機械空間壓到最小、寫程式講不要重複，其實都在說同一件事。"}, {"tag": "開創者", "context": "提醒自己別每次想到新點子，就先分析到自己退縮", "text": "每一份分析，幾乎都有一條路通往最壞結果。如果非要零風險才動手，這世界就不會有開創者。"}, {"tag": "往前走", "context": "聊到面對新趨勢，猶豫要不要踏出下一步", "text": "往前走的風險是未知的，停著不走的代價，卻是百分之百會發生。"}], "big_five": {"openness": {"score": 90, "note": "跨領域好奇心極強，從咖啡烘焙曲線、機械鍵盤手感一路研究到本機 AI 工作流。"}, "conscientiousness": {"score": 78, "note": "對結構一致性跟交付品質要求高，討厭交出半成品，反覆事項習慣寫成自動化規則。"}, "extraversion": {"score": 33, "note": "習慣深夜一個人靜下來專注推進研究與寫碼，對無效社交沒興趣。"}, "agreeableness": {"score": 39, "note": "講話直接切重點，很受不了敷衍或硬裝中立；對同頻的人其實很有耐心。"}, "emotional_stability": {"score": 60, "note": "碰到溝通鬼打牆或重複犯錯時火氣上來很快，只要查出原因修掉也就立刻翻頁。"}}, "mbti": {"type": "INTJ", "axes": [{"axis": "EI", "lean": "I", "strength": 77, "note": "需要完整的獨處時間把整套問題想透，連出國獨旅也照自己的節奏走完。"}, {"axis": "SN", "lean": "N", "strength": 85, "note": "看事情習慣從底層原理跟跨領域共通結構切入，很少停在單一表面做法。"}, {"axis": "TF", "lean": "T", "strength": 83, "note": "拍板看的是邏輯順不順、實測有沒有效、是不是一勞永逸，對事不對人。"}, {"axis": "JP", "lean": "J", "strength": 69, "note": "動手前先定清楚目標與規格，但一旦實測找到更好的路，推翻重來也毫不含糊。"}]}, "topics": [{"name": "本機開發與 AI 協作流程", "share": 34, "note": "把反覆碰壁的協作經驗抽成固定規則與單一指令小工具，做到一次到位。"}, {"name": "科技供應鏈與長線配置", "share": 24, "note": "追蹤半導體與運算基建周期，搭配指數配置與風險紀律。"}, {"name": "精品咖啡烘焙與設備改裝", "share": 15, "note": "研究烘豆熱傳導曲線、水質比例與義式機穩定度調校。"}, {"name": "介面動線與跨裝置排版", "share": 12, "note": "拿掉多餘說明文字、統一對齊與視覺層級，確保手機跟電腦同樣好按。"}, {"name": "獨旅離線地圖與行程工具", "share": 9, "note": "整理真正會走訪的美食地標與離線備援路線，取代零碎試算表。"}, {"name": "桌面硬體與機械鍵盤", "share": 6, "note": "研究軸體手感、螢幕色準與單線整潔桌面配置。"}], "timeline": [{"when": "2024-11", "title": "離開精品咖啡吧檯管理，轉入軟體開發", "body": "替店裡寫完庫存與烘豆紀錄小工具後，確定自己更想長期設計系統而不是卡在排班現場，專心轉職寫程式。"}, {"when": "2025-07", "title": "做出第一版離線旅行與美食地圖", "body": "受夠每次出國翻散落筆記與試算表，自己動手寫成手機好點、離線也能看的行程網頁。"}, {"when": "2026-03", "title": "把記帳與投資看板搬到自架網頁", "body": "丟掉容易寫壞的公式表，整理出有即時行情與早晚短報的跨裝置看板。"}, {"when": "2026-08", "title": "定型個人規則與畫面驗收迴圈", "body": "把一次次修破版跟重複提醒的經驗整理成檢查流程，每次改完必看電腦與手機實機畫面。"}, {"when": "2026-12", "title": "拆開規劃驗收與動手寫碼、開源分享工具", "body": "把規劃把關與大量實作分成不同角色並行，順手將自用工具包成乾淨開源版本。"}], "activity": [{"month": "2025-09", "messages": 210}, {"month": "2025-10", "messages": 340}, {"month": "2025-11", "messages": 420}, {"month": "2025-12", "messages": 510}, {"month": "2026-01", "messages": 480}, {"month": "2026-02", "messages": 620}, {"month": "2026-03", "messages": 710}, {"month": "2026-04", "messages": 690}, {"month": "2026-05", "messages": 830}, {"month": "2026-06", "messages": 920}, {"month": "2026-07", "messages": 1040}, {"month": "2026-08", "messages": 890}, {"month": "2026-09", "messages": 960}, {"month": "2026-10", "messages": 1120}, {"month": "2026-11", "messages": 1390}, {"month": "2026-12", "messages": 810}], "hours": {"hours": [640, 610, 520, 290, 140, 90, 110, 180, 260, 310, 290, 340, 210, 190, 280, 330, 410, 520, 740, 690, 460, 580, 810, 760], "peak_hour": 22, "night_owl_pct": 36, "tz": "UTC+08:00"}, "catchphrases": [{"phrase": "不是這樣吧", "count": 318}, {"phrase": "為什麼會這樣", "count": 194}, {"phrase": "你沒有先查嗎", "count": 142}, {"phrase": "懂我意思嗎", "count": 116}, {"phrase": "直接砍掉重練", "count": 88}], "sources": [{"name": "Claude Code", "messages": 2410, "from": "2025-11-04", "to": "2026-12-13"}, {"name": "Codex CLI", "messages": 640, "from": "2026-04-12", "to": "2026-12-10"}, {"name": "Cursor", "messages": 1120, "from": "2025-09-02", "to": "2026-08-19"}, {"name": "Claude (web)", "messages": 3480, "from": "2025-09-01", "to": "2026-12-12"}, {"name": "Gemini (web)", "messages": 4280, "from": "2025-10-08", "to": "2026-12-14"}], "stats": {"messages": 11930, "conversations": 942, "from": "2025-09-01", "to": "2026-12-14"}, "updates": [{"date": "2026-12-14", "summary": "產出新版紫色星系展示頁範例資料。"}]};
+
+    (function () {
+      if (!DATA) return;
+      const isZh = String(DATA.lang || '').toLowerCase().startsWith('zh');
+      document.documentElement.lang = isZh ? 'zh-Hant' : 'en';
+      document.title = DATA.subject || DATA.title || 'Who Am I';
+
+      const L = isZh ? {
+        navPortrait: '簡介',
+        navTopics: '領域',
+        navRhythm: '節奏',
+        navTraits: '人格',
+        navDecisions: '決策',
+        navAphorisms: '金句',
+        navTimeline: '脈絡',
+        shareBtn: '下載分享卡',
+        scrollDown: '往下滑',
+        heroUnit: '則真實提問',
+        convsUnit: '段對話',
+        portraitEyebrow: '人格畫像',
+        topicsEyebrow: '關注領域',
+        topicsTitle: '最常聊的主題',
+        topicsSub: '點選或滑過項目查看說明。',
+        meLabel: '我',
+        rhythmEyebrow: '行為節奏與真實語氣',
+        rhythmTitle: '最常出沒時段與口頭禪',
+        rhythmSub: '直接由對話時間戳記與高頻字句統計產生。',
+        hoursTitle: '最常出沒時段',
+        peakHourLabel: '最活躍時刻',
+        nightOwlLabel: '深夜時段佔比',
+        hoverHint: '點選或滑過柱狀條查看各小時提問量',
+        phrasesKicker: '高頻語氣',
+        phrasesTitle: '最常講的詞',
+        traitsEyebrow: '人格幾何',
+        traitsTitle: '五大人格與認知傾向',
+        traitsSub: '從長期真實行為與選擇梳理出的思考輪廓。',
+        bigFiveTitle: '五大人格維度',
+        mbtiTitle: '認知傾向',
+        decisionsEyebrow: '思考迴圈與驅動引擎',
+        decisionsTitle: '決策節奏與內在拉扯',
+        decisionsSub: '遇到問題時反覆出現的判斷順序與核心動力。',
+        driversTitle: '核心驅動力',
+        tensionsTitle: '內在張力',
+        aphorismsEyebrow: '想法精華',
+        aphorismsTitle: '哲理金句',
+        aphorismsSub: '從過往真實對話裡挑出來、保留原味的幾句話。',
+        timelineEyebrow: '演變軌跡',
+        timelineTitle: '關鍵轉折點',
+        timelineSub: '把想法一步步做進現實的時間脈絡。',
+        generatedPrefix: '建立於 ',
+        msgsUnit: ' 則',
+        timesUnit: ' 次',
+        noPhrases: '暫無高頻短語',
+        bfNames: {
+          openness: '開放性',
+          conscientiousness: '盡責性',
+          extraversion: '外向性',
+          agreeableness: '親和性',
+          emotional_stability: '情緒穩定'
+        },
+        axes: {
+          EI: ['E 外向', 'I 內向'],
+          SN: ['S 實感', 'N 直覺'],
+          TF: ['T 思考', 'F 情感'],
+          JP: ['J 判斷', 'P 感知']
+        }
+      } : {
+        navPortrait: 'Portrait',
+        navTopics: 'Orbit',
+        navRhythm: 'Rhythm',
+        navTraits: 'Traits',
+        navDecisions: 'Decisions',
+        navAphorisms: 'Quotes',
+        navTimeline: 'Timeline',
+        shareBtn: 'Share Card',
+        scrollDown: 'Scroll',
+        heroUnit: 'Real Prompts',
+        convsUnit: 'Conversations',
+        portraitEyebrow: 'Portrait',
+        topicsEyebrow: 'Focus Areas',
+        topicsTitle: 'Top Topics',
+        topicsSub: 'Hover or tap any topic to read its summary.',
+        meLabel: 'ME',
+        rhythmEyebrow: 'Rhythm & Voice',
+        rhythmTitle: 'Active Hours & Catchphrases',
+        rhythmSub: 'Computed straight from real message timestamps and phrasing.',
+        hoursTitle: 'Peak Hours',
+        peakHourLabel: 'Peak Hour',
+        nightOwlLabel: 'Late Night',
+        hoverHint: 'Hover any bar to inspect hourly message volume',
+        phrasesKicker: 'Voice',
+        phrasesTitle: 'Top Catchphrases',
+        traitsEyebrow: 'Geometry',
+        traitsTitle: 'Big Five & Cognitive Style',
+        traitsSub: 'Sustained patterns observed across months of real decisions.',
+        bigFiveTitle: 'Five Dimensions',
+        mbtiTitle: 'MBTI Profile',
+        decisionsEyebrow: 'Operating Loop',
+        decisionsTitle: 'Decisions, Drivers & Tensions',
+        decisionsSub: 'How choices happen from first framing to final call.',
+        driversTitle: 'Core Drivers',
+        tensionsTitle: 'Inner Tensions',
+        aphorismsEyebrow: 'Distilled Lines',
+        aphorismsTitle: 'Lines Worth Keeping',
+        aphorismsSub: 'Real lines pulled from past conversations, lightly cleaned for clarity.',
+        timelineEyebrow: 'Trajectory',
+        timelineTitle: 'Turning Points',
+        timelineSub: 'How ideas evolved into shipped work.',
+        generatedPrefix: 'Generated ',
+        msgsUnit: ' msgs',
+        timesUnit: 'x',
+        noPhrases: 'No repeated phrases yet',
+        bfNames: {
+          openness: 'Openness',
+          conscientiousness: 'Conscientious',
+          extraversion: 'Extraversion',
+          agreeableness: 'Agreeableness',
+          emotional_stability: 'Stability'
+        },
+        axes: {
+          EI: ['E Extraverted', 'I Introverted'],
+          SN: ['S Sensing', 'N Intuitive'],
+          TF: ['T Thinking', 'F Feeling'],
+          JP: ['J Judging', 'P Perceiving']
+        }
+      };
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (L[key]) el.textContent = L[key];
+      });
+
+      const fmtNum = (n) => Number(n || 0).toLocaleString();
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText('nav-brand', DATA.subject || DATA.title || 'Who Am I');
+      setText('share-btn', L.shareBtn);
+      setText('share-btn-footer', L.shareBtn);
+      setText('hero-unit', L.heroUnit);
+      setText('orbit-core', L.meLabel);
+      setText('hours-hover', L.hoverHint);
+
+      const stats = DATA.stats || {};
+      const totalMsgs = Number(stats.messages || 0);
+      const spanText = stats.from && stats.to ? `${stats.from} — ${stats.to} · ${fmtNum(stats.conversations)} ${L.convsUnit}` : '';
+      setText('hero-span', spanText);
+      setText('hero-title', DATA.title || '');
+      setText('hero-headline', DATA.headline || '');
+
+      const tagsEl = document.getElementById('hero-tags');
+      (DATA.keywords || []).forEach((kw) => {
+        const pill = document.createElement('span');
+        pill.className = 'tag-pill';
+        pill.textContent = kw;
+        tagsEl.appendChild(pill);
+      });
+
+      // Animated Hero Counter
+      const countEl = document.getElementById('hero-count');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || totalMsgs === 0) {
+        countEl.textContent = fmtNum(totalMsgs);
+      } else {
+        const dur = 1100;
+        const t0 = performance.now();
+        const stepCount = (now) => {
+          const p = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          countEl.textContent = fmtNum(Math.round(totalMsgs * ease));
+          if (p < 1) requestAnimationFrame(stepCount);
+        };
+        requestAnimationFrame(stepCount);
+      }
+
+      // Portrait
+      const portraitEl = document.getElementById('portrait-container');
+      (DATA.portrait || []).forEach((p, idx) => {
+        const pEl = document.createElement('p');
+        pEl.className = idx === 0 ? 'portrait-lead' : 'portrait-body';
+        pEl.textContent = p;
+        portraitEl.appendChild(pEl);
+      });
+
+      // Orbital Topics Galaxy
+      const topics = Array.isArray(DATA.topics) ? DATA.topics : [];
+      const orbitStage = document.getElementById('orbit-stage');
+      const mobileTopics = document.getElementById('topic-mobile-list');
+      const palettes = [
+        ['#f9a8d4', '#ec4899', 'rgba(236, 72, 153, 0.55)'],
+        ['#f472b6', '#db2777', 'rgba(219, 39, 119, 0.55)'],
+        ['#c084fc', '#9333ea', 'rgba(147, 51, 234, 0.55)'],
+        ['#93c5fd', '#3b82f6', 'rgba(59, 130, 246, 0.55)'],
+        ['#fde047', '#f59e0b', 'rgba(245, 158, 11, 0.5)'],
+        ['#86efac', '#10b981', 'rgba(16, 185, 129, 0.5)'],
+        ['#67e8f9', '#06b6d4', 'rgba(6, 182, 212, 0.5)'],
+        ['#fca5a5', '#ef4444', 'rgba(239, 68, 68, 0.5)'],
+        ['#a5b4fc', '#6366f1', 'rgba(99, 102, 241, 0.5)'],
+        ['#f0abfc', '#c026d3', 'rgba(192, 38, 211, 0.5)']
+      ];
+
+      const selectTopic = (idx) => {
+        const tp = topics[idx];
+        if (!tp) return;
+        setText('ro-name', tp.name || '');
+        setText('ro-share', `${tp.share || 0}%`);
+        setText('ro-desc', tp.summary || '');
+        orbitStage.querySelectorAll('.planet-btn').forEach((b, i) => {
+          b.classList.toggle('active', i === idx);
+        });
+      };
+
+      const innerCount = Math.min(3, topics.length);
+      topics.forEach((tp, idx) => {
+        const [c1, c2, glow] = palettes[idx % palettes.length];
+        const share = Number(tp.share || 0);
+        const size = Math.round(28 + Math.min(34, share * 1.05));
+        const isInner = idx < innerCount;
+        const ringIdx = isInner ? idx : idx - innerCount;
+        const ringTotal = isInner ? innerCount : Math.max(1, topics.length - innerCount);
+        const angle = (isInner ? -0.95 : 0.1) + (ringIdx * 2 * Math.PI) / ringTotal;
+        const radius = isInner ? 145 : 255;
+        const px = 410 + radius * Math.cos(angle);
+        const py = 295 + radius * Math.sin(angle);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'planet-btn' + (idx === 0 ? ' active' : '');
+        btn.style.left = `${(px / 820) * 100}%`;
+        btn.style.top = `${(py / 590) * 100}%`;
+
+        const orb = document.createElement('span');
+        orb.className = 'planet-orb';
+        orb.style.width = `${size}px`;
+        orb.style.height = `${size}px`;
+        orb.style.background = `radial-gradient(circle at 30% 28%, #ffffff 0%, ${c1} 35%, ${c2} 100%)`;
+        orb.style.boxShadow = `0 0 24px ${glow}`;
+
+        const lbl = document.createElement('span');
+        lbl.className = 'planet-lbl';
+        lbl.textContent = tp.name || '';
+
+        const pct = document.createElement('span');
+        pct.className = 'planet-pct';
+        pct.textContent = `${share}%`;
+
+        btn.append(orb, lbl, pct);
+        btn.addEventListener('mouseenter', () => selectTopic(idx));
+        btn.addEventListener('click', () => selectTopic(idx));
+        orbitStage.appendChild(btn);
+
+        // Mobile fallback cards
+        const mc = document.createElement('article');
+        mc.className = 'topic-m-card';
+        const mh = document.createElement('div');
+        mh.className = 'topic-m-head';
+        const mt = document.createElement('div');
+        mt.className = 'topic-m-title';
+        const dot = document.createElement('span');
+        dot.className = 'topic-m-dot';
+        dot.style.background = c1;
+        dot.style.boxShadow = `0 0 10px ${glow}`;
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = tp.name || '';
+        mt.append(dot, nameSpan);
+        const mp = document.createElement('span');
+        mp.className = 'topic-m-pct';
+        mp.textContent = `${share}%`;
+        mh.append(mt, mp);
+        const md = document.createElement('p');
+        md.className = 'topic-m-desc';
+        md.textContent = tp.summary || '';
+        mc.append(mh, md);
+        mobileTopics.appendChild(mc);
+      });
+      if (topics.length) selectTopic(0);
+
+      // Hours 24h Neon Bars
+      const hoursData = DATA.hours || {};
+      const bins = Array.isArray(hoursData.hours) && hoursData.hours.length === 24 ? hoursData.hours : new Array(24).fill(0);
+      const peakHour = typeof hoursData.peak_hour === 'number' ? hoursData.peak_hour : 0;
+      const nightPct = typeof hoursData.night_owl_pct === 'number' ? hoursData.night_owl_pct : 0;
+      setText('hours-tz', hoursData.tz || 'Local Time');
+      setText('peak-hour-val', `${String(peakHour).padStart(2, '0')}:00`);
+      setText('night-owl-val', `${nightPct}%`);
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const mkSvg = (tag, attrs) => {
+        const node = document.createElementNS(svgNS, tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+        return node;
+      };
+
+      const hoursSvg = document.getElementById('hours-svg');
+      const maxBin = Math.max(1, ...bins);
+      const padL = 8, padR = 8, padT = 14, chartH = 152, barSlot = (640 - padL - padR) / 24;
+
+      // Late-night subtle zone tint
+      hoursSvg.appendChild(mkSvg('rect', {
+        x: padL, y: padT, width: barSlot * 5, height: chartH, rx: 8, fill: 'rgba(56, 189, 248, 0.06)'
+      }));
+      hoursSvg.appendChild(mkSvg('rect', {
+        x: padL + barSlot * 23, y: padT, width: barSlot, height: chartH, rx: 6, fill: 'rgba(56, 189, 248, 0.06)'
+      }));
+
+      const hDefs = mkSvg('defs', {});
+      const peakGrad = mkSvg('linearGradient', { id: 'peakBarGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
+      peakGrad.appendChild(mkSvg('stop', { offset: '0%', 'stop-color': '#ff4d8d' }));
+      peakGrad.appendChild(mkSvg('stop', { offset: '100%', 'stop-color': '#a855f7' }));
+      const nightGrad = mkSvg('linearGradient', { id: 'nightBarGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
+      nightGrad.appendChild(mkSvg('stop', { offset: '0%', 'stop-color': '#38bdf8' }));
+      nightGrad.appendChild(mkSvg('stop', { offset: '100%', 'stop-color': '#818cf8' }));
+      hDefs.append(peakGrad, nightGrad);
+      hoursSvg.appendChild(hDefs);
+
+      bins.forEach((val, h) => {
+        const barH = Math.max(6, Math.round((val / maxBin) * (chartH - 10)));
+        const x = padL + h * barSlot + 4;
+        const w = barSlot - 8;
+        const y = padT + chartH - barH;
+        const isPeak = h === peakHour;
+        const isNight = h === 23 || h < 5;
+        const fill = isPeak ? 'url(#peakBarGrad)' : isNight ? 'url(#nightBarGrad)' : 'rgba(255, 255, 255, 0.22)';
+        const bar = mkSvg('rect', {
+          class: 'hbar',
+          x: x.toFixed(1),
+          y: y.toFixed(1),
+          width: w.toFixed(1),
+          height: barH.toFixed(1),
+          rx: 4,
+          fill
+        });
+        const labelStr = `${String(h).padStart(2, '0')}:00 — ${fmtNum(val)} ${L.msgsUnit.trim()}`;
+        bar.addEventListener('mouseenter', () => setText('hours-hover', labelStr));
+        bar.addEventListener('click', () => setText('hours-hover', labelStr));
+        hoursSvg.appendChild(bar);
+
+        if (h === 0 || h === 6 || h === 12 || h === 18 || h === 23) {
+          const lbl = mkSvg('text', {
+            x: (x + w / 2).toFixed(1),
+            y: padT + chartH + 24,
+            'text-anchor': 'middle',
+            'font-size': 12,
+            fill: '#7b7796',
+            'font-family': 'inherit'
+          });
+          lbl.textContent = String(h).padStart(2, '0');
+          hoursSvg.appendChild(lbl);
+        }
+      });
+
+      // Catchphrases
+      const phraseList = document.getElementById('phrase-list');
+      const phrases = Array.isArray(DATA.catchphrases) ? DATA.catchphrases.slice(0, 5) : [];
+      if (!phrases.length) {
+        const li = document.createElement('li');
+        li.className = 'phrase-row';
+        li.textContent = L.noPhrases;
+        phraseList.appendChild(li);
+      } else {
+        phrases.forEach((p, i) => {
+          const li = document.createElement('li');
+          li.className = 'phrase-row';
+          const rank = document.createElement('span');
+          rank.className = 'phrase-rank';
+          rank.textContent = `0${i + 1}`;
+          const txt = document.createElement('span');
+          txt.className = 'phrase-text';
+          txt.textContent = p.phrase || '';
+          const cnt = document.createElement('span');
+          cnt.className = 'phrase-count';
+          cnt.textContent = `${p.count || 0}${L.timesUnit}`;
+          li.append(rank, txt, cnt);
+          phraseList.appendChild(li);
+        });
+      }
+
+      // Big Five Pentagon Radar (pink/purple neon)
+      const bf = DATA.big_five || {};
+      const bfKeys = ['openness', 'conscientiousness', 'extraversion', 'agreeableness', 'emotional_stability'];
+      const radarSvg = document.getElementById('radar-svg');
+      const cx = 180, cy = 162, maxR = 104;
+      const defs = mkSvg('defs', {});
+      const rGrad = mkSvg('linearGradient', { id: 'bfNeonGrad', x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
+      rGrad.appendChild(mkSvg('stop', { offset: '0%', 'stop-color': '#ff4d8d', 'stop-opacity': '0.52' }));
+      rGrad.appendChild(mkSvg('stop', { offset: '100%', 'stop-color': '#a855f7', 'stop-opacity': '0.26' }));
+      const rStroke = mkSvg('linearGradient', { id: 'bfNeonStroke', x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
+      rStroke.appendChild(mkSvg('stop', { offset: '0%', 'stop-color': '#ff5ca8' }));
+      rStroke.appendChild(mkSvg('stop', { offset: '100%', 'stop-color': '#c084fc' }));
+      defs.append(rGrad, rStroke);
+      radarSvg.appendChild(defs);
+
+      const pt = (idx, radius) => {
+        const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+      };
+
+      [0.25, 0.5, 0.75, 1].forEach((scale) => {
+        const pts = bfKeys.map((_, i) => pt(i, maxR * scale).map((n) => n.toFixed(1)).join(',')).join(' ');
+        radarSvg.appendChild(mkSvg('polygon', {
+          points: pts,
+          fill: 'none',
+          stroke: scale === 1 ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.09)',
+          'stroke-width': 1
+        }));
+      });
+
+      bfKeys.forEach((key, i) => {
+        const [ox, oy] = pt(i, maxR);
+        radarSvg.appendChild(mkSvg('line', {
+          x1: cx, y1: cy, x2: ox.toFixed(1), y2: oy.toFixed(1),
+          stroke: 'rgba(255,255,255,0.1)', 'stroke-width': 1
+        }));
+      });
+
+      const valuePts = bfKeys.map((k, i) => {
+        const score = Math.max(0, Math.min(100, Number((bf[k] || {}).score) || 0));
+        return pt(i, (score / 100) * maxR);
+      });
+
+      radarSvg.appendChild(mkSvg('polygon', {
+        points: valuePts.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' '),
+        fill: 'url(#bfNeonGrad)',
+        stroke: 'url(#bfNeonStroke)',
+        'stroke-width': 2.5,
+        'stroke-linejoin': 'round'
+      }));
+
+      valuePts.forEach(([vx, vy]) => {
+        radarSvg.appendChild(mkSvg('circle', {
+          cx: vx.toFixed(1), cy: vy.toFixed(1), r: 4.5, fill: '#ff5ca8', stroke: '#ffffff', 'stroke-width': 1.5
+        }));
+      });
+
+      const bfList = document.getElementById('bf-list');
+      bfKeys.forEach((k, i) => {
+        const item = bf[k] || {};
+        const score = Math.round(Number(item.score) || 0);
+        const [lx, ly] = pt(i, maxR + 26);
+        const anchor = Math.abs(lx - cx) < 12 ? 'middle' : lx > cx ? 'start' : 'end';
+        const txt = mkSvg('text', {
+          x: lx.toFixed(1),
+          y: (ly + 4).toFixed(1),
+          'text-anchor': anchor,
+          fill: '#f7f5ff',
+          'font-size': 13,
+          'font-weight': 700,
+          'font-family': 'inherit'
+        });
+        txt.textContent = L.bfNames[k];
+        radarSvg.appendChild(txt);
+
+        const row = document.createElement('div');
+        const head = document.createElement('div');
+        head.className = 'bf-head';
+        const name = document.createElement('span');
+        name.className = 'bf-name';
+        name.textContent = L.bfNames[k];
+        const sc = document.createElement('span');
+        sc.className = 'bf-score';
+        sc.textContent = String(score);
+        head.append(name, sc);
+
+        const track = document.createElement('div');
+        track.className = 'neon-track';
+        const fill = document.createElement('div');
+        fill.className = 'neon-fill';
+        fill.style.width = `${score}%`;
+        track.appendChild(fill);
+
+        const note = document.createElement('p');
+        note.className = 'bf-note';
+        note.textContent = item.note || '';
+        row.append(head, track, note);
+        bfList.appendChild(row);
+      });
+
+      // MBTI
+      const mbti = DATA.mbti || {};
+      setText('mbti-code', mbti.type || '');
+      const mbtiAxes = document.getElementById('mbti-axes');
+      (mbti.axes || []).forEach((ax) => {
+        const wrap = document.createElement('div');
+        const head = document.createElement('div');
+        head.className = 'axis-head';
+        const poles = L.axes[ax.axis] || [ax.axis?.[0] || '', ax.axis?.[1] || ''];
+        const isFirst = ax.lean === (ax.axis || '')[0];
+
+        const polesEl = document.createElement('span');
+        polesEl.className = 'axis-poles';
+        polesEl.textContent = `${poles[0]}  —  ${poles[1]}`;
+
+        const strengthEl = document.createElement('span');
+        strengthEl.className = 'axis-strength';
+        const pct = Math.max(50, Math.min(100, Math.round(Number(ax.strength) || 50)));
+        strengthEl.textContent = `${ax.lean || ''} ${pct}%`;
+        head.append(polesEl, strengthEl);
+
+        const bar = document.createElement('div');
+        bar.className = 'axis-bar';
+        const fill = document.createElement('div');
+        fill.className = 'axis-fill';
+        fill.style.width = `${pct}%`;
+        if (isFirst) fill.style.left = '0';
+        else fill.style.right = '0';
+        bar.appendChild(fill);
+
+        const note = document.createElement('p');
+        note.className = 'axis-note';
+        note.textContent = ax.note || '';
+        wrap.append(head, bar, note);
+        mbtiAxes.appendChild(wrap);
+      });
+
+      // Decisions
+      const decGrid = document.getElementById('decisions-grid');
+      (DATA.decisions || []).forEach((d, idx) => {
+        const card = document.createElement('article');
+        card.className = 'glass-card step-card reveal';
+        const num = document.createElement('div');
+        num.className = 'step-num';
+        num.textContent = `STEP 0${idx + 1}`;
+        const title = document.createElement('h3');
+        title.className = 'step-title';
+        title.textContent = d.title || '';
+        const body = document.createElement('p');
+        body.className = 'step-body';
+        body.textContent = d.body || '';
+        card.append(num, title, body);
+        decGrid.appendChild(card);
+      });
+
+      // Drivers & Tensions (visual cards)
+      const driversEl = document.getElementById('drivers-list');
+      (DATA.drivers || []).forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'glass-card dt-card dt-card-driver reveal';
+        const head = document.createElement('div');
+        head.className = 'dt-driver-head';
+        const num = document.createElement('span');
+        num.className = 'dt-num-pill';
+        num.textContent = `0${idx + 1}`;
+        const t = document.createElement('h4');
+        t.className = 'dt-driver-title';
+        t.textContent = item.title || '';
+        head.append(num, t);
+        const b = document.createElement('p');
+        b.className = 'dt-body';
+        b.textContent = item.body || '';
+        card.append(head, b);
+        driversEl.appendChild(card);
+      });
+
+      const tensionsEl = document.getElementById('tensions-list');
+      (DATA.tensions || []).forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'glass-card dt-card dt-card-tension reveal';
+        let leftLbl = item.left || '';
+        let rightLbl = item.right || '';
+        if (!leftLbl || !rightLbl) {
+          const parts = String(item.title || '').split(/[，,]|跟|與|vs\.?/i).map((s) => s.trim()).filter(Boolean);
+          if (parts.length >= 2) {
+            leftLbl = leftLbl || parts[0];
+            rightLbl = rightLbl || parts.slice(1).join(' ');
+          }
+        }
+        if (leftLbl && rightLbl) {
+          const poles = document.createElement('div');
+          poles.className = 'tension-poles';
+          const lSpan = document.createElement('span');
+          lSpan.className = 'pole-left';
+          lSpan.textContent = leftLbl;
+          const beam = document.createElement('span');
+          beam.className = 'pole-beam';
+          const swap = document.createElement('span');
+          swap.className = 'pole-swap';
+          swap.textContent = '⇄';
+          beam.appendChild(swap);
+          const rSpan = document.createElement('span');
+          rSpan.className = 'pole-right';
+          rSpan.textContent = rightLbl;
+          poles.append(lSpan, beam, rSpan);
+          card.appendChild(poles);
+        }
+        const t = document.createElement('h4');
+        t.className = 'dt-title';
+        t.textContent = item.title || '';
+        const b = document.createElement('p');
+        b.className = 'dt-body';
+        b.textContent = item.body || '';
+        card.append(t, b);
+        tensionsEl.appendChild(card);
+      });
+
+      // Aphorisms
+      const aphSection = document.getElementById('aphorisms');
+      const aphGrid = document.getElementById('aphorisms-grid');
+      const aphs = Array.isArray(DATA.aphorisms) ? DATA.aphorisms : [];
+      if (!aphs.length) {
+        aphSection.style.display = 'none';
+      } else {
+        aphs.forEach((ap) => {
+          const card = document.createElement('article');
+          card.className = 'glass-card aphorism-card reveal';
+          const top = document.createElement('div');
+          const mark = document.createElement('div');
+          mark.className = 'aphorism-mark';
+          mark.textContent = '“';
+          top.appendChild(mark);
+          if (ap.context) {
+            const ctx = document.createElement('p');
+            ctx.className = 'aphorism-context';
+            ctx.textContent = ap.context;
+            top.appendChild(ctx);
+          }
+          const txt = document.createElement('p');
+          txt.className = 'aphorism-text';
+          txt.textContent = ap.text || '';
+          top.appendChild(txt);
+          card.appendChild(top);
+          if (ap.tag) {
+            const tag = document.createElement('span');
+            tag.className = 'aphorism-tag';
+            tag.textContent = ap.tag;
+            card.appendChild(tag);
+          }
+          aphGrid.appendChild(card);
+        });
+      }
+
+      // Timeline
+      const tlList = document.getElementById('timeline-list');
+      (DATA.timeline || []).forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'glass-card tl-card';
+        const when = document.createElement('div');
+        when.className = 'tl-when';
+        when.textContent = item.when || '';
+        const title = document.createElement('h3');
+        title.className = 'tl-title';
+        title.textContent = item.title || '';
+        const body = document.createElement('p');
+        body.className = 'tl-body';
+        body.textContent = item.body || '';
+        card.append(when, title, body);
+        tlList.appendChild(card);
+      });
+
+      // Footer
+      const srcEl = document.getElementById('sources-pills');
+      (DATA.sources || []).forEach((s) => {
+        const pill = document.createElement('span');
+        pill.className = 'source-pill';
+        const strong = document.createElement('strong');
+        strong.textContent = s.name || '';
+        pill.append(strong, document.createTextNode(` ${fmtNum(s.messages)}${L.msgsUnit}`));
+        srcEl.appendChild(pill);
+      });
+      setText('footer-meta', `${L.generatedPrefix}${DATA.generated_at || ''}`);
+
+      // Mouse Spotlight on Glass Cards
+      document.querySelectorAll('.glass-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      });
+
+      // Scroll Dots
+      const stages = Array.from(document.querySelectorAll('[data-stage]'));
+      const dotsWrap = document.getElementById('scroll-dots');
+      const dots = stages.map((st, idx) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'scroll-dot' + (idx === 0 ? ' active' : '');
+        d.addEventListener('click', () => st.scrollIntoView({ behavior: 'smooth' }));
+        dotsWrap.appendChild(d);
+        return d;
+      });
+
+      const updateActiveDot = () => {
+        const mid = window.scrollY + window.innerHeight * 0.4;
+        let active = 0;
+        stages.forEach((st, idx) => {
+          if (st.offsetTop <= mid) active = idx;
+        });
+        dots.forEach((d, idx) => d.classList.toggle('active', idx === active));
+      };
+      window.addEventListener('scroll', updateActiveDot, { passive: true });
+      updateActiveDot();
+
+      // Reveal Observer
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('in'));
+      }
+
+      // Cosmic Poster Share Card PNG Generator (1080x1350 visual poster)
+      const renderShareCardDataUrl = () => {
+        const W = 1080, H = 1350;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+
+        const wrapText = (str, maxW, maxLines) => {
+          const tokens = (str || '').match(/[A-Za-z0-9.,!?;:'"()-]+\s*|./gu) || [];
+          const lines = [];
+          let cur = '';
+          const punctuation = /^[。，！？；：、」』）】]/;
+          for (const tok of tokens) {
+            const candidate = cur + tok;
+            if (cur && ctx.measureText(candidate.trimEnd()).width > maxW && !punctuation.test(tok)) {
+              lines.push(cur.trimEnd());
+              cur = tok.trimStart();
+            } else {
+              cur = candidate;
+            }
+          }
+          if (cur.trim()) lines.push(cur.trim());
+          return lines.slice(0, maxLines);
+        };
+
+        // Deep cosmic background & ambient nebulae
+        ctx.fillStyle = '#05050b';
+        ctx.fillRect(0, 0, W, H);
+
+        const nb1 = ctx.createRadialGradient(W * 0.78, H * 0.16, 20, W * 0.78, H * 0.16, 520);
+        nb1.addColorStop(0, 'rgba(168, 85, 247, 0.28)');
+        nb1.addColorStop(1, 'rgba(5, 5, 11, 0)');
+        ctx.fillStyle = nb1;
+        ctx.fillRect(0, 0, W, H);
+
+        const nb2 = ctx.createRadialGradient(W * 0.2, H * 0.75, 20, W * 0.2, H * 0.75, 520);
+        nb2.addColorStop(0, 'rgba(244, 63, 142, 0.22)');
+        nb2.addColorStop(1, 'rgba(5, 5, 11, 0)');
+        ctx.fillStyle = nb2;
+        ctx.fillRect(0, 0, W, H);
+
+        // Spiral stardust particles in background
+        const dotColors = ['#ff5ca8', '#c084fc', '#60a5fa', '#f472b6', '#38bdf8'];
+        for (let i = 0; i < 650; i++) {
+          const arm = i % 3;
+          const dist = 50 + (i / 650) * 480;
+          const a = arm * ((2 * Math.PI) / 3) + dist * 0.015 + ((i * 29) % 100) * 0.008;
+          const px = W * 0.54 + Math.cos(a) * dist * 1.1;
+          const py = H * 0.28 + Math.sin(a) * dist * 0.68;
+          ctx.fillStyle = dotColors[i % dotColors.length];
+          ctx.globalAlpha = 0.18 + ((i * 17) % 7) * 0.05;
+          ctx.beginPath();
+          ctx.arc(px, py, (i % 3) * 0.65 + 0.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        const fontBase = '-apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+        const pad = 68;
+
+        // Top eyebrow + date span
+        const eyGrad = ctx.createLinearGradient(pad, 0, 520, 0);
+        eyGrad.addColorStop(0, '#ff5ca8');
+        eyGrad.addColorStop(1, '#c084fc');
+        ctx.fillStyle = eyGrad;
+        ctx.font = `700 22px ${fontBase}`;
+        ctx.fillText(DATA.title || 'Who Am I', pad, 86);
+
+        ctx.fillStyle = '#7b7796';
+        ctx.font = `600 18px ui-monospace, monospace`;
+        const span = stats.from && stats.to ? `${stats.from} — ${stats.to}` : '';
+        ctx.textAlign = 'right';
+        ctx.fillText(span, W - pad, 86);
+        ctx.textAlign = 'left';
+
+        // Giant Neon Message Count
+        const cntGrad = ctx.createLinearGradient(pad, 110, pad + 420, 210);
+        cntGrad.addColorStop(0, '#ff4d8d');
+        cntGrad.addColorStop(0.55, '#ec4899');
+        cntGrad.addColorStop(1, '#a855f7');
+        ctx.fillStyle = cntGrad;
+        ctx.font = `800 96px ${fontBase}`;
+        ctx.fillText(fmtNum(totalMsgs), pad, 198);
+
+        ctx.fillStyle = '#b4b0cc';
+        ctx.font = `600 22px ${fontBase}`;
+        ctx.fillText(`${L.heroUnit} · ${fmtNum(stats.conversations)} ${L.convsUnit}`, pad, 238);
+
+        // Hero Headline
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 38px ${fontBase}`;
+        const hLines = wrapText(DATA.headline || '', W - pad * 2, 2);
+        hLines.forEach((ln, idx) => ctx.fillText(ln, pad, 314 + idx * 52));
+
+        // Featured Aphorism Box (if present)
+        let nextY = hLines.length === 1 ? 386 : 434;
+        const firstAph = (DATA.aphorisms && DATA.aphorisms[0] && DATA.aphorisms[0].text) || '';
+        if (firstAph) {
+          ctx.font = `600 20px ${fontBase}`;
+          const qLines = wrapText(`「${firstAph}」`, W - pad * 2 - 52, 2);
+          const boxH = 34 + qLines.length * 32;
+          ctx.fillStyle = 'rgba(20, 18, 34, 0.82)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+          ctx.beginPath();
+          ctx.roundRect(pad, nextY, W - pad * 2, boxH, 16);
+          ctx.fill();
+          ctx.stroke();
+
+          // Left neon accent stripe
+          const barG = ctx.createLinearGradient(0, nextY, 0, nextY + boxH);
+          barG.addColorStop(0, '#ff5ca8');
+          barG.addColorStop(1, '#38bdf8');
+          ctx.fillStyle = barG;
+          ctx.beginPath();
+          ctx.roundRect(pad, nextY, 5, boxH, 3);
+          ctx.fill();
+
+          ctx.fillStyle = '#e9e4ff';
+          qLines.forEach((ql, idx) => ctx.fillText(ql, pad + 26, nextY + 40 + idx * 32));
+          nextY += boxH + 28;
+        }
+
+        // Row of 2 Frosted Data Cards: Big Five Radar (left) + MBTI & Stats (right)
+        const cardGap = 24;
+        const cardW = (W - pad * 2 - cardGap) / 2;
+        const cardH = 390;
+
+        const drawGlassPanel = (x, y, w, h) => {
+          ctx.fillStyle = 'rgba(15, 14, 26, 0.84)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, 22);
+          ctx.fill();
+          ctx.stroke();
+        };
+
+        // Left Card: Big Five Pentagon Radar
+        drawGlassPanel(pad, nextY, cardW, cardH);
+        ctx.fillStyle = '#b4b0cc';
+        ctx.font = `700 15px ${fontBase}`;
+        ctx.fillText('BIG FIVE', pad + 26, nextY + 36);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 22px ${fontBase}`;
+        ctx.fillText(L.bigFiveTitle, pad + 26, nextY + 66);
+
+        const rcx = pad + cardW / 2;
+        const rcy = nextY + 234;
+        const rMax = 104;
+        const pPt = (idx, rad) => {
+          const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
+          return [rcx + rad * Math.cos(ang), rcy + rad * Math.sin(ang)];
+        };
+
+        [0.33, 0.66, 1].forEach((s) => {
+          ctx.beginPath();
+          bfKeys.forEach((_, idx) => {
+            const [vx, vy] = pPt(idx, rMax * s);
+            if (idx === 0) ctx.moveTo(vx, vy);
+            else ctx.lineTo(vx, vy);
+          });
+          ctx.closePath();
+          ctx.strokeStyle = s === 1 ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0.09)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+
+        bfKeys.forEach((k, idx) => {
+          const [ox, oy] = pPt(idx, rMax);
+          ctx.beginPath();
+          ctx.moveTo(rcx, rcy);
+          ctx.lineTo(ox, oy);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+          ctx.stroke();
+
+          const [lx, ly] = pPt(idx, rMax + 26);
+          ctx.fillStyle = '#e9e4ff';
+          ctx.font = `600 14px ${fontBase}`;
+          ctx.textAlign = Math.abs(lx - rcx) < 12 ? 'center' : lx > rcx ? 'left' : 'right';
+          ctx.fillText(`${L.bfNames[k]} ${Math.round(Number((bf[k] || {}).score) || 0)}`, lx, ly + 5);
+        });
+        ctx.textAlign = 'left';
+
+        ctx.beginPath();
+        const vPts = bfKeys.map((k, idx) => {
+          const sc = Math.max(0, Math.min(100, Number((bf[k] || {}).score) || 0));
+          return pPt(idx, (sc / 100) * rMax);
+        });
+        vPts.forEach(([vx, vy], idx) => {
+          if (idx === 0) ctx.moveTo(vx, vy);
+          else ctx.lineTo(vx, vy);
+        });
+        ctx.closePath();
+        const polyG = ctx.createLinearGradient(rcx - rMax, rcy - rMax, rcx + rMax, rcy + rMax);
+        polyG.addColorStop(0, 'rgba(255, 77, 141, 0.5)');
+        polyG.addColorStop(1, 'rgba(168, 85, 247, 0.25)');
+        ctx.fillStyle = polyG;
+        ctx.fill();
+        ctx.strokeStyle = '#ff5ca8';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        vPts.forEach(([vx, vy]) => {
+          ctx.fillStyle = '#ff5ca8';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(vx, vy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Right Card: MBTI + Mini Bars + Peak/Nightowl
+        const rx = pad + cardW + cardGap;
+        drawGlassPanel(rx, nextY, cardW, cardH);
+        ctx.fillStyle = '#b4b0cc';
+        ctx.font = `700 15px ${fontBase}`;
+        ctx.fillText('MBTI', rx + 26, nextY + 36);
+
+        const mGrad = ctx.createLinearGradient(rx + 26, nextY + 45, rx + 220, nextY + 100);
+        mGrad.addColorStop(0, '#ff5ca8');
+        mGrad.addColorStop(0.55, '#c084fc');
+        mGrad.addColorStop(1, '#60a5fa');
+        ctx.fillStyle = mGrad;
+        ctx.font = `800 54px ui-monospace, monospace`;
+        ctx.fillText((DATA.mbti || {}).type || '--', rx + 26, nextY + 102);
+
+        (mbti.axes || []).slice(0, 4).forEach((ax, idx) => {
+          const ay = nextY + 132 + idx * 44;
+          const pct = Math.max(50, Math.min(100, Math.round(Number(ax.strength) || 50)));
+          const poles = L.axes[ax.axis] || [ax.axis?.[0] || '', ax.axis?.[1] || ''];
+          ctx.fillStyle = '#f7f5ff';
+          ctx.font = `600 14px ${fontBase}`;
+          ctx.fillText(`${poles[0]} — ${poles[1]}`, rx + 26, ay);
+          ctx.fillStyle = '#c084fc';
+          ctx.textAlign = 'right';
+          ctx.fillText(`${ax.lean} ${pct}%`, rx + cardW - 26, ay);
+          ctx.textAlign = 'left';
+
+          const bw = cardW - 52;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+          ctx.beginPath();
+          ctx.roundRect(rx + 26, ay + 8, bw, 7, 4);
+          ctx.fill();
+
+          const bGrad = ctx.createLinearGradient(rx + 26, 0, rx + 26 + bw, 0);
+          bGrad.addColorStop(0, '#f43f8e');
+          bGrad.addColorStop(1, '#60a5fa');
+          ctx.fillStyle = bGrad;
+          const fw = (bw * pct) / 100;
+          const fx = ax.lean === (ax.axis || '')[0] ? rx + 26 : rx + 26 + (bw - fw);
+          ctx.beginPath();
+          ctx.roundRect(fx, ay + 8, fw, 7, 4);
+          ctx.fill();
+        });
+
+        // Bottom Badges in Right Card: Peak Hour + Night Owl
+        ctx.fillStyle = '#7b7796';
+        ctx.font = `600 14px ${fontBase}`;
+        ctx.fillText(L.peakHourLabel, rx + 26, nextY + 332);
+        ctx.fillText(L.nightOwlLabel, rx + 230, nextY + 332);
+        ctx.fillStyle = '#ff5ca8';
+        ctx.font = `800 28px ui-monospace, monospace`;
+        ctx.fillText(`${String(peakHour).padStart(2, '0')}:00`, rx + 26, nextY + 366);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText(`${nightPct}%`, rx + 230, nextY + 366);
+
+        // Full-width Mini 24h Spectrum Bar Chart Card
+        const chartY = nextY + cardH + 24;
+        const chartCardH = 228;
+        drawGlassPanel(pad, chartY, W - pad * 2, chartCardH);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 20px ${fontBase}`;
+        ctx.fillText(L.hoursTitle, pad + 26, chartY + 38);
+        ctx.fillStyle = '#7b7796';
+        ctx.font = `600 14px ui-monospace, monospace`;
+        ctx.textAlign = 'right';
+        ctx.fillText(hoursData.tz || 'Local Time', W - pad - 26, chartY + 38);
+        ctx.textAlign = 'left';
+
+        const cInnerX = pad + 26;
+        const cInnerW = W - (pad + 26) * 2;
+        const cBaseY = chartY + 186;
+        const cMaxH = 114;
+        const slot = cInnerW / 24;
+        bins.forEach((val, h) => {
+          const bh = Math.max(6, Math.round((val / maxBin) * cMaxH));
+          const bx = cInnerX + h * slot + 4;
+          const bw = slot - 8;
+          const by = cBaseY - bh;
+          const isPeak = h === peakHour;
+          const isNight = h === 23 || h < 5;
+          if (isPeak) {
+            const pg = ctx.createLinearGradient(0, by, 0, cBaseY);
+            pg.addColorStop(0, '#ff4d8d');
+            pg.addColorStop(1, '#a855f7');
+            ctx.fillStyle = pg;
+          } else if (isNight) {
+            const ng = ctx.createLinearGradient(0, by, 0, cBaseY);
+            ng.addColorStop(0, '#38bdf8');
+            ng.addColorStop(1, '#818cf8');
+            ctx.fillStyle = ng;
+          } else {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+          }
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh, 4);
+          ctx.fill();
+
+          if (h === 0 || h === 6 || h === 12 || h === 18 || h === 23) {
+            ctx.fillStyle = '#7b7796';
+            ctx.font = `600 13px ui-monospace, monospace`;
+            ctx.textAlign = 'center';
+            ctx.fillText(String(h).padStart(2, '0'), bx + bw / 2, cBaseY + 22);
+          }
+        });
+        ctx.textAlign = 'left';
+
+        // Footer: Keyword pills + date
+        const footY = chartY + chartCardH + 34;
+        let kx = pad;
+        ctx.font = `600 18px ${fontBase}`;
+        (DATA.keywords || []).slice(0, 3).forEach((kw) => {
+          const pw = ctx.measureText(kw).width + 36;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+          ctx.strokeStyle = 'rgba(255, 92, 168, 0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(kx, footY, pw, 40, 20);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#f7f5ff';
+          ctx.fillText(kw, kx + 18, footY + 27);
+          kx += pw + 12;
+        });
+
+        ctx.fillStyle = '#7b7796';
+        ctx.font = `600 16px ${fontBase}`;
+        ctx.textAlign = 'right';
+        ctx.fillText(`${L.generatedPrefix}${DATA.generated_at || ''}`, W - pad, footY + 26);
+        ctx.textAlign = 'left';
+
+        return canvas.toDataURL('image/png');
+      };
+
+      window.__renderShareCardDataUrl = renderShareCardDataUrl;
+
+      const exportShareCard = () => {
+        const url = renderShareCardDataUrl();
+        if (!url) return;
+        const a = document.createElement('a');
+        a.download = `who-am-i-${DATA.generated_at || 'card'}.png`;
+        a.href = url;
+        a.click();
+      };
+
+      document.getElementById('share-btn').addEventListener('click', exportShareCard);
+      document.getElementById('share-btn-footer').addEventListener('click', exportShareCard);
+
+      // 3D Draggable Spiral Particle Galaxy
+      const canvas = document.getElementById('galaxy-canvas');
+      const gCtx = canvas.getContext('2d');
+      if (gCtx) {
+        let W = 0, H = 0, dpr = 1;
+        const resizeGalaxy = () => {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth;
+          H = window.innerHeight;
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resizeGalaxy();
+        window.addEventListener('resize', resizeGalaxy);
+
+        const starColors = ['#ff5ca8', '#ec4899', '#c084fc', '#a855f7', '#60a5fa', '#f9a8d4', '#86efac'];
+        const particles = [];
+        const N = 1550;
+        for (let i = 0; i < N; i++) {
+          const arm = i % 3;
+          const r = Math.pow(Math.random(), 0.72) * 340 + 28;
+          const spin = r * 0.0155;
+          const spread = (Math.random() - 0.5) * (0.45 + r * 0.0014);
+          const angle = arm * ((2 * Math.PI) / 3) + spin + spread;
+          particles.push({
+            x: Math.cos(angle) * r,
+            z: Math.sin(angle) * r,
+            y: (Math.random() - 0.5) * (36 - r * 0.05),
+            size: Math.random() * 1.15 + 0.45,
+            color: starColors[i % starColors.length],
+            alpha: Math.random() * 0.45 + 0.28
+          });
+        }
+
+        let yaw = 0.2, pitch = 0.62, vx = 0, vy = 0, dragging = false, lx = 0, ly = 0;
+        const isInteractive = (el) => el && el.closest && el.closest('a, button, .glass-card, .orbit-stage, .hours-svg');
+
+        window.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          if (isInteractive(e.target)) return;
+          dragging = true;
+          lx = e.clientX;
+          ly = e.clientY;
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lx;
+          const dy = e.clientY - ly;
+          lx = e.clientX;
+          ly = e.clientY;
+          vx = dx * 0.0045;
+          vy = dy * 0.0035;
+          yaw += vx;
+          pitch = Math.max(-0.4, Math.min(1.25, pitch + vy));
+        });
+        window.addEventListener('pointerup', () => { dragging = false; });
+        window.addEventListener('pointercancel', () => { dragging = false; });
+
+        const drawGalaxy = () => {
+          gCtx.clearRect(0, 0, W, H);
+          if (!dragging) {
+            if (!reduceMotion) yaw += 0.0012;
+            yaw += vx;
+            pitch = Math.max(-0.4, Math.min(1.25, pitch + vy));
+            vx *= 0.92;
+            vy *= 0.92;
+          }
+
+          const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+          const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+          const fov = Math.min(W, H) * 0.92;
+          const camZ = 520;
+          const scrollFade = Math.max(0.26, 1 - window.scrollY / (window.innerHeight * 2.2));
+
+          for (let i = 0; i < N; i++) {
+            const p = particles[i];
+            const x1 = p.x * cosY - p.z * sinY;
+            const z1 = p.x * sinY + p.z * cosY;
+            const y2 = p.y * cosP - z1 * sinP;
+            const z2 = p.y * sinP + z1 * cosP + camZ;
+            if (z2 <= 40) continue;
+            const scale = fov / z2;
+            const sx = W * 0.5 + x1 * scale;
+            const sy = H * 0.48 + y2 * scale;
+            if (sx < -20 || sx > W + 20 || sy < -20 || sy > H + 20) continue;
+            const r = Math.max(0.6, p.size * scale * 0.85);
+            gCtx.globalAlpha = Math.min(1, p.alpha * scrollFade * (scale * 0.72));
+            gCtx.fillStyle = p.color;
+            gCtx.beginPath();
+            gCtx.arc(sx, sy, r, 0, Math.PI * 2);
+            gCtx.fill();
+          }
+          gCtx.globalAlpha = 1;
+          if (!reduceMotion || dragging || Math.abs(vx) > 0.0002) {
+            requestAnimationFrame(drawGalaxy);
+          }
+        };
+        requestAnimationFrame(drawGalaxy);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -95,7 +95,9 @@ def main():
     assert kinds == ["chatgpt-web", "claude-web", "gemini-web", "gemini-web"], kinds
 
     run(env, "configure", "--sources", "claude-code,codex,chatgpt-web,claude-web,gemini-web", "--exclude", "secret-proj")
-    run(env, "extract")
+    res_full = run(env, "extract")
+    assert len(res_full["page_hours"]["hours"]) == 24
+    assert isinstance(res_full["page_catchphrases"], list)
     corpus = "\n".join(p.read_text(encoding="utf-8") for p in sorted((tmp / "home" / "corpus" / "all").glob("*.md")))
     for want in ("plan a trip to Lisbon", "edited: only 3 days", "how do tariffs hit chips", "and memory too?",
                  "my budget sheet keeps breaking", "fix the login bug", "add a test", "Login bug", "早安，今天要做什麼",
@@ -116,7 +118,9 @@ def main():
     assert any(i["status"] == "extracted" and "(1)" in i["file"] for i in again["imports"]), again
     web = next(s for s in run(env, "discover")["sources"] if s["id"] == "claude-web")
     assert web["conversations"] == 1 and web["messages"] == 2, web
-    run(env, "extract")
+    res_full = run(env, "extract")
+    assert len(res_full["page_hours"]["hours"]) == 24
+    assert isinstance(res_full["page_catchphrases"], list)
 
     # sync: nothing new until something is added
     run(env, "mark-done")

@@ -1068,6 +1068,8 @@ def cmd_extract(args):
         "sources": {sid: summarize(c) for sid, c in convs_by_source.items()},
         # ready to copy into data.json
         "page_activity": _activity(convs_by_source),
+        "page_hours": _hours(convs_by_source),
+        "page_catchphrases": _catchphrases(convs_by_source),
         "page_sources": [{"name": SOURCES[sid]["label"], "messages": sum(len(c["messages"]) for c in convs),
                           "from": summarize(convs)["first"], "to": summarize(convs)["last"]}
                          for sid, convs in convs_by_source.items()],
@@ -1096,6 +1098,146 @@ def _activity(convs_by_source):
                 if ts:
                     months[ts[:7]] = months.get(ts[:7], 0) + 1
     return [{"month": m, "messages": n} for m, n in sorted(months.items())]
+
+
+def _hours(convs_by_source):
+    """24-hour distribution in the local timezone plus peak hour and night-owl percentage (23:00-04:59)."""
+    local_tz = dt.datetime.now().astimezone().tzinfo
+    off = dt.datetime.now().astimezone().utcoffset() or dt.timedelta()
+    mins = int(off.total_seconds() // 60)
+    sign = "+" if mins >= 0 else "-"
+    am = abs(mins)
+    tz_label = f"UTC{sign}{am // 60:02d}:{am % 60:02d}"
+    bins = [0] * 24
+    for convs in convs_by_source.values():
+        for c in convs:
+            for ts, _ in c["messages"]:
+                if not ts:
+                    continue
+                try:
+                    d = dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(local_tz)
+                    bins[d.hour] += 1
+                except ValueError:
+                    continue
+    total = sum(bins)
+    peak_hour = max(range(24), key=lambda h: bins[h]) if total else 0
+    night = bins[23] + sum(bins[:5])
+    return {
+        "hours": bins,
+        "peak_hour": peak_hour,
+        "night_owl_pct": round(night * 100 / total) if total else 0,
+        "tz": tz_label,
+    }
+
+
+_STOP_PHRASES = {
+    "好的", "好", "對", "是", "嗯", "喔", "哦", "謝謝", "感謝", "可以", "沒問題", "了解", "收到",
+    "確定", "繼續", "試試看", "請問", "幫我", "幫我看", "看一下", "這張", "這個", "那個", "還有",
+    "不是", "對啊", "沒錯", "所以", "因為", "然後", "但是", "不過", "其實", "這樣", "那這樣",
+    "沒有", "什麼", "如果", "一個", "怎麼", "知道", "自己", "時候", "直接", "感覺", "覺得",
+    "應該", "意思", "一樣", "東西", "不能", "起來", "之前", "而且", "現在", "還是", "就是",
+    "只是", "可是", "我們", "你們", "他們", "它們", "這些", "那些", "不要", "不用", "真的",
+    "可能", "已經", "發現", "需要", "想要", "辦法", "地方", "開始", "全部", "所有", "多少",
+    "這裡", "那裡", "哪裡", "裡面", "下面", "上面", "後面", "前面", "今天", "昨天", "明天",
+    "最近", "目前", "原本", "本來", "比較", "好像", "早上", "中午", "下午", "晚上", "我是說",
+    "是不是", "有沒有", "為什麼", "不知道", "我覺得", "應該是", "沒辦法", "的時候", "的意思",
+    "的話就", "就可以", "是因為", "不要再", "怎麼會", "還是要", "什麼意思", "怎麼樣", "有可能",
+    "沒關係", "等一下", "是什麼", "有沒有什麼", "怎麼辦", "可以嗎", "好不好", "對不對",
+    "時間", "問題", "原因", "日期", "內容", "名稱", "價格", "金額", "項目", "備註", "狀態",
+    "標題", "說明", "結果", "總計", "合計", "小計", "步驟", "路徑", "檔案", "設定",
+    "委託書號", "成交價", "盤中零股", "成交股數", "預估金額",
+    "ok", "okay", "yes", "no", "y", "n", "k", "gg", "thanks", "thank you", "got it",
+    "looks good", "go ahead", "please", "sure", "done", "continue", "try again", "help me",
+}
+_CLAUSE_SPLIT = re.compile(r"[\n\r\t。！？!?；;，,、：:]+")
+_TOKEN_SPLIT = re.compile(r"[\n\r\t。！？!?；;，,、：:\s]+")
+_CJK_RUN = re.compile(r"[\u4e00-\u9fff]{3,}")
+_NOISE_TAG = re.compile(r"\[(?:link [^\]]+|[^\]]*removed|[^\]]*trimmed)\]")
+_EDGE_JUNK = re.compile(r'^[\s"\'「」『』（）()\[\]【】<>《》\-—·•*~`]+|[\s"\'「」『』（）()\[\]【】<>《》\-—·•*~`]+$')
+_ENUM_NOISE = re.compile(r"^(?:reply|step|part|option|item|page|line|tab)\s*\d+$", re.I)
+
+
+def _build_s2t():
+    src = "儿妈干么吗这个没觉对为让问题会来还样里点东时间现发经给关开过进动后实际应该简单复杂换调写读听买卖钱车电脑网页图频声线边鸡脑残懒脏义认讲谁懂别错"
+    dst = "兒媽幹麼嗎這個沒覺對為讓問題會來還樣裡點東時間現發經給關開過進動後實際應該簡單複雜換調寫讀聽買賣錢車電腦網頁圖頻聲線邊雞腦殘懶髒義認講誰懂別錯"
+    pairs = dict(zip(src, dst))
+    return str.maketrans("".join(pairs.keys()), "".join(pairs.values()))
+
+
+_S2T = _build_s2t()
+
+
+def _catchphrases(convs_by_source, limit=15):
+    """Top repeated user phrases (standalone, space-separated, and embedded), zero AI tokens."""
+    chunk_counts = {}
+    emb_counts = {}
+    for convs in convs_by_source.values():
+        for c in convs:
+            for _, text in c["messages"]:
+                if not text or text.startswith("/"):
+                    continue
+                cleaned = _NOISE_TAG.sub(" ", text).translate(_S2T)
+                seen_chunk = set()
+                seen_emb = set()
+                for line in cleaned.splitlines():
+                    if "\t" in line or line.count("|") >= 2:
+                        continue
+                    for splitter in (_CLAUSE_SPLIT, _TOKEN_SPLIT):
+                        for raw in splitter.split(line):
+                            s = _EDGE_JUNK.sub("", re.sub(r"\s+", " ", raw).strip())
+                            if not s or s.startswith(("http", "#", "```", "/", "$", "@")):
+                                continue
+                            low = s.lower()
+                            if low in _STOP_PHRASES or _ENUM_NOISE.match(low) or re.fullmatch(r"[\d\W_]+", s):
+                                continue
+                            has_cjk = bool(re.search(r"[\u4e00-\u9fff]", s))
+                            if has_cjk:
+                                compact = re.sub(r"\s+", "", s)
+                                if not (2 <= len(compact) <= 14) or compact.lower() in _STOP_PHRASES:
+                                    continue
+                                key = compact
+                            else:
+                                words = s.split()
+                                if not (2 <= len(words) <= 5 and 4 <= len(s) <= 28):
+                                    continue
+                                key = low
+                            seen_chunk.add(key)
+                    for run in _CJK_RUN.findall(line):
+                        n = len(run)
+                        for k in range(3, 9):
+                            if n < k:
+                                break
+                            for i in range(n - k + 1):
+                                g = run[i:i+k]
+                                if g not in _STOP_PHRASES:
+                                    seen_emb.add(g)
+                for k in seen_chunk:
+                    chunk_counts[k] = chunk_counts.get(k, 0) + 1
+                for k in seen_emb:
+                    emb_counts[k] = emb_counts.get(k, 0) + 1
+
+    merged = dict(chunk_counts)
+    for phr, cnt in emb_counts.items():
+        standalone = chunk_counts.get(phr, 0)
+        if standalone >= max(2, int(cnt * 0.12)):
+            merged[phr] = max(merged.get(phr, 0), cnt)
+
+    candidates = [
+        (cnt, phr) for phr, cnt in merged.items()
+        if cnt >= 2 and not phr.startswith(("然後", "那個", "這個"))
+    ]
+    cset = dict((p, c) for c, p in candidates)
+    ranked = sorted(candidates, key=lambda x: (-x[0], -len(x[1]), x[1]))
+    picked = []
+    for cnt, phr in ranked:
+        if any(other != phr and phr in other and oc >= cnt * 0.65 for other, oc in cset.items()):
+            continue
+        if any((phr in p["phrase"] or p["phrase"] in phr) for p in picked):
+            continue
+        picked.append({"phrase": phr, "count": cnt})
+        if len(picked) >= limit:
+            break
+    return picked
 
 
 def cmd_configure(args):
@@ -1162,8 +1304,8 @@ def validate_data(data, corpus_text):
             continue
         need(lo <= len(items) <= hi, f"{group}: give {lo}-{hi} items")
         for i, x in enumerate(items):
-            need(isinstance(x, dict) and _is_text(x.get("title")) and _is_text(x.get("quote")),
-                 f"{group}[{i}] needs a title and a quote")
+            need(isinstance(x, dict) and _is_text(x.get("title")) and _is_text(x.get("body")),
+                 f"{group}[{i}] needs a title and body")
     bf = data.get("big_five") if isinstance(data.get("big_five"), dict) else {}
     for k in BIG_FIVE:
         t = bf.get(k) if isinstance(bf.get(k), dict) else {}
@@ -1181,7 +1323,9 @@ def validate_data(data, corpus_text):
         need(isinstance(s, (int, float)) and not isinstance(s, bool) and 50 <= s <= 100,
              f"mbti {ax}: strength must be 50-100 (percent toward the lean)")
         qs = a.get("quotes")
-        need(isinstance(qs, list) and 2 <= len(qs) <= 3 and all(_is_text(q) for q in qs), f"mbti {ax}: give 2-3 quotes")
+        if qs is not None and qs != []:
+            need(isinstance(qs, list) and 1 <= len(qs) <= 3 and all(_is_text(q) for q in qs),
+                 f"mbti {ax}: quotes must be a list of 1-3 non-empty strings")
         letters += lean if lean in (ax[0], ax[1]) else "?"
     need(mbti.get("type") == letters, f"mbti.type should be {letters} to match the axes")
     topics = data.get("topics") if isinstance(data.get("topics"), list) else []
@@ -1192,6 +1336,12 @@ def validate_data(data, corpus_text):
     need(3 <= len(timeline) <= 10, "timeline: give 3-10 turning points")
     need(all(isinstance(t, dict) and _is_text(t.get("when")) and _is_text(t.get("title")) for t in timeline),
          "every timeline item needs when and title")
+    aph = data.get("aphorisms")
+    if aph is not None:
+        need(isinstance(aph, list) and 1 <= len(aph) <= 16, "aphorisms: give 1-16 items when provided")
+        if isinstance(aph, list):
+            for i, x in enumerate(aph):
+                need(isinstance(x, dict) and _is_text(x.get("text")), f"aphorisms[{i}] needs non-empty text")
     # every quote must be the user's real words
     if corpus_text:
         corpus = _norm(corpus_text)

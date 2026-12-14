@@ -10,15 +10,16 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
   "lang": "en",
   "generated_at": "2026-12-10",
   "subject": "Optional display name for the browser tab",
-  "title": "A short nickname, at most 24 characters, e.g. 'The root-cause shepherd'",
+  "title": "Understated positioning label, at most 24 characters (no cringe nicknames)",
   "keywords": ["three", "short", "words"],
-  "headline": "One sentence, the sharpest true thing about this person.",
+  "headline": "One crisp statement of their high-level personality and thinking direction (no career/bio details).",
 
-  "portrait": ["2–3 short paragraphs: how they think and what they are like to work with."],
+  "portrait": ["2–3 short paragraphs: polished editorial prose on how they think and work."],
 
-  "drivers":   [{ "title": "short name", "body": "one or two sentences", "quote": "exact words from the corpus" }],   // 2–4
-  "tensions":  [{ "title": "short name", "body": "one or two sentences", "quote": "exact words from the corpus" }],   // 2–4
-  "decisions": [{ "title": "step name",  "body": "one or two sentences", "quote": "exact words from the corpus" }],   // 3–5 steps, in the order they really happen
+  "drivers":   [{ "title": "short name", "body": "one or two polished sentences" }],   // 2–4 (optional "quote")
+  "tensions":  [{ "title": "short name", "left": "pole A", "right": "pole B", "body": "one or two polished sentences" }],   // 2–4
+  "decisions": [{ "title": "step name",  "body": "one or two polished sentences" }],   // 3–5 steps (optional "quote")
+  "aphorisms": [{ "context": "one-line situational setup", "text": "director-cut real quote in natural speech", "tag": "2-4 char tag" }], // optional 6–12 items
 
   "big_five": {
     "openness":            { "score": 0-100, "note": "one sentence of evidence" },
@@ -31,22 +32,24 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
   "mbti": {
     "type": "INTJ",                       // must equal the four leans below
     "axes": [
-      { "axis": "EI", "lean": "I", "strength": 50-100, "note": "one sentence", "quotes": ["2–3 exact quotes"] },
-      { "axis": "SN", "lean": "N", "strength": 50-100, "note": "...", "quotes": ["..."] },
-      { "axis": "TF", "lean": "T", "strength": 50-100, "note": "...", "quotes": ["..."] },
-      { "axis": "JP", "lean": "J", "strength": 50-100, "note": "...", "quotes": ["..."] }
+      { "axis": "EI", "lean": "I", "strength": 50-100, "note": "one polished sentence" },
+      { "axis": "SN", "lean": "N", "strength": 50-100, "note": "..." },
+      { "axis": "TF", "lean": "T", "strength": 50-100, "note": "..." },
+      { "axis": "JP", "lean": "J", "strength": 50-100, "note": "..." }
     ]
   },
 
   "topics":   [{ "name": "topic", "share": 34, "summary": "one sentence" }],        // 3–10, shares add up to about 100
   "timeline": [{ "when": "2024-02", "title": "turning point", "body": "one sentence" }],   // 3–10, oldest first
 
-  // activity, sources and stats: copy page_activity, page_sources and page_stats from the extract output
+  // activity, hours, catchphrases, sources and stats: copy page_activity, page_hours, page_catchphrases, page_sources and page_stats from the extract output
   "activity": [{ "month": "2026-03", "messages": 788 }],
+  "hours": { "hours": [12, 4, 0, ...], "peak_hour": 22, "night_owl_pct": 24, "tz": "UTC+08:00" },
+  "catchphrases": [{ "phrase": "先講理解", "count": 42 }],
   "sources": [{ "name": "Claude Code", "messages": 1840, "from": "2025-08-02", "to": "2026-12-09" }],
   "stats":   { "messages": 4560, "conversations": 612, "from": "2024-02-11", "to": "2026-12-09" },
   "updates": [{ "date": "2026-12-10", "summary": "First profile created." }]
 }
 ```
 
-`whoami.py validate` rejects the file when a field is missing, a score is out of range, the MBTI type does not match its axes, or a quote is not found word-for-word in the corpus.
+`whoami.py validate` rejects the file when a required field is missing, a score is out of range, or the MBTI type does not match its axes. Optional `quote` / `quotes` are omitted by default for clean public pages; if provided, they are checked word-for-word against the corpus.
