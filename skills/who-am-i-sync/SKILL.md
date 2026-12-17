@@ -31,13 +31,14 @@ First add any newly ticked source to the saved list: `PY SCRIPT configure --sour
 
 ## Step 5 — update the topic notes
 
-Add the new entries to the topic files in `~/who-am-i/notes/` (date · goal · what they did · what went wrong · how it was solved or reversed). Create a file for a new topic and add it to `INDEX.md`. When something contradicts an older entry, keep both and mark the new one as a reversal — the history of changing one's mind is part of the record.
+Add the new entries to the topic files in `~/who-am-i/notes/` (date · goal · what they did · what went wrong · how it was solved or reversed). Follow the "Record, don't judge" rule of `/who-am-i` Step 5: when the same thing comes up again, add the date and raise its count instead of adding a new judgment. Create a file for a new topic and add it to `INDEX.md`. When something contradicts an older entry, keep both and mark the new one as a reversal — the history of changing one's mind is part of the record.
 
 ## Step 6 — does the page need to change?
 
 Compare the new notes with `~/who-am-i/data.json`. Change the page **only** when at least one of these is true:
 
 - a view or habit in the portrait, drivers, tensions or decisions was overturned or is clearly no longer true
+- something now appears again and again across dates and topics (a count that grew), so it has earned a place on the page; one or two new mentions never do (see "Only counts make a trait" in `/who-am-i` Step 7)
 - a new life or work phase started (add it to the timeline)
 - the evidence now clearly moves a Big Five score by 10 or more, or flips an MBTI lean
 - topic shares changed noticeably (a new topic entered the top list)

@@ -74,10 +74,12 @@ Use `language_detected` (or the user's language) for everything you write.
 Read **every** corpus file — do not sample. **Filter out non-public sensitivity as you read:** automatically skip private emotional vulnerability, health/legal/financial specifics, personal relationships, or sensitive insecurities unsuitable for a public profile page (use general public-shareability judgment; never rely on hardcoded keyword lists). Do **not** sanitize away profanity, blunt humor, or authentic colloquial catchphrases — keep the user's real voice intact while skipping private distress. For each file write `~/who-am-i/notes/_chunks/<file name>.md` with:
 
 - **Topics**: name · what the user was trying to do · what happened · dates.
-- **Decisions**: moments where they chose, changed or reversed something — what, why, date.
-- **Drivers and tensions**: what they keep pushing for; where two wants pull against each other.
-- **Personality signals**: evidence for each Big Five trait and each MBTI axis (both directions).
-- **Turning points**: changes in life, work, beliefs or habits, with dates.
+- **Decisions**: moments where they chose, changed or reversed something — what, the reason they gave, date.
+- **Repeated asks and pushes**: things they asked for or pushed for, each with its dates and count.
+- **Personality signals**: for each Big Five trait and each MBTI axis, the specific thing they said or did that bears on it (both directions), with dates and count.
+- **Turning points**: changes in life, work, beliefs or habits they stated themselves, with dates.
+
+**Record, don't judge.** Notes say what the user said or did and how many times — never what that means about them. Write "asked about baked lobster once (2026-12-03)", not "loves baked lobster". When something comes up again, add the new date and raise the count instead of writing a new line. The count is the evidence: the more times something appears, the stronger the tendency — no adjective is needed on top of it.
 
 Notes are short bullet points in the user's language. Summarize calmly and clearly; do not copy raw angry lines or unedited private phrasing.
 
@@ -90,12 +92,15 @@ Merge the chunk notes into `~/who-am-i/notes/`:
 - `INDEX.md` — every topic, one line each, with a link to its file and its date range.
 - One file per topic — a dated timeline. Each entry: date · goal · what they did · what went wrong · how it was solved or what they changed their mind about.
 
+Every entry keeps its dates and count from the chunk notes; merging chunks adds the counts up. Same rule as Step 5: record what was said and how many times, no judgment.
+
 These are a record of cause and effect that a future AI can search ("what did I decide about X and why"). No shopping lists, no inventories, no résumé.
 
 ## Step 7 — write data.json
 
 Write `~/who-am-i/data.json` exactly as described in `references/data-schema.md`. The bar:
 
+- **Only counts make a trait.** Every sentence in portrait, drivers, tensions, decisions, keywords and the MBTI notes must rest on things the notes show happening again and again, across different dates and topics. Something that appears once or twice is a single event, never a habit, preference, trait or flaw — leave it out. Never fill a field with a guess because the schema has a slot for it; a shorter page is better than an invented one.
 - **Portrait, drivers, tensions, decisions** describe the inner engine: what they want, what pulls against it, the loop they use to decide, where their life turned. Never a résumé, never a list of possessions, products or achievements.
 - **Write like a sharp editor presenting a public profile**, natural, calm and understated — never a therapist, never a hype-man, no lecturing, no flattery for its own sake, no LinkedIn/interview cliché tone, no résumé/bio openings (age, career-switch clichés), and no forced name-dropping parallelisms ("from X, Y, to Z..."). Speak plainly about how they actually think and get things done.
 - **Keep the page dignified yet authentic** — people screenshot and publish it. Leave out health and mental-health details, vulnerable personal insecurities, self-harm, sex, religion, legal trouble, exact money amounts or account details, and other people's names (write "a friend", "a coworker"). Keep profanity and blunt humor in `catchphrases` if authentic to the user's real voice.
