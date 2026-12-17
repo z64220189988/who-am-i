@@ -57,7 +57,6 @@ When you want to pull in newer chats later without re-reading everything:
 
 <img src="docs/card.en.png" alt="4:5 cosmic share poster" width="360">
 
-- **A plain-text brief for other AIs** — outputs a concise intro alongside the page so you can paste it into any new AI chat and skip repeating how you like to work.
 
 ## Supported sources
 

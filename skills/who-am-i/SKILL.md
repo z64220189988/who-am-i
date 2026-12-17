@@ -7,7 +7,7 @@ description: Build a personality profile page from the user's own past AI conver
 
 Read what the user actually said to AI assistants — never the AI's replies — and turn it into one page that makes them think "that's really me". The files stay on this computer; the only place the user's words go is the AI assistant running this skill.
 
-Output folder: `~/who-am-i/` (or `$WHO_AM_I_HOME`). It holds `profile.html` (the page), `for-ai.md` (a short profile any AI can read), `notes/` (topic timelines), `data.json`, `config.json`, `state.json`.
+Output folder: `~/who-am-i/` (or `$WHO_AM_I_HOME`). It holds `profile.html` (the page), `notes/` (topic timelines), `data.json`, `config.json`, `state.json`.
 
 ## Rules for the whole run
 
@@ -127,13 +127,12 @@ Before validating and rendering, re-read every string in `~/who-am-i/data.json` 
 ## Step 8 — check, render, remember
 
 1. `PY SCRIPT validate` — fix every error it lists (usually a quote that was not copied exactly) and run it again until `ok` is true.
-2. `PY SCRIPT render` — writes `profile.html` and `for-ai.md` and opens the page in the browser.
+2. `PY SCRIPT render` — writes `profile.html` and opens the page in the browser.
 3. `PY SCRIPT mark-done` — remembers what was read, so `/who-am-i-sync` only reads what is new.
 
 ## Step 9 — tell the user
 
-Three short lines, in their language:
+Two short lines, in their language:
 
 1. The page is open (give the path to `profile.html`).
-2. `for-ai.md` can be given to any new AI conversation so it already knows how they work.
-3. Run `/who-am-i-sync` later to update it with new conversations.
+2. Run `/who-am-i-sync` later to update it with new conversations.

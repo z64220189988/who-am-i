@@ -57,7 +57,6 @@ irm https://raw.githubusercontent.com/z64220189988/who-am-i/main/install.ps1 | i
 
 <img src="docs/card.zh-TW.png" alt="分享海報卡" width="360">
 
-- **給 AI 看的個人說明書**：順手產出一份純文字的自我介紹，新開別家 AI 對話時直接貼過去，就不用每次從頭解釋你在意什麼、習慣怎麼合作。
 
 ## 支援來源
 

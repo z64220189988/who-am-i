@@ -174,7 +174,7 @@ def test_render_mbti_image(tmp):
         if code != "INTJ":
             assert base64.b64encode(f"picture-of-{code}".encode()).decode("ascii") not in html_text, code
     assert data_file.read_bytes() == before, "render must not change data.json"
-    assert "base64" not in (page.with_name("for-ai.md")).read_text(encoding="utf-8")
+    assert not page.with_name("for-ai.md").exists(), "render must not write any extra profile file"
 
 
 if __name__ == "__main__":
