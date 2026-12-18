@@ -1536,7 +1536,7 @@
       font-family: var(--mono);
       font-size: 13px;
       font-weight: 700;
-      color: #c084fc;
+      color: var(--ink-dim);
       margin-bottom: 6px;
     }
 
@@ -1799,7 +1799,7 @@
               <div class="hours-stats">
                 <div>
                   <div class="hstat-val neon" id="peak-hour-val">--</div>
-                  <div class="hstat-lbl" data-i18n="peakHourLabel">最常在聊</div>
+                  <div class="hstat-lbl" data-i18n="peakHourLabel">最高峰</div>
                 </div>
                 <div>
                   <div class="hstat-val cyan" id="night-owl-val">--</div>
@@ -2107,7 +2107,7 @@
         rhythmTitle: '幾點在聊、最常講什麼',
         rhythmSub: '照每則對話的時間和用字直接算的。',
         hoursTitle: '幾點最常在聊',
-        peakHourLabel: '最常在聊',
+        peakHourLabel: '最高峰',
         nightOwlLabel: '半夜聊的比例',
         phrasesKicker: '口頭禪',
         phrasesTitle: '最常講的詞',
@@ -2120,6 +2120,7 @@
         rubricFormula: '{五大人格}每維度 {%b 題}：{0＝看到相反的}、{1＝有時候}、{2＝反覆出現}、{看不出來＝不計分}\n{分數＝加總 ÷（計分題數 × 2）× 100}\n{MBTI} 每軸 {%m 題}：{-1＝偏左極}、{0＝兩邊都有}、{+1＝偏右極}、{看不出來＝不計分}\n{傾向強度＝50＋|加總| ÷ 計分題數 × 50}\n題目照公開的 {IPIP-NEO} 人格面向和 {MBTI} 四組偏好，改寫成對話裡看得到的行為',
         rubricFormulaLegacy: '{五大人格}每維度 {5 題}：{0＝未出現}、{1＝偶爾}、{2＝反覆出現}\n{總分＝五題加總 × 10（0–100）}\n{MBTI} 每軸 {5 題}：{-1＝偏左極}、{0＝中性}、{+1＝偏右極}\n{傾向強度＝50＋|加總| × 10（50–100%）}',
         rubricUnseen: '看不出來',
+        rubricPrivate: '這題不放在公開頁面',
         decisionsTitle: '怎麼做決定',
         decisionsSub: '遇到事情時，每次都差不多這樣想。',
         driversTitle: '動力從哪來',
@@ -2167,7 +2168,7 @@
         rhythmTitle: 'When they chat and what they say most',
         rhythmSub: 'Counted straight from chat times and wording.',
         hoursTitle: 'Busiest hours',
-        peakHourLabel: 'Busiest',
+        peakHourLabel: 'Peak',
         nightOwlLabel: 'Late night',
         phrasesKicker: 'Catchphrases',
         phrasesTitle: 'Most-said words',
@@ -2180,6 +2181,7 @@
         rubricFormula: '{Big Five}: {%b checks} per dimension — {0 opposite seen}, {1 sometimes}, {2 repeated}, {not seen = skipped}\n{Score = sum ÷ (scored checks × 2) × 100}\n{MBTI}: {%m checks} per axis — {-1 left pole}, {0 both}, {+1 right pole}, {not seen = skipped}\n{Strength = 50 + |sum| ÷ scored checks × 50}\nChecks follow the public {IPIP-NEO} facets and the four {MBTI} preference pairs, rewritten as behavior you can see in chats.',
         rubricFormulaLegacy: '{Big Five}: {5 observable checks} per dimension — {0 absent}, {1 occasional}, {2 repeated}\n{Score = sum × 10 (0–100)}\n{MBTI}: {5 behavior checks} per axis — {-1 left pole}, {0 mixed}, {+1 right pole}\n{Strength = 50 + |sum| × 10 (50–100%)}',
         rubricUnseen: 'Not seen',
+        rubricPrivate: 'Not shown on a public page',
         decisionsTitle: 'How they decide',
         decisionsSub: 'What they think through, again and again, when something comes up.',
         driversTitle: 'What keeps them going',
@@ -2211,6 +2213,8 @@
         if (L[key]) el.textContent = L[key];
       });
 
+      // 這兩題照規則一律不放在公開頁面，說明字由頁面統一給
+      const PRIVATE_FACETS = ['depression', 'self_consciousness'];
       const fmtNum = (n) => Number(n || 0).toLocaleString();
       const setText = (id, text) => {
         const el = document.getElementById(id);
@@ -2288,18 +2292,20 @@
       const topics = Array.isArray(DATA.topics) ? DATA.topics : [];
       const orbitStage = document.getElementById('orbit-stage');
       const mobileTopics = document.getElementById('topic-mobile-list');
+      // 前幾個主題色相差最遠：主題軌道、時間軸標籤、篩選按鈕都用這一份
       const palettes = [
-        ['#f9a8d4', '#ec4899', 'rgba(236, 72, 153, 0.55)'],
         ['#f472b6', '#db2777', 'rgba(219, 39, 119, 0.55)'],
-        ['#c084fc', '#9333ea', 'rgba(147, 51, 234, 0.55)'],
-        ['#93c5fd', '#3b82f6', 'rgba(59, 130, 246, 0.55)'],
-        ['#fde047', '#f59e0b', 'rgba(245, 158, 11, 0.5)'],
-        ['#86efac', '#10b981', 'rgba(16, 185, 129, 0.5)'],
         ['#67e8f9', '#06b6d4', 'rgba(6, 182, 212, 0.5)'],
+        ['#86efac', '#10b981', 'rgba(16, 185, 129, 0.5)'],
+        ['#fde047', '#f59e0b', 'rgba(245, 158, 11, 0.5)'],
+        ['#c084fc', '#9333ea', 'rgba(147, 51, 234, 0.55)'],
         ['#fca5a5', '#ef4444', 'rgba(239, 68, 68, 0.5)'],
+        ['#93c5fd', '#3b82f6', 'rgba(59, 130, 246, 0.55)'],
         ['#a5b4fc', '#6366f1', 'rgba(99, 102, 241, 0.5)'],
+        ['#f9a8d4', '#ec4899', 'rgba(236, 72, 153, 0.55)'],
         ['#f0abfc', '#c026d3', 'rgba(192, 38, 211, 0.5)']
       ];
+      const topicNames = (Array.isArray(DATA.topics) ? DATA.topics : []).map((tp) => String(tp.name || '').trim());
 
       const selectTopic = (idx) => {
         const tp = topics[idx];
@@ -2837,20 +2843,36 @@
           }
           aphGrid.appendChild(card);
         });
+        // 最後一排不滿就讓最後一張拉寬補滿
+        const fillAphRow = () => {
+          const cards = [...aphGrid.children];
+          cards.forEach((c) => { c.style.gridColumn = ''; });
+          const cols = getComputedStyle(aphGrid).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+          const rest = cards.length % cols;
+          if (rest) cards[cards.length - 1].style.gridColumn = `span ${cols - rest + 1}`;
+        };
+        fillAphRow();
+        window.addEventListener('resize', fillAphRow);
       }
 
       // Timeline
       const tlList = document.getElementById('timeline-list');
       const tlItems = DATA.timeline || [];
-      // 主題照出現次數排，顏色跟著這個順序固定
-      const TL_COLORS = ['#ff5ca8', '#38bdf8', '#34d399', '#fbbf24'];
       const tlCount = new Map();
       tlItems.forEach((it) => {
         const tp = String(it.topic || '').trim();
         if (tp) tlCount.set(tp, (tlCount.get(tp) || 0) + 1);
       });
       const tlTopics = [...tlCount.keys()].sort((a, b) => tlCount.get(b) - tlCount.get(a));
-      const tlColor = (tp) => TL_COLORS[tlTopics.indexOf(tp) % TL_COLORS.length];
+      // 標籤跟「最常聊的主題」同名就用同一個顏色；對不到的才拿還沒用過的顏色
+      const tlUsed = new Set(tlTopics.map((tp) => topicNames.indexOf(tp)).filter((i) => i >= 0));
+      const tlSpare = palettes.map((_, i) => i).filter((i) => !tlUsed.has(i));
+      const tlColorIdx = new Map();
+      tlTopics.forEach((tp) => {
+        const i = topicNames.indexOf(tp);
+        tlColorIdx.set(tp, i >= 0 ? i : tlSpare.shift() ?? 0);
+      });
+      const tlColor = (tp) => palettes[tlColorIdx.get(tp) % palettes.length][0];
       const tlCards = tlItems.map((item) => {
         const tp = String(item.topic || '').trim();
         const card = document.createElement('article');
@@ -2887,8 +2909,18 @@
         tlFilter.setAttribute('aria-label', isZh ? '只看某個主題' : 'Show one topic');
         const btns = [];
         const pick = (tp) => {
+          const before = tlFilter.getBoundingClientRect().top;
           btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === tp)));
           tlCards.forEach((c) => { c.hidden = tp !== '' && c.dataset.topic !== tp; });
+          // 清單變短時頁面會被往回拉：把位置補回來，頁面不夠長就在下面先墊空間
+          tlList.style.marginBottom = '';
+          let moved = tlFilter.getBoundingClientRect().top - before;
+          if (Math.abs(moved) > 1) window.scrollBy(0, moved);
+          moved = tlFilter.getBoundingClientRect().top - before;
+          if (moved > 1) {
+            tlList.style.marginBottom = `${moved}px`;
+            window.scrollBy(0, moved);
+          }
         };
         ['', ...tlTopics].forEach((tp) => {
           const b = document.createElement('button');
@@ -3188,7 +3220,7 @@
         const heroRoom = contentBottom - heroY - G - below;
         const heroH = Math.min(760, heroRoom);
         const spare = heroRoom - heroH;
-        const gap = G + Math.floor(spare / (catchShown ? 2 : 1));
+        const gap = G + Math.floor(spare / 2);
         const quoteY = heroY + heroH + gap;
         const catchY = quoteY + quoteBoxH + gap;
 
@@ -3596,7 +3628,7 @@
             ttl.textContent = c.item || '';
             const ev = document.createElement('div');
             ev.className = 'rubric-item-ev';
-            ev.textContent = c.evidence || '';
+            ev.textContent = PRIVATE_FACETS.includes(c.facet) ? L.rubricPrivate : (c.evidence || '');
             left.append(ttl, ev);
             const pill = document.createElement('span');
             pill.className = 'rubric-score-pill';
@@ -3624,7 +3656,7 @@
             ttl.textContent = c.item || '';
             const ev = document.createElement('div');
             ev.className = 'rubric-item-ev';
-            ev.textContent = c.evidence || '';
+            ev.textContent = PRIVATE_FACETS.includes(c.facet) ? L.rubricPrivate : (c.evidence || '');
             left.append(ttl, ev);
             const pill = document.createElement('span');
             pill.className = 'rubric-score-pill';
