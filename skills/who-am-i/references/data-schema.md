@@ -12,13 +12,13 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
   "subject": "Optional display name for the browser tab",
   "title": "Understated positioning label, at most 24 characters (no cringe nicknames)",
   "keywords": ["three", "short", "words"],
-  "headline": "One crisp statement of their high-level personality and thinking direction (no career/bio details).",
+  "headline": "A line the user really said about how they think, lightly cleaned up; or one plain sentence, no semicolon, at most 28 characters / 16 words (no career/bio details).",
 
-  "portrait": ["2–3 short paragraphs: polished editorial prose on how they think and work."],
+  "portrait": ["2–3 short paragraphs in plain everyday words on how they think and work."],
 
-  "drivers":   [{ "title": "short name", "body": "one or two polished sentences" }],   // 2–4 (optional "quote")
-  "decisions": [{ "title": "step name",  "body": "one or two polished sentences" }],   // 3–5 steps (optional "quote")
-  "aphorisms": [{ "context": "one-line situational setup", "text": "director-cut real quote in natural speech", "tag": "2-4 char tag" }], // optional 6–12 items
+  "drivers":   [{ "title": "short name", "body": "one or two plain sentences" }],   // 2–4
+  "decisions": [{ "title": "step name",  "body": "one or two plain sentences" }],   // 3–5 steps
+  "aphorisms": [{ "context": "one-line situational setup", "text": "a line the user really said, lightly cleaned up", "tag": "2-4 char tag" }], // optional 6–12 items
 
   "big_five": {
     "openness":            { "score": 0-100, "note": "one sentence of evidence", "checks": [{ "facet": "imagination", "item": "rubric check in the user's language", "score": 2, "evidence": "what they did, how often" }] },  // 6 checks, facets in rubric order; score 0/1/2 or null
@@ -32,7 +32,7 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
     "type": "INTJ",                       // must equal the four leans below
     "image": "optional base64 data URI or URL for archetype badge",
     "axes": [
-      { "axis": "EI", "lean": "I", "strength": 50-100, "note": "one polished sentence", "checks": [{ "facet": "recharge", "item": "rubric check in the user's language", "lean": 1, "evidence": "what they did, how often" }] },  // 6 checks; lean -1/0/1 or null; strength = 50 + round(abs(sum) / observed x 50)
+      { "axis": "EI", "lean": "I", "strength": 50-100, "note": "one plain sentence", "checks": [{ "facet": "recharge", "item": "rubric check in the user's language", "lean": 1, "evidence": "what they did, how often" }] },  // 6 checks; lean -1/0/1 or null; strength = 50 + round(abs(sum) / observed x 50)
       { "axis": "SN", "lean": "N", "strength": 50-100, "note": "...", "checks": [] },
       { "axis": "TF", "lean": "T", "strength": 50-100, "note": "...", "checks": [] },
       { "axis": "JP", "lean": "J", "strength": 50-100, "note": "...", "checks": [] }
@@ -40,7 +40,7 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
   },
 
   "topics":   [{ "name": "topic", "share": 34, "summary": "one sentence" }],        // 3–10, shares add up to about 100
-  "timeline": [{ "when": "2026-08", "title": "Home NAS replaces streaming", "body": "Cancelled streaming and built a quiet four-bay server under the desk with local backups." }],   // 5–7, oldest first; title short, body one plain sentence with no subject
+  "timeline": [{ "when": "2026-08", "topic": "Home lab", "title": "Home NAS replaces streaming", "body": "Cancelled streaming and built a quiet four-bay server under the desk with local backups." }],   // 8–12, oldest first; topic = one of 3–4 short tags; a long effort gets one point per change; body one plain sentence with no subject
 
   // activity, hours, catchphrases, sources and stats: copy page_activity, page_hours, page_catchphrases, page_sources and page_stats from the extract output
   "activity": [{ "month": "2026-03", "messages": 788 }],
@@ -53,4 +53,4 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
 }
 ```
 
-`whoami.py validate` rejects the file when a required field is missing, a score is out of range, or the MBTI type does not match its axes. Optional `quote` / `quotes` are omitted by default for clean public pages; if provided, they are checked word-for-word against the corpus.
+`whoami.py validate` rejects the file when a required field is missing, a score is out of range, or the MBTI type does not match its axes. Leave out `quote` / `quotes`: the page never shows them and `render` drops them before writing the HTML (if present, `validate` still checks them word-for-word against the corpus).

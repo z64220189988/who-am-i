@@ -3,107 +3,100 @@
   "lang": "en",
   "generated_at": "2026-12-14",
   "subject": "Milo · Demo",
-  "title": "Systems Skeptic",
+  "title": "Cuts Before Adding",
   "keywords": [
-    "Cut Fat",
-    "Own Gear",
-    "Zero Jargon"
+    "Cut first",
+    "Feel first",
+    "Self-repair"
   ],
-  "headline": "Cut every redundant mechanic until only the feeling in your hands stays.",
+  "headline": "If it costs weight and doesn't help, it stays in the drawer.",
   "portrait": [
-    "Milo designs combat loops and crafting economies for indie games, and runs his life like a piece of ultralight hiking gear: if something costs weight without pulling its weight on a wet ridge at mile twelve, it stays in the drawer.",
-    "He takes mechanical watches apart on Sundays, maintains a self-hosted media server at home, and treats AI as a blunt sounding board—zero patience for hype words, vague apologies, or patchwork settings layered over a crooked base."
+    "Whether something works comes down to how it feels in the hand, not the numbers on a spec sheet. If it isn't pulling its weight, a spare in the pack or an option on a skill tree, it goes.",
+    "Talks straight and has no patience for small talk or patches stacked on a crooked base. Would rather tear a broken thing down and start over than keep taping it. Likes to open things up; anything that can't be opened never feels safe to rely on."
   ],
   "drivers": [
     {
-      "title": "Make every gram earn its place",
-      "body": "Whether balancing a backpack load, a skill tree, or a server setup, dead weight slows down everything else that actually matters.",
-      "quote": "don't add another toggle—tell me what we can delete"
+      "title": "Every gram has a job",
+      "body": "Things that don't help drag down the things that matter, in a backpack and in a game system alike."
     },
     {
-      "title": "Trust parts you can take apart",
-      "body": "Sealed black boxes annoy him. He wants gear, watch calibers, and toolchains he can inspect, clean, and repair himself.",
-      "quote": "if I can't open the case back, I don't trust it"
+      "title": "Only trusts what opens",
+      "body": "Sealed boxes feel risky; gear that can be opened and fixed at home is the gear that stays."
     },
     {
-      "title": "Judge by hand-feel, not spec sheets",
-      "body": "Numbers only matter up to the point you press the trigger, hoist the pack, or wind the crown. Feel breaks the tie.",
-      "quote": "the sheet looks great, yet it feels stiff in play"
+      "title": "Feel beats specs",
+      "body": "Nice numbers don't count if it feels wrong in the hand; when the feel is off, it gets retuned."
     }
   ],
   "decisions": [
     {
-      "title": "Delete before adding",
-      "body": "Whenever a mechanic or workflow feels sluggish, he looks for two moving parts to remove before inventing a third.",
-      "quote": "what happens if we cut this step completely?"
+      "title": "Remove before adding",
+      "body": "When something feels clunky, find two things to take out before adding a third button."
     },
     {
-      "title": "Stress-test the worst edge first",
-      "body": "Pack gear gets tested in cold rain, combat gets tested at 30 FPS, and backups get tested by unplugging a drive.",
-      "quote": "don't show me the happy path—break it on purpose"
+      "title": "Try the worst case first",
+      "body": "Tents get tested in wind and rain, combat at a low frame rate, backups by pulling a drive."
     },
     {
-      "title": "Measure once with real load",
-      "body": "Kitchen scale for tent stakes, frame-time graph for bosses, SMART telemetry for NAS drives—zero guessing from memory.",
-      "quote": "put it on the scale before calling it light"
+      "title": "Measure, don't guess",
+      "body": "Tent stakes weighed to the gram, frame times graphed, drive temperatures logged, then decide."
     },
     {
-      "title": "Sleep on big rewrites, ship small fixes live",
-      "body": "Small balance tweaks go straight in; architectural rewrites wait for a clear head and a blank whiteboard.",
-      "quote": "stop patching at midnight, redraw it tomorrow"
+      "title": "Small fixes now, rewrites tomorrow",
+      "body": "Small tweaks go straight in; anything bent out of shape waits for a night of sleep and a fresh sketch."
     }
   ],
   "aphorisms": [
     {
       "tag": "Game Feel",
-      "context": "Critiquing a combat system overloaded with status buffs",
-      "text": "If a player needs a spreadsheet to tell whether a hit landed hard, the animation already failed."
+      "context": "Looking at a combat screen crowded with status effects",
+      "text": "If players need a spreadsheet to tell whether a hit landed hard, the animation and sound already failed."
     },
     {
       "tag": "Base Weight",
-      "context": "Sorting backpacking gear before a four-day alpine loop",
-      "text": "Every extra feature you pack out of fear turns into dead weight by day three."
+      "context": "Clearing out the pack before a four-day hike",
+      "text": "Whatever you pack because you are nervous turns into knee pain by day three."
     },
     {
       "tag": "Watchmaking",
-      "context": "Regulating a vintage mechanical caliber on the bench",
-      "text": "You can't polish away a bent pivot—clean the movement first, oil last."
+      "context": "Regulating an old watch movement",
+      "text": "You can't oil a worn pivot back to life; clean the movement before you adjust anything."
     },
     {
       "tag": "Cut Scope",
-      "context": "Reviewing a bloated skill tree full of 2% stat nodes",
-      "text": "Ten weak choices feel worse than two sharp ones that actually change how you move."
+      "context": "Looking at a skill tree full of +2% nodes",
+      "text": "Ten options you can't feel are worse than two that change how you play."
     },
     {
       "tag": "Self-Hosted",
-      "context": "Migrating movies and photos off a third-party cloud plan",
-      "text": "Renting convenience feels cheap until someone flips a pricing switch overnight."
+      "context": "Moving movies and photos off a streaming plan that went up",
+      "text": "Renting convenience is cheap until the platform changes the rules and you have nowhere to go."
     },
     {
       "tag": "Darkroom",
-      "context": "Comparing film grain with presets added in post",
-      "text": "Real flaws have texture; fake imperfections always look rehearsed."
+      "context": "Comparing darkroom grain with a digital filter",
+      "text": "Real flaws look natural; fake aging always shows."
     },
     {
       "tag": "Playtesting",
-      "context": "Watching friends stumble over a tutorial prompt",
-      "text": "Never blame players for reading poorly when the screen asked them to work for free."
+      "context": "Watching new players stall at a tutorial prompt",
+      "text": "Don't blame players for not reading; if the screen is tiring to read, that's on the design."
     },
     {
       "tag": "Hardware",
-      "context": "Fixing fan noise and thermal throttling in a compact ITX rig",
-      "text": "Airflow beats RGB every time—physics doesn't care how clean your cables look."
+      "context": "Retuning airflow and fans in a small case",
+      "text": "Airflow is more honest than RGB; tidy cables won't knock a degree off."
     },
     {
       "tag": "Soundness",
-      "context": "Rejecting a brittle mod loader workaround",
-      "text": "A clever hack you're scared to touch six months later isn't clever, it's debt."
+      "context": "Turning down a script that only runs by dodging a check",
+      "text": "A clever workaround you're scared to touch six months later isn't clever; it's debt waiting to blow."
     }
   ],
   "big_five": {
     "openness": {
       "score": 90,
-      "note": "Jumps easily from shader math and balance curves to watchmaking, film chemistry, and trail shelters.",
+      "note": "Curious about a lot of things, and goes deep on each one.",
       "checks": [
         {
           "facet": "imagination",
@@ -145,7 +138,7 @@
     },
     "conscientiousness": {
       "score": 67,
-      "note": "Weighs gear to the gram, keeps clean RAID backups, and refuses to leave edge cases sloppy.",
+      "note": "Weighs gear to the gram, tests backups by pulling a drive, and does not hand over work with an obvious flaw.",
       "checks": [
         {
           "facet": "self_efficacy",
@@ -187,7 +180,7 @@
     },
     "extraversion": {
       "score": 40,
-      "note": "Recharges on multi-day solo ridge hikes and quiet late-night bench work.",
+      "note": "Thinks best alone, on a trail or at the workbench late at night.",
       "checks": [
         {
           "facet": "friendliness",
@@ -229,7 +222,7 @@
     },
     "agreeableness": {
       "score": 40,
-      "note": "Zero filter when critiquing bad UX or hype claims, generous sharing configs and spares with friends.",
+      "note": "Blunt about design flaws, but quick to fix things or lend spares for friends.",
       "checks": [
         {
           "facet": "trust",
@@ -271,7 +264,7 @@
     },
     "emotional_stability": {
       "score": 75,
-      "note": "Blunt when something wastes his time, steady under crunch once the real bottleneck is pinned down.",
+      "note": "Loses patience with going in circles, calms down as soon as the real snag is found.",
       "checks": [
         {
           "facet": "anxiety",
@@ -319,10 +312,7 @@
         "axis": "EI",
         "lean": "I",
         "strength": 92,
-        "note": "Thinks clearest off-grid on a trail or alone at a workbench without meeting noise.",
-        "quotes": [
-          "let me debug the frame timing alone first"
-        ],
+        "note": "Most good ideas come alone, on a trail or at the workbench late at night.",
         "checks": [
           {
             "facet": "recharge",
@@ -366,10 +356,7 @@
         "axis": "SN",
         "lean": "S",
         "strength": 83,
-        "note": "Grounds design calls in tangible weight, tactile feedback, and measurable frame data.",
-        "quotes": [
-          "put it on the scale before calling it light"
-        ],
+        "note": "Decisions come back to what can be weighed and measured: grams and frame times.",
         "checks": [
           {
             "facet": "facts_vs_why",
@@ -413,10 +400,7 @@
         "axis": "TF",
         "lean": "T",
         "strength": 92,
-        "note": "Cuts favorite mechanics without hesitation whenever real playtesting proves they drag pacing.",
-        "quotes": [
-          "don't add another toggle—tell me what we can delete"
-        ],
+        "note": "Two months of work still gets cut the moment it slows the pace down.",
         "checks": [
           {
             "facet": "decision_basis",
@@ -460,10 +444,7 @@
         "axis": "JP",
         "lean": "P",
         "strength": 75,
-        "note": "Keeps prototypes loose while hunting the core feel, then locks tolerances tight before release.",
-        "quotes": [
-          "stop patching at midnight, redraw it tomorrow"
-        ],
+        "note": "Tries everything while hunting for the feel, then locks the specs once it clicks.",
         "checks": [
           {
             "facet": "plan_ahead",
@@ -507,60 +488,95 @@
   },
   "topics": [
     {
-      "name": "Combat Feel & Game Systems",
+      "name": "Game design",
       "share": 35,
-      "summary": "Hit-stop curves, stamina economies, boss telegraphs, and cutting bloated skill nodes."
+      "summary": "How many frames of hit-stop, how stamina refills, how early a boss shows its move, what to cut from the skill tree."
     },
     {
-      "name": "Ultralight Trail Gear",
+      "name": "Hiking",
       "share": 21,
-      "summary": "Tarp pitches, stove efficiency at altitude, and shaving grams without freezing at night."
+      "summary": "How to pitch a tarp, how well a stove burns up high, and how light to go before the nights get too cold."
     },
     {
-      "name": "Home NAS & Media Automation",
+      "name": "Home server",
       "share": 16,
-      "summary": "Docker stacks, ZFS scrubs, hardware transcoding, and UPS shutdown scripts."
+      "summary": "Running containers, checking drives, whether transcoding keeps up, and shutting down cleanly in a power cut."
     },
     {
-      "name": "Mechanical Watch Teardown",
+      "name": "Watches",
       "share": 12,
-      "summary": "Ultrasonic cleaning, beat-error tuning, and hunting vintage parts manuals."
+      "summary": "Cleaning parts, regulating timekeeping, and hunting down manuals for old movements."
     },
     {
-      "name": "35mm Film & Darkroom Prints",
+      "name": "Film",
       "share": 9,
-      "summary": "Developer dilutions, push processing, and dodging contrast on fiber paper."
+      "summary": "Mixing developer, how much grain push processing adds, and where to dodge and burn a print."
     },
     {
-      "name": "Small-Form-Factor PC Builds",
+      "name": "Small PCs",
       "share": 7,
-      "summary": "Custom fan curves, undervolting thermals, and silent studio acoustics."
+      "summary": "Undervolting, routing airflow, and picking slow, quiet fans."
     }
   ],
   "timeline": [
     {
       "when": "2024-06",
-      "title": "Rebuilt the mod toolkit from scratch",
+      "topic": "Game design",
+      "title": "Rebuilt the mod toolkit",
       "body": "Scrapped years of patched-together mod scripts and rewrote them as a clean data-driven engine."
     },
     {
-      "when": "2025-02",
-      "title": "Base pack weight under 4 kg",
-      "body": "Dropped the just-in-case spares and got the four-day ridge-hike base weight under 4 kg."
+      "when": "2025-09",
+      "topic": "Hiking",
+      "title": "Swapped the tent for a tarp",
+      "body": "Traded the tent for a tarp and groundsheet and dropped over a kilo in one go."
     },
     {
       "when": "2025-10",
+      "topic": "Home server",
       "title": "Home NAS replaces streaming",
       "body": "Cancelled streaming and built a quiet four-bay server under the desk with local backups."
     },
     {
+      "when": "2025-11",
+      "topic": "Hiking",
+      "title": "Base weight under 4 kg",
+      "body": "Dropped the just-in-case spares and got the four-day ridge-hike base weight under 4 kg."
+    },
+    {
+      "when": "2026-01",
+      "topic": "Home server",
+      "title": "Drives mirrored in pairs",
+      "body": "Four drives in one array meant one failure took everything down, so they now back each other up in pairs."
+    },
+    {
+      "when": "2026-02",
+      "topic": "Game design",
+      "title": "Bet on the crafting system",
+      "body": "Spent two months on crafting recipes, planning for crafting to carry the whole game."
+    },
+    {
       "when": "2026-04",
-      "title": "Cut the crafting system before playtest",
-      "body": "Pulled two months of crafting recipes three weeks before playtest to keep combat at the center."
+      "topic": "Game design",
+      "title": "Cut crafting before playtest",
+      "body": "Pulled crafting out three weeks before playtest and kept combat as the core."
+    },
+    {
+      "when": "2026-06",
+      "topic": "Game design",
+      "title": "Hit-stop instead of numbers",
+      "body": "Players said hits felt weightless, so a few frames of freeze replaced the damage-number effects."
+    },
+    {
+      "when": "2026-08",
+      "topic": "Watches",
+      "title": "Practice on cheap movements",
+      "body": "Snapped a hairspring on the first vintage watch, so practice moved to cheap movements first."
     },
     {
       "when": "2026-11",
-      "title": "Learned to regulate vintage watches",
+      "topic": "Watches",
+      "title": "Regulated a vintage chronograph",
       "body": "Took apart and regulated a vintage chronograph until it ran within four seconds a day."
     }
   ],

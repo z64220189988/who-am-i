@@ -39,7 +39,7 @@ Compare the new notes with `~/who-am-i/data.json`. Change the page **only** when
 
 - a view or habit in the portrait, drivers or decisions was overturned or is clearly no longer true
 - something now appears again and again across dates and topics (a count that grew), so it has earned a place on the page; one or two new mentions never do (see "Only counts make a trait" in `/who-am-i` Step 7)
-- a new life or work phase started (add it to the timeline)
+- a route changed, something was reversed, or a final decision was made (add a timeline point by the `/who-am-i` Step 7 timeline rules; keep 8–12 points, dropping the least important one when it goes over 12)
 - the evidence now clearly moves a Big Five score by 10 or more, or flips an MBTI lean
 - topic shares changed noticeably (a new topic entered the top list)
 

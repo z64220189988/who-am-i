@@ -197,7 +197,7 @@
     }
     /* 手指點的螢幕：跟分享卡按鈕一樣高，好按 */
     @media (pointer: coarse) {
-      .run-select, .rubric-btn, .share-toggle { min-height: 44px; }
+      .run-select, .rubric-btn, .share-toggle, .tl-filter button { min-height: 44px; }
       .nav-brand { line-height: 44px; min-width: 44px; }
     }
 
@@ -1424,6 +1424,82 @@
     }
 
     /* Timeline */
+    /* 每個主題一個固定顏色：篩選按鈕、日期旁的標籤、時間軸上的點都用同一色 */
+    .tl-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 24px;
+    }
+
+    .tl-filter button {
+      --c: #e9e4ff;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-dim);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    /* 主題按鈕前面一個小圓點，跟日期旁的標籤同色 */
+    .tl-filter button[data-topic]:not([data-topic=""])::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: var(--c);
+      vertical-align: 1px;
+    }
+
+    .tl-filter button:hover {
+      color: #ffffff;
+      border-color: var(--c);
+    }
+
+    .tl-filter button[aria-pressed="true"] {
+      color: #ffffff;
+      border-color: var(--c);
+      background: color-mix(in srgb, var(--c) 28%, transparent);
+    }
+
+    .tl-filter button:focus-visible {
+      outline: 2px solid var(--c);
+      outline-offset: 2px;
+    }
+
+    .tl-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .tl-head .tl-when {
+      margin-bottom: 0;
+    }
+
+    .tl-topic {
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--c);
+      background: color-mix(in srgb, var(--c) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    }
+
+    .tl-card[hidden] {
+      display: none;
+    }
+
     .tl-rail {
       position: relative;
       padding-left: 26px;
@@ -1451,8 +1527,8 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: #ff5ca8;
-      box-shadow: 0 0 14px rgba(255, 92, 168, 0.9);
+      background: var(--c, #ff5ca8);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--c, #ff5ca8) 90%, transparent);
       border: 2px solid #05050b;
     }
 
@@ -1646,12 +1722,12 @@
       </div>
       <div class="nav-links">
         <a href="#portrait" data-i18n="navPortrait">簡介</a>
-        <a href="#topics" data-i18n="navTopics">領域</a>
-        <a href="#rhythm" data-i18n="navRhythm">節奏</a>
-        <a href="#traits" data-i18n="navTraits">人格</a>
-        <a href="#decisions" data-i18n="navDecisions">決策</a>
+        <a href="#topics" data-i18n="navTopics">常聊</a>
+        <a href="#rhythm" data-i18n="navRhythm">作息</a>
+        <a href="#traits" data-i18n="navTraits">個性</a>
+        <a href="#decisions" data-i18n="navDecisions">做決定</a>
         <a href="#aphorisms" data-i18n="navAphorisms">金句</a>
-        <a href="#timeline" data-i18n="navTimeline">脈絡</a>
+        <a href="#timeline" data-i18n="navTimeline">轉折</a>
       </div>
       <button type="button" class="btn-neon" id="share-btn">下載分享卡</button>
     </div>
@@ -1678,7 +1754,7 @@
     <section class="stage" id="portrait" data-stage="1">
       <div class="wrap">
         <div class="glass-card portrait-card reveal" id="portrait-card">
-          <span class="eyebrow" data-i18n="portraitEyebrow">人格畫像</span>
+          <span class="eyebrow" data-i18n="portraitEyebrow">是個怎樣的人</span>
           <div id="portrait-container"></div>
         </div>
       </div>
@@ -1686,7 +1762,6 @@
 
     <section class="stage" id="topics" data-stage="2">
       <div class="wrap">
-        <span class="eyebrow" data-i18n="topicsEyebrow">關注領域</span>
         <h2 class="stage-title" data-i18n="topicsTitle">最常聊的主題</h2>
 
         <div class="orbit-stage reveal" id="orbit-stage">
@@ -1711,25 +1786,24 @@
 
     <section class="stage" id="rhythm" data-stage="3">
       <div class="wrap">
-        <span class="eyebrow" data-i18n="rhythmEyebrow">行為節奏與真實語氣</span>
-        <h2 class="stage-title" data-i18n="rhythmTitle">對話時鐘與口頭禪</h2>
-        <p class="stage-sub" data-i18n="rhythmSub">直接由真實對話時間戳記與高頻字句統計產生。</p>
+        <h2 class="stage-title" data-i18n="rhythmTitle">幾點在聊、最常講什麼</h2>
+        <p class="stage-sub" data-i18n="rhythmSub">照每則對話的時間和用字直接算的。</p>
 
         <div class="bento-grid">
           <article class="glass-card col-7 reveal">
             <div class="hours-head">
               <div>
                 <p class="card-kicker" id="hours-tz"></p>
-                <h3 class="card-title" style="margin:0" data-i18n="hoursTitle">最常出沒時段</h3>
+                <h3 class="card-title" style="margin:0" data-i18n="hoursTitle">幾點最常在聊</h3>
               </div>
               <div class="hours-stats">
                 <div>
                   <div class="hstat-val neon" id="peak-hour-val">--</div>
-                  <div class="hstat-lbl" data-i18n="peakHourLabel">最活躍時刻</div>
+                  <div class="hstat-lbl" data-i18n="peakHourLabel">最常在聊</div>
                 </div>
                 <div>
                   <div class="hstat-val cyan" id="night-owl-val">--</div>
-                  <div class="hstat-lbl" data-i18n="nightOwlLabel">深夜時段佔比</div>
+                  <div class="hstat-lbl" data-i18n="nightOwlLabel">半夜聊的比例</div>
                 </div>
               </div>
             </div>
@@ -1738,7 +1812,7 @@
           </article>
 
           <article class="glass-card col-5 reveal">
-            <p class="card-kicker" data-i18n="phrasesKicker">高頻語氣</p>
+            <p class="card-kicker" data-i18n="phrasesKicker">口頭禪</p>
             <h3 class="card-title" data-i18n="phrasesTitle">最常講的詞</h3>
             <ul class="phrase-list" id="phrase-list"></ul>
           </article>
@@ -1748,17 +1822,16 @@
 
     <section class="stage" id="traits" data-stage="4">
       <div class="wrap">
-        <span class="eyebrow" data-i18n="traitsEyebrow">人格幾何</span>
-        <h2 class="stage-title" data-i18n="traitsTitle">五大人格與認知傾向</h2>
+        <h2 class="stage-title" data-i18n="traitsTitle">五大人格和 MBTI</h2>
         <div class="traits-sub-row">
-          <p class="stage-sub" data-i18n="traitsSub">從長期真實行為與選擇梳理出的思考輪廓。</p>
+          <p class="stage-sub" data-i18n="traitsSub">從長期對話整理出的性格傾向。</p>
           <button type="button" class="rubric-btn" id="rubric-open-btn" hidden>ⓘ 計分依據</button>
         </div>
 
         <div class="traits-grid">
           <article class="glass-card reveal">
             <p class="card-kicker">Big Five</p>
-            <h3 class="card-title" data-i18n="bigFiveTitle">五大人格維度</h3>
+            <h3 class="card-title" data-i18n="bigFiveTitle">五大人格</h3>
             <div class="radar-box">
               <svg id="radar-svg" viewBox="-56 0 472 320" role="img" aria-label="Big Five Radar"></svg>
             </div>
@@ -1767,7 +1840,7 @@
 
           <article class="glass-card reveal">
             <p class="card-kicker">MBTI</p>
-            <h3 class="card-title" data-i18n="mbtiTitle">認知傾向</h3>
+            <h3 class="card-title" data-i18n="mbtiTitle">十六型人格</h3>
             <div class="mbti-hero">
               <div class="mbti-hero-left">
                 <div class="mbti-code" id="mbti-code"></div>
@@ -1784,31 +1857,29 @@
 
     <section class="stage" id="decisions" data-stage="5">
       <div class="wrap">
-        <span class="eyebrow" data-i18n="decisionsEyebrow">思考迴圈與驅動引擎</span>
-        <h2 class="stage-title" data-i18n="decisionsTitle">決策與動力</h2>
-        <p class="stage-sub" data-i18n="decisionsSub">遇到問題時反覆出現的判斷順序與核心動力。</p>
+        <h2 class="stage-title" data-i18n="decisionsTitle">怎麼做決定</h2>
+        <p class="stage-sub" data-i18n="decisionsSub">遇到事情時，每次都差不多這樣想。</p>
 
         <div class="steps-grid" id="decisions-grid"></div>
 
-        <h3 class="dt-heading" data-i18n="driversTitle">核心動力</h3>
+        <h3 class="dt-heading" data-i18n="driversTitle">動力從哪來</h3>
         <div class="dt-row" id="drivers-list"></div>
       </div>
     </section>
 
     <section class="stage" id="aphorisms" data-stage="6">
       <div class="wrap">
-        <span class="eyebrow" data-i18n="aphorismsEyebrow">想法精華</span>
         <h2 class="stage-title" data-i18n="aphorismsTitle">哲理金句</h2>
-        <p class="stage-sub" data-i18n="aphorismsSub">直接從過往真實對話裡挑出來、保留原味的幾句話。</p>
+        <p class="stage-sub" data-i18n="aphorismsSub">從以前的對話挑出來，字稍微順過。</p>
         <div class="aphorism-grid" id="aphorisms-grid"></div>
       </div>
     </section>
 
     <section class="stage" id="timeline" data-stage="7">
       <div class="wrap">
-        <span class="eyebrow" data-i18n="timelineEyebrow">演變軌跡</span>
         <h2 class="stage-title" data-i18n="timelineTitle">關鍵轉折點</h2>
-        <p class="stage-sub" data-i18n="timelineSub">把想法一步步做進現實的時間脈絡。</p>
+        <p class="stage-sub" data-i18n="timelineSub">哪時候換了方向、做了決定。</p>
+        <div class="tl-filter" id="timeline-filter" role="group" hidden></div>
         <div class="tl-rail reveal" id="timeline-list"></div>
       </div>
     </section>
@@ -1836,7 +1907,7 @@
       <div class="share-actions">
         <label class="share-toggle" id="share-catch-wrap" hidden>
           <input type="checkbox" id="share-catch-toggle" checked />
-          <span id="share-catch-label">顯示最常講口頭禪</span>
+          <span id="share-catch-label">顯示最常講的口頭禪</span>
         </label>
         <div class="share-btns">
           <button type="button" class="btn-ghost" id="share-copy-btn">複製圖片</button>
@@ -1849,7 +1920,7 @@
   <div class="rubric-modal-backdrop" id="rubric-modal" role="dialog" aria-modal="true" aria-labelledby="rubric-modal-title">
     <div class="rubric-modal">
       <div class="rubric-modal-head">
-        <h3 class="rubric-modal-title" id="rubric-modal-title">行為計分依據</h3>
+        <h3 class="rubric-modal-title" id="rubric-modal-title">怎麼算的</h3>
         <button type="button" class="rubric-close" id="rubric-close-btn" aria-label="Close">✕</button>
       </div>
       <div class="rubric-modal-scroll" tabindex="0" role="region" id="rubric-scroll">
@@ -2015,57 +2086,51 @@
 
       const L = isZh ? {
         navPortrait: '簡介',
-        navTopics: '領域',
-        navRhythm: '節奏',
-        navTraits: '人格',
-        navDecisions: '決策',
+        navTopics: '常聊',
+        navRhythm: '作息',
+        navTraits: '個性',
+        navDecisions: '做決定',
         navAphorisms: '金句',
-        navTimeline: '脈絡',
+        navTimeline: '轉折',
         shareBtn: '分享卡',
         shareModalTitle: '分享卡預覽',
-        shareToggleCatch: '顯示最常講口頭禪',
+        shareToggleCatch: '顯示最常講的口頭禪',
         shareCopy: '複製圖片',
         shareCopied: '已複製 ✓',
         shareDownload: '下載圖片',
         scrollDown: '往下滑',
-        heroUnit: '則真實提問',
+        heroUnit: '則提問',
         convsUnit: '段對話',
-        portraitEyebrow: '人格畫像',
-        topicsEyebrow: '關注領域',
+        portraitEyebrow: '是個怎樣的人',
         topicsTitle: '最常聊的主題',
         meLabel: '我',
-        rhythmEyebrow: '行為節奏與真實語氣',
-        rhythmTitle: '最常出沒時段與口頭禪',
-        rhythmSub: '直接由對話時間戳記與高頻字句統計產生。',
-        hoursTitle: '最常出沒時段',
-        peakHourLabel: '最活躍時刻',
-        nightOwlLabel: '深夜時段佔比',
-        phrasesKicker: '高頻語氣',
+        rhythmTitle: '幾點在聊、最常講什麼',
+        rhythmSub: '照每則對話的時間和用字直接算的。',
+        hoursTitle: '幾點最常在聊',
+        peakHourLabel: '最常在聊',
+        nightOwlLabel: '半夜聊的比例',
+        phrasesKicker: '口頭禪',
         phrasesTitle: '最常講的詞',
-        traitsEyebrow: '人格幾何',
-        traitsTitle: '五大人格與認知傾向',
-        traitsSub: '從長期真實行為與選擇梳理出的思考輪廓。',
-        bigFiveTitle: '五大人格維度',
-        mbtiTitle: '認知傾向',
-        rubricBtn: 'ⓘ 計分依據',
-        rubricTitle: '{行為檢核計分依據}{（%B＋%M 題）}',
+        traitsTitle: '五大人格和 MBTI',
+        traitsSub: '從長期對話整理出的性格傾向。',
+        bigFiveTitle: '五大人格',
+        mbtiTitle: '十六型人格',
+        rubricBtn: 'ⓘ 怎麼算的',
+        rubricTitle: '{怎麼算的}{（共 %B＋%M 題）}',
         rubricFormula: '{五大人格}每維度 {%b 題}：{0＝看到相反的}、{1＝有時候}、{2＝反覆出現}、{看不出來＝不計分}\n{分數＝加總 ÷（計分題數 × 2）× 100}\n{MBTI} 每軸 {%m 題}：{-1＝偏左極}、{0＝兩邊都有}、{+1＝偏右極}、{看不出來＝不計分}\n{傾向強度＝50＋|加總| ÷ 計分題數 × 50}\n題目照公開的 {IPIP-NEO} 人格面向和 {MBTI} 四組偏好，改寫成對話裡看得到的行為',
         rubricFormulaLegacy: '{五大人格}每維度 {5 題}：{0＝未出現}、{1＝偶爾}、{2＝反覆出現}\n{總分＝五題加總 × 10（0–100）}\n{MBTI} 每軸 {5 題}：{-1＝偏左極}、{0＝中性}、{+1＝偏右極}\n{傾向強度＝50＋|加總| × 10（50–100%）}',
         rubricUnseen: '看不出來',
-        decisionsEyebrow: '思考迴圈與驅動引擎',
-        decisionsTitle: '決策與動力',
-        decisionsSub: '遇到問題時反覆出現的判斷順序與核心動力。',
-        driversTitle: '核心動力',
-        aphorismsEyebrow: '想法精華',
+        decisionsTitle: '怎麼做決定',
+        decisionsSub: '遇到事情時，每次都差不多這樣想。',
+        driversTitle: '動力從哪來',
         aphorismsTitle: '哲理金句',
-        aphorismsSub: '從過往真實對話裡挑出來、保留原味的幾句話。',
-        timelineEyebrow: '演變軌跡',
+        aphorismsSub: '從以前的對話挑出來，字稍微順過。',
         timelineTitle: '關鍵轉折點',
-        timelineSub: '把想法一步步做進現實的時間脈絡。',
-        generatedPrefix: '建立於 ',
+        timelineSub: '哪時候換了方向、做了決定。',
+        generatedPrefix: '整理於 ',
         msgsUnit: ' 則',
         timesUnit: ' 次',
-        noPhrases: '暫無高頻短語',
+        noPhrases: '還沒有常講的詞',
         bfNames: {
           openness: '開放性',
           conscientiousness: '盡責性',
@@ -2081,8 +2146,8 @@
         }
       } : {
         navPortrait: 'Portrait',
-        navTopics: 'Orbit',
-        navRhythm: 'Rhythm',
+        navTopics: 'Topics',
+        navRhythm: 'Hours',
         navTraits: 'Traits',
         navDecisions: 'Decisions',
         navAphorisms: 'Quotes',
@@ -2094,44 +2159,38 @@
         shareCopied: 'Copied ✓',
         shareDownload: 'Download PNG',
         scrollDown: 'Scroll',
-        heroUnit: 'Real Prompts',
+        heroUnit: 'Prompts',
         convsUnit: 'Conversations',
-        portraitEyebrow: 'Portrait',
-        topicsEyebrow: 'Focus Areas',
+        portraitEyebrow: 'Who they are',
         topicsTitle: 'Top Topics',
         meLabel: 'ME',
-        rhythmEyebrow: 'Rhythm & Voice',
-        rhythmTitle: 'Active Hours & Catchphrases',
-        rhythmSub: 'Computed straight from real message timestamps and phrasing.',
-        hoursTitle: 'Peak Hours',
-        peakHourLabel: 'Peak Hour',
-        nightOwlLabel: 'Late Night',
-        phrasesKicker: 'Voice',
-        phrasesTitle: 'Top Catchphrases',
-        traitsEyebrow: 'Geometry',
-        traitsTitle: 'Big Five & Cognitive Style',
-        traitsSub: 'Sustained patterns observed across months of real decisions.',
-        bigFiveTitle: 'Five Dimensions',
-        mbtiTitle: 'MBTI Profile',
-        rubricBtn: 'ⓘ Scoring Rubric',
-        rubricTitle: '{Behavior Scoring Rubric} {(%B + %M Checks)}',
+        rhythmTitle: 'When they chat and what they say most',
+        rhythmSub: 'Counted straight from chat times and wording.',
+        hoursTitle: 'Busiest hours',
+        peakHourLabel: 'Busiest',
+        nightOwlLabel: 'Late night',
+        phrasesKicker: 'Catchphrases',
+        phrasesTitle: 'Most-said words',
+        traitsTitle: 'Big Five and MBTI',
+        traitsSub: 'Personality leanings pulled from months of chats.',
+        bigFiveTitle: 'Five traits',
+        mbtiTitle: 'Personality type',
+        rubricBtn: "ⓘ How it's scored",
+        rubricTitle: "{How it's scored} {(%B + %M checks)}",
         rubricFormula: '{Big Five}: {%b checks} per dimension — {0 opposite seen}, {1 sometimes}, {2 repeated}, {not seen = skipped}\n{Score = sum ÷ (scored checks × 2) × 100}\n{MBTI}: {%m checks} per axis — {-1 left pole}, {0 both}, {+1 right pole}, {not seen = skipped}\n{Strength = 50 + |sum| ÷ scored checks × 50}\nChecks follow the public {IPIP-NEO} facets and the four {MBTI} preference pairs, rewritten as behavior you can see in chats.',
         rubricFormulaLegacy: '{Big Five}: {5 observable checks} per dimension — {0 absent}, {1 occasional}, {2 repeated}\n{Score = sum × 10 (0–100)}\n{MBTI}: {5 behavior checks} per axis — {-1 left pole}, {0 mixed}, {+1 right pole}\n{Strength = 50 + |sum| × 10 (50–100%)}',
         rubricUnseen: 'Not seen',
-        decisionsEyebrow: 'Operating Loop',
-        decisionsTitle: 'Decisions & Drive',
-        decisionsSub: 'How choices happen from first framing to final call.',
-        driversTitle: 'Core Drive',
-        aphorismsEyebrow: 'Distilled Lines',
+        decisionsTitle: 'How they decide',
+        decisionsSub: 'What they think through, again and again, when something comes up.',
+        driversTitle: 'What keeps them going',
         aphorismsTitle: 'Lines Worth Keeping',
-        aphorismsSub: 'Real lines pulled from past conversations, lightly cleaned for clarity.',
-        timelineEyebrow: 'Trajectory',
+        aphorismsSub: 'Picked from past chats, lightly cleaned up.',
         timelineTitle: 'Turning Points',
-        timelineSub: 'How ideas evolved into shipped work.',
+        timelineSub: 'When the direction changed or a call was made.',
         generatedPrefix: 'Generated ',
         msgsUnit: ' msgs',
         timesUnit: 'x',
-        noPhrases: 'No repeated phrases yet',
+        noPhrases: 'No repeated words yet',
         bfNames: {
           openness: 'Openness',
           conscientiousness: 'Conscientious',
@@ -2630,22 +2689,22 @@
 
       // MBTI
       const MBTI_ARCHETYPES = {
-        INTJ: ['建築師', 'Architect', '策略推演・系統建構', 'Strategic · Systems-First'],
-        INTP: ['邏輯學家', 'Logician', '拆解本質・概念推演', 'Analytical · First-Principles'],
-        ENTJ: ['指揮官', 'Commander', '目標導向・全盤統籌', 'Decisive · Execution-Driven'],
-        ENTP: ['辯論家', 'Debater', '逆向思辨・破框實驗', 'Inventive · Contrarian'],
-        INFJ: ['提倡者', 'Advocate', '洞察人心・長期理想', 'Perceptive · Principle-Led'],
-        INFP: ['調停者', 'Mediator', '忠於價值・內心敘事', 'Idealistic · Value-Anchored'],
-        ENFJ: ['主人公', 'Protagonist', '凝聚共識・帶動推進', 'Catalytic · People-Centered'],
-        ENFP: ['競選者', 'Campaigner', '靈感串聯・高能量探索', 'Curious · High-Energy'],
-        ISTJ: ['物流師', 'Logistician', '紀律核對・零容錯落地', 'Disciplined · Zero-Drift'],
-        ISFJ: ['守衛者', 'Defender', '細緻守護・穩妥交付', 'Steadfast · Detail-Care'],
-        ESTJ: ['總經理', 'Executive', '秩序立規・高效推進', 'Structured · Results-First'],
-        ESFJ: ['執政官', 'Consul', '關照全局・凝聚場域', 'Warm · Community-Minded'],
-        ISTP: ['鑑賞家', 'Virtuoso', '冷靜拆解・實測手感', 'Hands-On · Precision-First'],
-        ISFP: ['探險家', 'Adventurer', '直覺美感・當下實作', 'Tactile · Aesthetic-Driven'],
-        ESTP: ['企業家', 'Entrepreneur', '果斷試錯・現場反應', 'Bold · Action-Bias'],
-        ESFP: ['表演者', 'Entertainer', '感染現場・即興張力', 'Vibrant · Expressive'],
+        INTJ: ['建築師', 'Architect', '先想好全盤再動手', 'Plans the whole thing first'],
+        INTP: ['邏輯學家', 'Logician', '凡事都想問到為什麼', 'Always asks why'],
+        ENTJ: ['指揮官', 'Commander', '定好目標就推到底', 'Sets a goal and drives it home'],
+        ENTP: ['辯論家', 'Debater', '愛唱反調、愛試新招', 'Loves to argue and try new tricks'],
+        INFJ: ['提倡者', 'Advocate', '看得懂人，也想得很遠', 'Reads people and thinks long-term'],
+        INFP: ['調停者', 'Mediator', '照自己在乎的事走', 'Goes by what they care about'],
+        ENFJ: ['主人公', 'Protagonist', '很會把大家拉在一起', 'Brings people together'],
+        ENFP: ['競選者', 'Campaigner', '好奇心重，點子很多', 'Curious and full of ideas'],
+        ISTJ: ['物流師', 'Logistician', '照規矩來，一步都不漏', 'By the book, nothing skipped'],
+        ISFJ: ['守衛者', 'Defender', '細心顧好每件事', 'Quietly takes care of details'],
+        ESTJ: ['總經理', 'Executive', '把事情排好、做完', 'Gets things organized and done'],
+        ESFJ: ['執政官', 'Consul', '很會照顧身邊的人', 'Looks after the people around them'],
+        ISTP: ['鑑賞家', 'Virtuoso', '拆開來試過才算數', 'Takes it apart and tests it'],
+        ISFP: ['探險家', 'Adventurer', '跟著感覺做出好看的東西', 'Makes things look and feel right'],
+        ESTP: ['企業家', 'Entrepreneur', '先做再說，邊做邊改', 'Acts first, fixes on the way'],
+        ESFP: ['表演者', 'Entertainer', '走到哪熱鬧到哪', 'Livens up any room'],
       };
       const mbti = DATA.mbti || {};
       const mbtiCode = String(mbti.type || '').trim().toUpperCase();
@@ -2711,7 +2770,7 @@
         card.className = 'glass-card step-card reveal';
         const num = document.createElement('div');
         num.className = 'step-num';
-        num.textContent = `STEP 0${idx + 1}`;
+        num.textContent = isZh ? `第${idx + 1}步` : `STEP 0${idx + 1}`;
         const title = document.createElement('h3');
         title.className = 'step-title';
         title.textContent = d.title || '';
@@ -2782,21 +2841,68 @@
 
       // Timeline
       const tlList = document.getElementById('timeline-list');
-      (DATA.timeline || []).forEach((item) => {
+      const tlItems = DATA.timeline || [];
+      // 主題照出現次數排，顏色跟著這個順序固定
+      const TL_COLORS = ['#ff5ca8', '#38bdf8', '#34d399', '#fbbf24'];
+      const tlCount = new Map();
+      tlItems.forEach((it) => {
+        const tp = String(it.topic || '').trim();
+        if (tp) tlCount.set(tp, (tlCount.get(tp) || 0) + 1);
+      });
+      const tlTopics = [...tlCount.keys()].sort((a, b) => tlCount.get(b) - tlCount.get(a));
+      const tlColor = (tp) => TL_COLORS[tlTopics.indexOf(tp) % TL_COLORS.length];
+      const tlCards = tlItems.map((item) => {
+        const tp = String(item.topic || '').trim();
         const card = document.createElement('article');
         card.className = 'glass-card tl-card';
+        if (tp) {
+          card.dataset.topic = tp;
+          card.style.setProperty('--c', tlColor(tp));
+        }
+        const head = document.createElement('div');
+        head.className = 'tl-head';
         const when = document.createElement('div');
         when.className = 'tl-when';
         when.textContent = item.when || '';
+        head.append(when);
+        if (tp) {
+          const tag = document.createElement('span');
+          tag.className = 'tl-topic';
+          tag.textContent = tp;
+          head.append(tag);
+        }
         const title = document.createElement('h3');
         title.className = 'tl-title';
         title.textContent = item.title || '';
         const body = document.createElement('p');
         body.className = 'tl-body';
         body.textContent = item.body || '';
-        card.append(when, title, body);
+        card.append(head, title, body);
         tlList.appendChild(card);
+        return card;
       });
+      // 「全部」加每個主題一顆，點了只留那個主題的轉折
+      const tlFilter = document.getElementById('timeline-filter');
+      if (tlFilter && tlTopics.length >= 2) {
+        tlFilter.setAttribute('aria-label', isZh ? '只看某個主題' : 'Show one topic');
+        const btns = [];
+        const pick = (tp) => {
+          btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === tp)));
+          tlCards.forEach((c) => { c.hidden = tp !== '' && c.dataset.topic !== tp; });
+        };
+        ['', ...tlTopics].forEach((tp) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.topic = tp;
+          b.textContent = tp || (isZh ? '全部' : 'All');
+          if (tp) b.style.setProperty('--c', tlColor(tp));
+          b.addEventListener('click', () => pick(tp));
+          btns.push(b);
+          tlFilter.appendChild(b);
+        });
+        pick('');
+        tlFilter.hidden = false;
+      }
 
       // Footer
       const srcEl = document.getElementById('sources-pills');
@@ -3283,7 +3389,7 @@
         });
         ctx.textBaseline = 'alphabetic';
 
-        // 口頭禪：一條對話框，「名字：」小而淡，那句話大而亮
+        // 口頭禪：一條對話框，裡面是「口頭禪：」加最常講的那句
         if (catchShown) {
           ctx.fillStyle = 'rgba(168, 85, 247, 0.13)';
           ctx.strokeStyle = 'rgba(192, 132, 252, 0.4)';
@@ -3309,29 +3415,31 @@
           const raw = String(topCatch.phrase || '').trim();
           // 英文照句子寫法：第一個字母大寫
           const said = isZh ? raw : raw.charAt(0).toUpperCase() + raw.slice(1);
-          const ends = /[。！？.!?…]$/.test(said);
-          const head = isZh ? `${who}：` : `${who}:`;
-          const body = isZh ? `「${said}${ends ? '' : '。'}」` : `“${said}${ends ? '' : '.'}”`;
+          // 「口頭禪：」跟口頭禪本身一樣大：標籤細字半透明，口頭禪粗體純白
+          const head = isZh ? '口頭禪：' : 'Catchphrase:';
+          const body = isZh ? `「${said}」` : `“${said}”`;
           const textX = ix + ic + 24;
           const textEnd = W - 80 - 48;
-          // 名字最多佔對話框三分之一，太長就收成「…」
-          ctx.font = `700 32px ${fontBase}`;
-          const headShown = clipTo(head.slice(0, -1), (textEnd - textX) / 3) + head.slice(-1);
-          const headW = ctx.measureText(headShown).width;
-          let size = 48;
-          // 「「」左半是空白，接在「：」後面會空一大塊，往回收一點；英文的左引號左邊也有空白，往回收一點
-          const tuck = (sz) => (isZh ? Math.round(sz * 0.32) : 8);
-          for (; size > 32; size -= 2) {
-            ctx.font = `800 ${size}px ${fontBase}`;
-            if (textX + headW - tuck(size) + ctx.measureText(body).width <= textEnd) break;
-          }
+          // 「「」左半是空白，接在「：」後面會空一大塊，往回收一點；英文的左引號左邊也有空白，收一點
+          const tuck = (sz) => (isZh ? Math.round(sz * 0.32) : Math.round(sz * 0.1));
+          const widthAt = (sz) => {
+            ctx.font = `400 ${sz}px ${fontBase}`;
+            const hw = ctx.measureText(head).width;
+            ctx.font = `800 ${sz}px ${fontBase}`;
+            return hw - tuck(sz) + ctx.measureText(body).width;
+          };
+          // 放不下先縮字，縮到 32 還放不下就從尾巴收成「…」
+          let size = 44;
+          while (size > 32 && textX + widthAt(size) > textEnd) size -= 2;
+          ctx.font = `400 ${size}px ${fontBase}`;
+          const headW = ctx.measureText(head).width;
           const bodyX = textX + headW - tuck(size);
           ctx.font = `800 ${size}px ${fontBase}`;
           const bodyShown = clipTo(body, textEnd - bodyX);
           const baseY = catchY + Math.round(catchH / 2 + size * 0.36);
-          ctx.font = `700 32px ${fontBase}`;
-          ctx.fillStyle = 'rgba(233, 228, 255, 0.62)';
-          ctx.fillText(headShown, textX, baseY);
+          ctx.font = `400 ${size}px ${fontBase}`;
+          ctx.fillStyle = 'rgba(233, 228, 255, 0.55)';
+          ctx.fillText(head, textX, baseY);
           ctx.font = `800 ${size}px ${fontBase}`;
           ctx.fillStyle = '#ffffff';
           ctx.fillText(bodyShown, bodyX, baseY);

@@ -1328,6 +1328,14 @@ def validate_data(data, corpus_text):
     for key in ("lang", "title", "keywords", "headline", "portrait", "drivers", "decisions", "big_five", "mbti", "topics", "timeline", "sources", "stats"):
         need(key in data, f"missing field: {key}")
     need(_is_text(data.get("headline")), "headline must be a sentence")
+    cjk = str(data.get("lang") or "").lower()[:2] in ("zh", "ja", "ko")
+    if _is_text(data.get("headline")):
+        hl = data["headline"].strip()
+        need("；" not in hl and ";" not in hl, f"headline: one plain spoken sentence, no semicolon (prefer a line the user really said): {hl}")
+        if cjk:
+            need(len(hl) <= 28, f"headline too long (at most 28 characters): {hl}")
+        else:
+            need(len(hl.split()) <= 16, f"headline too long (at most 16 words): {hl}")
     need(_is_text(data.get("title")) and len(data.get("title")) <= 24, "title: a short nickname, at most 24 characters")
     kws = data.get("keywords")
     need(isinstance(kws, list) and len(kws) == 3 and all(_is_text(k) and len(k) <= 12 for k in kws), "keywords: exactly 3 short words")
@@ -1423,21 +1431,27 @@ def validate_data(data, corpus_text):
              for t in topics),
          "every topic needs a name, a numeric share and a one-sentence summary")
     timeline = data.get("timeline") if isinstance(data.get("timeline"), list) else []
-    need(3 <= len(timeline) <= 8, "timeline: give 5-7 turning points (3-8 at most)")
-    need(all(isinstance(t, dict) and _is_text(t.get("when")) and _is_text(t.get("title")) and _is_text(t.get("body")) for t in timeline),
-         "every timeline item needs when, title and body (one plain sentence: what they did and what it settled)")
-    cjk = str(data.get("lang") or "").lower()[:2] in ("zh", "ja", "ko")
+    need(8 <= len(timeline) <= 12, "timeline: give 8-12 points (route changes, reversals, final decisions)")
+    need(all(isinstance(t, dict) and _is_text(t.get("when")) and _is_text(t.get("title")) and _is_text(t.get("body"))
+             and _is_text(t.get("topic")) for t in timeline),
+         "every timeline item needs when, topic, title and body (one plain sentence)")
+    tl_topics = {t["topic"].strip() for t in timeline if isinstance(t, dict) and _is_text(t.get("topic"))}
+    need(3 <= len(tl_topics) <= 4, f"timeline: use 3-4 topic tags across all points, got {len(tl_topics)}: {', '.join(sorted(tl_topics))}")
+    for tp in tl_topics:
+        need(len(tp) <= 6 if cjk else len(tp.split()) <= 3, f"timeline topic tag too long (a short word or two): {tp}")
     for t in timeline:
         if not isinstance(t, dict) or not _is_text(t.get("title")) or not _is_text(t.get("body")):
             continue
         title, body = t["title"].strip(), t["body"].strip()
+        need("\n" not in body and not re.match(r"^\s*([-*•・]|\d+[.)、])", body),
+             f"timeline body is one sentence, never a list - split a long story into separate points: {body}")
         if cjk:
             need(len(title) <= 18, f"timeline title too long (keep it about 6-14 characters): {title}")
-            need(len(body) <= 42, f"timeline body too long (one sentence, about 20-35 characters): {body}")
+            need(len(body) <= 42, f"timeline body too long (one sentence, about 20-42 characters): {body}")
             need(not re.search(r"(?<![其吉])[他她]", body), f"timeline body has no subject (no 他/她): {body}")
         else:
             need(len(title.split()) <= 8, f"timeline title too long (3-6 words): {title}")
-            need(len(body.split()) <= 26, f"timeline body too long (one sentence, 12-20 words): {body}")
+            need(len(body.split()) <= 26, f"timeline body too long (one sentence, 12-26 words): {body}")
             need(not re.search(r"\b(he|she|his|her|him)\b", body, re.I), f"timeline body has no subject (no he/she): {body}")
     cps = data.get("catchphrases")
     if cps is not None:
@@ -1502,15 +1516,25 @@ def _ignored_kinds(data, use_config=True):
 
 
 def public_view(data, use_config=True):
-    """What goes into the page: phrases of the left-out kinds never reach the HTML.
-    data.json on disk keeps every phrase, so changing the choice only needs configure + render."""
-    if not isinstance(data, dict) or not isinstance(data.get("catchphrases"), list):
+    """What goes into the page: phrases of the left-out kinds never reach the HTML,
+    and neither do raw chat sentences kept as `quote` / `quotes` (the page never shows them).
+    data.json on disk keeps everything, so changing the choice only needs configure + render."""
+    if not isinstance(data, dict):
         return data
-    drop = set(_ignored_kinds(data, use_config))
     shown = dict(data)
-    shown["catchphrases"] = [{k: v for k, v in c.items() if k != "kind"}
-                             for c in data["catchphrases"]
-                             if isinstance(c, dict) and c.get("kind") not in drop][:15]
+    for group in ("drivers", "decisions"):
+        if isinstance(data.get(group), list):
+            shown[group] = [{k: v for k, v in x.items() if k != "quote"} if isinstance(x, dict) else x
+                            for x in data[group]]
+    if isinstance(data.get("mbti"), dict) and isinstance(data["mbti"].get("axes"), list):
+        shown["mbti"] = dict(data["mbti"])
+        shown["mbti"]["axes"] = [{k: v for k, v in a.items() if k != "quotes"} if isinstance(a, dict) else a
+                                 for a in data["mbti"]["axes"]]
+    if isinstance(data.get("catchphrases"), list):
+        drop = set(_ignored_kinds(data, use_config))
+        shown["catchphrases"] = [{k: v for k, v in c.items() if k != "kind"}
+                                 for c in data["catchphrases"]
+                                 if isinstance(c, dict) and c.get("kind") not in drop][:15]
     shown.pop("catchphrase_ignore", None)
     return shown
 
