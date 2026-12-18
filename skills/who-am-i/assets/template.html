@@ -140,6 +140,42 @@
       text-overflow: ellipsis;
     }
 
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .run-select {
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-dim);
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+      flex: none;
+    }
+
+    .run-select:hover,
+    .run-select:focus-visible {
+      color: #ffffff;
+      border-color: rgba(255, 92, 168, 0.5);
+      outline: none;
+    }
+
+    .run-select option {
+      background: #100f1c;
+      color: var(--ink);
+    }
+    /* 手指點的螢幕：跟分享卡按鈕一樣高，好按 */
+    @media (pointer: coarse) {
+      .run-select { min-height: 44px; }
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
@@ -1101,7 +1137,7 @@
       line-height: 1.6;
     }
 
-    /* Decisions, Drivers & Tensions */
+    /* Decisions & Drive */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1136,10 +1172,10 @@
       line-height: 1.65;
     }
 
-    .dt-grid {
+    .dt-row {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
     }
 
     .dt-heading {
@@ -1147,12 +1183,6 @@
       font-weight: 700;
       color: #ffffff;
       margin: 0 0 16px;
-    }
-
-    .dt-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
     }
 
     .dt-card {
@@ -1197,69 +1227,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-    }
-
-    .dt-card-tension {
-      border-top: 2px solid rgba(96, 165, 250, 0.45);
-      background: linear-gradient(160deg, rgba(168, 85, 247, 0.08), rgba(15, 14, 26, 0.78) 55%);
-    }
-
-    .tension-poles {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .pole-left,
-    .pole-right {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .pole-left {
-      color: #ff85bc;
-      background: rgba(244, 63, 142, 0.14);
-      border: 1px solid rgba(244, 63, 142, 0.42);
-    }
-
-    .pole-right {
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-    }
-
-    .pole-beam {
-      flex: 1;
-      min-width: 32px;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(244, 63, 142, 0.65), rgba(56, 189, 248, 0.65));
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pole-swap {
-      padding: 0 6px;
-      background: #100f1c;
-      color: #c084fc;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .dt-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #e9e4ff;
-      margin: 0 0 6px;
     }
 
     .dt-body {
@@ -1479,7 +1446,7 @@
         grid-column: span 12;
       }
       .traits-grid,
-      .dt-grid,
+      .dt-row,
       .aphorism-grid {
         grid-template-columns: 1fr;
       }
@@ -1540,7 +1507,10 @@
 
   <nav class="nav" aria-label="Primary">
     <div class="nav-inner">
-      <a href="#top" class="nav-brand" id="nav-brand">Who Am I</a>
+      <div class="nav-left">
+        <a href="#top" class="nav-brand" id="nav-brand">Who Am I</a>
+        <select class="run-select" id="run-select" hidden></select>
+      </div>
       <div class="nav-links">
         <a href="#portrait" data-i18n="navPortrait">簡介</a>
         <a href="#topics" data-i18n="navTopics">領域</a>
@@ -1585,7 +1555,6 @@
       <div class="wrap">
         <span class="eyebrow" data-i18n="topicsEyebrow">關注領域</span>
         <h2 class="stage-title" data-i18n="topicsTitle">最常聊的主題</h2>
-        <p class="stage-sub" data-i18n="topicsSub">點選或滑過項目查看說明。</p>
 
         <div class="orbit-stage reveal" id="orbit-stage">
           <div class="orbit-ring" style="width:290px;height:290px"></div>
@@ -1683,21 +1652,13 @@
     <section class="stage" id="decisions" data-stage="5">
       <div class="wrap">
         <span class="eyebrow" data-i18n="decisionsEyebrow">思考迴圈與驅動引擎</span>
-        <h2 class="stage-title" data-i18n="decisionsTitle">決策節奏與內在拉扯</h2>
+        <h2 class="stage-title" data-i18n="decisionsTitle">決策與動力</h2>
         <p class="stage-sub" data-i18n="decisionsSub">遇到問題時反覆出現的判斷順序與核心動力。</p>
 
         <div class="steps-grid" id="decisions-grid"></div>
 
-        <div class="dt-grid">
-          <div>
-            <h3 class="dt-heading" data-i18n="driversTitle">核心驅動力</h3>
-            <div class="dt-stack" id="drivers-list"></div>
-          </div>
-          <div>
-            <h3 class="dt-heading" data-i18n="tensionsTitle">內在張力</h3>
-            <div class="dt-stack" id="tensions-list"></div>
-          </div>
-        </div>
+        <h3 class="dt-heading" data-i18n="driversTitle">核心動力</h3>
+        <div class="dt-row" id="drivers-list"></div>
       </div>
     </section>
 
@@ -1764,7 +1725,21 @@
   </div>
 
   <script>
-    const DATA = /*__WHO_AM_I_DATA__*/null;
+    const PAYLOAD = /*__WHO_AM_I_DATA__*/null;
+    // 每跑一次存一份：PAYLOAD.runs 由新到舊，頂端日期選單切換，選過的記在這個分頁裡；之後多了新的一份，就回到最新的
+    const RUNS = PAYLOAD && Array.isArray(PAYLOAD.runs) && PAYLOAD.runs.length ? PAYLOAD.runs : null;
+    const RUN_KEY = 'who-am-i-run';
+    const CURRENT_RUN = (() => {
+      if (!RUNS) return null;
+      let saved = null;
+      try { saved = sessionStorage.getItem(RUN_KEY); } catch (e) { saved = null; }
+      const m = String(location.hash || '').match(/run=([\w~-]+)/);
+      if (m) saved = m[1];
+      const [want, newestThen] = String(saved || '').split('~');
+      if (newestThen !== RUNS[0].id) return RUNS[0];
+      return RUNS.find((r) => r.id === want) || RUNS[0];
+    })();
+    const DATA = CURRENT_RUN ? CURRENT_RUN.data : PAYLOAD;
 
     (function () {
       if (!DATA) return;
@@ -1793,7 +1768,6 @@
         portraitEyebrow: '人格畫像',
         topicsEyebrow: '關注領域',
         topicsTitle: '最常聊的主題',
-        topicsSub: '點選或滑過項目查看說明。',
         meLabel: '我',
         rhythmEyebrow: '行為節奏與真實語氣',
         rhythmTitle: '最常出沒時段與口頭禪',
@@ -1801,7 +1775,6 @@
         hoursTitle: '最常出沒時段',
         peakHourLabel: '最活躍時刻',
         nightOwlLabel: '深夜時段佔比',
-        hoverHint: '點選或滑過柱狀條查看各小時提問量',
         phrasesKicker: '高頻語氣',
         phrasesTitle: '最常講的詞',
         traitsEyebrow: '人格幾何',
@@ -1813,10 +1786,9 @@
         rubricTitle: '行為檢核計分依據（25＋20 題）',
         rubricFormula: '五大人格每維度 5 題行為指標（0＝未出現、1＝偶爾、2＝反覆出現），總分＝五題加總 × 10（0–100）。MBTI 每軸 5 題行為指標（-1 偏左極、0 中性、+1 偏右極），傾向強度＝50＋|加總| × 10（50–100%）。',
         decisionsEyebrow: '思考迴圈與驅動引擎',
-        decisionsTitle: '決策節奏與內在拉扯',
+        decisionsTitle: '決策與動力',
         decisionsSub: '遇到問題時反覆出現的判斷順序與核心動力。',
-        driversTitle: '核心驅動力',
-        tensionsTitle: '內在張力',
+        driversTitle: '核心動力',
         aphorismsEyebrow: '想法精華',
         aphorismsTitle: '哲理金句',
         aphorismsSub: '從過往真實對話裡挑出來、保留原味的幾句話。',
@@ -1861,7 +1833,6 @@
         portraitEyebrow: 'Portrait',
         topicsEyebrow: 'Focus Areas',
         topicsTitle: 'Top Topics',
-        topicsSub: 'Hover or tap any topic to read its summary.',
         meLabel: 'ME',
         rhythmEyebrow: 'Rhythm & Voice',
         rhythmTitle: 'Active Hours & Catchphrases',
@@ -1869,7 +1840,6 @@
         hoursTitle: 'Peak Hours',
         peakHourLabel: 'Peak Hour',
         nightOwlLabel: 'Late Night',
-        hoverHint: 'Hover any bar to inspect hourly message volume',
         phrasesKicker: 'Voice',
         phrasesTitle: 'Top Catchphrases',
         traitsEyebrow: 'Geometry',
@@ -1881,10 +1851,9 @@
         rubricTitle: 'Behavior Scoring Rubric (25 + 20 Checks)',
         rubricFormula: 'Big Five scores 5 observable checks per dimension (0 absent, 1 occasional, 2 repeated); dimension score = sum × 10 (0–100). MBTI scores 5 behavior checks per axis (-1 left pole, 0 mixed, +1 right pole); strength = 50 + |sum| × 10 (50–100%).',
         decisionsEyebrow: 'Operating Loop',
-        decisionsTitle: 'Decisions, Drivers & Tensions',
+        decisionsTitle: 'Decisions & Drive',
         decisionsSub: 'How choices happen from first framing to final call.',
-        driversTitle: 'Core Drivers',
-        tensionsTitle: 'Inner Tensions',
+        driversTitle: 'Core Drive',
         aphorismsEyebrow: 'Distilled Lines',
         aphorismsTitle: 'Lines Worth Keeping',
         aphorismsSub: 'Real lines pulled from past conversations, lightly cleaned for clarity.',
@@ -1922,11 +1891,29 @@
       };
 
       setText('nav-brand', DATA.subject || DATA.title || 'Who Am I');
+      const runSelect = document.getElementById('run-select');
+      if (runSelect && RUNS && RUNS.length > 1) {
+        runSelect.setAttribute('aria-label', isZh ? '看哪一次跑出來的結果' : 'Which run to show');
+        RUNS.forEach((r) => {
+          const opt = document.createElement('option');
+          opt.value = r.id;
+          opt.textContent = r.label || r.id;
+          if (r === CURRENT_RUN) opt.selected = true;
+          runSelect.appendChild(opt);
+        });
+        runSelect.hidden = false;
+        runSelect.addEventListener('change', () => {
+          let saved = false;
+          const pick = runSelect.value + '~' + RUNS[0].id;
+          try { sessionStorage.setItem(RUN_KEY, pick); saved = true; } catch (e) { saved = false; }
+          if (!saved) location.hash = 'run=' + pick;
+          location.reload();
+        });
+      }
       setText('share-btn', L.shareBtn);
       setText('share-btn-footer', L.shareBtn);
       setText('hero-unit', L.heroUnit);
       setText('orbit-core', L.meLabel);
-      setText('hours-hover', L.hoverHint);
 
       const stats = DATA.stats || {};
       const totalMsgs = Number(stats.messages || 0);
@@ -2356,7 +2343,7 @@
         decGrid.appendChild(card);
       });
 
-      // Drivers & Tensions (visual cards)
+      // Core drive (visual cards)
       const driversEl = document.getElementById('drivers-list');
       (DATA.drivers || []).forEach((item, idx) => {
         const card = document.createElement('article');
@@ -2377,46 +2364,6 @@
         driversEl.appendChild(card);
       });
 
-      const tensionsEl = document.getElementById('tensions-list');
-      (DATA.tensions || []).forEach((item) => {
-        const card = document.createElement('article');
-        card.className = 'glass-card dt-card dt-card-tension reveal';
-        let leftLbl = item.left || '';
-        let rightLbl = item.right || '';
-        if (!leftLbl || !rightLbl) {
-          const parts = String(item.title || '').split(/[，,]|跟|與|vs\.?/i).map((s) => s.trim()).filter(Boolean);
-          if (parts.length >= 2) {
-            leftLbl = leftLbl || parts[0];
-            rightLbl = rightLbl || parts.slice(1).join(' ');
-          }
-        }
-        if (leftLbl && rightLbl) {
-          const poles = document.createElement('div');
-          poles.className = 'tension-poles';
-          const lSpan = document.createElement('span');
-          lSpan.className = 'pole-left';
-          lSpan.textContent = leftLbl;
-          const beam = document.createElement('span');
-          beam.className = 'pole-beam';
-          const swap = document.createElement('span');
-          swap.className = 'pole-swap';
-          swap.textContent = '⇄';
-          beam.appendChild(swap);
-          const rSpan = document.createElement('span');
-          rSpan.className = 'pole-right';
-          rSpan.textContent = rightLbl;
-          poles.append(lSpan, beam, rSpan);
-          card.appendChild(poles);
-        }
-        const t = document.createElement('h4');
-        t.className = 'dt-title';
-        t.textContent = item.title || '';
-        const b = document.createElement('p');
-        b.className = 'dt-body';
-        b.textContent = item.body || '';
-        card.append(t, b);
-        tensionsEl.appendChild(card);
-      });
 
       // Aphorisms
       const aphSection = document.getElementById('aphorisms');

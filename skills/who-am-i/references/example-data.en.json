@@ -31,26 +31,6 @@
       "quote": "the sheet looks great, yet it feels stiff in play"
     }
   ],
-  "tensions": [
-    {
-      "title": "Purist minimalism vs. deep simulation itch",
-      "left": "Strip UI down to three inputs",
-      "right": "Model every gear tooth realistically",
-      "body": "He pushes for effortless controls on the surface while secretly wanting full physics simulation running underneath."
-    },
-    {
-      "title": "Strict build discipline vs. midnight tinkering",
-      "left": "Lock one clean feature freeze",
-      "right": "Rebuild combat timing at 2 AM",
-      "body": "He preaches cutting scope early, yet stays up re-tuning two frames of hit-stop because something still feels 5% off."
-    },
-    {
-      "title": "Automation convenience vs. manual craft",
-      "left": "Script boring server chores away",
-      "right": "Print film by hand in darkroom",
-      "body": "Anything repetitive gets scripted immediately so he can waste hours intentionally on slow analog hobbies."
-    }
-  ],
   "decisions": [
     {
       "title": "Delete before adding",
@@ -430,32 +410,32 @@
     {
       "name": "Combat Feel & Game Systems",
       "share": 35,
-      "note": "Hit-stop curves, stamina economies, boss telegraphs, and cutting bloated skill nodes."
+      "summary": "Hit-stop curves, stamina economies, boss telegraphs, and cutting bloated skill nodes."
     },
     {
       "name": "Ultralight Trail Gear",
       "share": 21,
-      "note": "Tarp pitches, stove efficiency at altitude, and shaving grams without freezing at night."
+      "summary": "Tarp pitches, stove efficiency at altitude, and shaving grams without freezing at night."
     },
     {
       "name": "Home NAS & Media Automation",
       "share": 16,
-      "note": "Docker stacks, ZFS scrubs, hardware transcoding, and UPS shutdown scripts."
+      "summary": "Docker stacks, ZFS scrubs, hardware transcoding, and UPS shutdown scripts."
     },
     {
       "name": "Mechanical Watch Teardown",
       "share": 12,
-      "note": "Ultrasonic cleaning, beat-error tuning, and hunting vintage parts manuals."
+      "summary": "Ultrasonic cleaning, beat-error tuning, and hunting vintage parts manuals."
     },
     {
       "name": "35mm Film & Darkroom Prints",
       "share": 9,
-      "note": "Developer dilutions, push processing, and dodging contrast on fiber paper."
+      "summary": "Developer dilutions, push processing, and dodging contrast on fiber paper."
     },
     {
       "name": "Small-Form-Factor PC Builds",
       "share": 7,
-      "note": "Custom fan curves, undervolting thermals, and silent studio acoustics."
+      "summary": "Custom fan curves, undervolting thermals, and silent studio acoustics."
     }
   ],
   "timeline": [

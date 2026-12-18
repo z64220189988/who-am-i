@@ -34,7 +34,7 @@ irm https://raw.githubusercontent.com/z64220189988/who-am-i/main/install.ps1 | i
 
 *（Codex CLI 請輸入 `$who-am-i`。）*
 
-啟動後只問一題：要直接掃電腦裡全部本機對話，還是順便匯入 Claude／ChatGPT／Gemini 網頁版紀錄或指定資料夾。跑完幾分鐘後，瀏覽器會自動打開成品頁。
+啟動後一次問兩題：要直接掃電腦裡全部本機對話，還是順便匯入 Claude／ChatGPT／Gemini 網頁版紀錄或指定資料夾；「最常講的詞」要不要略過髒話、語助詞、快捷指令（預設三個都略過）。跑完幾分鐘後，瀏覽器會自動打開成品頁。
 
 之後累積了新對話，想只補讀新增的部分：
 
@@ -77,7 +77,7 @@ irm https://raw.githubusercontent.com/z64220189988/who-am-i/main/install.ps1 | i
 
 1. `whoami.py`（純 Python 標準函式庫）抽出使用者的對話、過濾敏感字詞、本機算好統計數據，按月份整理成純文字檔。
 2. AI 從頭讀過每一份紀錄，整理出 `data.json` 並核對原話出處。
-3. 單一靜態樣板把資料直接渲染成 `profile.html`。
+3. 單一靜態樣板把資料直接渲染成 `profile.html`。每跑一次都另存一份在 `runs/`（資料夾用日期時間命名），舊的不會被蓋掉，頁面名字旁邊的日期選單可以切回之前的版本。
 
 ## 測試
 

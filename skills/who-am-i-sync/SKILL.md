@@ -37,7 +37,7 @@ Add the new entries to the topic files in `~/who-am-i/notes/` (date · goal · w
 
 Compare the new notes with `~/who-am-i/data.json`. Change the page **only** when at least one of these is true:
 
-- a view or habit in the portrait, drivers, tensions or decisions was overturned or is clearly no longer true
+- a view or habit in the portrait, drivers or decisions was overturned or is clearly no longer true
 - something now appears again and again across dates and topics (a count that grew), so it has earned a place on the page; one or two new mentions never do (see "Only counts make a trait" in `/who-am-i` Step 7)
 - a new life or work phase started (add it to the timeline)
 - the evidence now clearly moves a Big Five score by 10 or more, or flips an MBTI lean
@@ -45,6 +45,7 @@ Compare the new notes with `~/who-am-i/data.json`. Change the page **only** when
 
 If something changed: edit only those fields (the quality rules of `/who-am-i` Step 7 apply, including keeping the page safe to share), replace `activity`, `sources` and `stats` with `page_activity`, `page_sources` and `page_stats` from the extract output, update `generated_at`, add `{"date": today, "summary": "what changed"}` to `updates`, then `PY SCRIPT validate` (fix until ok) and `PY SCRIPT render`.
 If nothing changed: still replace `activity`, `sources` and `stats` the same way and update `generated_at`, then `PY SCRIPT render --no-open`.
+Either way `render` saves this sync as a new run in `~/who-am-i/runs/`; earlier runs stay, reachable from the date menu beside the name on the page.
 
 ## Step 7 — remember and report
 

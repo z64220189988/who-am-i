@@ -34,7 +34,7 @@ Needs Python 3.8+ (zero external dependencies). Works inside **Claude Code, Code
 
 *(In Codex CLI: `$who-am-i`.)*
 
-It asks one question: scan all local AI logs right away, or also include your Claude / ChatGPT / Gemini web exports and personal folders. Minutes later, your browser opens the finished page.
+It asks two questions at once: scan all local AI logs right away, or also include your Claude / ChatGPT / Gemini web exports and personal folders; and whether "most-said phrases" should skip profanity, fillers and typed shortcuts (all three skipped by default). Minutes later, your browser opens the finished page.
 
 When you want to pull in newer chats later without re-reading everything:
 
@@ -77,7 +77,7 @@ When you want to pull in newer chats later without re-reading everything:
 
 1. `whoami.py` (standard-library Python only) extracts your messages, scrubs secrets and pasted logs, computes stats locally, and writes clean monthly chunks.
 2. Your AI reads through every chunk in full, distills patterns into `data.json`, and checks direct evidence against your logs.
-3. A single self-contained HTML template renders `profile.html`.
+3. A single self-contained HTML template renders `profile.html`. Every run is also kept in `runs/` (one folder per date and time, never overwritten), and a date menu beside the name switches back to earlier runs.
 
 ## Tests
 

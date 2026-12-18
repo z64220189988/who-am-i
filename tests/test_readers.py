@@ -123,6 +123,14 @@ def main():
     res_full = run(env, "extract")
     assert len(res_full["page_hours"]["hours"]) == 24
     assert isinstance(res_full["page_catchphrases"], list)
+    # words to leave out of "most-said phrases": all three until the user picks, then exactly what was picked
+    assert res_full["catchphrase_ignore"] == ["profanity", "fillers", "shortcuts"], res_full["catchphrase_ignore"]
+    run(env, "configure", "--ignore", "profanity,shortcuts")
+    assert run(env, "extract")["catchphrase_ignore"] == ["profanity", "shortcuts"]
+    run(env, "configure", "--ignore", "")
+    assert run(env, "extract")["catchphrase_ignore"] == []
+    bad = subprocess.run([sys.executable, str(SCRIPT), "configure", "--ignore", "swearing"], env=env, capture_output=True, text=True, encoding="utf-8")
+    assert bad.returncode == 2, bad.stdout
 
     # sync: nothing new until something is added
     run(env, "mark-done")
@@ -143,6 +151,8 @@ def main():
     state = json.loads((tmp / "home" / "state.json").read_text(encoding="utf-8"))
     assert state["sources"]["codex"]["last_ts"].startswith("2026-12-05")
     test_render_mbti_image(tmp)
+    test_runs(tmp)
+    test_examples_validate()
     print("all reader tests passed")
 
 
@@ -175,6 +185,51 @@ def test_render_mbti_image(tmp):
             assert base64.b64encode(f"picture-of-{code}".encode()).decode("ascii") not in html_text, code
     assert data_file.read_bytes() == before, "render must not change data.json"
     assert not page.with_name("for-ai.md").exists(), "render must not write any extra profile file"
+
+
+def test_runs(tmp):
+    # a plain render keeps every run in runs/<date_time>/ and puts all of them in the page, newest first
+    home = tmp / "runs-home"
+    home.mkdir()
+    env = {k: v for k, v in os.environ.items() if k != "CLAUDE_CONFIG_DIR"}
+    env.update(WHO_AM_I_HOME=str(home))
+    data = json.loads((SCRIPT.parent.parent / "references" / "example-data.en.json").read_text(encoding="utf-8"))
+    (home / "data.json").write_text(json.dumps(data), encoding="utf-8")
+    first = run(env, "render", "--no-open", "--skip-quotes")
+    assert first["run"] and (home / "runs" / first["run"] / "data.json").exists(), first
+    again = run(env, "render", "--no-open", "--skip-quotes")
+    assert again["run"] == first["run"] and len(list((home / "runs").iterdir())) == 1, "same data must not add a run"
+    # an older run from another day stays and shows up after the newest one
+    old = dict(data, headline="older headline")
+    (home / "runs" / "2025-01-02_0304").mkdir()
+    (home / "runs" / "2025-01-02_0304" / "data.json").write_text(json.dumps(old), encoding="utf-8")
+    run(env, "render", "--no-open", "--skip-quotes")
+    page = (home / "profile.html").read_text(encoding="utf-8")
+    payload = json.JSONDecoder().raw_decode(page.split("const PAYLOAD = ", 1)[1])[0]
+    ids = [r["id"] for r in payload["runs"]]
+    assert ids == [first["run"], "2025-01-02_0304"], ids
+    assert payload["runs"][1]["label"] == "2025-01-02 03:04" and payload["runs"][1]["data"]["headline"] == "older headline"
+    assert run(env, "status")["runs"] == ids
+    # a different run in the same minute gets its own folder instead of replacing the first one
+    (home / "data.json").write_text(json.dumps(dict(data, headline="changed again")), encoding="utf-8")
+    third = run(env, "render", "--no-open", "--skip-quotes")
+    assert third["run"] == first["run"] + "-2" or third["run"][:15] != first["run"][:15], third
+    assert json.loads((home / "runs" / first["run"] / "data.json").read_text(encoding="utf-8")) == data
+    (home / "runs" / "stray.txt").write_text("x", encoding="utf-8")
+    assert "stray.txt" not in run(env, "status")["runs"]
+    (home / "runs" / "stray.txt").unlink()
+    # a one-off page (--out) saves no run
+    run(env, "render", "--no-open", "--skip-quotes", "--out", str(tmp / "one-off.html"))
+    assert len(list((home / "runs").iterdir())) == 3
+
+
+def test_examples_validate():
+    # both example people pass the checks with no "tensions" section
+    env = {k: v for k, v in os.environ.items() if k != "CLAUDE_CONFIG_DIR"}
+    for name in ("example-data.en.json", "example-data.zh-TW.json"):
+        f = SCRIPT.parent.parent / "references" / name
+        assert "tensions" not in json.loads(f.read_text(encoding="utf-8")), name
+        assert run(env, "validate", "--data", str(f), "--skip-quotes")["ok"], name
 
 
 if __name__ == "__main__":

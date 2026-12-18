@@ -17,7 +17,6 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
   "portrait": ["2–3 short paragraphs: polished editorial prose on how they think and work."],
 
   "drivers":   [{ "title": "short name", "body": "one or two polished sentences" }],   // 2–4 (optional "quote")
-  "tensions":  [{ "title": "short name", "left": "pole A", "right": "pole B", "body": "one or two polished sentences" }],   // 2–4
   "decisions": [{ "title": "step name",  "body": "one or two polished sentences" }],   // 3–5 steps (optional "quote")
   "aphorisms": [{ "context": "one-line situational setup", "text": "director-cut real quote in natural speech", "tag": "2-4 char tag" }], // optional 6–12 items
 

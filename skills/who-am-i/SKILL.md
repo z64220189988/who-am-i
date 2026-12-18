@@ -1,13 +1,13 @@
 ---
 name: who-am-i
-description: Build a personality profile page from the user's own past AI conversations (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, plus Claude / ChatGPT / Gemini web exports) — portrait, what drives them, real tensions, how they decide, a Big Five radar, MBTI with their own words as evidence, top topics and a timeline. Use when the user types /who-am-i (or $who-am-i), or asks "who am I", "analyze my AI chats", "what's my MBTI from my conversations", or wants to add web chats to an existing profile.
+description: Build a personality profile page from the user's own past AI conversations (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, plus Claude / ChatGPT / Gemini web exports) — portrait, what drives them, how they decide, a Big Five radar, MBTI with their own words as evidence, top topics and a timeline. Use when the user types /who-am-i (or $who-am-i), or asks "who am I", "analyze my AI chats", "what's my MBTI from my conversations", or wants to add web chats to an existing profile.
 ---
 
 # who-am-i
 
 Read what the user actually said to AI assistants — never the AI's replies — and turn it into one page that makes them think "that's really me". The files stay on this computer; the only place the user's words go is the AI assistant running this skill.
 
-Output folder: `~/who-am-i/` (or `$WHO_AM_I_HOME`). It holds `profile.html` (the page), `notes/` (topic timelines), `data.json`, `config.json`, `state.json`.
+Output folder: `~/who-am-i/` (or `$WHO_AM_I_HOME`). It holds `profile.html` (the page), `runs/` (one folder per run, named by date and time — never overwritten), `notes/` (topic timelines), `data.json`, `config.json`, `state.json`.
 
 ## Rules for the whole run
 
@@ -15,7 +15,13 @@ Output folder: `~/who-am-i/` (or `$WHO_AM_I_HOME`). It holds `profile.html` (the
 - **Ask with the native picker when there is one.** If your environment has a built-in multiple-choice question tool (for example `AskUserQuestion` in Claude Code), use it — such pickers often allow only about 4 options, so split a longer list into two questions. Otherwise ask in chat as a short numbered list, end your turn, and continue when the user replies with a number.
 - **Never type passwords, one-time codes or payment details.** Logging in is always the user's step.
 - **Only the user's own words count as evidence.** Never invent facts, awards, jobs or events that are not in the corpus.
-- **Do not stop half-way.** After the first question, run to the finished page unless the user asked to choose sources.
+- **Do not stop half-way.** After the Step 1 questions, run to the finished page unless the user asked to choose sources.
+
+## Writing Style & Localization
+- **Mirror the user's regional voice**: Match the exact language, regional variant (e.g., zh-TW Taiwan Mandarin vs. zh-CN Mainland Mandarin), and everyday vocabulary found in the user's own chat logs.
+- **Think directly in the target language**: Draft copy directly in the user's language. Never translate English abstract nouns or corporate jargon literally.
+- **Spoken, not report-style**: Write as if a sharp, observant friend is describing this person over coffee—plain, direct, and grounded. Avoid consultant, HR, or academic report tones.
+- **Read-aloud check before finalizing**: Mentally read every sentence aloud in the user's regional speech. If a word sounds stiff, translated, or like something a normal person from that region wouldn't say in conversation, rewrite it in plain words.
 
 ## Step 0 — find Python
 
@@ -24,16 +30,43 @@ Run `python3 --version`, then `python --version`, then `py -3 --version`; use th
 
 If there is no Python: tell the user the one command that installs it (Windows `winget install Python.Python.3.13`, macOS `brew install python` or `xcode-select --install`, Linux your package manager), and offer to run it. If they decline, follow `references/sources.md` and read the log files with your own file tools instead (slower, more tokens).
 
-## Step 1 — the only question
+## Step 1 — two questions, asked together
 
-If the user already said which (for example `/who-am-i start`, `/who-am-i choose`, or "just start"), skip the question. Otherwise ask exactly one question:
+Run `PY SCRIPT status` first: it shows whether a profile already exists and the saved `config` (including `ignore` from an earlier run).
+Then ask both questions in one go — one picker call holding two questions, or one chat message. If the user already said which way to read (for example `/who-am-i start`, `/who-am-i choose`, or "just start"), ask only question 2.
+
+**Question 1 — what to read** (pick one):
 
 1. **Start now (recommended)** — read every AI conversation found on this computer.
 2. **Choose what to read** — pick sources, add web chats, add or skip folders.
 
 Use these exact names in Traditional Chinese: 1. **直接開始（推薦）** 2. **自己選範圍** — the finished page refers to option 2 by that name. In other languages translate them plainly.
+If a profile already exists, add a note that option 1 makes a new run (earlier runs stay in the page's date menu) and option 2 is how to add web chats or folders.
 
-If `~/who-am-i/data.json` already exists, add a note to the question that a profile exists and option 1 rebuilds it; option 2 is how to add web chats or folders.
+**Question 2 — which words to leave out of "most-said phrases"** (pick any; all three are selected by default):
+
+- **Profanity** — swear words.
+- **Fillers** — sounds and small words that carry no meaning on their own ("um", "like", 啊, 欸, 喔).
+- **Shortcuts** — short commands the user types as replies to an AI (for example y, gg, cmt).
+
+In Traditional Chinese ask exactly 「最常講的詞要忽略哪些？」 with the options `髒話` `語助詞` `快捷指令`; when the picker has a line under each option, put 「自己打字用的縮寫指令，例如 y、gg、cmt」 under `快捷指令`. In other languages translate them plainly.
+Pre-select what `config.ignore` holds; when it has never been set, pre-select all three. If the picker cannot pre-select, add 「（預設三個都忽略）」 (or the same in the user's language) to the question, and treat a skipped question as the default.
+
+**No picker in this tool?** Put both questions in one message as a numbered list, end your turn, and let the user type the answer. For example in Traditional Chinese:
+
+```
+1. 要讀哪些對話？
+   1) 直接開始（推薦）
+   2) 自己選範圍
+2. 最常講的詞要忽略哪些？（預設三個都忽略）
+   1) 髒話
+   2) 語助詞
+   3) 快捷指令（自己打字用的縮寫指令，例如 y、gg、cmt）
+
+兩題都照預設就回「好」；要改就打編號，例如「1：2」「2：1 3」，第 2 題都不忽略打「2：0」。
+```
+
+Save question 2 right away: `PY SCRIPT configure --ignore <chosen ids, comma-separated from profanity,fillers,shortcuts>` (`--ignore ""` when the user wants none left out).
 
 ## Step 2 — find the sources
 
@@ -100,10 +133,10 @@ These are a record of cause and effect that a future AI can search ("what did I 
 
 Write `~/who-am-i/data.json` exactly as described in `references/data-schema.md`. The bar:
 
-- **Only counts make a trait.** Every sentence in portrait, drivers, tensions, decisions, keywords and the MBTI notes must rest on things the notes show happening again and again, across different dates and topics. Something that appears once or twice is a single event, never a habit, preference, trait or flaw — leave it out. Never fill a field with a guess because the schema has a slot for it; a shorter page is better than an invented one.
-- **Portrait, drivers, tensions, decisions** describe the inner engine: what they want, what pulls against it, the loop they use to decide, where their life turned. Never a résumé, never a list of possessions, products or achievements.
-- **Write like a sharp editor presenting a public profile**, natural, calm and understated — never a therapist, never a hype-man, no lecturing, no flattery for its own sake, no LinkedIn/interview cliché tone, no résumé/bio openings (age, career-switch clichés), and no forced name-dropping parallelisms ("from X, Y, to Z..."). Speak plainly about how they actually think and get things done.
-- **Keep the page dignified yet authentic** — people screenshot and publish it. Leave out health and mental-health details, vulnerable personal insecurities, self-harm, sex, religion, legal trouble, exact money amounts or account details, and other people's names (write "a friend", "a coworker"). Keep profanity and blunt humor in `catchphrases` if authentic to the user's real voice.
+- **Only counts make a trait.** Every sentence in portrait, drivers, decisions, keywords and the MBTI notes must rest on things the notes show happening again and again, across different dates and topics. Something that appears once or twice is a single event, never a habit, preference, trait or flaw — leave it out. Never fill a field with a guess because the schema has a slot for it; a shorter page is better than an invented one.
+- **Portrait, drivers, decisions** describe the inner engine: what they want, what keeps them going, the loop they use to decide, where their life turned. Never a résumé, never a list of possessions, products or achievements.
+- **Write every string by Writing Style & Localization above.** Say plainly how they actually think and get things done — no lecturing, no flattery for its own sake, no résumé/bio openings (age, career-switch stories), and no forced name-dropping parallelisms ("from X, Y, to Z...").
+- **Keep the page dignified yet authentic** — people screenshot and publish it. Leave out health and mental-health details, vulnerable personal insecurities, self-harm, sex, religion, legal trouble, exact money amounts or account details, and other people's names (write "a friend", "a coworker"). Profanity and blunt humor stay in `catchphrases` unless the user chose to leave profanity out in Step 1.
 - **Do NOT paste raw chat transcripts or unedited quotes onto the public page** — omit `quote` and `quotes` (or leave them out of the rendered showcase) and express every insight cleanly in your own polished editorial voice.
 - **Scores (strictly rubric-computed, never guessed)**: follow `references/rubric.md` (5 Big Five checks per dimension scored `0`/`1`/`2` → `score = sum * 10`; 5 MBTI checks per axis scored `-1`/`0`/`+1` → `strength = 50 + abs(sum) * 10`). Include all 25+20 `checks` with concrete behavioral evidence inside `data.json` so `whoami.py validate` enforces the formula and the UI `計分依據` modal shows exact justification. Optionally attach a dark-cosmic MBTI archetype badge image in `mbti.image`.
 - **title**, **headline** and **keywords**: an understated, composed positioning label (at most 24 characters — avoid cringe nicknames or grandiose titles), a high-level `headline` stating the person's overarching personality and thinking direction (never biographical details, job history, or specific hobbies — keep those for portrait and timeline), and exactly 3 concise keywords.
@@ -115,24 +148,23 @@ Write `~/who-am-i/data.json` exactly as described in `references/data-schema.md`
   2. **Two-layer card (`context` + `text` + 2–4 char `tag`)**: give each card a one-line situational `context` (when/why this was said) above the main quote `text`. Reject lines that still need half a page of backstory or narrow domain-specific jargon to land.
   3. **Strong contrast, imagery, or genuine personal reflection**: favor cross-domain laws, stark comparisons, or authentic worldview lines (reject generic clichés, hostile/vengeful venting, narrow AI-prompting scolding, or niche trading mechanics).
   4. **One strongest card per concept**: merge overlapping ideas and keep only the sharpest version.
-  5. **Natural spoken phrasing (never force single-line compression)**: clean up typos, filler, mixed-language clutter, and profanity into smooth spoken language matching the user's region (e.g. for Traditional Chinese in Taiwan, NEVER use Mainland phrasing like「智能」— always use「AI」).
-- **Tensions poles**: for each item in `tensions`, provide short `left` and `right` pole labels so the UI can show the opposing pull clearly.
-- `activity`, `hours`, `catchphrases`, `sources` and `stats`: copy `page_activity`, `page_hours`, `page_sources` and `page_stats` from the `extract` output as they are; for `catchphrases`, start from `page_catchphrases` and keep the user's authentic top spoken phrases (including profanity), removing only non-conversational table headers or system noise.
+  5. **Natural spoken phrasing (never force single-line compression)**: clean up typos, filler, mixed-language clutter, and profanity into smooth spoken language, following Writing Style & Localization.
+- `activity`, `hours`, `catchphrases`, `sources` and `stats`: copy `page_activity`, `page_hours`, `page_sources` and `page_stats` from the `extract` output as they are; for `catchphrases`, start from `page_catchphrases` (about 30 candidates, most frequent first), drop every phrase that belongs to a kind listed in `catchphrase_ignore` (`profanity`, `fillers`, `shortcuts` as described in Step 1 — judge each phrase yourself, in any language) plus table headers or system noise, and keep the first 15 in the same order.
 - Add `{"date": today, "summary": "..."}` to `updates`.
 
 ## Step 7.5 — polish and public-safety check
 
 Before validating and rendering, re-read every string in `~/who-am-i/data.json` from the perspective of a stranger opening the public page:
 
-1. Rewrite any stiff, overly literal, résumé-like, name-dropping, or cringe sentence into natural, understated prose in the user's language.
-2. Confirm no private emotional vulnerability, personal relationships, or raw conversational quote leaked into the public data (authentic profanity inside `catchphrases` is intentional and stays).
+1. Read every sentence aloud in the user's regional speech (Writing Style & Localization) and rewrite any that sounds stiff, translated, report-like, résumé-like, name-dropping, or cringe.
+2. Confirm no private emotional vulnerability, personal relationships, or raw conversational quote leaked into the public data (profanity inside `catchphrases` stays only when the user did not choose to leave it out).
 3. Confirm `title` and `headline` express high-level personality direction cleanly rather than bio details or parody nicknames.
 4. **Public-showcase Stranger Test for every aphorism**: ask of each card, *"If a sharp stranger or hiring manager saw this on GitHub, would they think 'this person has genuine depth and taste'?"* Replace any quote that feels hostile, narrow, or embarrassing before running `render`.
 
 ## Step 8 — check, render, remember
 
 1. `PY SCRIPT validate` — fix every error it lists (usually a quote that was not copied exactly) and run it again until `ok` is true.
-2. `PY SCRIPT render` — writes `profile.html` and opens the page in the browser.
+2. `PY SCRIPT render` — saves this run as `runs/<date_time>/data.json` (earlier runs are kept), rebuilds `profile.html` with a date menu beside the name for looking back at earlier runs, and opens the page in the browser.
 3. `PY SCRIPT mark-done` — remembers what was read, so `/who-am-i-sync` only reads what is new.
 
 ## Step 9 — tell the user

@@ -9,7 +9,7 @@ Zero dependencies, Python 3.8+. Every command prints JSON so any AI agent can re
   python whoami.py extract [--sources a,b] [--new]   write the user-words corpus
   python whoami.py mark-done              remember what was read (for /who-am-i-sync)
   python whoami.py validate               check data.json before rendering
-  python whoami.py render [--no-open]     build profile.html from data.json and open it
+  python whoami.py render [--no-open]     save this run under runs/, build profile.html and open it
   python whoami.py status                 show config, state and output paths
 
 Everything is written to ~/who-am-i (override with the WHO_AM_I_HOME environment variable).
@@ -45,6 +45,8 @@ CORPUS = WORK / "corpus"
 IMPORTS = WORK / "imports"
 DATA = WORK / "data.json"
 PROFILE = WORK / "profile.html"
+RUNS = WORK / "runs"     # one folder per run (date_time), each keeps its own data.json; never overwritten
+IGNORE_CHOICES = ("profanity", "fillers", "shortcuts")
 
 LONG_MESSAGE = 1500      # longer than this is almost always a paste (logs, articles, code)
 KEEP_OF_LONG = 700
@@ -1070,7 +1072,9 @@ def cmd_extract(args):
         # ready to copy into data.json
         "page_activity": _activity(convs_by_source),
         "page_hours": _hours(convs_by_source),
-        "page_catchphrases": _catchphrases(convs_by_source),
+        # more candidates than the page shows: the agent drops the categories in catchphrase_ignore
+        "page_catchphrases": _catchphrases(convs_by_source, limit=30),
+        "catchphrase_ignore": _ignore_choice(config),
         "page_sources": [{"name": SOURCES[sid]["label"], "messages": sum(len(c["messages"]) for c in convs),
                           "from": summarize(convs)["first"], "to": summarize(convs)["last"]}
                          for sid, convs in convs_by_source.items()],
@@ -1241,8 +1245,23 @@ def _catchphrases(convs_by_source, limit=15):
     return picked
 
 
+def _ignore_choice(config):
+    # What the user chose to leave out of "most-said phrases"; never asked yet means all three
+    chosen = config.get("ignore")
+    if not isinstance(chosen, list):
+        return list(IGNORE_CHOICES)
+    return [x for x in chosen if x in IGNORE_CHOICES]
+
+
 def cmd_configure(args):
     config = load_json(CONFIG, {}) or {}
+    if args.ignore is not None:
+        picked = [x.strip() for x in args.ignore.split(",") if x.strip()]
+        bad = [x for x in picked if x not in IGNORE_CHOICES]
+        if bad:
+            out({"error": f"--ignore takes {', '.join(IGNORE_CHOICES)} (comma-separated, or empty for none); got {', '.join(bad)}"})
+            sys.exit(2)
+        config["ignore"] = picked
     if args.sources is not None:
         config["sources"] = [x.strip() for x in args.sources.split(",") if x.strip()]
     if args.lang:
@@ -1290,7 +1309,7 @@ def validate_data(data, corpus_text):
 
     if not isinstance(data, dict):
         return ["data.json must be a JSON object"], warnings
-    for key in ("lang", "title", "keywords", "headline", "portrait", "drivers", "tensions", "decisions", "big_five", "mbti", "topics", "timeline", "sources", "stats"):
+    for key in ("lang", "title", "keywords", "headline", "portrait", "drivers", "decisions", "big_five", "mbti", "topics", "timeline", "sources", "stats"):
         need(key in data, f"missing field: {key}")
     need(_is_text(data.get("headline")), "headline must be a sentence")
     need(_is_text(data.get("title")) and len(data.get("title")) <= 24, "title: a short nickname, at most 24 characters")
@@ -1298,7 +1317,7 @@ def validate_data(data, corpus_text):
     need(isinstance(kws, list) and len(kws) == 3 and all(_is_text(k) and len(k) <= 12 for k in kws), "keywords: exactly 3 short words")
     portrait = data.get("portrait")
     need(isinstance(portrait, list) and portrait and all(_is_text(p) for p in portrait), "portrait must be a non-empty list of paragraphs")
-    for group, lo, hi in (("drivers", 2, 4), ("tensions", 2, 4), ("decisions", 3, 5)):
+    for group, lo, hi in (("drivers", 2, 4), ("decisions", 3, 5)):
         items = data.get(group)
         if not isinstance(items, list):
             errors.append(f"{group} must be a list")
@@ -1364,8 +1383,9 @@ def validate_data(data, corpus_text):
     need(mbti.get("type") == letters, f"mbti.type should be {letters} to match the axes")
     topics = data.get("topics") if isinstance(data.get("topics"), list) else []
     need(3 <= len(topics) <= 10, "topics: give 3-10 topics")
-    need(all(isinstance(t, dict) and _is_text(t.get("name")) and isinstance(t.get("share"), (int, float)) for t in topics),
-         "every topic needs a name and a numeric share")
+    need(all(isinstance(t, dict) and _is_text(t.get("name")) and isinstance(t.get("share"), (int, float)) and _is_text(t.get("summary"))
+             for t in topics),
+         "every topic needs a name, a numeric share and a one-sentence summary")
     timeline = data.get("timeline") if isinstance(data.get("timeline"), list) else []
     need(3 <= len(timeline) <= 10, "timeline: give 3-10 turning points")
     need(all(isinstance(t, dict) and _is_text(t.get("when")) and _is_text(t.get("title")) for t in timeline),
@@ -1380,7 +1400,7 @@ def validate_data(data, corpus_text):
     if corpus_text:
         corpus = _norm(corpus_text)
         quotes = []
-        for group in ("drivers", "tensions", "decisions"):
+        for group in ("drivers", "decisions"):
             quotes += [(group, x.get("quote")) for x in data.get(group) or [] if isinstance(x, dict) and _is_text(x.get("quote"))]
         for ax in axes.values():
             quotes += [("mbti " + str(ax.get("axis")), q) for q in ax.get("quotes") or [] if _is_text(q)]
@@ -1447,6 +1467,45 @@ def with_mbti_image(data):
     return data
 
 
+def _save_run(data):
+    """Keep this run's data.json in runs/<date_time>/; nothing already saved is ever overwritten."""
+    latest = _run_dirs()[:1]
+    if latest and load_json(latest[0] / "data.json") == data:
+        return latest[0].name          # same data as the newest run: don't add a duplicate
+    stamp = dt.datetime.now().strftime("%Y-%m-%d_%H%M")
+    name, n = stamp, 2
+    while (RUNS / name).exists():      # a second run in the same minute gets its own folder
+        name, n = f"{stamp}-{n}", n + 1
+    save_json(RUNS / name / "data.json", data)
+    return name
+
+
+def _run_order(p):
+    # "2026-12-18_1519-10" sorts after "-9": compare the date-time, then the same-minute number
+    stamp, n = p.name[:15], p.name[16:]
+    return (stamp, int(n) if n.isdigit() else 1, p.name)
+
+
+def _run_dirs():
+    # newest first
+    return sorted((p for p in RUNS.iterdir() if p.is_dir()), key=_run_order, reverse=True) if RUNS.exists() else []
+
+
+def _all_runs():
+    # newest first; the page shows the first one and lists the rest in its date menu
+    runs = []
+    for folder in _run_dirs():
+        d = load_json(folder / "data.json")
+        if not isinstance(d, dict):
+            continue
+        name = folder.name
+        label = name.replace("_", " ")
+        if len(name) >= 15 and name[10] == "_":
+            label = f"{name[:10]} {name[11:13]}:{name[13:15]}" + (f" ({name[16:]})" if len(name) > 16 else "")
+        runs.append({"id": name, "label": label, "data": with_mbti_image(d)})
+    return runs
+
+
 def cmd_render(args):
     data_path = Path(args.data) if args.data else DATA
     data = load_json(data_path)
@@ -1458,15 +1517,22 @@ def cmd_render(args):
         out({"ok": False, "errors": errors, "hint": "fix data.json, then render again"})
         sys.exit(1)
     target = Path(args.out) if args.out else PROFILE
-    render(with_mbti_image(data), target)
+    run = None
+    if args.out or args.data:
+        # a one-off page (demo, preview): only this data, no run is saved
+        render(with_mbti_image(data), target)
+    else:
+        run = _save_run(data)
+        render({"runs": _all_runs()}, target)
     if not args.no_open:
         webbrowser.open(target.resolve().as_uri())
-    out({"ok": True, "profile": str(target), "warnings": warnings})
+    out({"ok": True, "profile": str(target), "run": run, "runs_dir": str(RUNS), "warnings": warnings})
 
 
 def cmd_status(args):
     out({"work_dir": str(WORK), "config": load_json(CONFIG), "state": load_json(STATE),
          "data": DATA.exists(), "profile": str(PROFILE) if PROFILE.exists() else None,
+         "runs": [p.name for p in _run_dirs()],
          "notes": sorted(p.name for p in (WORK / "notes").glob("*.md")) if (WORK / "notes").exists() else []})
 
 
@@ -1498,6 +1564,7 @@ def main():
     p.add_argument("--lang", help="language of the page, e.g. en, zh-TW, ja")
     p.add_argument("--include", nargs="*", help="extra folders with the user's own documents")
     p.add_argument("--exclude", nargs="*", help="skip files or conversations whose path/title contains any of these")
+    p.add_argument("--ignore", help="phrase kinds to leave out of most-said phrases: profanity,fillers,shortcuts (empty for none)")
     args = ap.parse_args()
     {"discover": cmd_discover, "find-exports": cmd_find_exports, "import": cmd_import, "extract": cmd_extract,
      "mark-done": cmd_mark_done, "configure": cmd_configure, "validate": cmd_validate, "render": cmd_render, "status": cmd_status}[args.cmd](args)
