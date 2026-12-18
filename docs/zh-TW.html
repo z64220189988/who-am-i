@@ -348,8 +348,10 @@
       text-wrap: balance;
       text-shadow: 0 4px 32px rgba(0, 0, 0, 0.75);
     }
-    /* 中文標題照逗號、分號切段，一段不從中間斷開 */
+    /* 大字照逗號、分號切段，一段不從中間斷開 */
     .hl-clause { display: inline-block; }
+    /* 一個中文詞包成一小段，換行只發生在詞和詞之間 */
+    .kw { white-space: nowrap; }
 
     .hero-tags {
       display: flex;
@@ -1742,6 +1744,102 @@
       return RUNS.find((r) => r.id === want) || RUNS[0];
     })();
     const DATA = CURRENT_RUN ? CURRENT_RUN.data : PAYLOAD;
+    // 來源一律照則數由多到少，頁尾和分享卡用同一份
+    const SOURCES_BY_COUNT = DATA && Array.isArray(DATA.sources)
+      ? [...DATA.sources].sort((a, b) => (b.messages || 0) - (a.messages || 0)) : [];
+    // 中文斷詞：用瀏覽器內建的斷詞，畫面上的字和分享卡都只在詞和詞之間換行
+    const HAS_CJK = /[㐀-鿿]/;
+    const SEGMENTER = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+    // 切成「不能從中間斷開的小段」：瀏覽器斷出來的詞，再把落單的一個字黏到後面的詞（「同一個」「當盤子」），
+    // 句尾落單的字黏回前面（「很兇」）；一段最多 6 個字，免得整段太長擠不下
+    const wordsOf = (text) => {
+      if (!SEGMENTER) return [{ segment: text, keep: false }];
+      const segs = [...SEGMENTER.segment(text)].map((s) => ({ t: s.segment, cjk: s.isWordLike && HAS_CJK.test(s.segment) }));
+      const out = [];
+      let pend = '';
+      segs.forEach((s, i) => {
+        if (!s.cjk) {
+          if (pend) { out.push({ segment: pend, keep: pend.length > 1 }); pend = ''; }
+          out.push({ segment: s.t, keep: false });
+          return;
+        }
+        const next = segs[i + 1];
+        if (s.t.length === 1 && next && next.cjk && pend.length < 4) { pend += s.t; return; }
+        const piece = pend + s.t;
+        pend = '';
+        const last = out[out.length - 1];
+        if (s.t.length === 1 && piece.length === 1 && last && HAS_CJK.test(last.segment) && last.segment.length < 6 && !(next && next.cjk)) {
+          last.segment += piece;
+          last.keep = true;
+          return;
+        }
+        out.push({ segment: piece, keep: piece.length > 1 });
+      });
+      if (pend) out.push({ segment: pend, keep: pend.length > 1 });
+      return out;
+    };
+    // 大字（開頭那句、金句）照逗號、分號切段，每段盡量不跨行；不是中文就照原樣放
+    const setClauses = (el, text) => {
+      if (!el) return;
+      const parts = HAS_CJK.test(text) ? text.match(/[^，；。、！？]+[，；。、！？]*/g) : null;
+      el.textContent = parts ? '' : text;
+      (parts || []).forEach((part) => {
+        const span = document.createElement('span');
+        span.className = 'hl-clause';
+        span.textContent = part;
+        el.appendChild(span);
+      });
+    };
+    const keepWordsTogether = (node) => {
+      const SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CANVAS|svg)$/i;
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
+        acceptNode: (t) => {
+          for (let p = t.parentNode; p && p !== document; p = p.parentNode) {
+            if (p.nodeType === 1 && (SKIP.test(p.nodeName) || p.classList.contains('kw') || p.namespaceURI === 'http://www.w3.org/2000/svg')) return NodeFilter.FILTER_REJECT;
+          }
+          return HAS_CJK.test(t.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        },
+      });
+      const texts = [];
+      while (walker.nextNode()) texts.push(walker.currentNode);
+      texts.forEach((t) => {
+        const segs = wordsOf(t.nodeValue);
+        // 只有兩個字以上的中文小段才需要包；沒有就不動，避免一直重包
+        if (!segs.some((s) => s.keep)) return;
+        const frag = document.createDocumentFragment();
+        segs.forEach((s) => {
+          if (s.keep) {
+            const span = document.createElement('span');
+            span.className = 'kw';
+            span.textContent = s.segment;
+            frag.appendChild(span);
+          } else {
+            frag.appendChild(document.createTextNode(s.segment));
+          }
+        });
+        t.parentNode.replaceChild(frag, t);
+      });
+    };
+    if (SEGMENTER && document.body) {
+      // 畫好之後整頁處理一次；之後才放上去的字（點選主題、打開計分依據）只處理有變動的那一塊
+      const pending = new Set([document.body]);
+      let queued = false;
+      const flush = () => {
+        queued = false;
+        const nodes = [...pending];
+        pending.clear();
+        nodes.forEach((n) => { if (n.isConnected) keepWordsTogether(n); });
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(flush); } };
+      new MutationObserver((records) => {
+        records.forEach((r) => {
+          const n = r.type === 'characterData' ? r.target.parentNode : r.target;
+          if (n && n.nodeType === 1 && !n.classList.contains('kw')) pending.add(n);
+        });
+        if (pending.size) queue();
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      queue();
+    }
 
     (function () {
       if (!DATA) return;
@@ -1923,18 +2021,7 @@
       setText('hero-span', spanText);
       setText('hero-title', DATA.title || '');
       // 中文標題照逗號、分號切成幾段，每段不從中間斷開，避免一個詞被拆到兩行
-      const headlineEl = document.getElementById('hero-headline');
-      if (headlineEl) {
-        const headline = String(DATA.headline || '');
-        const parts = /[㐀-鿿]/.test(headline) ? headline.match(/[^，；。、！？]+[，；。、！？]*/g) : null;
-        headlineEl.textContent = parts ? '' : headline;
-        (parts || []).forEach((part) => {
-          const span = document.createElement('span');
-          span.className = 'hl-clause';
-          span.textContent = part;
-          headlineEl.appendChild(span);
-        });
-      }
+      setClauses(document.getElementById('hero-headline'), DATA.headline || '');
 
       const tagsEl = document.getElementById('hero-tags');
       (DATA.keywords || []).forEach((kw) => {
@@ -2402,7 +2489,7 @@
           }
           const txt = document.createElement('p');
           txt.className = 'aphorism-text';
-          txt.textContent = ap.text || '';
+          setClauses(txt, ap.text || '');
           top.appendChild(txt);
           card.appendChild(top);
           if (ap.tag) {
@@ -2435,7 +2522,7 @@
 
       // Footer
       const srcEl = document.getElementById('sources-pills');
-      (DATA.sources || []).forEach((s) => {
+      SOURCES_BY_COUNT.forEach((s) => {
         const pill = document.createElement('span');
         pill.className = 'source-pill';
         const strong = document.createElement('strong');
@@ -2534,7 +2621,9 @@
         const closingPunct = /^[。，！？；：、」』）】,.!?;:)]/;
         const lineWidth = (toks) => ctx.measureText(toks.join('').trim()).width;
         const wrapTokens = (str, maxW) => {
-          const charTokens = (t) => t.match(/[A-Za-z0-9.,!?;:'"()-]+\s*|./gu) || [];
+          const charTokens = (t) => (SEGMENTER && HAS_CJK.test(t)
+            ? wordsOf(t).map((s) => s.segment)
+            : t.match(/[A-Za-z0-9.,!?;:'"()-]+\s*|./gu) || []);
           // 中文照逗號、分號切段，放得下的一段當一整塊，不從詞中間斷開
           const clauses = /[㐀-鿿]/.test(str || '') ? ((str || '').match(/[^，；。、！？]+[，；。、！？]*/g) || []) : null;
           const tokens = clauses ? clauses.flatMap((c) => (lineWidth([c]) <= maxW ? [c] : charTokens(c))) : charTokens(str || '');
@@ -2893,7 +2982,7 @@
         let sx = 80;
         ctx.font = `600 15px ${fontBase}`;
         // 分享卡只放得下幾個來源：挑則數最多的
-        [...(DATA.sources || [])].sort((a, b) => (b.messages || 0) - (a.messages || 0)).slice(0, 4).forEach((s) => {
+        SOURCES_BY_COUNT.slice(0, 4).forEach((s) => {
           const stxt = `${s.name || ''} ${fmtNum(s.messages)}`;
           const sw = ctx.measureText(stxt).width + 24;
           if (sx + sw > W - 360) return;
