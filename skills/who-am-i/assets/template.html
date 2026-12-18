@@ -2978,8 +2978,10 @@
         const clipTo = (text, maxW) => {
           if (ctx.measureText(text).width <= maxW) return text;
           const chars = [...text];
-          while (chars.length > 1 && ctx.measureText(chars.join('') + '…').width > maxW) chars.pop();
-          return chars.join('').trimEnd() + '…';
+          // 英文用三個句點，中文用「⋯」；斷在分隔符號後面就連分隔符號一起拿掉
+          const dots = /[㐀-鿿぀-ヿ가-힯]/.test(text) ? '⋯' : '...';
+          while (chars.length > 1 && ctx.measureText(chars.join('') + dots).width > maxW) chars.pop();
+          return chars.join('').replace(/[\s·・•,，、:：-]+$/u, '') + dots;
         };
 
         // Deep cosmic background & ambient nebulae
