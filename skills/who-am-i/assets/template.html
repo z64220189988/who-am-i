@@ -292,6 +292,11 @@
       max-width: 640px;
     }
 
+    /* 沒有副標的區塊，標題下面也留一樣的距離 */
+    .stage-title + :not(.stage-sub) {
+      margin-top: 44px;
+    }
+
     /* Hero Stage */
     .hero-stage {
       min-height: 100svh;
@@ -451,8 +456,6 @@
 
     /* Portrait */
     .portrait-card {
-      max-width: 820px;
-      margin: 0 auto;
       padding: 44px 48px;
     }
 
@@ -566,8 +569,6 @@
     }
 
     .topic-readout {
-      max-width: 780px;
-      margin: 0 auto;
       padding: 20px 26px;
       border-radius: var(--radius-md);
       background: var(--glass-strong);
@@ -944,6 +945,12 @@
     .rubric-modal-head,
     .share-actions {
       flex-shrink: 0;
+    }
+
+    .rubric-modal-scroll:focus-visible {
+      outline: 2px solid #ff5ca8;
+      outline-offset: 2px;
+      border-radius: 8px;
     }
 
     .rubric-modal-scroll {
@@ -1360,6 +1367,7 @@
     }
 
     .aphorism-text {
+      text-wrap: wrap;
       font-size: clamp(16px, 1.35vw, 18.5px);
       font-weight: 700;
       line-height: 1.7;
@@ -1547,6 +1555,7 @@
         display: flex;
         flex-direction: column;
         gap: 12px;
+        margin-top: 44px;
       }
       .topic-m-card {
         padding: 18px 20px;
@@ -1651,7 +1660,7 @@
           <div class="orbit-core" id="orbit-core">我</div>
         </div>
 
-        <div class="topic-readout reveal" id="topic-readout">
+        <div class="topic-readout reveal" id="topic-readout" aria-live="polite">
           <div>
             <div>
               <span class="topic-readout-name" id="ro-name"></span>
@@ -1808,7 +1817,7 @@
         <h3 class="rubric-modal-title" id="rubric-modal-title">行為計分依據</h3>
         <button type="button" class="rubric-close" id="rubric-close-btn" aria-label="Close">✕</button>
       </div>
-      <div class="rubric-modal-scroll">
+      <div class="rubric-modal-scroll" tabindex="0">
         <p class="rubric-formula" id="rubric-formula"></p>
         <div id="rubric-body"></div>
       </div>
@@ -1882,7 +1891,16 @@
       while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) last = walker.currentNode;
       if (!last || last.parentElement.closest('.tail')) return;
       const m = last.nodeValue.match(TAIL);
-      if (!m || m.index === 0) return;
+      if (!m) {
+        // 英文：最後兩個字連在一起，最後一行不會只剩一個字
+        const text = last.nodeValue.replace(/\s+$/, '');
+        const cut = text.lastIndexOf(' ');
+        if (cut > 0 && !HAS_CJK.test(text) && text.indexOf(' ') < cut && !text.slice(cut).includes(' ')) {
+          last.nodeValue = text.slice(0, cut) + ' ' + last.nodeValue.slice(cut + 1);
+        }
+        return;
+      }
+      if (m.index === 0) return;
       const span = document.createElement('span');
       span.className = 'tail';
       span.textContent = m[0];
@@ -1893,7 +1911,7 @@
     const NO_TAIL = /^(SCRIPT|STYLE|TEXTAREA|SELECT|OPTION|BUTTON|svg)$/i;
     const bindTails = (root) => [root, ...root.querySelectorAll('*')].forEach((el) => {
       if (NO_TAIL.test(el.tagName) || el.closest('svg')) return;
-      const ownsCjk = el.dataset.clauses || [...el.childNodes].some((n) => n.nodeType === 3 && HAS_CJK.test(n.nodeValue));
+      const ownsCjk = el.dataset.clauses || [...el.childNodes].some((n) => n.nodeType === 3 && /[A-Za-z㐀-鿿]/.test(n.nodeValue));
       if (!ownsCjk || getComputedStyle(el).display.startsWith('inline')) return;
       bindTail(el);
     });
@@ -1933,6 +1951,15 @@
           if (back && back.focus) back.focus();
         }
       }).observe(backdrop, { attributes: true, attributeFilter: ['class'] });
+      backdrop.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const items = [...backdrop.querySelectorAll('button, input, [href], [tabindex]:not([tabindex="-1"])')].filter((el) => !el.hidden && el.offsetParent !== null && !el.closest('[hidden]'));
+        if (!items.length) return;
+        const first = items[0];
+        const lastItem = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastItem.focus(); }
+        else if (!e.shiftKey && document.activeElement === lastItem) { e.preventDefault(); first.focus(); }
+      });
     });
     (function () {
       if (!DATA) return;
@@ -1946,7 +1973,8 @@
         ['#mbti-art', 'alt', 'MBTI 角色圖', 'MBTI archetype'],
         ['#share-preview-img', 'alt', '分享卡預覽', 'Share card preview'],
         ['#share-close-btn', 'aria-label', '關閉', 'Close'],
-        ['#rubric-close-btn', 'aria-label', '關閉', 'Close']
+        ['#rubric-close-btn', 'aria-label', '關閉', 'Close'],
+        ['#scroll-dots', 'aria-label', '段落', 'Sections']
       ].forEach(([sel, attr, zh, en]) => document.querySelector(sel)?.setAttribute(attr, isZh ? zh : en));
 
       const L = isZh ? {
@@ -2184,6 +2212,7 @@
         setText('ro-desc', tp.summary || '');
         orbitStage.querySelectorAll('.planet-btn').forEach((b, i) => {
           b.classList.toggle('active', i === idx);
+          b.setAttribute('aria-pressed', String(i === idx));
         });
       };
 
