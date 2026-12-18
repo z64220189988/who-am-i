@@ -25,6 +25,8 @@
       --radius-md: 18px;
       --radius-pill: 999px;
       --container: 1080px;
+      /* 卡片和卡片之間一律這個距離 */
+      --gap-card: 20px;
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       --mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
     }
@@ -293,7 +295,7 @@
     }
 
     /* 沒有副標的區塊，標題下面也留一樣的距離 */
-    .stage-title + :not(.stage-sub) {
+    .stage-title + :not(.stage-sub):not(.traits-sub-row) {
       margin-top: 44px;
     }
 
@@ -611,7 +613,7 @@
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 22px;
+      gap: var(--gap-card);
     }
 
     .col-7 { grid-column: span 7; }
@@ -774,7 +776,7 @@
     .traits-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: var(--gap-card);
       align-items: stretch;
     }
 
@@ -949,13 +951,13 @@
 
     .rubric-modal-scroll:focus-visible {
       outline: 2px solid #ff5ca8;
-      outline-offset: 2px;
-      border-radius: 8px;
+      outline-offset: -2px;
+      border-radius: 10px;
     }
 
     .rubric-modal-scroll {
-      margin-right: -12px;
-      padding-right: 12px;
+      margin: 0 -12px 0 -8px;
+      padding: 6px 12px 6px 8px;
     }
 
     .share-preview-stage {
@@ -1034,7 +1036,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 34px;
+      margin-bottom: 44px;
     }
 
     .traits-sub-row .stage-sub {
@@ -1231,7 +1233,7 @@
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
+      gap: var(--gap-card);
       margin-bottom: 44px;
     }
 
@@ -1265,7 +1267,7 @@
     .dt-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
+      gap: var(--gap-card);
     }
 
     .dt-heading {
@@ -1330,7 +1332,7 @@
     .aphorism-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: var(--gap-card);
     }
 
     .aphorism-card {
@@ -1395,7 +1397,7 @@
       border-left: 2px solid rgba(192, 132, 252, 0.35);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--gap-card);
     }
 
     .tl-card {
@@ -1817,7 +1819,7 @@
         <h3 class="rubric-modal-title" id="rubric-modal-title">行為計分依據</h3>
         <button type="button" class="rubric-close" id="rubric-close-btn" aria-label="Close">✕</button>
       </div>
-      <div class="rubric-modal-scroll" tabindex="0">
+      <div class="rubric-modal-scroll" tabindex="0" role="region" id="rubric-scroll">
         <p class="rubric-formula" id="rubric-formula"></p>
         <div id="rubric-body"></div>
       </div>
@@ -1974,7 +1976,8 @@
         ['#share-preview-img', 'alt', '分享卡預覽', 'Share card preview'],
         ['#share-close-btn', 'aria-label', '關閉', 'Close'],
         ['#rubric-close-btn', 'aria-label', '關閉', 'Close'],
-        ['#scroll-dots', 'aria-label', '段落', 'Sections']
+        ['#scroll-dots', 'aria-label', '段落', 'Sections'],
+        ['#rubric-scroll', 'aria-label', '計分明細', 'Scoring details']
       ].forEach(([sel, attr, zh, en]) => document.querySelector(sel)?.setAttribute(attr, isZh ? zh : en));
 
       const L = isZh ? {
@@ -2817,7 +2820,10 @@
         stages.forEach((st, idx) => {
           if (st.offsetTop <= mid) active = idx;
         });
-        dots.forEach((d, idx) => d.classList.toggle('active', idx === active));
+        dots.forEach((d, idx) => {
+          d.classList.toggle('active', idx === active);
+          if (idx === active) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        });
       };
       window.addEventListener('scroll', updateActiveDot, { passive: true });
       updateActiveDot();
