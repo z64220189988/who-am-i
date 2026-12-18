@@ -531,7 +531,10 @@
       font-size: 13px;
       font-weight: 700;
       color: #ffffff;
-      white-space: nowrap;
+      max-width: 150px;
+      line-height: 1.3;
+      text-align: center;
+      text-wrap: balance;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
 
@@ -2096,7 +2099,7 @@
         const core = document.getElementById('orbit-core');
         const gap = 10;
         const hit = (a, b) => a.left < b.right + gap && b.left < a.right + gap && a.top < b.bottom + gap && b.top < a.bottom + gap;
-        for (let round = 0; round < 120; round++) {
+        for (let round = 0; round < 200; round++) {
           const rects = planets.map((pl) => pl.btn.getBoundingClientRect());
           const coreRect = core.getBoundingClientRect();
           let moved = false;
@@ -2104,10 +2107,15 @@
             const r = rects[i];
             const bad = [coreRect, ...rects.filter((_, j) => j !== i)].find((o) => hit(r, o));
             if (!bad) return;
-            const dx = (r.left + r.right - bad.left - bad.right) / 2;
-            const dy = (r.top + r.bottom - bad.top - bad.bottom) / 2;
-            const along = dx * -Math.sin(pl.angle) + dy * Math.cos(pl.angle);
-            pl.angle += (along >= 0 ? 1 : -1) * 0.04;
+            // 撞到中間的球就往外推；撞到別的星球就沿軌道轉開
+            if (bad === coreRect) {
+              pl.radius += 4;
+            } else {
+              const dx = (r.left + r.right - bad.left - bad.right) / 2;
+              const dy = (r.top + r.bottom - bad.top - bad.bottom) / 2;
+              const along = dx * -Math.sin(pl.angle) + dy * Math.cos(pl.angle);
+              pl.angle += (along >= 0 ? 1 : -1) * 0.04;
+            }
             placePlanet(pl);
             moved = true;
           });
