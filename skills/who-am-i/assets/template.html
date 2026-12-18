@@ -82,27 +82,41 @@
     /* Right Scroll Dots */
     .scroll-dots {
       position: fixed;
-      right: 22px;
+      right: 14px;
       top: 50%;
       transform: translateY(-50%);
       z-index: 30;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 0;
     }
 
+    /* 點的範圍 24×24，看得到的圓點在正中間 */
     .scroll-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
+      width: 24px;
+      height: 24px;
+      background: none;
       border: 0;
       padding: 0;
       cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .scroll-dot::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
       transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .scroll-dot.active {
+    .scroll-dot:hover::before {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .scroll-dot.active::before {
       background: #ff5ca8;
       transform: scale(1.45);
       box-shadow: 0 0 12px rgba(255, 92, 168, 0.9);
@@ -176,7 +190,7 @@
     /* 手指點的螢幕：跟分享卡按鈕一樣高，好按 */
     @media (pointer: coarse) {
       .run-select, .rubric-btn, .share-toggle { min-height: 44px; }
-      .nav-brand { line-height: 44px; }
+      .nav-brand { line-height: 44px; min-width: 44px; }
     }
 
     .nav-links {
@@ -683,6 +697,10 @@
       stroke-width: 1.5;
     }
 
+    .hours-svg rect.hbar.plain.on {
+      fill: rgba(255, 255, 255, 0.72);
+    }
+
     /* Catchphrases */
     .phrase-list {
       list-style: none;
@@ -893,9 +911,7 @@
     .share-modal {
       width: min(680px, 100%);
       max-height: 90vh;
-      overflow-y: auto;
-      clip-path: inset(0 round 20px);
-      scrollbar-width: thin;
+      overflow: hidden;
       border-radius: 20px;
       background: #0d0c18;
       border: 1px solid rgba(192, 132, 252, 0.35);
@@ -904,6 +920,23 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+    }
+
+    .rubric-modal-scroll,
+    .share-preview-stage {
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .rubric-modal-head,
+    .share-actions {
+      flex-shrink: 0;
+    }
+
+    .rubric-modal-scroll {
+      margin-right: -12px;
+      padding-right: 12px;
     }
 
     .share-preview-stage {
@@ -1022,13 +1055,13 @@
       display: flex;
     }
 
+    /* 視窗本身不捲：上面的標題和關閉鈕固定，只有中間內容捲，捲動條離圓角遠遠的 */
     .rubric-modal {
       width: min(820px, 100%);
       max-height: 85vh;
-      overflow-y: auto;
-      /* 捲動條也照圓角切齊 */
-      clip-path: inset(0 round 20px);
-      scrollbar-width: thin;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       padding: 28px;
       border-radius: 20px;
       background: rgba(16, 13, 28, 0.96);
@@ -1745,8 +1778,10 @@
         <h3 class="rubric-modal-title" id="rubric-modal-title">行為計分依據</h3>
         <button type="button" class="rubric-close" id="rubric-close-btn" aria-label="Close">✕</button>
       </div>
-      <p class="rubric-formula" id="rubric-formula"></p>
-      <div id="rubric-body"></div>
+      <div class="rubric-modal-scroll">
+        <p class="rubric-formula" id="rubric-formula"></p>
+        <div id="rubric-body"></div>
+      </div>
     </div>
   </div>
 
@@ -1895,7 +1930,7 @@
         mbtiTitle: '認知傾向',
         rubricBtn: 'ⓘ 計分依據',
         rubricTitle: '行為檢核計分依據（25＋20 題）',
-        rubricFormula: '五大人格每維度 5 題行為指標（0＝未出現、1＝偶爾、2＝反覆出現），總分＝五題加總 × 10（0–100）。MBTI 每軸 5 題行為指標（-1 偏左極、0 中性、+1 偏右極），傾向強度＝50＋|加總| × 10（50–100%）。',
+        rubricFormula: '五大人格每維度 {5 題}行為指標（{0＝未出現}、{1＝偶爾}、{2＝反覆出現}），總分＝{五題加總 × 10}（{0–100}）。{MBTI 每軸 5 題}行為指標（{-1 偏左極}、{0 中性}、{+1 偏右極}），傾向強度＝{50＋|加總| × 10}（{50–100%}）。',
         decisionsEyebrow: '思考迴圈與驅動引擎',
         decisionsTitle: '決策與動力',
         decisionsSub: '遇到問題時反覆出現的判斷順序與核心動力。',
@@ -2260,7 +2295,7 @@
           const isNight = h === 23 || h < 5;
           const fill = isPeak ? 'url(#peakBarGrad)' : isNight ? 'url(#nightBarGrad)' : 'rgba(255, 255, 255, 0.22)';
           const bar = mkSvg('rect', {
-            class: 'hbar',
+            class: isPeak || isNight ? 'hbar' : 'hbar plain',
             x: x.toFixed(1),
             y: y.toFixed(1),
             width: w.toFixed(1),
@@ -3188,7 +3223,18 @@
         rubricBtn.textContent = L.rubricBtn;
         rubricBtn.hidden = false;
         setText('rubric-modal-title', L.rubricTitle);
-        setText('rubric-formula', L.rubricFormula);
+        // {…} 裡的數字跟意思放在同一行
+        const formulaEl = document.getElementById('rubric-formula');
+        formulaEl.textContent = '';
+        L.rubricFormula.split(/(\{[^}]+\})/).forEach((part) => {
+          if (!part) return;
+          if (part.startsWith('{')) {
+            const keep = document.createElement('span');
+            keep.className = 'tail';
+            keep.textContent = part.slice(1, -1);
+            formulaEl.appendChild(keep);
+          } else formulaEl.appendChild(document.createTextNode(part));
+        });
         bfKeys.forEach((k) => {
           const entry = bf[k] || {};
           if (!Array.isArray(entry.checks)) return;
