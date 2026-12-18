@@ -383,7 +383,7 @@
     .hl-flow { text-wrap: wrap; }
     .hl-flow .hl-clause { display: inline; }
     /* 段落最後一行不要只剩一兩個字 */
-    body { text-wrap: pretty; }
+    body { text-wrap: pretty; text-spacing-trim: trim-start; }
     .tail { white-space: nowrap; }
 
     .hero-tags {
@@ -1114,6 +1114,7 @@
       font-weight: 800;
       margin: 0;
       color: #ffffff;
+      text-wrap: balance;
     }
 
     .rubric-close {
@@ -1132,7 +1133,12 @@
       color: var(--ink-dim);
       margin: 0 0 20px;
       line-height: 1.6;
+      display: grid;
+      gap: 2px;
     }
+
+    /* 綁在一起的字不拆到兩行 */
+    .keep { white-space: nowrap; }
 
     .rubric-group-title {
       font-size: 15px;
@@ -1820,7 +1826,7 @@
         <button type="button" class="rubric-close" id="rubric-close-btn" aria-label="Close">✕</button>
       </div>
       <div class="rubric-modal-scroll" tabindex="0" role="region" id="rubric-scroll">
-        <p class="rubric-formula" id="rubric-formula"></p>
+        <div class="rubric-formula" id="rubric-formula"></div>
         <div id="rubric-body"></div>
       </div>
     </div>
@@ -1891,7 +1897,7 @@
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       let last = null;
       while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) last = walker.currentNode;
-      if (!last || last.parentElement.closest('.tail')) return;
+      if (!last || last.parentElement.closest('.tail, .keep')) return;
       const m = last.nodeValue.match(TAIL);
       if (!m) {
         // 英文：最後兩個字連在一起，最後一行不會只剩一個字
@@ -2016,8 +2022,8 @@
         bigFiveTitle: '五大人格維度',
         mbtiTitle: '認知傾向',
         rubricBtn: 'ⓘ 計分依據',
-        rubricTitle: '行為檢核計分依據（25＋20 題）',
-        rubricFormula: '五大人格每維度 {5 題}行為指標（{0＝未出現}、{1＝偶爾}、{2＝反覆出現}），總分＝{五題加總 × 10}（{0–100}）。{MBTI 每軸 5 題}行為指標（{-1 偏左極}、{0 中性}、{+1 偏右極}），傾向強度＝{50＋|加總| × 10}（{50–100%}）。',
+        rubricTitle: '{行為檢核計分依據}{（25＋20 題）}',
+        rubricFormula: '{五大人格}每維度 {5 題}：{0＝未出現}、{1＝偶爾}、{2＝反覆出現}\n{總分＝五題加總 × 10（0–100）}\n{MBTI} 每軸 {5 題}：{-1＝偏左極}、{0＝中性}、{+1＝偏右極}\n{傾向強度＝50＋|加總| × 10（50–100%）}',
         decisionsEyebrow: '思考迴圈與驅動引擎',
         decisionsTitle: '決策與動力',
         decisionsSub: '遇到問題時反覆出現的判斷順序與核心動力。',
@@ -2081,8 +2087,8 @@
         bigFiveTitle: 'Five Dimensions',
         mbtiTitle: 'MBTI Profile',
         rubricBtn: 'ⓘ Scoring Rubric',
-        rubricTitle: 'Behavior Scoring Rubric (25 + 20 Checks)',
-        rubricFormula: 'Big Five scores {5 observable checks} per dimension ({0 absent}, {1 occasional}, {2 repeated}); {dimension score = sum × 10 (0–100)}. MBTI scores {5 behavior checks} per axis ({-1 left pole}, {0 mixed}, {+1 right pole}); {strength = 50 + |sum| × 10 (50–100%)}.',
+        rubricTitle: 'Behavior Scoring Rubric {(25 + 20 Checks)}',
+        rubricFormula: '{Big Five}: {5 observable checks} per dimension — {0 absent}, {1 occasional}, {2 repeated}\n{Score = sum × 10 (0–100)}\n{MBTI}: {5 behavior checks} per axis — {-1 left pole}, {0 mixed}, {+1 right pole}\n{Strength = 50 + |sum| × 10 (50–100%)}',
         decisionsEyebrow: 'Operating Loop',
         decisionsTitle: 'Decisions & Drive',
         decisionsSub: 'How choices happen from first framing to final call.',
@@ -3342,19 +3348,25 @@
       if (hasRubric && rubricBtn && rubricModal && rubricBody) {
         rubricBtn.textContent = L.rubricBtn;
         rubricBtn.hidden = false;
-        setText('rubric-modal-title', L.rubricTitle);
-        // {…} 裡的數字跟意思放在同一行
-        const formulaEl = document.getElementById('rubric-formula');
-        formulaEl.textContent = '';
-        L.rubricFormula.split(/(\{[^}]+\})/).forEach((part) => {
-          if (!part) return;
-          if (part.startsWith('{')) {
-            const keep = document.createElement('span');
-            keep.className = 'tail';
-            keep.textContent = part.slice(1, -1);
-            formulaEl.appendChild(keep);
-          } else formulaEl.appendChild(document.createTextNode(part));
-        });
+        // {…} 裡的字放在同一行不拆開；\n 是一條一行
+        const setGrouped = (el, text) => {
+          el.textContent = '';
+          text.split('\n').forEach((line, n, all) => {
+            const row = all.length > 1 ? document.createElement('div') : el;
+            line.split(/(\{[^}]+\})/).forEach((part) => {
+              if (!part) return;
+              if (part.startsWith('{')) {
+                const keep = document.createElement('span');
+                keep.className = 'keep';
+                keep.textContent = part.slice(1, -1);
+                row.appendChild(keep);
+              } else row.appendChild(document.createTextNode(part));
+            });
+            if (row !== el) el.appendChild(row);
+          });
+        };
+        setGrouped(document.getElementById('rubric-modal-title'), L.rubricTitle);
+        setGrouped(document.getElementById('rubric-formula'), L.rubricFormula);
         bfKeys.forEach((k) => {
           const entry = bf[k] || {};
           if (!Array.isArray(entry.checks)) return;
