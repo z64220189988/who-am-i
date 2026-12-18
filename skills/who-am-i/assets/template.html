@@ -13,7 +13,7 @@
       --line-glow: rgba(236, 72, 153, 0.42);
       --ink: #f7f5ff;
       --ink-dim: #b4b0cc;
-      --ink-muted: #7b7796;
+      --ink-muted: #8a86a5;
       --pink: #f43f8e;
       --magenta: #ec4899;
       --violet: #a855f7;
@@ -35,6 +35,7 @@
 
     html {
       color-scheme: dark;
+      scrollbar-color: rgba(192, 132, 252, 0.35) transparent;
       scroll-behavior: smooth;
       background: var(--bg);
       color: var(--ink);
@@ -175,6 +176,7 @@
     /* 手指點的螢幕：跟分享卡按鈕一樣高，好按 */
     @media (pointer: coarse) {
       .run-select, .rubric-btn, .share-toggle { min-height: 44px; }
+      .nav-brand { line-height: 44px; }
     }
 
     .nav-links {
@@ -882,6 +884,7 @@
       width: min(680px, 100%);
       max-height: 90vh;
       overflow-y: auto;
+      clip-path: inset(0 round 20px);
       border-radius: 20px;
       background: #0d0c18;
       border: 1px solid rgba(192, 132, 252, 0.35);
@@ -942,6 +945,8 @@
       gap: 10px;
       margin-left: auto;
     }
+
+    .share-btns > button { min-height: 44px; }
 
     .btn-ghost {
       padding: 10px 18px;
@@ -1010,6 +1015,8 @@
       width: min(820px, 100%);
       max-height: 85vh;
       overflow-y: auto;
+      /* 捲動條也照圓角切齊 */
+      clip-path: inset(0 round 20px);
       padding: 28px;
       border-radius: 20px;
       background: rgba(16, 13, 28, 0.96);
@@ -1378,8 +1385,7 @@
     }
 
     .footer-inner > div:first-child {
-      flex: 1;
-      min-width: 280px;
+      flex: 1 1 420px;
     }
 
     .sources-pills {
@@ -1941,7 +1947,7 @@
         bigFiveTitle: 'Five Dimensions',
         mbtiTitle: 'MBTI Profile',
         rubricBtn: 'ⓘ Scoring Rubric',
-        rubricTitle: 'Behavior Scoring Rubric (25 + 20 Checks)',
+        rubricTitle: 'Behavior Scoring Rubric (25 + 20 Checks)',
         rubricFormula: 'Big Five scores 5 observable checks per dimension (0 absent, 1 occasional, 2 repeated); dimension score = sum × 10 (0–100). MBTI scores 5 behavior checks per axis (-1 left pole, 0 mixed, +1 right pole); strength = 50 + |sum| × 10 (50–100%).',
         decisionsEyebrow: 'Operating Loop',
         decisionsTitle: 'Decisions & Drive',
@@ -2079,6 +2085,35 @@
       };
 
       const innerCount = Math.min(3, topics.length);
+      const planets = [];
+      const placePlanet = (pl) => {
+        pl.btn.style.left = `${((410 + pl.radius * Math.cos(pl.angle)) / 820) * 100}%`;
+        pl.btn.style.top = `${((295 + pl.radius * Math.sin(pl.angle)) / 590) * 100}%`;
+      };
+      // 星球的名字會跟中間的球或別的星球撞到時，沿著軌道慢慢轉開，直到都分得開
+      const untangle = () => {
+        if (!orbitStage.offsetWidth) return;
+        const core = document.getElementById('orbit-core');
+        const gap = 10;
+        const hit = (a, b) => a.left < b.right + gap && b.left < a.right + gap && a.top < b.bottom + gap && b.top < a.bottom + gap;
+        for (let round = 0; round < 120; round++) {
+          const rects = planets.map((pl) => pl.btn.getBoundingClientRect());
+          const coreRect = core.getBoundingClientRect();
+          let moved = false;
+          planets.forEach((pl, i) => {
+            const r = rects[i];
+            const bad = [coreRect, ...rects.filter((_, j) => j !== i)].find((o) => hit(r, o));
+            if (!bad) return;
+            const dx = (r.left + r.right - bad.left - bad.right) / 2;
+            const dy = (r.top + r.bottom - bad.top - bad.bottom) / 2;
+            const along = dx * -Math.sin(pl.angle) + dy * Math.cos(pl.angle);
+            pl.angle += (along >= 0 ? 1 : -1) * 0.04;
+            placePlanet(pl);
+            moved = true;
+          });
+          if (!moved) return;
+        }
+      };
       topics.forEach((tp, idx) => {
         const [c1, c2, glow] = palettes[idx % palettes.length];
         const share = Number(tp.share || 0);
@@ -2088,14 +2123,13 @@
         const ringTotal = isInner ? innerCount : Math.max(1, topics.length - innerCount);
         const angle = (isInner ? -0.95 : 0.1) + (ringIdx * 2 * Math.PI) / ringTotal;
         const radius = isInner ? 145 : 255;
-        const px = 410 + radius * Math.cos(angle);
-        const py = 295 + radius * Math.sin(angle);
 
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'planet-btn' + (idx === 0 ? ' active' : '');
-        btn.style.left = `${(px / 820) * 100}%`;
-        btn.style.top = `${(py / 590) * 100}%`;
+        const planet = { btn, angle, radius };
+        planets.push(planet);
+        placePlanet(planet);
 
         const orb = document.createElement('span');
         orb.className = 'planet-orb';
@@ -2142,6 +2176,10 @@
         mobileTopics.appendChild(mc);
       });
       if (topics.length) selectTopic(0);
+      const queueUntangle = () => requestAnimationFrame(untangle);
+      queueUntangle();
+      window.addEventListener('resize', queueUntangle);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueUntangle);
 
       // Hours 24h Neon Bars
       const hoursData = DATA.hours || {};
@@ -2161,61 +2199,84 @@
 
       const hoursSvg = document.getElementById('hours-svg');
       const maxBin = Math.max(1, ...bins);
-      const padL = 8, padR = 8, padT = 14, chartH = 152, barSlot = (640 - padL - padR) / 24;
+      // 圖的高度跟著卡片：旁邊卡片比較高時，長條拉高把空白補滿
+      const drawHours = (vbH) => {
+        hoursSvg.textContent = '';
+        hoursSvg.setAttribute('viewBox', `0 0 640 ${vbH.toFixed(1)}`);
+        const padL = 8, padR = 8, padT = 14, chartH = vbH - 58, barSlot = (640 - padL - padR) / 24;
 
-      // Late-night subtle zone tint
-      hoursSvg.appendChild(mkSvg('rect', {
-        x: padL, y: padT, width: barSlot * 5, height: chartH, rx: 8, fill: 'rgba(56, 189, 248, 0.06)'
-      }));
-      hoursSvg.appendChild(mkSvg('rect', {
-        x: padL + barSlot * 23, y: padT, width: barSlot, height: chartH, rx: 6, fill: 'rgba(56, 189, 248, 0.06)'
-      }));
+        // Late-night subtle zone tint
+        hoursSvg.appendChild(mkSvg('rect', {
+          x: padL, y: padT, width: barSlot * 5, height: chartH, rx: 8, fill: 'rgba(56, 189, 248, 0.06)'
+        }));
+        hoursSvg.appendChild(mkSvg('rect', {
+          x: padL + barSlot * 23, y: padT, width: barSlot, height: chartH, rx: 6, fill: 'rgba(56, 189, 248, 0.06)'
+        }));
 
-      const hDefs = mkSvg('defs', {});
-      const peakGrad = mkSvg('linearGradient', { id: 'peakBarGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
-      peakGrad.appendChild(mkSvg('stop', { offset: '0%', 'stop-color': '#ff4d8d' }));
-      peakGrad.appendChild(mkSvg('stop', { offset: '100%', 'stop-color': '#a855f7' }));
-      const nightGrad = mkSvg('linearGradient', { id: 'nightBarGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
-      nightGrad.appendChild(mkSvg('stop', { offset: '0%', 'stop-color': '#38bdf8' }));
-      nightGrad.appendChild(mkSvg('stop', { offset: '100%', 'stop-color': '#818cf8' }));
-      hDefs.append(peakGrad, nightGrad);
-      hoursSvg.appendChild(hDefs);
+        const hDefs = mkSvg('defs', {});
+        const peakGrad = mkSvg('linearGradient', { id: 'peakBarGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
+        peakGrad.appendChild(mkSvg('stop', { offset: '0%', 'stop-color': '#ff4d8d' }));
+        peakGrad.appendChild(mkSvg('stop', { offset: '100%', 'stop-color': '#a855f7' }));
+        const nightGrad = mkSvg('linearGradient', { id: 'nightBarGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
+        nightGrad.appendChild(mkSvg('stop', { offset: '0%', 'stop-color': '#38bdf8' }));
+        nightGrad.appendChild(mkSvg('stop', { offset: '100%', 'stop-color': '#818cf8' }));
+        hDefs.append(peakGrad, nightGrad);
+        hoursSvg.appendChild(hDefs);
 
-      bins.forEach((val, h) => {
-        const barH = Math.max(6, Math.round((val / maxBin) * (chartH - 10)));
-        const x = padL + h * barSlot + 4;
-        const w = barSlot - 8;
-        const y = padT + chartH - barH;
-        const isPeak = h === peakHour;
-        const isNight = h === 23 || h < 5;
-        const fill = isPeak ? 'url(#peakBarGrad)' : isNight ? 'url(#nightBarGrad)' : 'rgba(255, 255, 255, 0.22)';
-        const bar = mkSvg('rect', {
-          class: 'hbar',
-          x: x.toFixed(1),
-          y: y.toFixed(1),
-          width: w.toFixed(1),
-          height: barH.toFixed(1),
-          rx: 4,
-          fill
-        });
-        const labelStr = `${String(h).padStart(2, '0')}:00 — ${fmtNum(val)} ${L.msgsUnit.trim()}`;
-        bar.addEventListener('mouseenter', () => setText('hours-hover', labelStr));
-        bar.addEventListener('click', () => setText('hours-hover', labelStr));
-        hoursSvg.appendChild(bar);
-
-        if (h === 0 || h === 6 || h === 12 || h === 18 || h === 23) {
-          const lbl = mkSvg('text', {
-            x: (x + w / 2).toFixed(1),
-            y: padT + chartH + 24,
-            'text-anchor': 'middle',
-            'font-size': 12,
-            fill: '#7b7796',
-            'font-family': 'inherit'
+        bins.forEach((val, h) => {
+          const barH = Math.max(6, Math.round((val / maxBin) * (chartH - 10)));
+          const x = padL + h * barSlot + 4;
+          const w = barSlot - 8;
+          const y = padT + chartH - barH;
+          const isPeak = h === peakHour;
+          const isNight = h === 23 || h < 5;
+          const fill = isPeak ? 'url(#peakBarGrad)' : isNight ? 'url(#nightBarGrad)' : 'rgba(255, 255, 255, 0.22)';
+          const bar = mkSvg('rect', {
+            class: 'hbar',
+            x: x.toFixed(1),
+            y: y.toFixed(1),
+            width: w.toFixed(1),
+            height: barH.toFixed(1),
+            rx: 4,
+            fill
           });
-          lbl.textContent = String(h).padStart(2, '0');
-          hoursSvg.appendChild(lbl);
-        }
-      });
+          const labelStr = `${String(h).padStart(2, '0')}:00 — ${fmtNum(val)} ${L.msgsUnit.trim()}`;
+          bar.addEventListener('mouseenter', () => setText('hours-hover', labelStr));
+          bar.addEventListener('click', () => setText('hours-hover', labelStr));
+          hoursSvg.appendChild(bar);
+
+          if (h === 0 || h === 6 || h === 12 || h === 18 || h === 23) {
+            const lbl = mkSvg('text', {
+              x: (x + w / 2).toFixed(1),
+              y: padT + chartH + 24,
+              'text-anchor': 'middle',
+              'font-size': 12,
+              fill: '#8a86a5',
+              'font-family': 'inherit'
+            });
+            lbl.textContent = String(h).padStart(2, '0');
+            hoursSvg.appendChild(lbl);
+          }
+        });
+      };
+      const fitHours = () => {
+        drawHours(210);
+        const card = hoursSvg.closest('.glass-card');
+        const svgRect = hoursSvg.getBoundingClientRect();
+        if (!card || !svgRect.width) return;
+        const blank = card.getBoundingClientRect().bottom - parseFloat(getComputedStyle(card).paddingBottom) - svgRect.bottom;
+        if (blank > 4) drawHours(210 + (blank * 640) / svgRect.width);
+      };
+      fitHours();
+      let hoursQueued = false;
+      const queueHours = () => {
+        if (hoursQueued) return;
+        hoursQueued = true;
+        requestAnimationFrame(() => { hoursQueued = false; fitHours(); });
+      };
+      window.addEventListener('resize', queueHours);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueHours);
+      queueHours();
 
       // Catchphrases
       const phraseList = document.getElementById('phrase-list');
@@ -3003,7 +3064,7 @@
           sx += sw + 10;
         });
 
-        ctx.fillStyle = '#7b7796';
+        ctx.fillStyle = '#8a86a5';
         ctx.font = `600 16px ui-monospace, monospace`;
         ctx.textAlign = 'right';
         ctx.fillText(footRight, W - 80, footY + 8);
