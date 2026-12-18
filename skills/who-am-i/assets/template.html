@@ -762,7 +762,7 @@
 
     @media (max-width: 400px) {
       .phrase-kinds { gap: 6px; }
-      .phrase-kind { padding: 0 10px; }
+      .phrase-kind { padding: 0 8px; }
     }
 
     .phrase-list {
@@ -3377,7 +3377,8 @@
         ctx.font = `600 26px ${fontBase}`;
         // 分享卡只放得下幾個來源：照則數由多到少，放不下就停
         SOURCES_BY_COUNT.slice(0, 4).forEach((s) => {
-          const stxt = `${s.name || ''} ${fmtNum(s.messages)}`;
+          // 只放名稱：右上角的則數是全部來源加總，這裡再放單一來源的數字會對不起來
+          const stxt = `${s.name || ''}`;
           const sw = ctx.measureText(stxt).width + 28;
           if (full || sx + sw > sourcesEnd) { full = true; return; }
           ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
