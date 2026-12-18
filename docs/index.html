@@ -2121,6 +2121,7 @@
         rubricFormulaLegacy: '{五大人格}每維度 {5 題}：{0＝未出現}、{1＝偶爾}、{2＝反覆出現}\n{總分＝五題加總 × 10（0–100）}\n{MBTI} 每軸 {5 題}：{-1＝偏左極}、{0＝中性}、{+1＝偏右極}\n{傾向強度＝50＋|加總| × 10（50–100%）}',
         rubricUnseen: '看不出來',
         rubricPrivate: '這題不放在公開頁面',
+        rubricPrivatePill: '不公開',
         decisionsTitle: '怎麼做決定',
         decisionsSub: '遇到事情時，每次都差不多這樣想。',
         driversTitle: '動力從哪來',
@@ -2182,6 +2183,7 @@
         rubricFormulaLegacy: '{Big Five}: {5 observable checks} per dimension — {0 absent}, {1 occasional}, {2 repeated}\n{Score = sum × 10 (0–100)}\n{MBTI}: {5 behavior checks} per axis — {-1 left pole}, {0 mixed}, {+1 right pole}\n{Strength = 50 + |sum| × 10 (50–100%)}',
         rubricUnseen: 'Not seen',
         rubricPrivate: 'Not shown on a public page',
+        rubricPrivatePill: 'Private',
         decisionsTitle: 'How they decide',
         decisionsSub: 'What they think through, again and again, when something comes up.',
         driversTitle: 'What keeps them going',
@@ -3633,7 +3635,7 @@
             const pill = document.createElement('span');
             pill.className = 'rubric-score-pill';
             if (c.score === null || c.score === undefined) pill.classList.add('unseen');
-            pill.textContent = c.score === null || c.score === undefined ? L.rubricUnseen : `${c.score}/2`;
+            pill.textContent = PRIVATE_FACETS.includes(c.facet) ? L.rubricPrivatePill : c.score === null || c.score === undefined ? L.rubricUnseen : `${c.score}/2`;
             item.append(left, pill);
             list.appendChild(item);
           });
