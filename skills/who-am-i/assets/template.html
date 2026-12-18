@@ -348,6 +348,8 @@
       text-wrap: balance;
       text-shadow: 0 4px 32px rgba(0, 0, 0, 0.75);
     }
+    /* 中文標題照逗號、分號切段，一段不從中間斷開 */
+    .hl-clause { display: inline-block; }
 
     .hero-tags {
       display: flex;
@@ -1920,7 +1922,19 @@
       const spanText = stats.from && stats.to ? `${stats.from} — ${stats.to} · ${fmtNum(stats.conversations)} ${L.convsUnit}` : '';
       setText('hero-span', spanText);
       setText('hero-title', DATA.title || '');
-      setText('hero-headline', DATA.headline || '');
+      // 中文標題照逗號、分號切成幾段，每段不從中間斷開，避免一個詞被拆到兩行
+      const headlineEl = document.getElementById('hero-headline');
+      if (headlineEl) {
+        const headline = String(DATA.headline || '');
+        const parts = /[㐀-鿿]/.test(headline) ? headline.match(/[^，；。、！？]+[，；。、！？]*/g) : null;
+        headlineEl.textContent = parts ? '' : headline;
+        (parts || []).forEach((part) => {
+          const span = document.createElement('span');
+          span.className = 'hl-clause';
+          span.textContent = part;
+          headlineEl.appendChild(span);
+        });
+      }
 
       const tagsEl = document.getElementById('hero-tags');
       (DATA.keywords || []).forEach((kw) => {
@@ -2520,7 +2534,10 @@
         const closingPunct = /^[。，！？；：、」』）】,.!?;:)]/;
         const lineWidth = (toks) => ctx.measureText(toks.join('').trim()).width;
         const wrapTokens = (str, maxW) => {
-          const tokens = (str || '').match(/[A-Za-z0-9.,!?;:'"()-]+\s*|./gu) || [];
+          const charTokens = (t) => t.match(/[A-Za-z0-9.,!?;:'"()-]+\s*|./gu) || [];
+          // 中文照逗號、分號切段，放得下的一段當一整塊，不從詞中間斷開
+          const clauses = /[㐀-鿿]/.test(str || '') ? ((str || '').match(/[^，；。、！？]+[，；。、！？]*/g) || []) : null;
+          const tokens = clauses ? clauses.flatMap((c) => (lineWidth([c]) <= maxW ? [c] : charTokens(c))) : charTokens(str || '');
           const lines = [];
           let cur = [];
           for (const tok of tokens) {
@@ -2875,7 +2892,8 @@
 
         let sx = 80;
         ctx.font = `600 15px ${fontBase}`;
-        (DATA.sources || []).slice(0, 4).forEach((s) => {
+        // 分享卡只放得下幾個來源：挑則數最多的
+        [...(DATA.sources || [])].sort((a, b) => (b.messages || 0) - (a.messages || 0)).slice(0, 4).forEach((s) => {
           const stxt = `${s.name || ''} ${fmtNum(s.messages)}`;
           const sw = ctx.measureText(stxt).width + 24;
           if (sx + sw > W - 360) return;
