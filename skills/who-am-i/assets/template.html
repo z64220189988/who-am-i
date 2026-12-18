@@ -1139,6 +1139,10 @@
 
     /* 綁在一起的字不拆到兩行 */
     .keep { white-space: nowrap; }
+    .keep.before-open { margin-right: 0.5em; }
+    .keep.open-lead { margin-left: -0.5em; }
+    /* 標題的每段整段放得下就不拆；手機太窄放不下時，才在段內的字與字之間換行 */
+    .rubric-modal-title .keep { display: inline-block; white-space: normal; text-wrap: balance; }
 
     .rubric-group-title {
       font-size: 15px;
@@ -2087,7 +2091,7 @@
         bigFiveTitle: 'Five Dimensions',
         mbtiTitle: 'MBTI Profile',
         rubricBtn: 'ⓘ Scoring Rubric',
-        rubricTitle: 'Behavior Scoring Rubric {(25 + 20 Checks)}',
+        rubricTitle: '{Behavior Scoring Rubric} {(25 + 20 Checks)}',
         rubricFormula: '{Big Five}: {5 observable checks} per dimension — {0 absent}, {1 occasional}, {2 repeated}\n{Score = sum × 10 (0–100)}\n{MBTI}: {5 behavior checks} per axis — {-1 left pole}, {0 mixed}, {+1 right pole}\n{Strength = 50 + |sum| × 10 (50–100%)}',
         decisionsEyebrow: 'Operating Loop',
         decisionsTitle: 'Decisions & Drive',
@@ -3349,18 +3353,36 @@
         rubricBtn.textContent = L.rubricBtn;
         rubricBtn.hidden = false;
         // {…} 裡的字放在同一行不拆開；\n 是一條一行
+        // 瀏覽器或字型沒把行首的「（」擠掉半格時，換行後要自己拉回來，不然看起來縮進去
+        // 量第二行開頭的「（」：有的瀏覽器只擠第一行
+        const bracketProbe = document.createElement('div');
+        bracketProbe.innerHTML = '一<span>（</span>';
+        bracketProbe.style.cssText = 'position:absolute;visibility:hidden;font-size:20px;width:20px;';
+        document.body.appendChild(bracketProbe);
+        const bracketNeedsPull = bracketProbe.querySelector('span').getBoundingClientRect().width > 15;
+        bracketProbe.remove();
         const setGrouped = (el, text) => {
           el.textContent = '';
           text.split('\n').forEach((line, n, all) => {
             const row = all.length > 1 ? document.createElement('div') : el;
+            let prevKeep = null;
             line.split(/(\{[^}]+\})/).forEach((part) => {
               if (!part) return;
               if (part.startsWith('{')) {
                 const keep = document.createElement('span');
                 keep.className = 'keep';
                 keep.textContent = part.slice(1, -1);
+                // 同一行時兩邊的空隙互相抵掉；換到下一行時「（」往左拉半格對齊
+                if (bracketNeedsPull && prevKeep && /^[「『（【〔《〈]/.test(keep.textContent)) {
+                  prevKeep.classList.add('before-open');
+                  keep.classList.add('open-lead');
+                }
                 row.appendChild(keep);
-              } else row.appendChild(document.createTextNode(part));
+                prevKeep = keep;
+              } else {
+                row.appendChild(document.createTextNode(part));
+                if (part.trim()) prevKeep = null;
+              }
             });
             if (row !== el) el.appendChild(row);
           });
