@@ -1521,6 +1521,10 @@
       .nav-inner {
         padding: 0 18px;
       }
+      .footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
       .portrait-card {
         padding: 28px 22px;
       }
@@ -1913,11 +1917,37 @@
       queueTails();
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
     queueTails();
+    // 視窗打開：鍵盤焦點移到關閉鈕、後面的頁面點不到也 Tab 不到；關掉：焦點回到打開它的按鈕
+    document.querySelectorAll('.rubric-modal-backdrop').forEach((backdrop) => {
+      let opener = null;
+      new MutationObserver(() => {
+        const open = backdrop.classList.contains('open');
+        if (open === !!opener) return;
+        [...document.body.children].forEach((el) => { if (el !== backdrop && el.tagName !== 'SCRIPT') el.inert = open; });
+        if (open) {
+          opener = document.activeElement || document.body;
+          requestAnimationFrame(() => backdrop.querySelector('.rubric-close')?.focus());
+        } else {
+          const back = opener;
+          opener = null;
+          if (back && back.focus) back.focus();
+        }
+      }).observe(backdrop, { attributes: true, attributeFilter: ['class'] });
+    });
     (function () {
       if (!DATA) return;
       const isZh = String(DATA.lang || '').toLowerCase().startsWith('zh');
       document.documentElement.lang = isZh ? 'zh-Hant' : 'en';
       document.title = DATA.subject || DATA.title || 'Who Am I';
+      // 給讀屏軟體的名稱跟頁面同一種語言
+      [
+        ['.nav', 'aria-label', '主選單', 'Primary'],
+        ['#radar-svg', 'aria-label', '五大人格雷達圖', 'Big Five radar'],
+        ['#mbti-art', 'alt', 'MBTI 角色圖', 'MBTI archetype'],
+        ['#share-preview-img', 'alt', '分享卡預覽', 'Share card preview'],
+        ['#share-close-btn', 'aria-label', '關閉', 'Close'],
+        ['#rubric-close-btn', 'aria-label', '關閉', 'Close']
+      ].forEach(([sel, attr, zh, en]) => document.querySelector(sel)?.setAttribute(attr, isZh ? zh : en));
 
       const L = isZh ? {
         navPortrait: '簡介',
@@ -2511,6 +2541,20 @@
         row.append(head, track, note);
         bfList.appendChild(row);
       });
+      const fitRadar = () => {
+        const labels = [...radarSvg.querySelectorAll('text')];
+        for (let k = 0; k < 3; k++) {
+          const vb = radarSvg.viewBox.baseVal;
+          const w = radarSvg.getBoundingClientRect().width;
+          if (!w || !vb.width) return;
+          labels.forEach((t) => t.setAttribute('font-size', (13 * vb.width / w).toFixed(1)));
+          const box = radarSvg.getBBox();
+          radarSvg.setAttribute('viewBox', `${(box.x - 8).toFixed(1)} ${(box.y - 8).toFixed(1)} ${(box.width + 16).toFixed(1)} ${(box.height + 16).toFixed(1)}`);
+        }
+      };
+      requestAnimationFrame(fitRadar);
+      window.addEventListener('resize', () => requestAnimationFrame(fitRadar));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRadar);
 
       // MBTI
       const MBTI_ARCHETYPES = {
