@@ -972,6 +972,7 @@
 
     /* 預覽撐到視窗高度：扣掉上面標題列、下面按鈕列和留白 */
     #share-modal { padding: 12px; }
+    #share-modal .share-preview-stage { overflow: hidden; }
     #share-modal .share-modal { max-height: 97vh; max-height: 97dvh; }
     #share-modal .share-preview-stage img { max-height: calc(97vh - 160px); max-height: calc(97dvh - 160px); }
     /* 手機上預覽圖要盡量寬：分享卡視窗兩邊和框的留白縮小 */
@@ -2973,6 +2974,14 @@
           return { size, lines: lines.map((l) => l.join('').trim()), cut: all.length > maxLines };
         };
 
+        // 放不下就從尾巴收掉，補上「…」
+        const clipTo = (text, maxW) => {
+          if (ctx.measureText(text).width <= maxW) return text;
+          const chars = [...text];
+          while (chars.length > 1 && ctx.measureText(chars.join('') + '…').width > maxW) chars.pop();
+          return chars.join('').trimEnd() + '…';
+        };
+
         // Deep cosmic background & ambient nebulae
         ctx.fillStyle = '#05050b';
         ctx.fillRect(0, 0, W, H);
@@ -3039,7 +3048,7 @@
         }
         ctx.fillStyle = nameGrad;
         ctx.font = `800 ${nameSize}px ${fontBase}`;
-        ctx.fillText(who, 84, 132);
+        ctx.fillText(clipTo(who, nameRoom), 84, 132);
         ctx.font = `700 30px ${fontBase}`;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
         ctx.strokeStyle = 'rgba(192, 132, 252, 0.35)';
@@ -3084,8 +3093,55 @@
         ctx.fill();
         ctx.stroke();
 
-        const artCX = 826;
-        const artW = 330;
+        // 先排版再畫：名稱長（例如英文）時人物縮窄一點，把寬度讓給雷達
+        const lx0 = 120;
+        ctx.font = `800 104px ui-monospace, monospace`;
+        const codeW = ctx.measureText(mbtiCode || '--').width;
+        const codeBase = heroY + 128;
+        const archTitle = archInfo ? (isZh ? archInfo[0] : archInfo[1]) : '';
+        ctx.font = `800 48px ${fontBase}`;
+        const titleW = archTitle ? ctx.measureText(archTitle).width : 0;
+        const nameOf = (i) => L.bfNames[bfKeys[i]] || '';
+        const above = (fs) => 18 + fs + (fs + 8);
+        const belowR = (fs) => 18 + fs + (fs + 8) + 6;
+        const layoutFor = (artW, fs) => {
+          const artCX = 991 - artW / 2;
+          const leftEnd = artCX - artW / 2 - 12;
+          const titleInline = !archTitle || lx0 + codeW + 20 + titleW <= leftEnd;
+          const headBottom = codeBase + (titleInline ? 0 : 62);
+          const areaTop = headBottom + 24;
+          const areaBottom = heroY + heroH - 22;
+          ctx.font = `700 ${fs}px ${fontBase}`;
+          const wR = ctx.measureText(nameOf(1)).width;
+          const wBR = ctx.measureText(nameOf(2)).width;
+          const wBL = ctx.measureText(nameOf(3)).width;
+          const wL = ctx.measureText(nameOf(4)).width;
+          const rH = Math.floor(Math.min(170, (areaBottom - areaTop - above(fs) - belowR(fs)) / 1.809));
+          for (let r = rH; r >= 80; r -= 2) {
+            const lo = Math.max(96 + wL + 16 + 0.951 * r, 96 + wBL + 0.588 * r - 20);
+            const hi = Math.min(leftEnd - wR - 16 - 0.951 * r, leftEnd - wBR - 0.588 * r + 20);
+            if (lo <= hi) {
+              return { artW, artCX, leftEnd, titleInline, headBottom, areaTop, areaBottom, fs, r, rH,
+                cx: Math.min(Math.max((lx0 + leftEnd) / 2 - 20, lo), hi) };
+            }
+          }
+          return null;
+        };
+        // 字大優先，其次人物大；雷達要有 140（或放得下的最大）才算數
+        let lay = null, best = null;
+        for (const fs of [32, 30, 28]) {
+          for (const artW of [330, 290, 250, 230]) {
+            const L1 = layoutFor(artW, fs);
+            if (!L1) continue;
+            if (!best || L1.r > best.r) best = L1;
+            if (L1.r >= Math.min(140, L1.rH)) { lay = L1; break; }
+          }
+          if (lay) break;
+        }
+        lay = lay || best || { artW: 230, artCX: 876, leftEnd: 749, titleInline: false, headBottom: codeBase + 62,
+          areaTop: codeBase + 86, areaBottom: heroY + heroH - 22, fs: 28, r: 80, cx: 340 };
+        const { artW, artCX, leftEnd } = lay;
+
         const spotY = heroY + Math.round(heroH / 2);
         const spotR = Math.round(Math.min(heroH * 0.46, 260));
         const spot = ctx.createRadialGradient(artCX, spotY, 20, artCX, spotY, spotR);
@@ -3109,57 +3165,24 @@
           ctx.restore();
         }
 
-        // MBTI：四個字母加中文名，放不下就把中文名換到下一行
-        const lx0 = 120;
-        const leftEnd = artCX - artW / 2 - 12;
-        ctx.font = `800 104px ui-monospace, monospace`;
-        const codeW = ctx.measureText(mbtiCode || '--').width;
-        const codeBase = heroY + 128;
+        // MBTI：四個字母加類型名，放不下就把類型名換到下一行
         const mGrad = ctx.createLinearGradient(lx0, heroY + 40, lx0 + codeW, heroY + 140);
         mGrad.addColorStop(0, '#ff5ca8');
         mGrad.addColorStop(0.55, '#c084fc');
         mGrad.addColorStop(1, '#38bdf8');
         ctx.fillStyle = mGrad;
+        ctx.font = `800 104px ui-monospace, monospace`;
         ctx.fillText(mbtiCode || '--', lx0, codeBase);
-        let headBottom = codeBase;
-        if (archInfo) {
-          const archTitle = isZh ? archInfo[0] : archInfo[1];
+        if (archTitle) {
           ctx.font = `800 48px ${fontBase}`;
           ctx.fillStyle = '#ffffff';
-          if (lx0 + codeW + 20 + ctx.measureText(archTitle).width <= leftEnd) {
-            ctx.fillText(archTitle, lx0 + codeW + 20, codeBase - 4);
-          } else {
-            headBottom = codeBase + 62;
-            ctx.fillText(archTitle, lx0, headBottom);
-          }
+          if (lay.titleInline) ctx.fillText(archTitle, lx0 + codeW + 20, codeBase - 4);
+          else ctx.fillText(clipTo(archTitle, leftEnd - lx0), lx0, lay.headBottom);
         }
 
-        // 五大人格雷達：照剩下的高度放到最大，名稱和分數上下疊
-        const nameOf = (i) => L.bfNames[bfKeys[i]] || '';
-        const areaTop = headBottom + 24;
-        const areaBottom = heroY + heroH - 22;
-        const above = (fs) => 18 + fs + (fs + 8);
-        const belowR = (fs) => 18 + fs + (fs + 8) + 6;
-        // 先求字大，雷達半徑至少 110；字最大也放不下才再縮雷達
-        let rad = null;
-        for (const minR of [110, 90]) {
-          for (const fs of [32, 30, 28]) {
-            ctx.font = `700 ${fs}px ${fontBase}`;
-            const wR = ctx.measureText(nameOf(1)).width;
-            const wBR = ctx.measureText(nameOf(2)).width;
-            const wBL = ctx.measureText(nameOf(3)).width;
-            const wL = ctx.measureText(nameOf(4)).width;
-            const rH = Math.min(170, (areaBottom - areaTop - above(fs) - belowR(fs)) / 1.809);
-            for (let r = Math.floor(rH); r >= minR; r -= 2) {
-              const lo = Math.max(96 + wL + 16 + 0.951 * r, 96 + wBL + 0.588 * r - 20);
-              const hi = Math.min(leftEnd - wR - 16 - 0.951 * r, leftEnd - wBR - 0.588 * r + 20);
-              if (lo <= hi) { rad = { fs, r, cx: Math.min(Math.max((lx0 + leftEnd) / 2 - 20, lo), hi) }; break; }
-            }
-            if (rad) break;
-          }
-          if (rad) break;
-        }
-        if (!rad) rad = { fs: 28, r: 90, cx: 360 };
+        // 五大人格雷達：名稱和分數上下疊
+        const { areaTop, areaBottom } = lay;
+        const rad = lay;
         const { fs: lfs, r: rMax, cx: rcx } = rad;
         const used = above(lfs) + rMax * 1.809 + belowR(lfs);
         const rcy = Math.round(areaTop + (areaBottom - areaTop - used) / 2 + above(lfs) + rMax);
@@ -3285,26 +3308,31 @@
           // 英文照句子寫法：第一個字母大寫
           const said = isZh ? raw : raw.charAt(0).toUpperCase() + raw.slice(1);
           const ends = /[。！？.!?…]$/.test(said);
-          const head = isZh ? `${who}：` : `${who}: `;
+          const head = isZh ? `${who}：` : `${who}:`;
           const body = isZh ? `「${said}${ends ? '' : '。'}」` : `“${said}${ends ? '' : '.'}”`;
           const textX = ix + ic + 24;
           const textEnd = W - 80 - 48;
+          // 名字最多佔對話框三分之一，太長就收成「…」
           ctx.font = `700 32px ${fontBase}`;
-          const headW = ctx.measureText(head).width;
+          const headShown = clipTo(head.slice(0, -1), (textEnd - textX) / 3) + head.slice(-1);
+          const headW = ctx.measureText(headShown).width;
           let size = 48;
-          // 「「」左半是空白，接在「：」後面會空一大塊，往回收一點
-          const tuck = (sz) => (isZh ? Math.round(sz * 0.32) : 0);
+          // 「「」左半是空白，接在「：」後面會空一大塊，往回收一點；英文的左引號左邊也有空白，往回收一點
+          const tuck = (sz) => (isZh ? Math.round(sz * 0.32) : 8);
           for (; size > 32; size -= 2) {
             ctx.font = `800 ${size}px ${fontBase}`;
             if (textX + headW - tuck(size) + ctx.measureText(body).width <= textEnd) break;
           }
+          const bodyX = textX + headW - tuck(size);
+          ctx.font = `800 ${size}px ${fontBase}`;
+          const bodyShown = clipTo(body, textEnd - bodyX);
           const baseY = catchY + Math.round(catchH / 2 + size * 0.36);
           ctx.font = `700 32px ${fontBase}`;
           ctx.fillStyle = 'rgba(233, 228, 255, 0.62)';
-          ctx.fillText(head, textX, baseY);
+          ctx.fillText(headShown, textX, baseY);
           ctx.font = `800 ${size}px ${fontBase}`;
           ctx.fillStyle = '#ffffff';
-          ctx.fillText(body, textX + headW - tuck(size), baseY);
+          ctx.fillText(bodyShown, bodyX, baseY);
         }
 
         // 最下面一行：工具名和對話的年月

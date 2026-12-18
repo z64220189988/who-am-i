@@ -1491,9 +1491,9 @@ def cmd_validate(args):
     sys.exit(0 if not errors else 1)
 
 
-def _ignored_kinds(data):
+def _ignored_kinds(data, use_config=True):
     # the user's current choice wins; a run made before any choice keeps what it was made with
-    cfg = load_json(CONFIG) or {}
+    cfg = (load_json(CONFIG) or {}) if use_config else {}
     if isinstance(cfg.get("ignore"), list):
         return [x for x in cfg["ignore"] if x in IGNORE_CHOICES]
     if isinstance(data.get("catchphrase_ignore"), list):
@@ -1501,12 +1501,12 @@ def _ignored_kinds(data):
     return list(IGNORE_CHOICES)
 
 
-def public_view(data):
+def public_view(data, use_config=True):
     """What goes into the page: phrases of the left-out kinds never reach the HTML.
     data.json on disk keeps every phrase, so changing the choice only needs configure + render."""
     if not isinstance(data, dict) or not isinstance(data.get("catchphrases"), list):
         return data
-    drop = set(_ignored_kinds(data))
+    drop = set(_ignored_kinds(data, use_config))
     shown = dict(data)
     shown["catchphrases"] = [{k: v for k, v in c.items() if k != "kind"}
                              for c in data["catchphrases"]
@@ -1602,7 +1602,7 @@ def cmd_render(args):
     run = None
     if args.out or args.data:
         # a one-off page (demo, preview): only this data, no run is saved
-        render(with_mbti_image(public_view(data)), target)
+        render(with_mbti_image(public_view(data, use_config=False)), target)
     else:
         run = _save_run(data)
         render({"runs": _all_runs()}, target)
