@@ -34,6 +34,7 @@
     }
 
     html {
+      color-scheme: dark;
       scroll-behavior: smooth;
       background: var(--bg);
       color: var(--ink);
@@ -173,7 +174,7 @@
     }
     /* 手指點的螢幕：跟分享卡按鈕一樣高，好按 */
     @media (pointer: coarse) {
-      .run-select { min-height: 44px; }
+      .run-select, .rubric-btn, .share-toggle { min-height: 44px; }
     }
 
     .nav-links {
@@ -348,8 +349,10 @@
       text-wrap: balance;
       text-shadow: 0 4px 32px rgba(0, 0, 0, 0.75);
     }
-    /* 大字照逗號、分號切段，一段不從中間斷開 */
+    /* 大字照逗號、分號切段，一段不從中間斷開；有一段放不下一行時改成一般換行，一行排滿 */
     .hl-clause { display: inline-block; text-wrap: balance; }
+    .hl-flow { text-wrap: pretty; }
+    .hl-flow .hl-clause { display: inline; }
     /* 段落最後一行不要只剩一兩個字 */
     body { text-wrap: pretty; }
     .tail { white-space: nowrap; }
@@ -1751,38 +1754,86 @@
     // 中文排版照 W3C 中文排版需求：內文字和字之間都可以換行
     const HAS_CJK = /[㐀-鿿]/;
     // 大字（開頭那句、金句）照逗號、分號切段，每段盡量不跨行；不是中文就照原樣放
-    const setClauses = (el, text) => {
+    // mode 'shrink'：放不下時先把字縮小（最多縮到 85%）；'flow'：放不下就直接改成一般換行
+    const setClauses = (el, text, mode) => {
       if (!el) return;
       const parts = HAS_CJK.test(text) ? text.match(/[^，；。、！？]+[，；。、！？]*/g) : null;
       el.textContent = parts ? '' : text;
+      if (parts) el.dataset.clauses = mode || 'flow';
       (parts || []).forEach((part) => {
         const span = document.createElement('span');
         span.className = 'hl-clause';
         span.textContent = part;
         el.appendChild(span);
       });
+      refitClauses();
     };
+    const fitClauses = () => document.querySelectorAll('[data-clauses]').forEach((el) => {
+      el.classList.remove('hl-flow');
+      el.style.fontSize = '';
+      const spans = [...el.querySelectorAll('.hl-clause')];
+      const cs = getComputedStyle(el);
+      const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (!spans.length || avail <= 0) return;
+      spans.forEach((sp) => { sp.style.whiteSpace = 'nowrap'; });
+      const widest = Math.max(...spans.map((sp) => sp.offsetWidth));
+      spans.forEach((sp) => { sp.style.whiteSpace = ''; });
+      if (widest <= avail + 0.5) return;
+      const ratio = avail / widest;
+      if (el.dataset.clauses === 'shrink' && ratio >= 0.85) el.style.fontSize = (parseFloat(cs.fontSize) * ratio * 0.99).toFixed(2) + 'px';
+      else el.classList.add('hl-flow');
+    });
+    let fitQueued = false;
+    const refitClauses = () => {
+      if (fitQueued) return;
+      fitQueued = true;
+      requestAnimationFrame(() => { fitQueued = false; fitClauses(); });
+    };
+    window.addEventListener('resize', refitClauses);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refitClauses);
     // 中文段落最後三個字連著標點綁在一起，最後一行不會只剩一兩個字（內容換掉時重新綁）
     const TAIL = /[㐀-鿿][㐀-鿿][㐀-鿿][^㐀-鿿A-Za-z0-9]*$/;
-    const bindTails = () => document.querySelectorAll('p, li, dd, blockquote, h2, h3, h4').forEach((el) => {
-      if (el.querySelector('.tail, .hl-clause')) return;
+    const bindTail = (el) => {
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       let last = null;
       while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) last = walker.currentNode;
-      const m = last && last.nodeValue.match(TAIL);
+      if (!last || last.parentElement.closest('.tail')) return;
+      const m = last.nodeValue.match(TAIL);
       if (!m || m.index === 0) return;
       const span = document.createElement('span');
       span.className = 'tail';
       span.textContent = m[0];
       last.nodeValue = last.nodeValue.slice(0, m.index);
       last.parentNode.insertBefore(span, last.nextSibling);
+    };
+    // 每個自己帶中文字的區塊（段落、標題、說明、視窗裡的每一條）都套用
+    const NO_TAIL = /^(SCRIPT|STYLE|TEXTAREA|SELECT|OPTION|BUTTON|svg)$/i;
+    const bindTails = (root) => [root, ...root.querySelectorAll('*')].forEach((el) => {
+      if (NO_TAIL.test(el.tagName) || el.closest('svg')) return;
+      const ownsCjk = el.dataset.clauses || [...el.childNodes].some((n) => n.nodeType === 3 && HAS_CJK.test(n.nodeValue));
+      if (!ownsCjk || getComputedStyle(el).display.startsWith('inline')) return;
+      bindTail(el);
     });
+    const tailRoots = new Set([document.body]);
     let tailQueued = false;
-    new MutationObserver(() => {
+    const queueTails = () => {
       if (tailQueued) return;
       tailQueued = true;
-      requestAnimationFrame(() => { tailQueued = false; bindTails(); });
+      requestAnimationFrame(() => {
+        tailQueued = false;
+        const roots = [...tailRoots].filter((r) => r.isConnected);
+        tailRoots.clear();
+        roots.forEach(bindTails);
+      });
+    };
+    new MutationObserver((records) => {
+      records.forEach((r) => {
+        const el = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        if (el) tailRoots.add(el);
+      });
+      queueTails();
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    queueTails();
     (function () {
       if (!DATA) return;
       const isZh = String(DATA.lang || '').toLowerCase().startsWith('zh');
@@ -1963,7 +2014,7 @@
       setText('hero-span', spanText);
       setText('hero-title', DATA.title || '');
       // 中文標題照逗號、分號切成幾段，每段不從中間斷開，避免一個詞被拆到兩行
-      setClauses(document.getElementById('hero-headline'), DATA.headline || '');
+      setClauses(document.getElementById('hero-headline'), DATA.headline || '', 'shrink');
 
       const tagsEl = document.getElementById('hero-tags');
       (DATA.keywords || []).forEach((kw) => {
@@ -2431,7 +2482,7 @@
           }
           const txt = document.createElement('p');
           txt.className = 'aphorism-text';
-          setClauses(txt, ap.text || '');
+          setClauses(txt, ap.text || '', 'flow');
           top.appendChild(txt);
           card.appendChild(top);
           if (ap.tag) {
@@ -2567,18 +2618,29 @@
           // 中文照逗號、分號切段，放得下的一段當一整塊
           const clauses = /[㐀-鿿]/.test(str || '') ? ((str || '').match(/[^，；。、！？]+[，；。、！？]*/g) || []) : null;
           const tokens = clauses ? clauses.flatMap((c) => (lineWidth([c]) <= maxW ? [c] : charTokens(c))) : charTokens(str || '');
-          const lines = [];
-          let cur = [];
-          for (const tok of tokens) {
-            if (cur.length && lineWidth([...cur, tok]) > maxW && !closingPunct.test(tok)) {
-              lines.push(cur);
-              cur = tok.trim() ? [tok.trimStart()] : [];
-            } else {
-              cur.push(tok);
+          const greedy = (w) => {
+            const lines = [];
+            let cur = [];
+            for (const tok of tokens) {
+              if (cur.length && lineWidth([...cur, tok]) > w && !closingPunct.test(tok)) {
+                lines.push(cur);
+                cur = tok.trim() ? [tok.trimStart()] : [];
+              } else {
+                cur.push(tok);
+              }
             }
+            if (cur.length) lines.push(cur);
+            return lines;
+          };
+          // 跟網頁一樣每行長度平均：找出行數不變的最窄寬度
+          const lines = greedy(maxW);
+          if (lines.length < 2) return lines;
+          let lo = maxW / 2, hi = maxW;
+          for (let k = 0; k < 14; k++) {
+            const mid = (lo + hi) / 2;
+            if (greedy(mid).length === lines.length) hi = mid; else lo = mid;
           }
-          if (cur.length) lines.push(cur);
-          return lines;
+          return greedy(hi);
         };
         // A last line with only 1-2 CJK characters (punctuation not counted) or a single Latin word is a widow
         const isWidow = (toks) => {
