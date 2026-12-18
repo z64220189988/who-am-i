@@ -349,11 +349,10 @@
       text-shadow: 0 4px 32px rgba(0, 0, 0, 0.75);
     }
     /* 大字照逗號、分號切段，一段不從中間斷開 */
-    .hl-clause { display: inline-block; }
-    /* 一個中文詞包成一小段，換行只發生在詞和詞之間 */
-    .kw { white-space: nowrap; }
+    .hl-clause { display: inline-block; text-wrap: balance; }
     /* 段落最後一行不要只剩一兩個字 */
-    p { text-wrap: pretty; }
+    body { text-wrap: pretty; }
+    .tail { white-space: nowrap; }
 
     .hero-tags {
       display: flex;
@@ -1749,28 +1748,8 @@
     // 來源一律照則數由多到少，頁尾和分享卡用同一份
     const SOURCES_BY_COUNT = DATA && Array.isArray(DATA.sources)
       ? [...DATA.sources].sort((a, b) => (b.messages || 0) - (a.messages || 0)) : [];
-    // 中文斷詞：用瀏覽器內建的斷詞，畫面上的字和分享卡都只在詞和詞之間換行
+    // 中文排版照 W3C 中文排版需求：內文字和字之間都可以換行
     const HAS_CJK = /[㐀-鿿]/;
-    const SEGMENTER = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
-    // 切成「不能從中間斷開的小段」：瀏覽器斷出來的詞裡，落單的一個字分不出是前一個詞的尾巴（庇護所、工作檯）
-    // 還是後一個詞的頭（同一個），所以它前後都不換行，跟兩邊的詞黏成一段；往後黏最多到 8 個字，免得太長擠不下
-    const wordsOf = (text) => {
-      if (!SEGMENTER) return [{ segment: text, keep: false }];
-      const out = [];
-      let cur = '';
-      let glue = false;
-      const flush = () => { if (cur) out.push({ segment: cur, keep: cur.length > 1 }); cur = ''; };
-      [...SEGMENTER.segment(text)].forEach((g) => {
-        const t = g.segment;
-        if (!(g.isWordLike && HAS_CJK.test(t))) { flush(); glue = false; out.push({ segment: t, keep: false }); return; }
-        const single = [...t].length === 1;
-        if (cur && (single || (glue && [...(cur + t)].length <= 8))) cur += t;
-        else { flush(); cur = t; }
-        glue = single;
-      });
-      flush();
-      return out;
-    };
     // 大字（開頭那句、金句）照逗號、分號切段，每段盡量不跨行；不是中文就照原樣放
     const setClauses = (el, text) => {
       if (!el) return;
@@ -1783,57 +1762,27 @@
         el.appendChild(span);
       });
     };
-    const keepWordsTogether = (node) => {
-      const SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CANVAS|svg)$/i;
-      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
-        acceptNode: (t) => {
-          for (let p = t.parentNode; p && p !== document; p = p.parentNode) {
-            if (p.nodeType === 1 && (SKIP.test(p.nodeName) || p.classList.contains('kw') || p.namespaceURI === 'http://www.w3.org/2000/svg')) return NodeFilter.FILTER_REJECT;
-          }
-          return HAS_CJK.test(t.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-        },
-      });
-      const texts = [];
-      while (walker.nextNode()) texts.push(walker.currentNode);
-      texts.forEach((t) => {
-        const segs = wordsOf(t.nodeValue);
-        // 只有兩個字以上的中文小段才需要包；沒有就不動，避免一直重包
-        if (!segs.some((s) => s.keep)) return;
-        const frag = document.createDocumentFragment();
-        segs.forEach((s) => {
-          if (s.keep) {
-            const span = document.createElement('span');
-            span.className = 'kw';
-            span.textContent = s.segment;
-            frag.appendChild(span);
-          } else {
-            frag.appendChild(document.createTextNode(s.segment));
-          }
-        });
-        t.parentNode.replaceChild(frag, t);
-      });
-    };
-    if (SEGMENTER && document.body) {
-      // 畫好之後整頁處理一次；之後才放上去的字（點選主題、打開計分依據）只處理有變動的那一塊
-      const pending = new Set([document.body]);
-      let queued = false;
-      const flush = () => {
-        queued = false;
-        const nodes = [...pending];
-        pending.clear();
-        nodes.forEach((n) => { if (n.isConnected) keepWordsTogether(n); });
-      };
-      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(flush); } };
-      new MutationObserver((records) => {
-        records.forEach((r) => {
-          const n = r.type === 'characterData' ? r.target.parentNode : r.target;
-          if (n && n.nodeType === 1 && !n.classList.contains('kw')) pending.add(n);
-        });
-        if (pending.size) queue();
-      }).observe(document.body, { childList: true, subtree: true, characterData: true });
-      queue();
-    }
-
+    // 中文段落最後三個字連著標點綁在一起，最後一行不會只剩一兩個字（內容換掉時重新綁）
+    const TAIL = /[㐀-鿿][㐀-鿿][㐀-鿿][^㐀-鿿A-Za-z0-9]*$/;
+    const bindTails = () => document.querySelectorAll('p, li, dd, blockquote, h2, h3, h4').forEach((el) => {
+      if (el.querySelector('.tail, .hl-clause')) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let last = null;
+      while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) last = walker.currentNode;
+      const m = last && last.nodeValue.match(TAIL);
+      if (!m || m.index === 0) return;
+      const span = document.createElement('span');
+      span.className = 'tail';
+      span.textContent = m[0];
+      last.nodeValue = last.nodeValue.slice(0, m.index);
+      last.parentNode.insertBefore(span, last.nextSibling);
+    });
+    let tailQueued = false;
+    new MutationObserver(() => {
+      if (tailQueued) return;
+      tailQueued = true;
+      requestAnimationFrame(() => { tailQueued = false; bindTails(); });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
     (function () {
       if (!DATA) return;
       const isZh = String(DATA.lang || '').toLowerCase().startsWith('zh');
@@ -2614,10 +2563,8 @@
         const closingPunct = /^[。，！？；：、」』）】,.!?;:)]/;
         const lineWidth = (toks) => ctx.measureText(toks.join('').trim()).width;
         const wrapTokens = (str, maxW) => {
-          const charTokens = (t) => (SEGMENTER && HAS_CJK.test(t)
-            ? wordsOf(t).map((s) => s.segment)
-            : t.match(/[A-Za-z0-9.,!?;:'"()-]+\s*|./gu) || []);
-          // 中文照逗號、分號切段，放得下的一段當一整塊，不從詞中間斷開
+          const charTokens = (t) => t.match(/[A-Za-z0-9.,!?;:'"()-]+\s*|./gu) || [];
+          // 中文照逗號、分號切段，放得下的一段當一整塊
           const clauses = /[㐀-鿿]/.test(str || '') ? ((str || '').match(/[^，；。、！？]+[，；。、！？]*/g) || []) : null;
           const tokens = clauses ? clauses.flatMap((c) => (lineWidth([c]) <= maxW ? [c] : charTokens(c))) : charTokens(str || '');
           const lines = [];
