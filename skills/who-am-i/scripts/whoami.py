@@ -1360,6 +1360,8 @@ def validate_data(data, corpus_text):
                         and (sc is None or (isinstance(sc, int) and not isinstance(sc, bool) and sc in (0, 1, 2)))
                         and (sc is None or _is_text(c.get("evidence"))))
                 need(ok_c, f"big_five.{k}.checks[{i}] needs item, evidence, and score 0, 1, 2 or null")
+                if isinstance(c, dict) and _is_text(c.get("evidence")) and _norm(c.get("evidence")) == _norm(c.get("item")):
+                    errors.append(f"big_five.{k}.checks[{i}]: item is the check itself, evidence is what was seen - they should not be the same text")
                 if isinstance(c, dict) and c.get("facet") in PRIVATE_FACETS:
                     need(sc is None, f"big_five.{k}.checks[{i}]: {c.get('facet')} is never scored on a public page - set score null")
                 if not ok_c:
@@ -1394,6 +1396,8 @@ def validate_data(data, corpus_text):
                         and (ln is None or (isinstance(ln, int) and not isinstance(ln, bool) and ln in (-1, 0, 1)))
                         and (ln is None or _is_text(c.get("evidence"))))
                 need(ok_c, f"mbti {ax}: checks[{i}] needs item, evidence, and lean -1, 0, 1 or null")
+                if isinstance(c, dict) and _is_text(c.get("evidence")) and _norm(c.get("evidence")) == _norm(c.get("item")):
+                    errors.append(f"mbti {ax}: checks[{i}]: item is the check itself, evidence is what was seen - they should not be the same text")
                 if not ok_c:
                     valid_ax = False
             if valid_ax and got == list(want):

@@ -11,7 +11,7 @@ The official questionnaires are filled in by the person about themselves. Here a
 
 - **Judge only what the messages show.** If the corpus gives nothing for a check, mark it `null` (unobservable). Never turn "not seen" into a low score.
 - **Talking to an AI is not talking to people.** Blunt orders or swearing at an assistant are not, on their own, evidence about how someone treats people. Use what the user says about people, plans, work and life for the people-facing checks; use the assistant exchanges only for checks about how they work and decide.
-- **Some facets stay private by rule**: `depression` and `self_consciousness` are always `null` with evidence "not assessed on a public page", whatever the corpus says.
+- **Some facets stay private by rule**: `depression` and `self_consciousness` are always `null`, whatever the corpus says. Their `item` is the check itself (as for every facet) and their `evidence` is "not assessed on a public page" in the user's language.
 - **No facet is written for one person.** The checks describe general behavior; the evidence says what this user did.
 
 ## 1. Big Five (5 dimensions × 6 facets = 30 checks)
@@ -60,8 +60,8 @@ Each check: `{ "facet": "<id>", "item": "<check in the user's language>", "score
 ### `emotional_stability` (high = calm; each check is the calm side of an IPIP-NEO neuroticism facet)
 1. `anxiety` — Rarely worried or uneasy about what might go wrong.
 2. `anger` — Slow to get irritated; stays even when things go wrong.
-3. `depression` — Always `null` (not assessed on a public page).
-4. `self_consciousness` — Always `null` (not assessed on a public page).
+3. `depression` — Rarely feels down or discouraged. Always `null`, evidence "not assessed on a public page".
+4. `self_consciousness` — At ease being seen; not easily embarrassed. Always `null`, evidence "not assessed on a public page".
 5. `immoderation` — Holds back impulses: does not binge, splurge or act on the spur of the moment.
 6. `vulnerability` — Stays steady and functional under pressure and setbacks.
 

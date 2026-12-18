@@ -760,6 +760,11 @@
       .phrase-kind { min-height: 44px; }
     }
 
+    @media (max-width: 400px) {
+      .phrase-kinds { gap: 6px; }
+      .phrase-kind { padding: 0 10px; }
+    }
+
     .phrase-list {
       list-style: none;
       margin: 0;
@@ -795,12 +800,11 @@
 
     .phrase-text {
       flex: 1;
+      min-width: 0;
       font-size: 16px;
       font-weight: 700;
       color: #ffffff;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
     }
 
     .phrase-count {
@@ -1067,6 +1071,7 @@
     .share-btns > button { min-height: 44px; }
 
     .btn-ghost {
+      font-family: inherit;
       padding: 10px 18px;
       border-radius: var(--radius-pill);
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1097,6 +1102,7 @@
     }
 
     .rubric-btn {
+      font-family: inherit;
       padding: 7px 14px;
       border-radius: var(--radius-pill);
       border: 1px solid rgba(192, 132, 252, 0.35);
@@ -2090,7 +2096,7 @@
         mbtiTitle: '認知傾向',
         rubricBtn: 'ⓘ 計分依據',
         rubricTitle: '{行為檢核計分依據}{（%B＋%M 題）}',
-        rubricFormula: '{五大人格}每維度 {%b 題}：{0＝看到相反的}、{1＝有時候}、{2＝反覆出現}、{看不出來＝不計分}\n{分數＝加總 ÷（看得出來的題數 × 2）× 100}\n{MBTI} 每軸 {%m 題}：{-1＝偏左極}、{0＝兩邊都有}、{+1＝偏右極}、{看不出來＝不計分}\n{傾向強度＝50＋|加總| ÷ 看得出來的題數 × 50}\n題目照公開的 {IPIP-NEO} 人格面向和 {MBTI} 四組偏好，改寫成對話裡看得到的行為',
+        rubricFormula: '{五大人格}每維度 {%b 題}：{0＝看到相反的}、{1＝有時候}、{2＝反覆出現}、{看不出來＝不計分}\n{分數＝加總 ÷（計分題數 × 2）× 100}\n{MBTI} 每軸 {%m 題}：{-1＝偏左極}、{0＝兩邊都有}、{+1＝偏右極}、{看不出來＝不計分}\n{傾向強度＝50＋|加總| ÷ 計分題數 × 50}\n題目照公開的 {IPIP-NEO} 人格面向和 {MBTI} 四組偏好，改寫成對話裡看得到的行為',
         rubricFormulaLegacy: '{五大人格}每維度 {5 題}：{0＝未出現}、{1＝偶爾}、{2＝反覆出現}\n{總分＝五題加總 × 10（0–100）}\n{MBTI} 每軸 {5 題}：{-1＝偏左極}、{0＝中性}、{+1＝偏右極}\n{傾向強度＝50＋|加總| × 10（50–100%）}',
         rubricUnseen: '看不出來',
         decisionsEyebrow: '思考迴圈與驅動引擎',
@@ -2158,7 +2164,7 @@
         mbtiTitle: 'MBTI Profile',
         rubricBtn: 'ⓘ Scoring Rubric',
         rubricTitle: '{Behavior Scoring Rubric} {(%B + %M Checks)}',
-        rubricFormula: '{Big Five}: {%b checks} per dimension — {0 opposite seen}, {1 sometimes}, {2 repeated}, {not seen = skipped}\n{Score = sum ÷ (checks seen × 2) × 100}\n{MBTI}: {%m checks} per axis — {-1 left pole}, {0 both}, {+1 right pole}, {not seen = skipped}\n{Strength = 50 + |sum| ÷ checks seen × 50}\nChecks follow the public {IPIP-NEO} facets and the four {MBTI} preference pairs, rewritten as behavior you can see in chats.',
+        rubricFormula: '{Big Five}: {%b checks} per dimension — {0 opposite seen}, {1 sometimes}, {2 repeated}, {not seen = skipped}\n{Score = sum ÷ (scored checks × 2) × 100}\n{MBTI}: {%m checks} per axis — {-1 left pole}, {0 both}, {+1 right pole}, {not seen = skipped}\n{Strength = 50 + |sum| ÷ scored checks × 50}\nChecks follow the public {IPIP-NEO} facets and the four {MBTI} preference pairs, rewritten as behavior you can see in chats.',
         rubricFormulaLegacy: '{Big Five}: {5 observable checks} per dimension — {0 absent}, {1 occasional}, {2 repeated}\n{Score = sum × 10 (0–100)}\n{MBTI}: {5 behavior checks} per axis — {-1 left pole}, {0 mixed}, {+1 right pole}\n{Strength = 50 + |sum| × 10 (50–100%)}',
         rubricUnseen: 'Not seen',
         decisionsEyebrow: 'Operating Loop',
@@ -3104,35 +3110,35 @@
         eyGrad.addColorStop(0, '#ff5ca8');
         eyGrad.addColorStop(1, '#c084fc');
         ctx.fillStyle = eyGrad;
-        ctx.font = `800 34px ${fontBase}`;
-        ctx.fillText(DATA.subject || DATA.title || 'Who Am I', 84, 120);
+        ctx.font = `800 40px ${fontBase}`;
+        ctx.fillText(DATA.subject || DATA.title || 'Who Am I', 84, 124);
 
         const countChip = `${fmtNum(totalMsgs)} ${L.heroUnit} · ${fmtNum(stats.conversations)} ${L.convsUnit}`;
-        ctx.font = `600 22px ${fontBase}`;
+        ctx.font = `700 26px ${fontBase}`;
         const chipW = ctx.measureText(countChip).width + 40;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
         ctx.strokeStyle = 'rgba(192, 132, 252, 0.35)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.roundRect(W - 84 - chipW, 86, chipW, 46, 23);
+        ctx.roundRect(W - 84 - chipW, 84, chipW, 52, 26);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#e9d5ff';
         ctx.textAlign = 'right';
-        ctx.fillText(countChip, W - 104, 117);
+        ctx.fillText(countChip, W - 104, 119);
         ctx.textAlign = 'left';
 
         // Vertical layout: quote, pills and catchphrases keep their own height, the hero takes what is left
         // (within limits) and any remainder is spread evenly over the gaps, so nothing piles up above the footer
-        const footY = H - 92;
-        const dividerY = footY - 28;
+        const footY = H - 88;
+        const dividerY = footY - 44;
         const heroY = 158;
         const quoteX = 114;
         const quoteMaxW = W - 80 - 34 - quoteX; // same inner padding on both sides of the quote box
         const quoteFit = fitText(DATA.headline || '', 800, [34, 32, 30, 28, 26], quoteMaxW, 3);
         const quoteLH = Math.round(quoteFit.size * 1.45);
         const quoteBoxH = Math.max(124, 56 + quoteFit.lines.length * quoteLH);
-        const pillH = 54;
+        const pillH = 58;
         const catchH = 56;
         const topCatch = visibleCatch()[0];
         const catchShown = showCatch && !!topCatch;
@@ -3185,8 +3191,8 @@
         // Left Column of Hero: MBTI Code + Archetype + Tagline + Compact Big Five Radar
         const lx0 = 124;
         ctx.fillStyle = '#9ca3c9';
-        ctx.font = `700 20px ui-monospace, monospace`;
-        ctx.fillText('MBTI · COGNITIVE ARCHETYPE', lx0, heroY + 50);
+        ctx.font = `700 26px ui-monospace, monospace`;
+        ctx.fillText('MBTI · COGNITIVE ARCHETYPE', lx0, heroY + 54);
 
         const mGrad = ctx.createLinearGradient(lx0, heroY + 60, lx0 + 260, heroY + 140);
         mGrad.addColorStop(0, '#ff5ca8');
@@ -3206,14 +3212,14 @@
           ctx.fillText(archTitle, lx0 + codeWExact + 18, heroY + 130);
 
           ctx.fillStyle = '#c4b5fd';
-          ctx.font = `600 22px ${fontBase}`;
-          ctx.fillText(archSub, lx0, heroY + 172);
+          ctx.font = `700 28px ${fontBase}`;
+          ctx.fillText(archSub, lx0, heroY + 178);
         }
 
         // Compact Pentagon Radar inside bottom-left of Hero panel
-        const rcx = 330;
-        const rcy = heroY + Math.round(214 + (heroH - 214) / 2);
-        const rMax = Math.min(108, 96 + Math.round((heroH - 540) * 0.15));
+        const rcx = 345;
+        const rcy = heroY + Math.round(236 + (heroH - 236) / 2);
+        const rMax = Math.min(96, 84 + Math.round((heroH - 540) * 0.15));
         const pPt = (idx, rad) => {
           const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
           return [rcx + rad * Math.cos(ang), rcy + rad * Math.sin(ang)];
@@ -3241,16 +3247,16 @@
           ctx.stroke();
 
           // 名稱在上、分數在下：上面那個往上疊，下面兩個往下疊，左右兩個以端點為中心
-          const [plx, ply] = pPt(idx, rMax + 22);
-          const lh = 24;
+          const [plx, ply] = pPt(idx, rMax + 20);
+          const lh = 30;
           const top = ply < rcy - rMax * 0.6 ? ply - lh * 2 + 8 : ply > rcy + rMax * 0.3 ? ply - 2 : ply - lh + 4;
           ctx.textAlign = Math.abs(plx - rcx) < 14 ? 'center' : plx > rcx ? 'left' : 'right';
           ctx.fillStyle = '#e9e4ff';
-          ctx.font = `600 20px ${fontBase}`;
-          ctx.fillText(L.bfNames[k], plx, top + 18);
+          ctx.font = `700 26px ${fontBase}`;
+          ctx.fillText(L.bfNames[k], plx, top + 22);
           ctx.fillStyle = '#ff8cc6';
-          ctx.font = `800 20px ui-monospace, monospace`;
-          ctx.fillText(String(Math.round(Number((bf[k] || {}).score) || 0)), plx, top + 18 + lh);
+          ctx.font = `800 26px ui-monospace, monospace`;
+          ctx.fillText(String(Math.round(Number((bf[k] || {}).score) || 0)), plx, top + 22 + lh);
         });
         ctx.textAlign = 'left';
 
@@ -3310,7 +3316,7 @@
 
         // Trait Pills + Optional Catchphrases Bar
         let kx = 80;
-        ctx.font = `700 24px ${fontBase}`;
+        ctx.font = `700 28px ${fontBase}`;
         (DATA.keywords || []).slice(0, 3).forEach((kw) => {
           const pw = ctx.measureText(kw).width + 48;
           ctx.fillStyle = 'rgba(168, 85, 247, 0.14)';
@@ -3321,7 +3327,7 @@
           ctx.fill();
           ctx.stroke();
           ctx.fillStyle = '#f7f5ff';
-          ctx.fillText(kw, kx + 24, pillY + 35);
+          ctx.fillText(kw, kx + 24, pillY + 37);
           kx += pw + 14;
         });
 
@@ -3361,13 +3367,14 @@
         ctx.stroke();
 
         // 右下角的日期先量好寬度，來源只排到它左邊為止
-        const span = stats.from && stats.to ? `${stats.from} — ${stats.to}` : (DATA.generated_at || '');
+        const ym = (d) => String(d || '').slice(0, 7);
+        const span = stats.from && stats.to ? `${ym(stats.from)} — ${ym(stats.to)}` : ym(DATA.generated_at);
         const footRight = `who-am-i · ${span}`;
-        ctx.font = `600 19px ui-monospace, monospace`;
+        ctx.font = `600 26px ui-monospace, monospace`;
         const sourcesEnd = W - 80 - ctx.measureText(footRight).width - 24;
         let sx = 80;
         let full = false;
-        ctx.font = `600 19px ${fontBase}`;
+        ctx.font = `600 26px ${fontBase}`;
         // 分享卡只放得下幾個來源：照則數由多到少，放不下就停
         SOURCES_BY_COUNT.slice(0, 4).forEach((s) => {
           const stxt = `${s.name || ''} ${fmtNum(s.messages)}`;
@@ -3375,17 +3382,17 @@
           if (full || sx + sw > sourcesEnd) { full = true; return; }
           ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
           ctx.beginPath();
-          ctx.roundRect(sx, footY - 16, sw, 38, 19);
+          ctx.roundRect(sx, footY - 22, sw, 46, 23);
           ctx.fill();
           ctx.fillStyle = '#9ca3c9';
-          ctx.fillText(stxt, sx + 14, footY + 9);
+          ctx.fillText(stxt, sx + 14, footY + 10);
           sx += sw + 10;
         });
 
         ctx.fillStyle = '#8a86a5';
-        ctx.font = `600 19px ui-monospace, monospace`;
+        ctx.font = `600 26px ui-monospace, monospace`;
         ctx.textAlign = 'right';
-        ctx.fillText(footRight, W - 80, footY + 9);
+        ctx.fillText(footRight, W - 80, footY + 10);
         ctx.textAlign = 'left';
 
         return canvas.toDataURL('image/png');
