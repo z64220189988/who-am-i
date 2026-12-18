@@ -106,91 +106,124 @@
       "note": "Jumps easily from shader math and balance curves to watchmaking, film chemistry, and trail shelters.",
       "checks": [
         {
-          "item": "Cross-domain curiosity across crafts",
-          "score": 2,
-          "evidence": "Jumps cleanly between indie combat curves, watch calibers, ultralight gear, and darkroom printing."
-        },
-        {
-          "item": "Questions defaults from first principles",
-          "score": 2,
-          "evidence": "Traces frame stutter, airflow, and gear weight back to physics instead of trusting hype."
-        },
-        {
-          "item": "Builds custom local tools over stock black boxes",
-          "score": 2,
-          "evidence": "Wrote a clean data-driven mod engine and maintains a self-hosted 4-bay NAS."
-        },
-        {
-          "item": "Synthesizes subtraction principles across fields",
-          "score": 2,
-          "evidence": "Applies gram-counting trail discipline straight to trimming skill trees."
-        },
-        {
-          "item": "Explores long-term trade-offs when sizing systems",
+          "facet": "imagination",
+          "item": "Spins out hypotheticals and what-if scenarios",
           "score": 1,
-          "evidence": "Questions streaming lock-in and six-month hack debt while staying grounded in tangible rigs."
+          "evidence": "Often asks what happens if a mechanic is removed, but stays close to what he can test."
+        },
+        {
+          "facet": "artistic_interests",
+          "item": "Cares how things look, sound or feel, with taste",
+          "score": 2,
+          "evidence": "Dozens of threads on hit feel, film grain and darkroom print tones."
+        },
+        {
+          "facet": "emotionality",
+          "item": "Notices and names their own feelings",
+          "score": null,
+          "evidence": "Nothing in the chats either way"
+        },
+        {
+          "facet": "adventurousness",
+          "item": "Tries unfamiliar places, tools and ways of doing things",
+          "score": 2,
+          "evidence": "Tried three new ridge routes in a year and rebuilt his own stove kit."
+        },
+        {
+          "facet": "intellect",
+          "item": "Takes things apart to understand the principle",
+          "score": 2,
+          "evidence": "Takes watch movements apart and works out balance frequencies to see why."
+        },
+        {
+          "facet": "liberalism",
+          "item": "Questions conventions and authority; rewrites the rules",
+          "score": 2,
+          "evidence": "Keeps cutting systems that every game in the genre ships with."
         }
       ]
     },
     "conscientiousness": {
-      "score": 80,
+      "score": 67,
       "note": "Weighs gear to the gram, keeps clean RAID backups, and refuses to leave edge cases sloppy.",
       "checks": [
         {
-          "item": "Verifies metrics on real hardware before deciding",
+          "facet": "self_efficacy",
+          "item": "Expects to work problems out and does",
           "score": 2,
-          "evidence": "Weighs stakes on a kitchen scale, inspects frame-time graphs, and monitors drive telemetry."
+          "evidence": "Fixes his server, his watches and his mod tools himself."
         },
         {
-          "item": "Rebuilds broken foundations instead of patching",
-          "score": 2,
-          "evidence": "Binned spaghetti mod scripts cleanly to eliminate lingering bugs."
-        },
-        {
-          "item": "Automates recurring maintenance with scripts",
-          "score": 2,
-          "evidence": "Runs unattended ZFS scrubs, backups, and UPS shutdown scripts."
-        },
-        {
-          "item": "Cuts low-impact bloat decisively before launch",
+          "facet": "orderliness",
+          "item": "Keeps names, structure, files and plans organized",
           "score": 1,
-          "evidence": "Deleted half a finished crafting tree three weeks before playtest, forcing tight triage."
+          "evidence": "Gear lists are tracked to the gram, work files less so."
         },
         {
-          "item": "Maintains exacting tolerances during late polish",
+          "facet": "dutifulness",
+          "item": "Keeps their word and follows their own rules",
           "score": 1,
-          "evidence": "Re-tunes two frames of hit-stop at 2 AM until hand-feel clicks."
+          "evidence": "Mostly ships what he promised the mod community, sometimes late."
+        },
+        {
+          "facet": "achievement_striving",
+          "item": "Sets a high bar, not just passable",
+          "score": 2,
+          "evidence": "Will not ship until the frame-time curve is clean."
+        },
+        {
+          "facet": "self_discipline",
+          "item": "Finishes what they start",
+          "score": 1,
+          "evidence": "Finishes the main project; side tools often stall halfway."
+        },
+        {
+          "facet": "cautiousness",
+          "item": "Checks, backs up and confirms before acting",
+          "score": 1,
+          "evidence": "Backs up the server first, but rushed and bent hairsprings at the bench."
         }
       ]
     },
     "extraversion": {
-      "score": 30,
+      "score": 40,
       "note": "Recharges on multi-day solo ridge hikes and quiet late-night bench work.",
       "checks": [
         {
-          "item": "Relies on group consensus before acting",
-          "score": 0,
-          "evidence": "Makes system cuts and gear picks independently without polling a crowd."
-        },
-        {
-          "item": "Energized by frequent social gatherings",
-          "score": 0,
-          "evidence": "Recharges through multi-day solo ridge hikes and quiet workbench sessions."
-        },
-        {
-          "item": "Uses rapid dialogue to stress-test assumptions",
+          "facet": "friendliness",
+          "item": "Warm and friendly toward people",
           "score": 1,
-          "evidence": "Spars directly with AI to poke holes in mechanics during solo work hours."
+          "evidence": "Polite but brief with players."
         },
         {
-          "item": "Shares practical configs and field fixes with peers",
-          "score": 2,
-          "evidence": "Helps friends tune compact builds and shares clean configs generously."
-        },
-        {
-          "item": "Processes thoughts aloud in chatty tangents",
+          "facet": "gregariousness",
+          "item": "Seeks out company and groups",
           "score": 0,
-          "evidence": "Keeps prompts terse and jumps straight back to testing."
+          "evidence": "Hikes and builds almost entirely alone."
+        },
+        {
+          "facet": "assertiveness",
+          "item": "Takes charge and states what they want",
+          "score": 2,
+          "evidence": "Says \"cut that part\" again and again."
+        },
+        {
+          "facet": "activity_level",
+          "item": "Fast pace, many things at once",
+          "score": 0,
+          "evidence": "Works on one thing at a time, slowly."
+        },
+        {
+          "facet": "excitement_seeking",
+          "item": "Goes after thrills and novelty",
+          "score": 1,
+          "evidence": "Likes hard ridges, not crowds or noise."
+        },
+        {
+          "facet": "cheerfulness",
+          "item": "Upbeat tone, jokes, enthusiasm",
+          "score": null,
+          "evidence": "Nothing in the chats either way"
         }
       ]
     },
@@ -199,60 +232,82 @@
       "note": "Zero filter when critiquing bad UX or hype claims, generous sharing configs and spares with friends.",
       "checks": [
         {
-          "item": "Uses polite softening before calling out flaws",
+          "facet": "trust",
+          "item": "Takes what others say at face value",
           "score": 0,
-          "evidence": "Calls bloated trees and brittle workarounds out directly without sugarcoating."
+          "evidence": "Wants the numbers before believing a claim."
         },
         {
-          "item": "Compromises to keep surface harmony",
-          "score": 0,
-          "evidence": "Refuses to leave dead mechanics in place just to avoid hurting attachment."
-        },
-        {
-          "item": "Accepts default claims without pushback",
-          "score": 1,
-          "evidence": "Only keeps conventional advice after stress-testing it under load."
-        },
-        {
-          "item": "Generous and patient with straight-shooting peers",
+          "facet": "morality",
+          "item": "Straightforward and sincere",
           "score": 2,
-          "evidence": "Unhesitatingly helps friends debug rigs and shares spares openly."
+          "evidence": "Says what he thinks, plainly."
         },
         {
-          "item": "Frames design feedback around player comfort",
+          "facet": "altruism",
+          "item": "Goes out of their way to help others",
           "score": 1,
-          "evidence": "Blames UI designers—never players—when a screen confuses newcomers."
+          "evidence": "Wrote free balance mods for the community for years."
+        },
+        {
+          "facet": "cooperation",
+          "item": "Gives ground in a disagreement",
+          "score": 0,
+          "evidence": "Rarely gives ground on how combat should feel."
+        },
+        {
+          "facet": "modesty",
+          "item": "Plays down their own achievements",
+          "score": 1,
+          "evidence": "Rarely brags, but is sure of his work."
+        },
+        {
+          "facet": "sympathy",
+          "item": "Moved by other people's situations",
+          "score": null,
+          "evidence": "Nothing in the chats either way"
         }
       ]
     },
     "emotional_stability": {
-      "score": 70,
+      "score": 75,
       "note": "Blunt when something wastes his time, steady under crunch once the real bottleneck is pinned down.",
       "checks": [
         {
-          "item": "Stays calm through repeated tool regressions",
-          "score": 1,
-          "evidence": "Calls out wasted steps bluntly, yet stays locked on isolating the bottleneck."
-        },
-        {
-          "item": "Treats failed attempts as bench calibration data",
+          "facet": "anxiety",
+          "item": "Rarely worried about what might go wrong",
           "score": 2,
-          "evidence": "Bent two watch hairsprings across three failed tries before nailing 4 sec/day."
+          "evidence": "Calm while rebuilding a system a week before playtest."
         },
         {
-          "item": "Handles scrapping sunk work without panic",
+          "facet": "anger",
+          "item": "Slow to get irritated",
+          "score": 1,
+          "evidence": "Grumbles when tools keep failing, then gets back to it."
+        },
+        {
+          "facet": "depression",
+          "item": "Not assessed on a public page",
+          "score": null,
+          "evidence": "Not assessed on a public page"
+        },
+        {
+          "facet": "self_consciousness",
+          "item": "Not assessed on a public page",
+          "score": null,
+          "evidence": "Not assessed on a public page"
+        },
+        {
+          "facet": "immoderation",
+          "item": "Holds back impulses",
+          "score": 1,
+          "evidence": "Buys gear on a whim, then returns what he does not need."
+        },
+        {
+          "facet": "vulnerability",
+          "item": "Stays steady under pressure",
           "score": 2,
-          "evidence": "Cut two months of crafting recipes calmly when playtests exposed pacing drag."
-        },
-        {
-          "item": "Keeps debugging messages free of emotional spirals",
-          "score": 1,
-          "evidence": "Curt when annoyed by filler, quickly returns to dry technical specifics."
-        },
-        {
-          "item": "Resets immediately once root cause is pinned",
-          "score": 1,
-          "evidence": "Pushes straight to the next bench test as soon as frame data makes sense."
+          "evidence": "Failed three watch repairs and kept going."
         }
       ]
     }
@@ -263,144 +318,188 @@
       {
         "axis": "EI",
         "lean": "I",
-        "strength": 80,
+        "strength": 92,
         "note": "Thinks clearest off-grid on a trail or alone at a workbench without meeting noise.",
         "quotes": [
           "let me debug the frame timing alone first"
         ],
         "checks": [
           {
-            "item": "Recharges on multi-day solo trails and bench hours",
+            "facet": "recharge",
+            "item": "Recharges with people (E) or alone (I)",
             "lean": 1,
-            "evidence": "Clears head off-grid on trails and late-night quiet sessions."
+            "evidence": "Spends time off alone on the trail."
           },
           {
-            "item": "Favors crisp answers over small talk",
+            "facet": "think_mode",
+            "item": "Thinks out loud with others (E) or alone first (I)",
             "lean": 1,
-            "evidence": "Asks directly for weights, frame graphs, and deletions."
+            "evidence": "Asks only after he has thought it through."
           },
           {
-            "item": "Works through setbacks privately before sharing",
+            "facet": "work_setting",
+            "item": "Works best in a group (E) or alone (I)",
             "lean": 1,
-            "evidence": "Debugs watch movements and combat loops solo until clean."
+            "evidence": "Builds the whole game solo."
           },
           {
-            "item": "Peaks during quiet late-evening focus blocks",
+            "facet": "breadth",
+            "item": "Wide social circle (E) or a few close ties (I)",
             "lean": 1,
-            "evidence": "Highest prompt density clusters around 22:00–00:00."
+            "evidence": "Talks with the same few players."
           },
           {
-            "item": "Collaborates smoothly with trusted playtesters",
-            "lean": -1,
-            "evidence": "Runs focused hands-on playtests with small friend groups."
+            "facet": "visibility",
+            "item": "Enjoys the spotlight (E) or avoids it (I)",
+            "lean": 0,
+            "evidence": "Publishes mods publicly but stays out of view."
+          },
+          {
+            "facet": "talk_ratio",
+            "item": "Talks more (E) or listens more (I)",
+            "lean": 1,
+            "evidence": "Short messages that stop at the point."
           }
         ]
       },
       {
         "axis": "SN",
         "lean": "S",
-        "strength": 60,
+        "strength": 83,
         "note": "Grounds design calls in tangible weight, tactile feedback, and measurable frame data.",
         "quotes": [
           "put it on the scale before calling it light"
         ],
         "checks": [
           {
-            "item": "Decides from tangible hand-feel, grams, and FPS",
+            "facet": "facts_vs_why",
+            "item": "Wants facts and steps (S) or the why (N)",
             "lean": -1,
-            "evidence": "Measures pack items on kitchen scales and reads frame-time graphs."
+            "evidence": "Keeps asking for frame data and exact numbers."
           },
           {
-            "item": "Trusts physical disassembly over spec sheets",
+            "facet": "present_future",
+            "item": "Focused on now (S) or on where it is heading (N)",
             "lean": -1,
-            "evidence": "Tests tarps in storm rain and unplugs RAID drives live."
+            "evidence": "Talks about how this build feels right now."
           },
           {
-            "item": "Abstracts shared physics across domains",
+            "facet": "proven_vs_theory",
+            "item": "Trusts what was tested (S) or theory (N)",
+            "lean": -1,
+            "evidence": "Gear only counts once it has been tested in rain."
+          },
+          {
+            "facet": "retelling",
+            "item": "Tells what happened (S) or what it meant (N)",
+            "lean": -1,
+            "evidence": "Reports what happened, step by step."
+          },
+          {
+            "facet": "status_quo",
+            "item": "Improves step by step (S) or redesigns (N)",
             "lean": 1,
-            "evidence": "Links ITX airflow physics and mechanical watch pivots cleanly."
+            "evidence": "Twice threw out a tool and rewrote it."
           },
           {
-            "item": "Builds touchable prototypes before theorizing",
+            "facet": "details_first",
+            "item": "Builds up from details (S) or down from the big picture (N)",
             "lean": -1,
-            "evidence": "Feels combat loops at 30 FPS before debating abstract balance docs."
-          },
-          {
-            "item": "Designs clean long-term data schemas",
-            "lean": 1,
-            "evidence": "Replaced ad-hoc mod scripts with a clean data-driven engine."
+            "evidence": "Tunes from single hits upward."
           }
         ]
       },
       {
         "axis": "TF",
         "lean": "T",
-        "strength": 90,
+        "strength": 92,
         "note": "Cuts favorite mechanics without hesitation whenever real playtesting proves they drag pacing.",
         "quotes": [
           "don't add another toggle—tell me what we can delete"
         ],
         "checks": [
           {
-            "item": "Cuts or keeps features purely by pacing and utility",
+            "facet": "decision_basis",
+            "item": "Decides by logic and cost (T) or values and feelings (F)",
             "lean": -1,
-            "evidence": "Deleted half a crafting tree three weeks before playtest."
+            "evidence": "Decides by weight and payoff."
           },
           {
-            "item": "Critiques weak design straight to the point",
+            "facet": "feedback",
+            "item": "Says flaws straight (T) or softens them (F)",
             "lean": -1,
-            "evidence": "Rejects hype jargon and brittle workarounds bluntly."
+            "evidence": "Says exactly where it feels stiff."
           },
           {
-            "item": "Trusts physical measurement over social reassurance",
+            "facet": "fairness",
+            "item": "Same rule for everyone (T) or exceptions (F)",
             "lean": -1,
-            "evidence": "Thermal curves and frame pacing outrank opinion every time."
+            "evidence": "No balance exceptions for anyone."
           },
           {
-            "item": "Walks away cleanly from sunk work",
+            "facet": "fix_things_people",
+            "item": "Fixes the problem (T) or looks after the person (F)",
             "lean": -1,
-            "evidence": "Binned years of janky scripts without sentimental hesitation."
+            "evidence": "Talks about how to fix it."
           },
           {
-            "item": "Respects player intuition in tutorial UX",
+            "facet": "emotion_comfort",
+            "item": "Keeps emotion out (T) or counts feelings in (F)",
+            "lean": -1,
+            "evidence": "Cut two months of work without hesitation."
+          },
+          {
+            "facet": "respect_vs_liked",
+            "item": "Wants respect (T) or to be liked (F)",
             "lean": 0,
-            "evidence": "Holds designers accountable when players miss unclear cues."
+            "evidence": "No clear lean."
           }
         ]
       },
       {
         "axis": "JP",
         "lean": "P",
-        "strength": 70,
+        "strength": 75,
         "note": "Keeps prototypes loose while hunting the core feel, then locks tolerances tight before release.",
         "quotes": [
           "stop patching at midnight, redraw it tomorrow"
         ],
         "checks": [
           {
-            "item": "Keeps early mechanics fluid until combat clicks",
-            "lean": 1,
-            "evidence": "Tweaks frames late into the night while hunting crisp hit-stop."
-          },
-          {
-            "item": "Locks tolerances tight prior to release",
-            "lean": -1,
-            "evidence": "Enforces strict freeze points and clean NAS backup schedules."
-          },
-          {
-            "item": "Adapts gear and plans dynamically on real trails",
-            "lean": 1,
-            "evidence": "Iterates ultralight kit iteratively against changing mountain weather."
-          },
-          {
-            "item": "Lets real playtest friction reshape scope organically",
-            "lean": 1,
-            "evidence": "Drops whole subsystems when live play reveals cleaner pacing."
-          },
-          {
-            "item": "Separates structured studio work from freeform craft",
+            "facet": "plan_ahead",
+            "item": "Plans well ahead (J) or decides late (P)",
             "lean": 0,
-            "evidence": "Balances disciplined server tooling with unhurried analog printing."
+            "evidence": "Plans hikes early but changes game features late."
+          },
+          {
+            "facet": "lists_specs",
+            "item": "Writes lists first (J) or adjusts as they go (P)",
+            "lean": -1,
+            "evidence": "Writes a gear list before every trip."
+          },
+          {
+            "facet": "closure",
+            "item": "Wants things closed (J) or keeps options open (P)",
+            "lean": 1,
+            "evidence": "Keeps several prototypes open at once."
+          },
+          {
+            "facet": "tidy",
+            "item": "Keeps things in place (J) or sorts later (P)",
+            "lean": 1,
+            "evidence": "Lets work files pile up."
+          },
+          {
+            "facet": "start_finish",
+            "item": "Done right away (J) or bursts near the deadline (P)",
+            "lean": 1,
+            "evidence": "Does most of it in bursts before playtest."
+          },
+          {
+            "facet": "prepare_improvise",
+            "item": "Prepares first (J) or improvises (P)",
+            "lean": 1,
+            "evidence": "Tunes combat by playing and changing on the spot."
           }
         ]
       }
@@ -572,16 +671,39 @@
       "count": 188
     },
     {
+      "phrase": "damn",
+      "count": 171,
+      "kind": "profanity"
+    },
+    {
       "phrase": "show me frame data",
       "count": 135
+    },
+    {
+      "phrase": "um",
+      "count": 120,
+      "kind": "fillers"
     },
     {
       "phrase": "why add another",
       "count": 109
     },
     {
+      "phrase": "ok",
+      "count": 96,
+      "kind": "shortcuts"
+    },
+    {
       "phrase": "feels stiff",
       "count": 82
+    },
+    {
+      "phrase": "back it up first",
+      "count": 64
+    },
+    {
+      "phrase": "close enough",
+      "count": 51
     }
   ],
   "sources": [
@@ -627,5 +749,10 @@
       "date": "2026-12-14",
       "summary": "Generated standalone demo persona Milo for the public showcase."
     }
+  ],
+  "catchphrase_ignore": [
+    "profanity",
+    "fillers",
+    "shortcuts"
   ]
 }

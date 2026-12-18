@@ -30,10 +30,10 @@ Run `python3 --version`, then `python --version`, then `py -3 --version`; use th
 
 If there is no Python: tell the user the one command that installs it (Windows `winget install Python.Python.3.13`, macOS `brew install python` or `xcode-select --install`, Linux your package manager), and offer to run it. If they decline, follow `references/sources.md` and read the log files with your own file tools instead (slower, more tokens).
 
-## Step 1 — two questions, asked together
+## Step 1 — three questions, asked together
 
 Run `PY SCRIPT status` first: it shows whether a profile already exists and the saved `config` (including `ignore` from an earlier run).
-Then ask both questions in one go — one picker call holding two questions, or one chat message. If the user already said which way to read (for example `/who-am-i start`, `/who-am-i choose`, or "just start"), ask only question 2.
+Then ask all three questions in one go — one picker call holding three questions, or one chat message. If the user already said which way to read (for example `/who-am-i start`, `/who-am-i choose`, or "just start"), ask only questions 2 and 3. Never answer these questions for the user, not even with the defaults — only skip one the user has already answered in their own words.
 
 **Question 1 — what to read** (pick one):
 
@@ -51,6 +51,14 @@ If a profile already exists, add a note that option 1 makes a new run (earlier r
 
 In Traditional Chinese ask exactly 「最常講的詞要忽略哪些？」 with the options `髒話` `語助詞` `快捷指令`; when the picker has a line under each option, put 「自己打字用的縮寫指令，例如 y、gg、cmt」 under `快捷指令`. In other languages translate them plainly.
 Pre-select what `config.ignore` holds; when it has never been set, pre-select all three. If the picker cannot pre-select, add 「（預設三個都忽略）」 (or the same in the user's language) to the question, and treat a skipped question as the default.
+This only sets what the page hides at first: every phrase is kept with its kind, and the page has a switch for each kind, so the user can change it later without running the skill again.
+
+**Question 3 — anything besides AI chats?** (pick one): read a CV, autobiography, journal or notes folder too, so the timeline can reach back before the first AI chat.
+
+1. **No, AI chats only**
+2. **Yes — I'll tell you the folder**
+
+In Traditional Chinese ask 「要不要一起讀履歷、自傳、筆記這類資料夾？」 with 1. **不用，只讀 AI 對話** 2. **要，我接著告訴你資料夾在哪**. If the user picks 2, ask for the folder path(s) in chat right away (free text) before Step 2.
 
 **No picker in this tool?** Put both questions in one message as a numbered list, end your turn, and let the user type the answer. For example in Traditional Chinese:
 
@@ -58,12 +66,15 @@ Pre-select what `config.ignore` holds; when it has never been set, pre-select al
 1. 要讀哪些對話？
    1) 直接開始（推薦）
    2) 自己選範圍
-2. 最常講的詞要忽略哪些？（預設三個都忽略）
+2. 最常講的詞要忽略哪些？（預設三個都忽略，之後在頁面上也能切換）
    1) 髒話
    2) 語助詞
    3) 快捷指令（自己打字用的縮寫指令，例如 y、gg、cmt）
+3. 要不要一起讀履歷、自傳、筆記這類資料夾？
+   1) 不用，只讀 AI 對話
+   2) 要（把資料夾位置貼給我）
 
-兩題都照預設就回「好」；要改就打編號，例如「1：2」「2：1 3」，第 2 題都不忽略打「2：0」。
+三題都照預設（直接開始、三種都忽略、不用）就回「好」；要改就打編號，例如「1：2」「2：1 3」「3：2 D:\我的文件\履歷」，第 2 題都不忽略打「2：0」。
 ```
 
 Save question 2 right away: `PY SCRIPT configure --ignore <chosen ids, comma-separated from profanity,fillers,shortcuts>` (`--ignore ""` when the user wants none left out).
@@ -74,7 +85,7 @@ Run `PY SCRIPT discover`. Tell the user in one line what was found (source names
 
 If nothing was found, say so plainly and go to **Choose what to read** — web chats and folders are then the only sources.
 
-**Start now:** run `PY SCRIPT configure --sources <every id where web_export is false, plus web ids already imported>` and go to Step 4.
+**Start now:** run `PY SCRIPT configure --sources <every id where web_export is false, plus web ids already imported>` (add `--include "<folder>"` for each folder from question 3) and go to Step 4.
 
 **Choose what to read:** ask these, one at a time, each one skippable:
 
@@ -110,7 +121,7 @@ Read **every** corpus file — do not sample. **Filter out non-public sensitivit
 - **Decisions**: moments where they chose, changed or reversed something — what, the reason they gave, date.
 - **Repeated asks and pushes**: things they asked for or pushed for, each with its dates and count.
 - **Personality signals**: for each Big Five trait and each MBTI axis, the specific thing they said or did that bears on it (both directions), with dates and count.
-- **Turning points**: changes in life, work, beliefs or habits they stated themselves, with dates.
+- **Turning points**: changes in life, work, beliefs or habits they stated themselves, with dates — and for each, what they were stuck on or wanted before, what they decided or did (name the concrete thing: the tool, the trip, the problem), and what was different after. A CV or autobiography from question 3 counts: take every change of field, role or direction from it with its dates.
 
 **Record, don't judge.** Notes say what the user said or did and how many times — never what that means about them. Write "asked about baked lobster once (2026-12-03)", not "loves baked lobster". When something comes up again, add the new date and raise the count instead of writing a new line. The count is the evidence: the more times something appears, the stronger the tendency — no adjective is needed on top of it.
 
@@ -133,23 +144,23 @@ These are a record of cause and effect that a future AI can search ("what did I 
 
 Write `~/who-am-i/data.json` exactly as described in `references/data-schema.md`. The bar:
 
-- **Only counts make a trait.** Every sentence in portrait, drivers, decisions, keywords and the MBTI notes must rest on things the notes show happening again and again, across different dates and topics. Something that appears once or twice is a single event, never a habit, preference, trait or flaw — leave it out. Never fill a field with a guess because the schema has a slot for it; a shorter page is better than an invented one.
+- **Only counts make a trait.** Every sentence in portrait, drivers, decisions, keywords and the MBTI notes must rest on things the notes show happening again and again, across different dates and topics. Something that appears once or twice is a single event, never a habit, preference, trait or flaw — leave it out. Never fill a field with a guess because the schema has a slot for it; a shorter page is better than an invented one. (The timeline is the exception: a turning point happens once by nature — see **Timeline** below.)
 - **Portrait, drivers, decisions** describe the inner engine: what they want, what keeps them going, the loop they use to decide, where their life turned. Never a résumé, never a list of possessions, products or achievements.
 - **Write every string by Writing Style & Localization above.** Say plainly how they actually think and get things done — no lecturing, no flattery for its own sake, no résumé/bio openings (age, career-switch stories), and no forced name-dropping parallelisms ("from X, Y, to Z...").
-- **Keep the page dignified yet authentic** — people screenshot and publish it. Leave out health and mental-health details, vulnerable personal insecurities, self-harm, sex, religion, legal trouble, exact money amounts or account details, and other people's names (write "a friend", "a coworker"). Profanity and blunt humor stay in `catchphrases` unless the user chose to leave profanity out in Step 1.
+- **Keep the page dignified yet authentic** — people screenshot and publish it. Leave out health and mental-health details, vulnerable personal insecurities, self-harm, sex, religion, legal trouble, exact money amounts or account details, and other people's names (write "a friend", "a coworker"). Profanity and blunt humor stay in `catchphrases`, tagged so the page can hide them (see the catchphrases bullet).
 - **Do NOT paste raw chat transcripts or unedited quotes onto the public page** — omit `quote` and `quotes` (or leave them out of the rendered showcase) and express every insight cleanly in your own polished editorial voice.
-- **Scores (strictly rubric-computed, never guessed)**: follow `references/rubric.md` (5 Big Five checks per dimension scored `0`/`1`/`2` → `score = sum * 10`; 5 MBTI checks per axis scored `-1`/`0`/`+1` → `strength = 50 + abs(sum) * 10`). Include all 25+20 `checks` with concrete behavioral evidence inside `data.json` so `whoami.py validate` enforces the formula and the UI `計分依據` modal shows exact justification. Optionally attach a dark-cosmic MBTI archetype badge image in `mbti.image`.
+- **Scores (strictly rubric-computed, never guessed)**: follow `references/rubric.md` — 6 Big Five checks per dimension (the IPIP-NEO facets) scored `0`/`1`/`2`, or `null` when the messages show nothing → `score = round(sum / (2 × observed) × 100)`; 6 MBTI checks per axis scored `-1`/`0`/`+1`, or `null` → `strength = 50 + round(abs(sum) / observed × 50)`. Write each check's `item` in the user's language as the rubric's check, and its `evidence` as what the user did and how often. `null` means "the chats say nothing", never "low"; talking to an AI is not talking to people, so do not score people-facing checks from how they treat an assistant. Include all 30+24 `checks` so `whoami.py validate` enforces the formula and the page's scoring popup shows the reasoning. Optionally attach a dark-cosmic MBTI archetype badge image in `mbti.image`.
 - **title**, **headline** and **keywords**: an understated, composed positioning label (at most 24 characters — avoid cringe nicknames or grandiose titles), a high-level `headline` stating the person's overarching personality and thinking direction (never biographical details, job history, or specific hobbies — keep those for portrait and timeline), and exactly 3 concise keywords.
 - **MBTI**: focus each axis `note` on concrete observable work/decision patterns.
 - **Topics**: 3–10, `share` = rough percent of their conversations, adding up to about 100.
-- **Timeline**: 3–10 turning points, oldest first.
+- **Timeline**: 4–8 turning points, oldest first, reaching as far back as the sources go (a CV or autobiography from question 3 included). The bar is not repetition but that the user said it happened and it changed their direction. Each `body` is one sentence that carries the whole turn: what they were stuck on or wanted → what they decided or did, naming the concrete thing (the trip, the tool, the problem) → what was different after. Spread the entries across different parts of life (work, money, travel, hobbies, how they work); never two entries on the same thread. The three topics with the largest `share` must each have their turning point on the timeline — what they talk about most is where their direction changed most. Leave out milestones that changed nothing on their own (a first job, a course finished) unless the user said it turned them, and leave out employer names, school names and awards.
 - **Aphorisms (situational quote cards, keep `哲理金句` heading intact)**: pick 6–12 genuinely high-signal lines across the corpus (never invent lines). Every selection must obey these 5 calibrated rules:
   1. **Full deep corpus read — NEVER regex/keyword pre-filter**: read every extracted corpus file in full and never skip rough/profane messages ("話糙理不糙" often hides the sharpest insights).
   2. **Two-layer card (`context` + `text` + 2–4 char `tag`)**: give each card a one-line situational `context` (when/why this was said) above the main quote `text`. Reject lines that still need half a page of backstory or narrow domain-specific jargon to land.
   3. **Strong contrast, imagery, or genuine personal reflection**: favor cross-domain laws, stark comparisons, or authentic worldview lines (reject generic clichés, hostile/vengeful venting, narrow AI-prompting scolding, or niche trading mechanics).
   4. **One strongest card per concept**: merge overlapping ideas and keep only the sharpest version.
   5. **Natural spoken phrasing (never force single-line compression)**: clean up typos, filler, mixed-language clutter, and profanity into smooth spoken language, following Writing Style & Localization.
-- `activity`, `hours`, `catchphrases`, `sources` and `stats`: copy `page_activity`, `page_hours`, `page_sources` and `page_stats` from the `extract` output as they are; for `catchphrases`, start from `page_catchphrases` (about 30 candidates, most frequent first), drop every phrase that belongs to a kind listed in `catchphrase_ignore` (`profanity`, `fillers`, `shortcuts` as described in Step 1 — judge each phrase yourself, in any language) plus table headers or system noise, and keep the first 15 in the same order.
+- `activity`, `hours`, `catchphrases`, `sources` and `stats`: copy `page_activity`, `page_hours`, `page_sources` and `page_stats` from the `extract` output as they are; for `catchphrases`, start from `page_catchphrases` (about 60 candidates, most frequent first): drop only table headers and system noise, keep the rest in the same order, and give each phrase that is profanity, a filler or a shortcut (as described in Step 1 — judge each phrase yourself, in any language) a `kind` of `profanity`, `fillers` or `shortcuts`; ordinary phrases get no `kind`. Copy `catchphrase_ignore` from the `extract` output as it is — the page starts with those kinds hidden and has a switch for each.
 - Add `{"date": today, "summary": "..."}` to `updates`.
 
 ## Step 7.5 — polish and public-safety check
@@ -159,7 +170,8 @@ Before validating and rendering, re-read every string in `~/who-am-i/data.json` 
 1. Read every sentence aloud in the user's regional speech (Writing Style & Localization) and rewrite any that sounds stiff, translated, report-like, résumé-like, name-dropping, or cringe.
 2. Confirm no private emotional vulnerability, personal relationships, or raw conversational quote leaked into the public data (profanity inside `catchphrases` stays only when the user did not choose to leave it out).
 3. Confirm `title` and `headline` express high-level personality direction cleanly rather than bio details or parody nicknames.
-4. **Public-showcase Stranger Test for every aphorism**: ask of each card, *"If a sharp stranger or hiring manager saw this on GitHub, would they think 'this person has genuine depth and taste'?"* Replace any quote that feels hostile, narrow, or embarrassing before running `render`.
+4. **Timeline check**: every entry has a concrete before → what they did → after; no two entries on the same thread; the three largest topics each have an entry; the earliest entry is as early as the sources allow.
+5. **Public-showcase Stranger Test for every aphorism**: ask of each card, *"If a sharp stranger or hiring manager saw this on GitHub, would they think 'this person has genuine depth and taste'?"* Replace any quote that feels hostile, narrow, or embarrassing before running `render`.
 
 ## Step 8 — check, render, remember
 

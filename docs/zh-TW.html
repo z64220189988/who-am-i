@@ -717,6 +717,49 @@
     }
 
     /* Catchphrases */
+    /* 三個開關：亮的就是有算進排行 */
+    .phrase-kinds {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: -6px 0 16px;
+    }
+
+    .phrase-kinds-label {
+      font-size: 13px;
+      color: var(--ink-dim);
+      margin-right: 2px;
+    }
+
+    .phrase-kind {
+      min-height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: var(--ink-dim);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .phrase-kind[aria-pressed="true"] {
+      color: #ffffff;
+      border-color: rgba(255, 92, 168, 0.6);
+      background: rgba(244, 63, 142, 0.18);
+    }
+
+    .phrase-kind:focus-visible {
+      outline: 2px solid #ff5ca8;
+      outline-offset: 2px;
+    }
+
+    @media (pointer: coarse) {
+      .phrase-kind { min-height: 44px; }
+    }
+
     .phrase-list {
       list-style: none;
       margin: 0;
@@ -924,8 +967,9 @@
 
     /* Share Card Preview Modal */
     .share-modal {
-      width: min(680px, 100%);
-      max-height: 90vh;
+      width: min(1000px, 100%);
+      max-height: 94vh;
+      max-height: 94dvh;
       overflow: hidden;
       border-radius: 20px;
       background: #0d0c18;
@@ -970,9 +1014,18 @@
       padding: 12px;
     }
 
+    /* 預覽撐到視窗高度：扣掉上面標題列、下面按鈕列和留白 */
+    /* 手機上預覽圖要盡量寬：分享卡視窗兩邊和框的留白縮小 */
+    @media (max-width: 560px) {
+      #share-modal { padding: 10px; }
+      #share-modal .share-modal { padding: 16px 14px 16px; }
+      #share-modal .share-preview-stage { padding: 4px; }
+    }
+
     .share-preview-stage img {
       display: block;
-      max-height: 60vh;
+      max-height: calc(94vh - 210px);
+      max-height: calc(94dvh - 210px);
       width: auto;
       max-width: 100%;
       border-radius: 10px;
@@ -1191,6 +1244,14 @@
       color: #c084fc;
       background: rgba(168, 85, 247, 0.16);
       border: 1px solid rgba(192, 132, 252, 0.3);
+    }
+
+    /* 看不出來的題目不計分：灰色，跟有分數的分開 */
+    .rubric-score-pill.unseen {
+      font-family: inherit;
+      color: var(--ink-dim);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.14);
     }
 
     .mbti-axes {
@@ -1717,6 +1778,7 @@
           <article class="glass-card col-5 reveal">
             <p class="card-kicker" data-i18n="phrasesKicker">高頻語氣</p>
             <h3 class="card-title" data-i18n="phrasesTitle">最常講的詞</h3>
+            <div class="phrase-kinds" id="phrase-kinds" role="group" hidden></div>
             <ul class="phrase-list" id="phrase-list"></ul>
           </article>
         </div>
@@ -1837,7 +1899,7 @@
   </div>
 
   <script>
-    const PAYLOAD = {"schema": 1, "lang": "zh-TW", "generated_at": "2026-12-14", "subject": "Milo · Demo", "title": "極簡系統控", "keywords": ["先減後加", "手感優先", "可修才信任"], "headline": "把多餘機制刪到只剩手感，剩下的交給物理規律說話。", "portrait": ["Milo 是做獨立遊戲戰鬥與經濟系統的策劃，過日子跟打理登山輕量化裝備一樣：只要這件東西佔了重量卻沒在淋雨的山稜線上幫到忙，就直接放回抽屜。", "週末會坐在桌前拆解機械錶機芯、維護家裡的自架影音伺服器。對 AI 跟人說話都直來直往，受不了空泛客套與硬疊上去的補丁，寧可把歪掉的東西整個砍掉重來。"], "drivers": [{"title": "每一克都要對得起重量", "body": "不管是打包四天縱走、設計技能樹還是整理家用主機，沒發揮作用的冗餘只會拖垮真正重要的部分。"}, {"title": "只信任拆得開、修得了的東西", "body": "很排斥封死不能動的黑盒子。從機械錶機芯、腳本到儲存設備，能自己打開檢查維修才放得下心。"}, {"title": "看真實體感，不迷信規格表", "body": "帳面數值再漂亮，不如實際拿起裝備、扣下板機或轉開錶冠那一秒的手感；體感對不上就重調。"}], "decisions": [{"title": "要加新東西前，先想能刪掉什麼", "body": "覺得流程卡鈍時，習慣先找出兩個可以拿掉的累贅零件，而不是再多疊第三個按鈕。"}, {"title": "先拿最惡劣的情境試撞", "body": "帳篷挑狂風暴雨測試、戰鬥鎖低幀數試打、家用陣列直接拔硬碟演練救援，不看順風場。"}, {"title": "能實測的數值絕不用猜的", "body": "營釘秤到克、幀數抓曲線、硬碟看溫度與壞軌紀錄，手上拿到實際量測才拍板。"}, {"title": "小修當場落地，大改隔天重畫", "body": "數值微調直接改上去測；結構已經扭曲的問題不在半夜硬補，睡飽整張重畫。"}], "aphorisms": [{"tag": "戰鬥手感", "context": "檢視一套塞滿十幾種增益狀態的戰鬥介面", "text": "如果玩家要看表格才知道這刀砍得重不重，代表動作與音效已經做失敗了。"}, {"tag": "輕量化", "context": "出發多日縱走前最後一次攤開背包清點裝備", "text": "出門前因為焦慮塞進背包的備品，走到第三天全都會變成拖垮膝蓋的負擔。"}, {"tag": "修機械錶", "context": "在工作檯前校正一顆老機芯的走時誤差", "text": "磨壞的軸心靠上油是救不回來的，機芯沒洗乾淨前做什麼校正都只是白忙。"}, {"tag": "減法設計", "context": "審查一棵滿是加百分之二數值的技能樹", "text": "給十個無感的選項，遠不如兩個真正能改變打法的核心抉擇。"}, {"tag": "自架主機", "context": "把電影跟照片從漲價的雲端串流搬回家裡機櫃", "text": "租來的便利一開始都很划算，直到哪天平台隨手一改規則你就無路可退。"}, {"tag": "暗房沖印", "context": "拿暗房放大出來的銀鹽顆粒對比數位濾鏡", "text": "真實留下的瑕疵自帶呼吸感，刻意套上去的做舊感永遠看得出痕跡。"}, {"tag": "試玩測試", "context": "看新玩家卡在教學關卡的提示字前面", "text": "不要怪玩家沒把說明看清楚，畫面讓他們看得吃力本身就是設計方的責任。"}, {"tag": "硬體散熱", "context": "替緊湊小機殼重新調整進風道與風扇曲線", "text": "風道比燈效誠實得多，物理法則不會因為整線好看就少給你一度。"}, {"tag": "架構債", "context": "退回一份靠硬繞過檢查才跑得起來的腳本", "text": "半年後連自己都不敢碰的巧妙繞法，從來不叫聰明，只叫還沒爆發的債務。"}], "big_five": {"openness": {"score": 90, "note": "興趣跨度極大，從遊戲平衡公式一路玩到古董錶校正、暗房顯影跟山徑庇護所設計。", "checks": [{"item": "跨領域深度探索好奇", "score": 2, "evidence": "跨足遊戲系統設計、機械錶拆裝、輕量化裝備與底片暗房沖印。"}, {"item": "追問底層物理與設計因果", "score": 2, "evidence": "習慣從幀數、克數與空氣流道原理拆解手感問題，不迷信表象。"}, {"item": "自建工具取代現成商業黑盒子", "score": 2, "evidence": "自寫平衡資料引擎、自組家庭 NAS 與自動化備份腳本。"}, {"item": "把不同領域的減法原則互相參照", "score": 2, "evidence": "將登山減重「每克都要有用」的思維帶進技能樹裁剪。"}, {"item": "偶爾推演長期趨勢才決定是否下注", "score": 1, "evidence": "會思考雲端訂閱收費變卦風險，重點仍放在自己手上可掌握的實體。"}]}, "conscientiousness": {"score": 80, "note": "裝備重量斤斤計較、伺服器備份演練確實，絕不接受帶著明顯瑕疵交件。", "checks": [{"item": "實測數據拿到手才拍板定案", "score": 2, "evidence": "營釘上秤、戰鬥抓幀數曲線、硬碟監控溫度，不做憑空臆測。"}, {"item": "堅持把歪掉的底層結構打掉重練", "score": 2, "evidence": "拒絕在混亂模組上疊補丁，直接重寫資料驅動引擎。"}, {"item": "例行維運一概腳本自動化", "score": 2, "evidence": "RAID 巡檢、UPS 斷電關機與備份流程全交給腳本定期執行。"}, {"item": "試玩前勇於刪減不合標準的內容", "score": 1, "evidence": "試玩前三週果斷砍掉一半合成樹，有時會因此把時程逼得很緊。"}, {"item": "細節標準極高、容不下明顯瑕疵", "score": 1, "evidence": "深夜常為了兩幀卡肉手感微調不睡，追求體感完全吻合才停手。"}]}, "extraversion": {"score": 30, "note": "習慣獨自走長程山路或在深夜工作檯前沉澱思緒，不太參加無意義的社交。", "checks": [{"item": "靠團體社交與會議發想點子", "score": 0, "evidence": "核心架構與調校幾乎都在靜謐個人時段完成。"}, {"item": "頻繁安排朋友聚會與熱鬧活動", "score": 0, "evidence": "嗜好集中在單人長程縱走與深夜工作檯手作。"}, {"item": "偏好即時語言討論勝過安靜實測", "score": 1, "evidence": "會與 AI 反覆對辯設計假設，重視就事論事的對話效率。"}, {"item": "主動分享實測心得給固定小圈子", "score": 2, "evidence": "熱心幫朋友檢修裝備、共享設定檔與實測數據。"}, {"item": "靠大量聊天發洩才想得清楚", "score": 0, "evidence": "說話簡短直接，問題沒想透時偏好退回工作檯自己驗證。"}]}, "agreeableness": {"score": 40, "note": "挑設計毛病毫不留情面，但對真朋友修設備、分備品非常大方乾脆。", "checks": [{"item": "批評設計毛病前先用客套緩衝", "score": 0, "evidence": "覺得系統太重或教學設計不良時會直接指出痛點。"}, {"item": "為了氣氛妥協保留多餘功能", "score": 0, "evidence": "一旦實測證明某塊機制拖累節奏，不會因為花過力氣而妥協留下。"}, {"item": "容易順從外界主流預設建議", "score": 1, "evidence": "主流做法只有在實測站得住腳時才採信，否則一概重測。"}, {"item": "對認真動手的人保持耐心與肯定", "score": 2, "evidence": "遇見同好或願意拿實測說話的夥伴時，講話直率卻毫不藏私。"}, {"item": "優先考慮體諒對方感受而非事實", "score": 1, "evidence": "會顧及玩家體驗，不把介面難懂推給使用者粗心。"}]}, "emotional_stability": {"score": 70, "note": "遇到鬼打牆的廢話會立刻不耐煩，只要抓出真正的卡點就會瞬間冷靜收尾。", "checks": [{"item": "重複遭遇系統鬼打牆時仍穩得住", "score": 1, "evidence": "遇廢話會直接挑明不高興，但多數時候只聚焦怎麼拆掉它。"}, {"item": "能將失敗嘗試視為測試樣本", "score": 2, "evidence": "調錶弄歪兩根游絲、失敗三次後仍冷靜繼續摸清正確力度。"}, {"item": "面對大砍重做時心態穩不慌亂", "score": 2, "evidence": "願意為整體手感一口氣捨棄兩個月成品，不陷入沉沒成本焦慮。"}, {"item": "對話少見失控情緒化感嘆詞", "score": 1, "evidence": "句型偶爾銳利催促，核心仍然圍繞具體問題。"}, {"item": "一旦定位卡點就立刻冷靜收尾", "score": 1, "evidence": "找到幀數或硬體瓶頸後馬上切入執行，偶爾還是會吐槽幾句多餘設計。"}]}}, "mbti": {"type": "ISTP", "axes": [{"axis": "EI", "lean": "I", "strength": 80, "note": "最清楚的靈感幾乎都在沒有訊號的山徑上或深夜工作檯前一個人想出來的。", "checks": [{"item": "靠長程獨走與深夜獨處恢復專注", "lean": 1, "evidence": "常透過無訊號山徑縱走或深夜工作檯整理思路。"}, {"item": "追求極簡精準對話、不愛寒暄", "lean": 1, "evidence": "問題直指規格、重量與幀數，省掉多餘社交詞令。"}, {"item": "遇到失敗多半默默在桌前重測消化", "lean": 1, "evidence": "不把情緒丟進人群，習慣一個人搞懂零件哪裡出錯。"}, {"item": "深夜個人時段活躍度最高", "lean": 1, "evidence": "22:00 前後與深夜研究密度明顯高於白天。"}, {"item": "偶爾與同好交流測試數據與備品", "lean": -1, "evidence": "會跟朋友一起試玩找卡點並交流設定檔。"}]}, {"axis": "SN", "lean": "S", "strength": 60, "note": "判斷基準永遠落回拿得到、秤得出、量測得到的真實重量與幀數手感。", "checks": [{"item": "判斷依真實手感、克數與幀數出發", "lean": -1, "evidence": "每一克裝備上秤、每段攻擊抓實際幀數曲線。"}, {"item": "信賴親自拆裝與實地極端測試", "lean": -1, "evidence": "淋雨測試帳篷、實際拔硬碟驗證救援流程。"}, {"item": "從具體物理限制中提煉通用規律", "lean": 1, "evidence": "能把散熱風道跟機械機芯原則對比成一致的設計哲學。"}, {"item": "先做能摸到的原型再修正理論", "lean": -1, "evidence": "與其紙上談兵，更信任進測試房直接打幾場後的真實反應。"}, {"item": "願意預留未來架構乾淨空間", "lean": 1, "evidence": "把混亂腳本整塊砍掉改資料驅動，顧及半年後維護性。"}]}, {"axis": "TF", "lean": "T", "strength": 90, "note": "就算花了兩個月做的系統，只要實測拖慢節奏，一樣說砍就砍不手軟。", "checks": [{"item": "靠手感實效與結構重量做取捨", "lean": -1, "evidence": "任何多餘系統只要拖累節奏就整塊移除，不受情懷左右。"}, {"item": "挑毛病直截了當不拐彎抹角", "lean": -1, "evidence": "看介面混亂直接點出責任在設計方，不靠模糊安撫。"}, {"item": "相信物理與測試數據勝過口頭安慰", "lean": -1, "evidence": "散熱溫度、日差秒數與幀數表現擺在最高權重。"}, {"item": "果斷認賠砍掉做完一半的冗餘系統", "lean": -1, "evidence": "試玩前三週毫不猶豫捨棄兩個月的合成樹。"}, {"item": "做設計仍保有對使用者的同理直覺", "lean": 0, "evidence": "站在玩家視角要求介面一看就懂，反對把麻煩轉嫁使用者。"}]}, {"axis": "JP", "lean": "P", "strength": 70, "note": "摸索核心手感時保持開放試錯，一旦抓準手感立刻收緊規格與公差。", "checks": [{"item": "探索階段先保持原型彈性邊打邊調", "lean": 1, "evidence": "找尋核心打擊感時願意持續反覆推翻重試直到手感對味。"}, {"item": "一旦手感到位就收緊公差與冷凍版本", "lean": -1, "evidence": "定版前會用明確規格與檢查清單鎖死品質。"}, {"item": "享受即時拆解與應變實戰狀況", "lean": 1, "evidence": "擅長在實戰雨夜或突發機況中就地調整裝備配置。"}, {"item": "偏好從混亂原型中慢慢雕出最終輪廓", "lean": 1, "evidence": "習慣讓實測反應帶領刪減方向，不死守最初紙上排程。"}, {"item": "跨項目會隨興在多種手作嗜好間切換", "lean": 0, "evidence": "工作日寫遊戲系統，假日切進拆錶或暗房，保持清楚區隔。"}]}], "image": "data:image/webp;base64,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"}, "topics": [{"name": "遊戲戰鬥手感與經濟系統", "share": 35, "summary": "卡肉幀數曲線、體力資源循環、魔王出招前搖與砍掉冗餘技能點。"}, {"name": "登山輕量化與戶外裝備", "share": 21, "summary": "天幕搭設角度、高山爐具熱效率，以及如何在減重跟失溫風險之間拿捏界線。"}, {"name": "家用 NAS 與影音自動化", "share": 16, "summary": "容器編排、磁碟陣列巡檢、硬體轉碼效能與不斷電系統斷電腳本。"}, {"name": "機械錶機芯拆裝校正", "share": 12, "summary": "零件超音波清洗、擺幅與偏振微調，以及翻找老機芯維修手冊。"}, {"name": "35mm 底片與暗房放大", "share": 9, "summary": "顯影液稀釋比例、迫沖顆粒控制，與相紙局部遮擋加光。"}, {"name": "迷你主機散熱與靜音改裝", "share": 7, "summary": "降壓超頻曲線、短風道導流與低轉速靜音風扇挑選。"}], "timeline": [{"when": "2024-06", "title": "把湊合寫出來的模組工具整個砍掉重寫", "body": "工業設計畢業後幫玩家社群寫了好幾年平衡模組，受夠補丁疊補丁的亂碼，乾脆改寫成資料驅動引擎。"}, {"when": "2025-02", "title": "把四天縱走的基礎背負壓進四公斤內", "body": "戒掉「帶著以防萬一」的備用雜物習慣，靠幾次濕冷山路實戰摸清什麼才真正少不得。"}, {"when": "2025-10", "title": "退訂串流服務、換成桌下的四槽家庭伺服器", "body": "受夠片單說下架就消失，自己組了安靜的影音主機跟本機備份機制把收藏抓回手上。"}, {"when": "2026-04", "title": "試玩前夕砍掉做完一半的合成製作系統", "body": "花了兩個月寫完配方表卻發現它讓戰鬥節奏變黏，果斷整塊拔除讓節奏回到刀刀到肉。"}, {"when": "2026-11", "title": "第一次把古董計時碼錶調進日差四秒內", "body": "搞歪兩根游絲、失敗三次之後終於抓準手感，學會何時該停手而不是硬拗零件。"}], "activity": [{"month": "2025-09", "messages": 180}, {"month": "2025-10", "messages": 310}, {"month": "2025-11", "messages": 440}, {"month": "2025-12", "messages": 390}, {"month": "2026-01", "messages": 520}, {"month": "2026-02", "messages": 470}, {"month": "2026-03", "messages": 610}, {"month": "2026-04", "messages": 780}, {"month": "2026-05", "messages": 640}, {"month": "2026-06", "messages": 710}, {"month": "2026-07", "messages": 590}, {"month": "2026-08", "messages": 830}, {"month": "2026-09", "messages": 910}, {"month": "2026-10", "messages": 860}, {"month": "2026-11", "messages": 1020}, {"month": "2026-12", "messages": 690}], "hours": {"hours": [520, 490, 410, 210, 110, 80, 95, 160, 240, 290, 310, 330, 220, 200, 260, 340, 420, 480, 620, 580, 490, 670, 790, 680], "peak_hour": 22, "night_owl_pct": 34, "tz": "UTC+08:00"}, "catchphrases": [{"phrase": "太重了吧", "count": 264}, {"phrase": "這段直接砍掉", "count": 188}, {"phrase": "幀數曲線給我看", "count": 135}, {"phrase": "幹嘛多一層", "count": 109}, {"phrase": "手感很卡", "count": 82}], "sources": [{"name": "Claude Code", "messages": 2190, "from": "2025-11-02", "to": "2026-12-13"}, {"name": "Codex CLI", "messages": 780, "from": "2026-03-14", "to": "2026-12-11"}, {"name": "Cursor", "messages": 1410, "from": "2025-09-04", "to": "2026-09-20"}, {"name": "Claude (web)", "messages": 2980, "from": "2025-09-01", "to": "2026-12-12"}, {"name": "Gemini (web)", "messages": 2590, "from": "2025-10-10", "to": "2026-12-14"}], "stats": {"messages": 9950, "conversations": 814, "from": "2025-09-01", "to": "2026-12-14"}, "updates": [{"date": "2026-12-14", "summary": "產出完全獨立的虛擬角色 Milo 公開展示資料。"}]};
+    const PAYLOAD = {"schema": 1, "lang": "zh-TW", "generated_at": "2026-12-14", "subject": "Milo · Demo", "title": "極簡系統控", "keywords": ["先減後加", "手感優先", "可修才信任"], "headline": "把多餘機制刪到只剩手感，剩下的交給物理規律說話。", "portrait": ["Milo 是做獨立遊戲戰鬥與經濟系統的策劃，過日子跟打理登山輕量化裝備一樣：只要這件東西佔了重量卻沒在淋雨的山稜線上幫到忙，就直接放回抽屜。", "週末會坐在桌前拆解機械錶機芯、維護家裡的自架影音伺服器。對 AI 跟人說話都直來直往，受不了空泛客套與硬疊上去的補丁，寧可把歪掉的東西整個砍掉重來。"], "drivers": [{"title": "每一克都要對得起重量", "body": "不管是打包四天縱走、設計技能樹還是整理家用主機，沒發揮作用的冗餘只會拖垮真正重要的部分。"}, {"title": "只信任拆得開、修得了的東西", "body": "很排斥封死不能動的黑盒子。從機械錶機芯、腳本到儲存設備，能自己打開檢查維修才放得下心。"}, {"title": "看真實體感，不迷信規格表", "body": "帳面數值再漂亮，不如實際拿起裝備、扣下板機或轉開錶冠那一秒的手感；體感對不上就重調。"}], "decisions": [{"title": "要加新東西前，先想能刪掉什麼", "body": "覺得流程卡鈍時，習慣先找出兩個可以拿掉的累贅零件，而不是再多疊第三個按鈕。"}, {"title": "先拿最惡劣的情境試撞", "body": "帳篷挑狂風暴雨測試、戰鬥鎖低幀數試打、家用陣列直接拔硬碟演練救援，不看順風場。"}, {"title": "能實測的數值絕不用猜的", "body": "營釘秤到克、幀數抓曲線、硬碟看溫度與壞軌紀錄，手上拿到實際量測才拍板。"}, {"title": "小修當場落地，大改隔天重畫", "body": "數值微調直接改上去測；結構已經扭曲的問題不在半夜硬補，睡飽整張重畫。"}], "aphorisms": [{"tag": "戰鬥手感", "context": "檢視一套塞滿十幾種增益狀態的戰鬥介面", "text": "如果玩家要看表格才知道這刀砍得重不重，代表動作與音效已經做失敗了。"}, {"tag": "輕量化", "context": "出發多日縱走前最後一次攤開背包清點裝備", "text": "出門前因為焦慮塞進背包的備品，走到第三天全都會變成拖垮膝蓋的負擔。"}, {"tag": "修機械錶", "context": "在工作檯前校正一顆老機芯的走時誤差", "text": "磨壞的軸心靠上油是救不回來的，機芯沒洗乾淨前做什麼校正都只是白忙。"}, {"tag": "減法設計", "context": "審查一棵滿是加百分之二數值的技能樹", "text": "給十個無感的選項，遠不如兩個真正能改變打法的核心抉擇。"}, {"tag": "自架主機", "context": "把電影跟照片從漲價的雲端串流搬回家裡機櫃", "text": "租來的便利一開始都很划算，直到哪天平台隨手一改規則你就無路可退。"}, {"tag": "暗房沖印", "context": "拿暗房放大出來的銀鹽顆粒對比數位濾鏡", "text": "真實留下的瑕疵自帶呼吸感，刻意套上去的做舊感永遠看得出痕跡。"}, {"tag": "試玩測試", "context": "看新玩家卡在教學關卡的提示字前面", "text": "不要怪玩家沒把說明看清楚，畫面讓他們看得吃力本身就是設計方的責任。"}, {"tag": "硬體散熱", "context": "替緊湊小機殼重新調整進風道與風扇曲線", "text": "風道比燈效誠實得多，物理法則不會因為整線好看就少給你一度。"}, {"tag": "架構債", "context": "退回一份靠硬繞過檢查才跑得起來的腳本", "text": "半年後連自己都不敢碰的巧妙繞法，從來不叫聰明，只叫還沒爆發的債務。"}], "big_five": {"openness": {"score": 90, "note": "興趣跨度極大，從遊戲平衡公式一路玩到古董錶校正、暗房顯影跟山徑庇護所設計。", "checks": [{"facet": "imagination", "item": "會推演假設和「如果…會怎樣」的情境", "score": 1, "evidence": "常問「把這個機制拿掉會怎樣」，但多半停在能實測的範圍。"}, {"facet": "artistic_interests", "item": "在意東西的美感、聲音、手感，講得出品味", "score": 2, "evidence": "幾十次討論打擊手感、底片顆粒和暗房放大的層次。"}, {"facet": "emotionality", "item": "會察覺並說出自己的感受", "score": null, "evidence": "對話裡看不出來"}, {"facet": "adventurousness", "item": "會試沒去過的地方、沒用過的工具和做法", "score": 2, "evidence": "一年內換了三條沒走過的縱走路線，也自己改裝炊具。"}, {"facet": "intellect", "item": "喜歡抽象思考，會拆開來弄懂背後的原理", "score": 2, "evidence": "拆機芯、算擺輪頻率，問的都是為什麼會這樣。"}, {"facet": "liberalism", "item": "會質疑慣例和權威，願意改寫規則", "score": 2, "evidence": "反覆砍掉類型遊戲裡「大家都有」的系統。"}]}, "conscientiousness": {"score": 67, "note": "裝備重量斤斤計較、伺服器備份演練確實，絕不接受帶著明顯瑕疵交件。", "checks": [{"facet": "self_efficacy", "item": "相信自己搞得定，遇到難題自己解決", "score": 2, "evidence": "伺服器、錶、模組工具都自己動手修好。"}, {"facet": "orderliness", "item": "東西有條理：命名、結構、檔案、計劃一致", "score": 1, "evidence": "裝備清單逐克列好，但工作檔案常常亂放。"}, {"facet": "dutifulness", "item": "說到做到，守自己訂的規則", "score": 1, "evidence": "答應社群的更新大多準時，偶爾延後。"}, {"facet": "achievement_striving", "item": "標準高，要做到最好而不是能用就好", "score": 2, "evidence": "幀數曲線不漂亮就不放出去。"}, {"facet": "self_discipline", "item": "開了頭就做完，不讓事情拖著", "score": 1, "evidence": "主線一定做完，旁支的小工具常做一半就放著。"}, {"facet": "cautiousness", "item": "動手前先想清楚：先檢查、先備份、先確認", "score": 1, "evidence": "伺服器會先備份，修錶卻急著動手弄歪過游絲。"}]}, "extraversion": {"score": 40, "note": "習慣獨自走長程山路或在深夜工作檯前沉澱思緒，不太參加無意義的社交。", "checks": [{"facet": "friendliness", "item": "對提到的人或往來的人熱情、友善", "score": 1, "evidence": "回玩家訊息客氣但很短。"}, {"facet": "gregariousness", "item": "喜歡有人陪、會去團體活動和聚會", "score": 0, "evidence": "爬山、做遊戲幾乎都一個人。"}, {"facet": "assertiveness", "item": "主導方向，直接講要什麼", "score": 2, "evidence": "每次都直接說「這段砍掉」。"}, {"facet": "activity_level", "item": "步調快，同時推很多事", "score": 0, "evidence": "一次只專心做一件事，慢慢磨。"}, {"facet": "excitement_seeking", "item": "追求刺激和新鮮感", "score": 1, "evidence": "喜歡難走的稜線，但不追熱鬧。"}, {"facet": "cheerfulness", "item": "語氣開心，常開玩笑、有熱情", "score": null, "evidence": "對話裡看不出來"}]}, "agreeableness": {"score": 40, "note": "挑設計毛病毫不留情面，但對真朋友修設備、分備品非常大方乾脆。", "checks": [{"facet": "trust", "item": "預設相信別人說的，直到被證明不對", "score": 0, "evidence": "要看到數據才相信別人的說法。"}, {"facet": "morality", "item": "直來直往、真誠，不耍手段", "score": 2, "evidence": "有話直說，從不拐彎。"}, {"facet": "altruism", "item": "會主動幫別人、替別人著想", "score": 1, "evidence": "免費幫社群寫平衡模組好幾年。"}, {"facet": "cooperation", "item": "意見不同時願意讓步，避免衝突", "score": 0, "evidence": "對手感的判斷幾乎不讓步。"}, {"facet": "modesty", "item": "不炫耀，會淡化自己的成就", "score": 1, "evidence": "很少提自己的成績，但對作品品質很有自信。"}, {"facet": "sympathy", "item": "會被別人的處境打動，有同理心", "score": null, "evidence": "對話裡看不出來"}]}, "emotional_stability": {"score": 75, "note": "遇到鬼打牆的廢話會立刻不耐煩，只要抓出真正的卡點就會瞬間冷靜收尾。", "checks": [{"facet": "anxiety", "item": "很少擔心事情會出錯", "score": 2, "evidence": "試玩前一週大改系統也不慌。"}, {"facet": "anger", "item": "不容易被惹毛，出狀況時還算平穩", "score": 1, "evidence": "工具一再出錯時會抱怨，但很快回到正題。"}, {"facet": "depression", "item": "不在公開頁面評估", "score": null, "evidence": "不在公開頁面評估"}, {"facet": "self_consciousness", "item": "不在公開頁面評估", "score": null, "evidence": "不在公開頁面評估"}, {"facet": "immoderation", "item": "克制得住衝動，不暴買、不一時興起", "score": 1, "evidence": "裝備會一時興起買，但最後都會退掉多的。"}, {"facet": "vulnerability", "item": "壓力大或受挫時還撐得住、照常運作", "score": 2, "evidence": "修錶失敗三次還是照樣再試。"}]}}, "mbti": {"type": "ISTP", "axes": [{"axis": "EI", "lean": "I", "strength": 92, "note": "最清楚的靈感幾乎都在沒有訊號的山徑上或深夜工作檯前一個人想出來的。", "checks": [{"facet": "recharge", "item": "靠跟人相處、出門充電（E）還是靠獨處（I）", "lean": 1, "evidence": "休假就一個人上山。"}, {"facet": "think_mode", "item": "邊跟人講邊想清楚（E）還是自己先想好（I）", "lean": 1, "evidence": "想清楚才開口問。"}, {"facet": "work_setting", "item": "喜歡跟大家一起做（E）還是自己做（I）", "lean": 1, "evidence": "整個遊戲一個人做。"}, {"facet": "breadth", "item": "認識很多人、到處參與（E）還是少數熟人、深入專注（I）", "lean": 1, "evidence": "只跟固定幾個玩家往來。"}, {"facet": "visibility", "item": "喜歡被看見、上台、當中心（E）還是避開鎂光燈（I）", "lean": 0, "evidence": "會公開發表模組，但不露臉。"}, {"facet": "talk_ratio", "item": "講得比聽得多（E）還是聽得比講得多（I）", "lean": 1, "evidence": "訊息都很短，重點講完就停。"}]}, {"axis": "SN", "lean": "S", "strength": 83, "note": "判斷基準永遠落回拿得到、秤得出、量測得到的真實重量與幀數手感。", "checks": [{"facet": "facts_vs_why", "item": "要知道誰、什麼、何時和確切步驟（S）還是要知道為什麼和原理（N）", "lean": -1, "evidence": "一直要幀數曲線和確切數字。"}, {"facet": "present_future", "item": "專注眼前（S）還是想之後會往哪走（N）", "lean": -1, "evidence": "談的都是這一版的手感。"}, {"facet": "proven_vs_theory", "item": "相信試過、量過的（S）還是從模型和理論推（N）", "lean": -1, "evidence": "裝備一定實地淋過雨才算數。"}, {"facet": "retelling", "item": "講事情講發生什麼（S）還是講代表什麼（N）", "lean": -1, "evidence": "回報時講的是發生了什麼。"}, {"facet": "status_quo", "item": "接受現狀、一步步改（S）還是一直想整個重來（N）", "lean": 1, "evidence": "兩次把工具整個砍掉重寫。"}, {"facet": "details_first", "item": "從細節往上堆（S）還是從大方向往下補（N）", "lean": -1, "evidence": "從一刀一刀的打擊回饋開始調。"}]}, {"axis": "TF", "lean": "T", "strength": 92, "note": "就算花了兩個月做的系統，只要實測拖慢節奏，一樣說砍就砍不手軟。", "checks": [{"facet": "decision_basis", "item": "看邏輯、代價、後果決定（T）還是看價值和人的感受（F）", "lean": -1, "evidence": "用重量和效益決定留什麼。"}, {"facet": "feedback", "item": "有問題直接講（T）還是講得委婉顧感受（F）", "lean": -1, "evidence": "直接說哪裡卡。"}, {"facet": "fairness", "item": "同一套規則對所有人（T）還是看情況通融（F）", "lean": -1, "evidence": "平衡數值不為任何玩家破例。"}, {"facet": "fix_things_people", "item": "想解決問題（T）還是想照顧人（F）", "lean": -1, "evidence": "聊的都是怎麼修好。"}, {"facet": "emotion_comfort", "item": "把情緒排除在判斷外（T）還是把感受當判斷的一部分（F）", "lean": -1, "evidence": "做了兩個月的系統說砍就砍。"}, {"facet": "respect_vs_liked", "item": "想要講對、被尊重（T）還是想被喜歡、親近（F）", "lean": 0, "evidence": "看不太出偏哪邊。"}]}, {"axis": "JP", "lean": "P", "strength": 75, "note": "摸索核心手感時保持開放試錯，一旦抓準手感立刻收緊規格與公差。", "checks": [{"facet": "plan_ahead", "item": "很早就規劃、訂好（J）還是快到了才決定（P）", "lean": 0, "evidence": "登山行程提早規劃，遊戲功能卻常臨時改。"}, {"facet": "lists_specs", "item": "開始前先列清單、規格（J）還是放腦袋邊做邊調（P）", "lean": -1, "evidence": "每次出發前都列裝備清單。"}, {"facet": "closure", "item": "想把事情定案、結束（J）還是保留選項（P）", "lean": 1, "evidence": "原型常常同時開好幾個。"}, {"facet": "tidy", "item": "東西歸位（J）還是先堆著之後再整理（P）", "lean": 1, "evidence": "工作檔案常常先堆著。"}, {"facet": "start_finish", "item": "拿到就做完（J）還是快到期限才衝（P）", "lean": 1, "evidence": "多半在試玩前一兩週集中衝。"}, {"facet": "prepare_improvise", "item": "先準備好再上（J）還是臨場發揮（P）", "lean": 1, "evidence": "調手感時邊玩邊改。"}]}], "image": "data:image/webp;base64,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"}, "topics": [{"name": "遊戲戰鬥手感與經濟系統", "share": 35, "summary": "卡肉幀數曲線、體力資源循環、魔王出招前搖與砍掉冗餘技能點。"}, {"name": "登山輕量化與戶外裝備", "share": 21, "summary": "天幕搭設角度、高山爐具熱效率，以及如何在減重跟失溫風險之間拿捏界線。"}, {"name": "家用 NAS 與影音自動化", "share": 16, "summary": "容器編排、磁碟陣列巡檢、硬體轉碼效能與不斷電系統斷電腳本。"}, {"name": "機械錶機芯拆裝校正", "share": 12, "summary": "零件超音波清洗、擺幅與偏振微調，以及翻找老機芯維修手冊。"}, {"name": "35mm 底片與暗房放大", "share": 9, "summary": "顯影液稀釋比例、迫沖顆粒控制，與相紙局部遮擋加光。"}, {"name": "迷你主機散熱與靜音改裝", "share": 7, "summary": "降壓超頻曲線、短風道導流與低轉速靜音風扇挑選。"}], "timeline": [{"when": "2024-06", "title": "把湊合寫出來的模組工具整個砍掉重寫", "body": "工業設計畢業後幫玩家社群寫了好幾年平衡模組，受夠補丁疊補丁的亂碼，乾脆改寫成資料驅動引擎。"}, {"when": "2025-02", "title": "把四天縱走的基礎背負壓進四公斤內", "body": "戒掉「帶著以防萬一」的備用雜物習慣，靠幾次濕冷山路實戰摸清什麼才真正少不得。"}, {"when": "2025-10", "title": "退訂串流服務、換成桌下的四槽家庭伺服器", "body": "受夠片單說下架就消失，自己組了安靜的影音主機跟本機備份機制把收藏抓回手上。"}, {"when": "2026-04", "title": "試玩前夕砍掉做完一半的合成製作系統", "body": "花了兩個月寫完配方表卻發現它讓戰鬥節奏變黏，果斷整塊拔除讓節奏回到刀刀到肉。"}, {"when": "2026-11", "title": "第一次把古董計時碼錶調進日差四秒內", "body": "搞歪兩根游絲、失敗三次之後終於抓準手感，學會何時該停手而不是硬拗零件。"}], "activity": [{"month": "2025-09", "messages": 180}, {"month": "2025-10", "messages": 310}, {"month": "2025-11", "messages": 440}, {"month": "2025-12", "messages": 390}, {"month": "2026-01", "messages": 520}, {"month": "2026-02", "messages": 470}, {"month": "2026-03", "messages": 610}, {"month": "2026-04", "messages": 780}, {"month": "2026-05", "messages": 640}, {"month": "2026-06", "messages": 710}, {"month": "2026-07", "messages": 590}, {"month": "2026-08", "messages": 830}, {"month": "2026-09", "messages": 910}, {"month": "2026-10", "messages": 860}, {"month": "2026-11", "messages": 1020}, {"month": "2026-12", "messages": 690}], "hours": {"hours": [520, 490, 410, 210, 110, 80, 95, 160, 240, 290, 310, 330, 220, 200, 260, 340, 420, 480, 620, 580, 490, 670, 790, 680], "peak_hour": 22, "night_owl_pct": 34, "tz": "UTC+08:00"}, "catchphrases": [{"phrase": "太重了吧", "count": 264}, {"phrase": "這段直接砍掉", "count": 188}, {"phrase": "靠", "count": 171, "kind": "profanity"}, {"phrase": "幀數曲線給我看", "count": 135}, {"phrase": "欸", "count": 120, "kind": "fillers"}, {"phrase": "幹嘛多一層", "count": 109}, {"phrase": "ok", "count": 96, "kind": "shortcuts"}, {"phrase": "手感很卡", "count": 82}, {"phrase": "先備份", "count": 64}, {"phrase": "差不多啦", "count": 51}], "sources": [{"name": "Claude Code", "messages": 2190, "from": "2025-11-02", "to": "2026-12-13"}, {"name": "Codex CLI", "messages": 780, "from": "2026-03-14", "to": "2026-12-11"}, {"name": "Cursor", "messages": 1410, "from": "2025-09-04", "to": "2026-09-20"}, {"name": "Claude (web)", "messages": 2980, "from": "2025-09-01", "to": "2026-12-12"}, {"name": "Gemini (web)", "messages": 2590, "from": "2025-10-10", "to": "2026-12-14"}], "stats": {"messages": 9950, "conversations": 814, "from": "2025-09-01", "to": "2026-12-14"}, "updates": [{"date": "2026-12-14", "summary": "產出完全獨立的虛擬角色 Milo 公開展示資料。"}], "catchphrase_ignore": ["profanity", "fillers", "shortcuts"]};
     // 每跑一次存一份：PAYLOAD.runs 由新到舊，頂端日期選單切換，選過的記在這個分頁裡；之後多了新的一份，就回到最新的
     const RUNS = PAYLOAD && Array.isArray(PAYLOAD.runs) && PAYLOAD.runs.length ? PAYLOAD.runs : null;
     const RUN_KEY = 'who-am-i-run';
@@ -2004,7 +2066,6 @@
         shareCopy: '複製圖片',
         shareCopied: '已複製 ✓',
         shareDownload: '下載圖片',
-        shareCardCatchTitle: '高頻口頭禪',
         scrollDown: '往下滑',
         heroUnit: '則真實提問',
         convsUnit: '段對話',
@@ -2020,14 +2081,18 @@
         nightOwlLabel: '深夜時段佔比',
         phrasesKicker: '高頻語氣',
         phrasesTitle: '最常講的詞',
+        phraseKindsLabel: '算進排行：',
+        phraseKinds: { profanity: '髒話', fillers: '語助詞', shortcuts: '快捷指令' },
         traitsEyebrow: '人格幾何',
         traitsTitle: '五大人格與認知傾向',
         traitsSub: '從長期真實行為與選擇梳理出的思考輪廓。',
         bigFiveTitle: '五大人格維度',
         mbtiTitle: '認知傾向',
         rubricBtn: 'ⓘ 計分依據',
-        rubricTitle: '{行為檢核計分依據}{（25＋20 題）}',
-        rubricFormula: '{五大人格}每維度 {5 題}：{0＝未出現}、{1＝偶爾}、{2＝反覆出現}\n{總分＝五題加總 × 10（0–100）}\n{MBTI} 每軸 {5 題}：{-1＝偏左極}、{0＝中性}、{+1＝偏右極}\n{傾向強度＝50＋|加總| × 10（50–100%）}',
+        rubricTitle: '{行為檢核計分依據}{（%B＋%M 題）}',
+        rubricFormula: '{五大人格}每維度 {%b 題}：{0＝看到相反的}、{1＝有時候}、{2＝反覆出現}、{看不出來＝不計分}\n{分數＝加總 ÷（看得出來的題數 × 2）× 100}\n{MBTI} 每軸 {%m 題}：{-1＝偏左極}、{0＝兩邊都有}、{+1＝偏右極}、{看不出來＝不計分}\n{傾向強度＝50＋|加總| ÷ 看得出來的題數 × 50}\n題目照公開的 {IPIP-NEO} 人格面向和 {MBTI} 四組偏好，改寫成對話裡看得到的行為',
+        rubricFormulaLegacy: '{五大人格}每維度 {5 題}：{0＝未出現}、{1＝偶爾}、{2＝反覆出現}\n{總分＝五題加總 × 10（0–100）}\n{MBTI} 每軸 {5 題}：{-1＝偏左極}、{0＝中性}、{+1＝偏右極}\n{傾向強度＝50＋|加總| × 10（50–100%）}',
+        rubricUnseen: '看不出來',
         decisionsEyebrow: '思考迴圈與驅動引擎',
         decisionsTitle: '決策與動力',
         decisionsSub: '遇到問題時反覆出現的判斷順序與核心動力。',
@@ -2065,11 +2130,10 @@
         navTimeline: 'Timeline',
         shareBtn: 'Share Card',
         shareModalTitle: 'Share Card Preview',
-        shareToggleCatch: 'Include catchphrases',
+        shareToggleCatch: 'Include catchphrase',
         shareCopy: 'Copy Image',
         shareCopied: 'Copied ✓',
         shareDownload: 'Download PNG',
-        shareCardCatchTitle: 'TOP VOICE',
         scrollDown: 'Scroll',
         heroUnit: 'Real Prompts',
         convsUnit: 'Conversations',
@@ -2085,14 +2149,18 @@
         nightOwlLabel: 'Late Night',
         phrasesKicker: 'Voice',
         phrasesTitle: 'Top Catchphrases',
+        phraseKindsLabel: 'Count:',
+        phraseKinds: { profanity: 'Profanity', fillers: 'Fillers', shortcuts: 'Shortcuts' },
         traitsEyebrow: 'Geometry',
         traitsTitle: 'Big Five & Cognitive Style',
         traitsSub: 'Sustained patterns observed across months of real decisions.',
         bigFiveTitle: 'Five Dimensions',
         mbtiTitle: 'MBTI Profile',
         rubricBtn: 'ⓘ Scoring Rubric',
-        rubricTitle: '{Behavior Scoring Rubric} {(25 + 20 Checks)}',
-        rubricFormula: '{Big Five}: {5 observable checks} per dimension — {0 absent}, {1 occasional}, {2 repeated}\n{Score = sum × 10 (0–100)}\n{MBTI}: {5 behavior checks} per axis — {-1 left pole}, {0 mixed}, {+1 right pole}\n{Strength = 50 + |sum| × 10 (50–100%)}',
+        rubricTitle: '{Behavior Scoring Rubric} {(%B + %M Checks)}',
+        rubricFormula: '{Big Five}: {%b checks} per dimension — {0 opposite seen}, {1 sometimes}, {2 repeated}, {not seen = skipped}\n{Score = sum ÷ (checks seen × 2) × 100}\n{MBTI}: {%m checks} per axis — {-1 left pole}, {0 both}, {+1 right pole}, {not seen = skipped}\n{Strength = 50 + |sum| ÷ checks seen × 50}\nChecks follow the public {IPIP-NEO} facets and the four {MBTI} preference pairs, rewritten as behavior you can see in chats.',
+        rubricFormulaLegacy: '{Big Five}: {5 observable checks} per dimension — {0 absent}, {1 occasional}, {2 repeated}\n{Score = sum × 10 (0–100)}\n{MBTI}: {5 behavior checks} per axis — {-1 left pole}, {0 mixed}, {+1 right pole}\n{Strength = 50 + |sum| × 10 (50–100%)}',
+        rubricUnseen: 'Not seen',
         decisionsEyebrow: 'Operating Loop',
         decisionsTitle: 'Decisions & Drive',
         decisionsSub: 'How choices happen from first framing to final call.',
@@ -2458,15 +2526,30 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueHours);
       queueHours();
 
-      // Catchphrases
+      // Catchphrases：每個詞有標類別（髒話、語助詞、快捷指令），頁面上的開關決定哪幾類算進排行，不用重跑
       const phraseList = document.getElementById('phrase-list');
-      const phrases = Array.isArray(DATA.catchphrases) ? DATA.catchphrases.slice(0, 5) : [];
-      if (!phrases.length) {
-        const li = document.createElement('li');
-        li.className = 'phrase-row';
-        li.textContent = L.noPhrases;
-        phraseList.appendChild(li);
-      } else {
+      const phraseKindsBox = document.getElementById('phrase-kinds');
+      const allPhrases = Array.isArray(DATA.catchphrases) ? DATA.catchphrases : [];
+      const KIND_IDS = ['profanity', 'fillers', 'shortcuts'];
+      const presentKinds = KIND_IDS.filter((k) => allPhrases.some((p) => p.kind === k));
+      const hiddenKinds = new Set(Array.isArray(DATA.catchphrase_ignore) ? DATA.catchphrase_ignore : KIND_IDS);
+      const KIND_STORE = 'whoami-phrase-kinds';
+      try {
+        const saved = JSON.parse(localStorage.getItem(KIND_STORE) || 'null');
+        if (Array.isArray(saved)) { hiddenKinds.clear(); saved.forEach((k) => hiddenKinds.add(k)); }
+      } catch (e) { /* 存不了就用預設 */ }
+      const visibleCatch = () => allPhrases.filter((p) => !p.kind || !hiddenKinds.has(p.kind));
+      const phraseListeners = [];
+      const renderPhrases = () => {
+        phraseList.textContent = '';
+        const phrases = visibleCatch().slice(0, 5);
+        if (!phrases.length) {
+          const li = document.createElement('li');
+          li.className = 'phrase-row';
+          li.textContent = L.noPhrases;
+          phraseList.appendChild(li);
+          return;
+        }
         phrases.forEach((p, i) => {
           const li = document.createElement('li');
           li.className = 'phrase-row';
@@ -2482,7 +2565,31 @@
           li.append(rank, txt, cnt);
           phraseList.appendChild(li);
         });
+      };
+      if (presentKinds.length && phraseKindsBox) {
+        phraseKindsBox.hidden = false;
+        phraseKindsBox.setAttribute('aria-label', L.phraseKindsLabel);
+        const lab = document.createElement('span');
+        lab.className = 'phrase-kinds-label';
+        lab.textContent = L.phraseKindsLabel;
+        phraseKindsBox.appendChild(lab);
+        presentKinds.forEach((k) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'phrase-kind';
+          b.textContent = L.phraseKinds[k];
+          b.setAttribute('aria-pressed', String(!hiddenKinds.has(k)));
+          b.addEventListener('click', () => {
+            if (hiddenKinds.has(k)) hiddenKinds.delete(k); else hiddenKinds.add(k);
+            b.setAttribute('aria-pressed', String(!hiddenKinds.has(k)));
+            try { localStorage.setItem(KIND_STORE, JSON.stringify([...hiddenKinds])); } catch (e) { /* 只是記住選擇 */ }
+            renderPhrases();
+            phraseListeners.forEach((fn) => fn());
+          });
+          phraseKindsBox.appendChild(b);
+        });
       }
+      renderPhrases();
 
       // Big Five Pentagon Radar (pink/purple neon)
       const bf = DATA.big_five || {};
@@ -2997,22 +3104,22 @@
         eyGrad.addColorStop(0, '#ff5ca8');
         eyGrad.addColorStop(1, '#c084fc');
         ctx.fillStyle = eyGrad;
-        ctx.font = `800 28px ${fontBase}`;
-        ctx.fillText(DATA.subject || DATA.title || 'Who Am I', 84, 118);
+        ctx.font = `800 34px ${fontBase}`;
+        ctx.fillText(DATA.subject || DATA.title || 'Who Am I', 84, 120);
 
         const countChip = `${fmtNum(totalMsgs)} ${L.heroUnit} · ${fmtNum(stats.conversations)} ${L.convsUnit}`;
-        ctx.font = `600 18px ${fontBase}`;
-        const chipW = ctx.measureText(countChip).width + 34;
+        ctx.font = `600 22px ${fontBase}`;
+        const chipW = ctx.measureText(countChip).width + 40;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
         ctx.strokeStyle = 'rgba(192, 132, 252, 0.35)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.roundRect(W - 84 - chipW, 88, chipW, 38, 19);
+        ctx.roundRect(W - 84 - chipW, 86, chipW, 46, 23);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#e9d5ff';
         ctx.textAlign = 'right';
-        ctx.fillText(countChip, W - 101, 114);
+        ctx.fillText(countChip, W - 104, 117);
         ctx.textAlign = 'left';
 
         // Vertical layout: quote, pills and catchphrases keep their own height, the hero takes what is left
@@ -3025,10 +3132,10 @@
         const quoteFit = fitText(DATA.headline || '', 800, [34, 32, 30, 28, 26], quoteMaxW, 3);
         const quoteLH = Math.round(quoteFit.size * 1.45);
         const quoteBoxH = Math.max(124, 56 + quoteFit.lines.length * quoteLH);
-        const pillH = 48;
-        const catchH = 40;
-        const topCatch = (Array.isArray(DATA.catchphrases) ? DATA.catchphrases : []).slice(0, 3);
-        const catchShown = showCatch && topCatch.length > 0;
+        const pillH = 54;
+        const catchH = 56;
+        const topCatch = visibleCatch()[0];
+        const catchShown = showCatch && !!topCatch;
         const baseGaps = catchShown ? [44, 36, 28, 52] : [44, 36, 52];
         const fixedH = quoteBoxH + pillH + (catchShown ? catchH : 0) + baseGaps.reduce((a, b) => a + b, 0);
         const heroH = Math.max(540, Math.min(HERO_MAX, dividerY - heroY - fixedH));
@@ -3078,8 +3185,8 @@
         // Left Column of Hero: MBTI Code + Archetype + Tagline + Compact Big Five Radar
         const lx0 = 124;
         ctx.fillStyle = '#9ca3c9';
-        ctx.font = `700 15px ui-monospace, monospace`;
-        ctx.fillText('MBTI · COGNITIVE ARCHETYPE', lx0, heroY + 48);
+        ctx.font = `700 20px ui-monospace, monospace`;
+        ctx.fillText('MBTI · COGNITIVE ARCHETYPE', lx0, heroY + 50);
 
         const mGrad = ctx.createLinearGradient(lx0, heroY + 60, lx0 + 260, heroY + 140);
         mGrad.addColorStop(0, '#ff5ca8');
@@ -3099,13 +3206,13 @@
           ctx.fillText(archTitle, lx0 + codeWExact + 18, heroY + 130);
 
           ctx.fillStyle = '#c4b5fd';
-          ctx.font = `600 18px ${fontBase}`;
-          ctx.fillText(archSub, lx0, heroY + 168);
+          ctx.font = `600 22px ${fontBase}`;
+          ctx.fillText(archSub, lx0, heroY + 172);
         }
 
         // Compact Pentagon Radar inside bottom-left of Hero panel
-        const rcx = 316;
-        const rcy = heroY + Math.round(200 + (heroH - 200) / 2);
+        const rcx = 330;
+        const rcy = heroY + Math.round(214 + (heroH - 214) / 2);
         const rMax = Math.min(108, 96 + Math.round((heroH - 540) * 0.15));
         const pPt = (idx, rad) => {
           const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
@@ -3133,11 +3240,17 @@
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
           ctx.stroke();
 
-          const [plx, ply] = pPt(idx, rMax + 24);
-          ctx.fillStyle = '#e9e4ff';
-          ctx.font = `600 14px ${fontBase}`;
+          // 名稱在上、分數在下：上面那個往上疊，下面兩個往下疊，左右兩個以端點為中心
+          const [plx, ply] = pPt(idx, rMax + 22);
+          const lh = 24;
+          const top = ply < rcy - rMax * 0.6 ? ply - lh * 2 + 8 : ply > rcy + rMax * 0.3 ? ply - 2 : ply - lh + 4;
           ctx.textAlign = Math.abs(plx - rcx) < 14 ? 'center' : plx > rcx ? 'left' : 'right';
-          ctx.fillText(`${L.bfNames[k]} ${Math.round(Number((bf[k] || {}).score) || 0)}`, plx, ply + 5);
+          ctx.fillStyle = '#e9e4ff';
+          ctx.font = `600 20px ${fontBase}`;
+          ctx.fillText(L.bfNames[k], plx, top + 18);
+          ctx.fillStyle = '#ff8cc6';
+          ctx.font = `800 20px ui-monospace, monospace`;
+          ctx.fillText(String(Math.round(Number((bf[k] || {}).score) || 0)), plx, top + 18 + lh);
         });
         ctx.textAlign = 'left';
 
@@ -3197,9 +3310,9 @@
 
         // Trait Pills + Optional Catchphrases Bar
         let kx = 80;
-        ctx.font = `700 20px ${fontBase}`;
+        ctx.font = `700 24px ${fontBase}`;
         (DATA.keywords || []).slice(0, 3).forEach((kw) => {
-          const pw = ctx.measureText(kw).width + 44;
+          const pw = ctx.measureText(kw).width + 48;
           ctx.fillStyle = 'rgba(168, 85, 247, 0.14)';
           ctx.strokeStyle = 'rgba(255, 92, 168, 0.45)';
           ctx.lineWidth = 1.5;
@@ -3208,32 +3321,35 @@
           ctx.fill();
           ctx.stroke();
           ctx.fillStyle = '#f7f5ff';
-          ctx.fillText(kw, kx + 22, pillY + 31);
+          ctx.fillText(kw, kx + 24, pillY + 35);
           kx += pw + 14;
         });
 
-        // Optional Catchphrases Strip
+        // 口頭禪只放第一名：「名字：「那句話。」」，名字用主題色，那句話白色
         if (catchShown) {
-          ctx.fillStyle = '#9ca3c9';
-          ctx.font = `700 15px ${fontBase}`;
-          ctx.fillText(L.shareCardCatchTitle, 80, catchY + 26);
-          let cxPos = 80 + ctx.measureText(L.shareCardCatchTitle).width + 18;
-          ctx.font = `600 18px ${fontBase}`;
-          topCatch.forEach((c) => {
-            const label = `${c.phrase || ''} ×${c.count || 0}`;
-            const cw = ctx.measureText(label).width + 32;
-            if (cxPos + cw > W - 80) return;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.roundRect(cxPos, catchY, cw, catchH, catchH / 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#f9a8d4';
-            ctx.fillText(label, cxPos + 16, catchY + 26);
-            cxPos += cw + 12;
-          });
+          const who = DATA.subject || DATA.title || '';
+          const raw = String(topCatch.phrase || '').trim();
+          // 英文照句子寫法：第一個字母大寫
+          const said = isZh ? raw : raw.charAt(0).toUpperCase() + raw.slice(1);
+          const ends = /[。！？.!?…]$/.test(said);
+          const head = isZh ? `${who}：` : `${who}: `;
+          const body = isZh ? `「${said}${ends ? '' : '。'}」` : `“${said}${ends ? '' : '.'}”`;
+          let size = 40;
+          for (; size > 26; size -= 2) {
+            ctx.font = `800 ${size}px ${fontBase}`;
+            if (ctx.measureText(head + body).width <= W - 160) break;
+          }
+          ctx.font = `800 ${size}px ${fontBase}`;
+          const baseY = catchY + Math.round(catchH / 2 + size * 0.36);
+          const headW = ctx.measureText(head).width;
+          const nameGrad = ctx.createLinearGradient(80, 0, 80 + headW, 0);
+          nameGrad.addColorStop(0, '#ff5ca8');
+          nameGrad.addColorStop(1, '#c084fc');
+          ctx.fillStyle = nameGrad;
+          ctx.fillText(head, 80, baseY);
+          ctx.fillStyle = '#ffffff';
+          // 中文的「：」右半和「「」左半都是空白，連在一起會空出一整個字，擠掉半個字
+          ctx.fillText(body, 80 + headW - (isZh ? Math.round(size * 0.5) : 0), baseY);
         }
 
         // Minimal Footer Inside Frame
@@ -3247,29 +3363,29 @@
         // 右下角的日期先量好寬度，來源只排到它左邊為止
         const span = stats.from && stats.to ? `${stats.from} — ${stats.to}` : (DATA.generated_at || '');
         const footRight = `who-am-i · ${span}`;
-        ctx.font = `600 16px ui-monospace, monospace`;
+        ctx.font = `600 19px ui-monospace, monospace`;
         const sourcesEnd = W - 80 - ctx.measureText(footRight).width - 24;
         let sx = 80;
         let full = false;
-        ctx.font = `600 15px ${fontBase}`;
+        ctx.font = `600 19px ${fontBase}`;
         // 分享卡只放得下幾個來源：照則數由多到少，放不下就停
         SOURCES_BY_COUNT.slice(0, 4).forEach((s) => {
           const stxt = `${s.name || ''} ${fmtNum(s.messages)}`;
-          const sw = ctx.measureText(stxt).width + 24;
+          const sw = ctx.measureText(stxt).width + 28;
           if (full || sx + sw > sourcesEnd) { full = true; return; }
           ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
           ctx.beginPath();
-          ctx.roundRect(sx, footY - 12, sw, 30, 15);
+          ctx.roundRect(sx, footY - 16, sw, 38, 19);
           ctx.fill();
           ctx.fillStyle = '#9ca3c9';
-          ctx.fillText(stxt, sx + 12, footY + 8);
+          ctx.fillText(stxt, sx + 14, footY + 9);
           sx += sw + 10;
         });
 
         ctx.fillStyle = '#8a86a5';
-        ctx.font = `600 16px ui-monospace, monospace`;
+        ctx.font = `600 19px ui-monospace, monospace`;
         ctx.textAlign = 'right';
-        ctx.fillText(footRight, W - 80, footY + 8);
+        ctx.fillText(footRight, W - 80, footY + 9);
         ctx.textAlign = 'left';
 
         return canvas.toDataURL('image/png');
@@ -3290,8 +3406,10 @@
       if (shareCopyBtn) shareCopyBtn.textContent = L.shareCopy;
       if (shareDlBtn) shareDlBtn.textContent = L.shareDownload;
 
-      const hasAnyCatch = Array.isArray(DATA.catchphrases) && DATA.catchphrases.length > 0;
+      const hasAnyCatch = allPhrases.length > 0;
       if (shareCatchWrap) shareCatchWrap.hidden = !hasAnyCatch;
+      // 口頭禪的開關切了，分享卡下次打開就換成新的第一名
+      phraseListeners.push(() => { lastShareDataUrl = ''; if (shareModal && shareModal.classList.contains('open')) refreshSharePreview(); });
 
       const refreshSharePreview = async () => {
         const showCatch = hasAnyCatch && shareCatchToggle ? shareCatchToggle.checked : false;
@@ -3387,8 +3505,16 @@
             if (row !== el) el.appendChild(row);
           });
         };
-        setGrouped(document.getElementById('rubric-modal-title'), L.rubricTitle);
-        setGrouped(document.getElementById('rubric-formula'), L.rubricFormula);
+        // 題數照資料算：新版每項 6 題、可以「看不出來」；舊版（25＋20 題）照舊的說明
+        const bfLists = bfKeys.map((k) => (bf[k] || {}).checks).filter(Array.isArray);
+        const axLists = (mbti.axes || []).map((a) => a.checks).filter(Array.isArray);
+        const countOf = (lists) => lists.reduce((n, l) => n + l.length, 0);
+        const perOf = (lists) => (lists[0] ? lists[0].length : 0);
+        const isNewRubric = [...bfLists, ...axLists].some((l) => l.some((c) => c && c.facet));
+        const fill = (t) => t.replace('%B', countOf(bfLists)).replace('%M', countOf(axLists))
+          .replace('%b', perOf(bfLists)).replace('%m', perOf(axLists));
+        setGrouped(document.getElementById('rubric-modal-title'), fill(L.rubricTitle));
+        setGrouped(document.getElementById('rubric-formula'), fill(isNewRubric ? L.rubricFormula : L.rubricFormulaLegacy));
         bfKeys.forEach((k) => {
           const entry = bf[k] || {};
           if (!Array.isArray(entry.checks)) return;
@@ -3410,7 +3536,8 @@
             left.append(ttl, ev);
             const pill = document.createElement('span');
             pill.className = 'rubric-score-pill';
-            pill.textContent = `${c.score}/2`;
+            if (c.score === null || c.score === undefined) pill.classList.add('unseen');
+            pill.textContent = c.score === null || c.score === undefined ? L.rubricUnseen : `${c.score}/2`;
             item.append(left, pill);
             list.appendChild(item);
           });
@@ -3437,7 +3564,9 @@
             left.append(ttl, ev);
             const pill = document.createElement('span');
             pill.className = 'rubric-score-pill';
-            pill.textContent = c.lean < 0 ? `${poles[0].split(' ')[0]} (-1)` : c.lean > 0 ? `${poles[1].split(' ')[0]} (+1)` : '0';
+            const unseen = c.lean === null || c.lean === undefined;
+            if (unseen) pill.classList.add('unseen');
+            pill.textContent = unseen ? L.rubricUnseen : c.lean < 0 ? `${poles[0].split(' ')[0]} (-1)` : c.lean > 0 ? `${poles[1].split(' ')[0]} (+1)` : '0';
             item.append(left, pill);
             list.appendChild(item);
           });

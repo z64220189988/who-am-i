@@ -1,89 +1,113 @@
-# Personality Behavior Rubric (25 + 20 Checklist)
+# Personality Rubric (30 + 24 checks)
 
-All Big Five and MBTI numbers MUST be derived mechanically from observable chat behaviors — never guessed.
+Every Big Five and MBTI number is computed from these checks — never guessed.
 
-## 1. Big Five (5 dimensions × 5 items = 25 checks)
+## Where the checks come from
 
-Score each item against the user's real chat logs:
-- `0` = not observed / consistently opposite behavior
-- `1` = occasionally observed in specific situations
-- `2` = repeatedly observed across multiple conversations with clear evidence
+- **Big Five** — the 30 facets of the public-domain IPIP-NEO (Goldberg's International Personality Item Pool; Johnson, 2014), six per dimension. The facet names are the standard ones; each check is that facet rewritten as something you can see in a person's own messages.
+- **MBTI** — the four preference pairs as the Myers-Briggs Foundation defines them (where energy goes, how information is taken in, how decisions are made, how the outer world is handled), covering the same aspects as the Open Extended Jungian Type Scales (OEJTS) item pairs. The wording is our own; no questionnaire item is copied.
 
-**Formula per dimension:** `score = sum(5 items) × 10` (`0`–`100`).
+The official questionnaires are filled in by the person about themselves. Here an AI reads what the person typed to AI assistants, which is a narrow and unusual setting: the person is always the one giving instructions and checking the work. So:
+
+- **Judge only what the messages show.** If the corpus gives nothing for a check, mark it `null` (unobservable). Never turn "not seen" into a low score.
+- **Talking to an AI is not talking to people.** Blunt orders or swearing at an assistant are not, on their own, evidence about how someone treats people. Use what the user says about people, plans, work and life for the people-facing checks; use the assistant exchanges only for checks about how they work and decide.
+- **Some facets stay private by rule**: `depression` and `self_consciousness` are always `null` with evidence "not assessed on a public page", whatever the corpus says.
+- **No facet is written for one person.** The checks describe general behavior; the evidence says what this user did.
+
+## 1. Big Five (5 dimensions × 6 facets = 30 checks)
+
+Each check: `{ "facet": "<id>", "item": "<check in the user's language>", "score": 0 | 1 | 2 | null, "evidence": "<what they did, with how often>" }`
+
+- `2` = the high-scoring behavior shows up again and again, across different dates and topics
+- `1` = mixed: shows up sometimes, or both sides show up
+- `0` = the opposite behavior is what shows up
+- `null` = the messages say nothing either way
+
+**Formula per dimension:** `score = round(sum / (2 × observed) × 100)` where `observed` = checks that are not `null` (needs at least 3; `0`–`100`).
 
 ### `openness`
-1. Cross-domain curiosity (jumps across unrelated fields like engineering, design, gear, macro, art).
-2. Questions conventional defaults ("why do it this way?", seeks first-principles reasons).
-3. Experiments with new tools, workflows, or custom setups instead of sticking to stock options.
-4. Connects patterns across domains (uses metaphors or structural parallels from other crafts).
-5. Enjoys speculative or big-picture "what if" explorations beyond immediate tasks.
+1. `imagination` — Spins out hypotheticals and "what if" scenarios beyond the task at hand.
+2. `artistic_interests` — Cares about how things look, sound or feel (design, music, food, craft) and talks about it with taste.
+3. `emotionality` — Notices and names their own feelings and reactions in words. (Only general emotional awareness; no private details on the page.)
+4. `adventurousness` — Tries unfamiliar places, foods, tools or ways of doing things instead of the usual.
+5. `intellect` — Enjoys abstract ideas: takes things apart to understand the principle behind them.
+6. `liberalism` — Questions traditions, default practices and authority; is willing to rewrite the rules.
 
 ### `conscientiousness`
-1. Defines specs, constraints, or acceptance criteria before starting execution.
-2. Enforces visual alignment, clean structure, and consistency across related screens/files.
-3. Turns repeated chores or past mistakes into scripts, checklists, or permanent rules.
-4. Verifies outputs personally on real devices/views before calling work complete.
-5. Rejects half-done workarounds and prefers fixing the underlying root structure.
+1. `self_efficacy` — Expects to work problems out and does; takes on hard things without waiting to be rescued.
+2. `orderliness` — Keeps things organized: names, structure, files, plans, consistency.
+3. `dutifulness` — Keeps their word and follows the rules they set, including their own.
+4. `achievement_striving` — Sets a high bar and pushes for the best result, not just a passable one.
+5. `self_discipline` — Finishes what they start; does not let tasks drift.
+6. `cautiousness` — Thinks before acting: checks, backs up, confirms before changing something big.
 
 ### `extraversion`
-1. Seeks social brainstorming, group consensus, or external validation before moving.
-2. Energized by frequent social gatherings, team chatter, or community banter.
-3. Prefers collaborative back-and-forth talk over quiet solo research blocks.
-4. Actively brings up social relationships, parties, or group activities in logs.
-5. Processes thoughts aloud in chatty, socially expressive tangents rather than solo execution.
+1. `friendliness` — Warm and openly friendly toward people they mention or deal with.
+2. `gregariousness` — Seeks out company, groups and social events.
+3. `assertiveness` — Takes charge, states what they want and steers the direction.
+4. `activity_level` — Fast pace, many things in motion at once, high output.
+5. `excitement_seeking` — Goes after thrills, novelty and stimulation.
+6. `cheerfulness` — Upbeat tone, jokes, enthusiasm and fun come through.
 
 ### `agreeableness`
-1. Uses polite cushioning, disclaimers, or softening language when disagreeing or critiquing.
-2. Smooths over tension or seeks middle-ground compromise over pressing blunt facts.
-3. Defers easily to AI suggestions without challenging weak logic or unsupported claims.
-4. Expresses warmth, patience, or empathetic framing even when frustrated by mistakes.
-5. Prioritizes keeping harmony over stating uncomfortable truths directly.
+1. `trust` — Assumes good intent; takes what others say at face value until shown otherwise.
+2. `morality` — Straightforward and sincere; does not manipulate or game people.
+3. `altruism` — Goes out of their way to help others and thinks of their needs.
+4. `cooperation` — In a disagreement, gives ground and avoids confrontation.
+5. `modesty` — Plays down their own achievements; does not show off.
+6. `sympathy` — Moved by other people's situations; shows compassion.
 
-### `emotional_stability`
-1. Stays calm when tools/assistants fail repeatedly without sharp profanity or venting bursts.
-2. Separates process errors cleanly from immediate personal frustration.
-3. Maintains steady pacing when plans break mid-way or require a full redo.
-4. Rarely uses all-caps/repeated punctuation or heated exclamations during debugging.
-5. Recovers composure immediately once root cause is explained or fixed.
+### `emotional_stability` (high = calm; each check is the calm side of an IPIP-NEO neuroticism facet)
+1. `anxiety` — Rarely worried or uneasy about what might go wrong.
+2. `anger` — Slow to get irritated; stays even when things go wrong.
+3. `depression` — Always `null` (not assessed on a public page).
+4. `self_consciousness` — Always `null` (not assessed on a public page).
+5. `immoderation` — Holds back impulses: does not binge, splurge or act on the spur of the moment.
+6. `vulnerability` — Stays steady and functional under pressure and setbacks.
 
 ---
 
-## 2. MBTI (4 axes × 5 items = 20 checks)
+## 2. MBTI (4 axes × 6 checks = 24 checks)
 
-For each axis `(FirstPole, SecondPole)`, score each item from real logs:
-- `-1` = clearly leans toward `FirstPole` (`E`, `S`, `T`, `J`)
-- `0` = balanced or context-dependent
-- `+1` = clearly leans toward `SecondPole` (`I`, `N`, `F`, `P`)
+Each check: `{ "facet": "<id>", "item": "<check in the user's language>", "lean": -1 | 0 | 1 | null, "evidence": "<what they did, with how often>" }`
 
-**Formulas per axis:**
-- `total = sum(5 items)` (`-5` to `+5`)
-- `lean = FirstPole` if `total < 0`, else `SecondPole` if `total > 0`
-- `strength = 50 + abs(total) × 10` (`50`–`100`)
+- `-1` = clearly the first pole (`E`, `S`, `T`, `J`)
+- `0` = both, or depends on the situation
+- `+1` = clearly the second pole (`I`, `N`, `F`, `P`)
+- `null` = the messages say nothing either way
 
-### `EI` (`-1 = E`, `+1 = I`)
-1. Recharges and solves hard problems alone (deep-work sprints, solo trips, solo hobbies).
-2. Prefers concise execution and clear output over small talk or social banter.
-3. Shares private frustrations mainly in private logs rather than seeking crowd comfort.
-4. Works steadily during quiet/late hours with minimal need for external company.
-5. Protects personal boundaries and autonomy against uninvited social intrusion.
+**Formulas per axis:** `total = sum`, `observed` = checks that are not `null` (needs at least 3)
+- `lean` = first pole if `total < 0`, second pole if `total > 0` (either when `0`)
+- `strength = 50 + round(abs(total) / observed × 50)` (`50`–`100`)
 
-### `SN` (`-1 = S`, `+1 = N`)
-1. Frames problems from root patterns, abstractions, or long-term system models (`+1`) vs. concrete sensory specs and step-by-step facts (`-1`).
-2. Draws cross-domain structural analogies (`+1`) vs. sticking strictly to hands-on precedent (`-1`).
-3. Jumps quickly to future scenarios and "what breaks in 6 months" (`+1`) vs. immediate tangible details (`-1`).
-4. Wants underlying "why" before acting (`+1`) vs. "just show me exact steps/specs that worked" (`-1`).
-5. Prefers conceptual redesigns from scratch (`+1`) vs. incremental physical/hands-on tuning (`-1`).
+### `EI` — where energy goes (`-1 = E`, `+1 = I`)
+1. `recharge` — Recharges with people and outings (`-1`) vs. time alone (`+1`).
+2. `think_mode` — Works ideas out by talking them through with others (`-1`) vs. thinks them through alone first (`+1`).
+3. `work_setting` — Prefers working in a group (`-1`) vs. working alone (`+1`).
+4. `breadth` — Many acquaintances and wide social activity (`-1`) vs. a few close ties and deep focus (`+1`).
+5. `visibility` — Enjoys being seen: performing, presenting, being at the center (`-1`) vs. stays out of the spotlight (`+1`).
+6. `talk_ratio` — Talks more than listens, starts conversations (`-1`) vs. listens more, speaks when there is a point (`+1`).
 
-### `TF` (`-1 = T`, `+1 = F`)
-1. Evaluates decisions by logic, leverage, cost, or structural cleanliness (`-1`) vs. personal harmony and emotional resonance (`+1`).
-2. Calls out flawed reasoning directly, even when blunt (`-1`) vs. cushions feedback to protect feelings (`+1`).
-3. Values truth/accuracy over politeness or neutral hedging (`-1`) vs. prioritizes empathy first (`+1`).
-4. Cuts favorite features or sunk work coldly once proven ineffective (`-1`) vs. keeps things out of attachment (`+1`).
-5. Treats rules and accountability symmetrically regardless of intent/apologies (`-1`) vs. weighs emotional intent heavily (`+1`).
+### `SN` — how information is taken in (`-1 = S`, `+1 = N`)
+1. `facts_vs_why` — Wants who / what / when and exact steps (`-1`) vs. wants the why and the principle (`+1`).
+2. `present_future` — Focused on what is in front of them now (`-1`) vs. on where things are heading (`+1`).
+3. `proven_vs_theory` — Trusts what has been tried and measured (`-1`) vs. reasons from models and theory (`+1`).
+4. `retelling` — Tells what happened (`-1`) vs. what it meant (`+1`).
+5. `status_quo` — Accepts things as they are and improves them step by step (`-1`) vs. keeps imagining how they could be redone (`+1`).
+6. `details_first` — Starts from concrete details and builds up (`-1`) vs. starts from the big picture and fills in (`+1`).
 
-### `JP` (`-1 = J`, `+1 = P`)
-1. Locks goals, order of steps, and formatting specs before starting (`-1`) vs. improvises direction on the fly (`+1`).
-2. Tracks closure explicitly ("finish the current item before jumping") (`-1`) vs. leaves parallel threads open (`+1`).
-3. Codifies lessons into standing checklists and permanent guardrails (`-1`) vs. relies on intuition each time (`+1`).
-4. Dislikes vague open-ended ambiguity without concrete plan (`-1`) vs. enjoys keeping options fluid (`+1`).
-5. Drives projects cleanly to shipped deployment/verification before moving on (`-1`) vs. explores endlessly without closing (`+1`).
+### `TF` — how decisions are made (`-1 = T`, `+1 = F`)
+1. `decision_basis` — Decides by logic, cost and consequences (`-1`) vs. by values and how people will feel (`+1`).
+2. `feedback` — Says flaws straight out (`-1`) vs. softens the message to spare feelings (`+1`).
+3. `fairness` — Applies the same rule to everyone (`-1`) vs. makes exceptions for circumstances (`+1`).
+4. `fix_things_people` — Wants to fix the problem (`-1`) vs. wants to look after the person (`+1`).
+5. `emotion_comfort` — Keeps emotions out of the reasoning (`-1`) vs. treats feelings as part of the reasoning (`+1`).
+6. `respect_vs_liked` — Wants to be right and respected (`-1`) vs. wants to be liked and close (`+1`).
+
+### `JP` — how the outer world is handled (`-1 = J`, `+1 = P`)
+1. `plan_ahead` — Plans and books well ahead (`-1`) vs. decides close to the time (`+1`).
+2. `lists_specs` — Writes lists, specs and checklists before starting (`-1`) vs. keeps it in their head and adjusts as they go (`+1`).
+3. `closure` — Wants things decided and closed (`-1`) vs. keeps options open (`+1`).
+4. `tidy` — Keeps things in their place (`-1`) vs. lets them pile up and sorts later (`+1`).
+5. `start_finish` — Gets work done right away (`-1`) vs. works in bursts near the deadline (`+1`).
+6. `prepare_improvise` — Prepares before acting (`-1`) vs. improvises on the spot (`+1`).

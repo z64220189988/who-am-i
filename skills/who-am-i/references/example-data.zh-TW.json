@@ -99,91 +99,124 @@
       "note": "興趣跨度極大，從遊戲平衡公式一路玩到古董錶校正、暗房顯影跟山徑庇護所設計。",
       "checks": [
         {
-          "item": "跨領域深度探索好奇",
-          "score": 2,
-          "evidence": "跨足遊戲系統設計、機械錶拆裝、輕量化裝備與底片暗房沖印。"
-        },
-        {
-          "item": "追問底層物理與設計因果",
-          "score": 2,
-          "evidence": "習慣從幀數、克數與空氣流道原理拆解手感問題，不迷信表象。"
-        },
-        {
-          "item": "自建工具取代現成商業黑盒子",
-          "score": 2,
-          "evidence": "自寫平衡資料引擎、自組家庭 NAS 與自動化備份腳本。"
-        },
-        {
-          "item": "把不同領域的減法原則互相參照",
-          "score": 2,
-          "evidence": "將登山減重「每克都要有用」的思維帶進技能樹裁剪。"
-        },
-        {
-          "item": "偶爾推演長期趨勢才決定是否下注",
+          "facet": "imagination",
+          "item": "會推演假設和「如果…會怎樣」的情境",
           "score": 1,
-          "evidence": "會思考雲端訂閱收費變卦風險，重點仍放在自己手上可掌握的實體。"
+          "evidence": "常問「把這個機制拿掉會怎樣」，但多半停在能實測的範圍。"
+        },
+        {
+          "facet": "artistic_interests",
+          "item": "在意東西的美感、聲音、手感，講得出品味",
+          "score": 2,
+          "evidence": "幾十次討論打擊手感、底片顆粒和暗房放大的層次。"
+        },
+        {
+          "facet": "emotionality",
+          "item": "會察覺並說出自己的感受",
+          "score": null,
+          "evidence": "對話裡看不出來"
+        },
+        {
+          "facet": "adventurousness",
+          "item": "會試沒去過的地方、沒用過的工具和做法",
+          "score": 2,
+          "evidence": "一年內換了三條沒走過的縱走路線，也自己改裝炊具。"
+        },
+        {
+          "facet": "intellect",
+          "item": "喜歡抽象思考，會拆開來弄懂背後的原理",
+          "score": 2,
+          "evidence": "拆機芯、算擺輪頻率，問的都是為什麼會這樣。"
+        },
+        {
+          "facet": "liberalism",
+          "item": "會質疑慣例和權威，願意改寫規則",
+          "score": 2,
+          "evidence": "反覆砍掉類型遊戲裡「大家都有」的系統。"
         }
       ]
     },
     "conscientiousness": {
-      "score": 80,
+      "score": 67,
       "note": "裝備重量斤斤計較、伺服器備份演練確實，絕不接受帶著明顯瑕疵交件。",
       "checks": [
         {
-          "item": "實測數據拿到手才拍板定案",
+          "facet": "self_efficacy",
+          "item": "相信自己搞得定，遇到難題自己解決",
           "score": 2,
-          "evidence": "營釘上秤、戰鬥抓幀數曲線、硬碟監控溫度，不做憑空臆測。"
+          "evidence": "伺服器、錶、模組工具都自己動手修好。"
         },
         {
-          "item": "堅持把歪掉的底層結構打掉重練",
-          "score": 2,
-          "evidence": "拒絕在混亂模組上疊補丁，直接重寫資料驅動引擎。"
-        },
-        {
-          "item": "例行維運一概腳本自動化",
-          "score": 2,
-          "evidence": "RAID 巡檢、UPS 斷電關機與備份流程全交給腳本定期執行。"
-        },
-        {
-          "item": "試玩前勇於刪減不合標準的內容",
+          "facet": "orderliness",
+          "item": "東西有條理：命名、結構、檔案、計劃一致",
           "score": 1,
-          "evidence": "試玩前三週果斷砍掉一半合成樹，有時會因此把時程逼得很緊。"
+          "evidence": "裝備清單逐克列好，但工作檔案常常亂放。"
         },
         {
-          "item": "細節標準極高、容不下明顯瑕疵",
+          "facet": "dutifulness",
+          "item": "說到做到，守自己訂的規則",
           "score": 1,
-          "evidence": "深夜常為了兩幀卡肉手感微調不睡，追求體感完全吻合才停手。"
+          "evidence": "答應社群的更新大多準時，偶爾延後。"
+        },
+        {
+          "facet": "achievement_striving",
+          "item": "標準高，要做到最好而不是能用就好",
+          "score": 2,
+          "evidence": "幀數曲線不漂亮就不放出去。"
+        },
+        {
+          "facet": "self_discipline",
+          "item": "開了頭就做完，不讓事情拖著",
+          "score": 1,
+          "evidence": "主線一定做完，旁支的小工具常做一半就放著。"
+        },
+        {
+          "facet": "cautiousness",
+          "item": "動手前先想清楚：先檢查、先備份、先確認",
+          "score": 1,
+          "evidence": "伺服器會先備份，修錶卻急著動手弄歪過游絲。"
         }
       ]
     },
     "extraversion": {
-      "score": 30,
+      "score": 40,
       "note": "習慣獨自走長程山路或在深夜工作檯前沉澱思緒，不太參加無意義的社交。",
       "checks": [
         {
-          "item": "靠團體社交與會議發想點子",
-          "score": 0,
-          "evidence": "核心架構與調校幾乎都在靜謐個人時段完成。"
-        },
-        {
-          "item": "頻繁安排朋友聚會與熱鬧活動",
-          "score": 0,
-          "evidence": "嗜好集中在單人長程縱走與深夜工作檯手作。"
-        },
-        {
-          "item": "偏好即時語言討論勝過安靜實測",
+          "facet": "friendliness",
+          "item": "對提到的人或往來的人熱情、友善",
           "score": 1,
-          "evidence": "會與 AI 反覆對辯設計假設，重視就事論事的對話效率。"
+          "evidence": "回玩家訊息客氣但很短。"
         },
         {
-          "item": "主動分享實測心得給固定小圈子",
-          "score": 2,
-          "evidence": "熱心幫朋友檢修裝備、共享設定檔與實測數據。"
-        },
-        {
-          "item": "靠大量聊天發洩才想得清楚",
+          "facet": "gregariousness",
+          "item": "喜歡有人陪、會去團體活動和聚會",
           "score": 0,
-          "evidence": "說話簡短直接，問題沒想透時偏好退回工作檯自己驗證。"
+          "evidence": "爬山、做遊戲幾乎都一個人。"
+        },
+        {
+          "facet": "assertiveness",
+          "item": "主導方向，直接講要什麼",
+          "score": 2,
+          "evidence": "每次都直接說「這段砍掉」。"
+        },
+        {
+          "facet": "activity_level",
+          "item": "步調快，同時推很多事",
+          "score": 0,
+          "evidence": "一次只專心做一件事，慢慢磨。"
+        },
+        {
+          "facet": "excitement_seeking",
+          "item": "追求刺激和新鮮感",
+          "score": 1,
+          "evidence": "喜歡難走的稜線，但不追熱鬧。"
+        },
+        {
+          "facet": "cheerfulness",
+          "item": "語氣開心，常開玩笑、有熱情",
+          "score": null,
+          "evidence": "對話裡看不出來"
         }
       ]
     },
@@ -192,60 +225,82 @@
       "note": "挑設計毛病毫不留情面，但對真朋友修設備、分備品非常大方乾脆。",
       "checks": [
         {
-          "item": "批評設計毛病前先用客套緩衝",
+          "facet": "trust",
+          "item": "預設相信別人說的，直到被證明不對",
           "score": 0,
-          "evidence": "覺得系統太重或教學設計不良時會直接指出痛點。"
+          "evidence": "要看到數據才相信別人的說法。"
         },
         {
-          "item": "為了氣氛妥協保留多餘功能",
-          "score": 0,
-          "evidence": "一旦實測證明某塊機制拖累節奏，不會因為花過力氣而妥協留下。"
-        },
-        {
-          "item": "容易順從外界主流預設建議",
-          "score": 1,
-          "evidence": "主流做法只有在實測站得住腳時才採信，否則一概重測。"
-        },
-        {
-          "item": "對認真動手的人保持耐心與肯定",
+          "facet": "morality",
+          "item": "直來直往、真誠，不耍手段",
           "score": 2,
-          "evidence": "遇見同好或願意拿實測說話的夥伴時，講話直率卻毫不藏私。"
+          "evidence": "有話直說，從不拐彎。"
         },
         {
-          "item": "優先考慮體諒對方感受而非事實",
+          "facet": "altruism",
+          "item": "會主動幫別人、替別人著想",
           "score": 1,
-          "evidence": "會顧及玩家體驗，不把介面難懂推給使用者粗心。"
+          "evidence": "免費幫社群寫平衡模組好幾年。"
+        },
+        {
+          "facet": "cooperation",
+          "item": "意見不同時願意讓步，避免衝突",
+          "score": 0,
+          "evidence": "對手感的判斷幾乎不讓步。"
+        },
+        {
+          "facet": "modesty",
+          "item": "不炫耀，會淡化自己的成就",
+          "score": 1,
+          "evidence": "很少提自己的成績，但對作品品質很有自信。"
+        },
+        {
+          "facet": "sympathy",
+          "item": "會被別人的處境打動，有同理心",
+          "score": null,
+          "evidence": "對話裡看不出來"
         }
       ]
     },
     "emotional_stability": {
-      "score": 70,
+      "score": 75,
       "note": "遇到鬼打牆的廢話會立刻不耐煩，只要抓出真正的卡點就會瞬間冷靜收尾。",
       "checks": [
         {
-          "item": "重複遭遇系統鬼打牆時仍穩得住",
-          "score": 1,
-          "evidence": "遇廢話會直接挑明不高興，但多數時候只聚焦怎麼拆掉它。"
-        },
-        {
-          "item": "能將失敗嘗試視為測試樣本",
+          "facet": "anxiety",
+          "item": "很少擔心事情會出錯",
           "score": 2,
-          "evidence": "調錶弄歪兩根游絲、失敗三次後仍冷靜繼續摸清正確力度。"
+          "evidence": "試玩前一週大改系統也不慌。"
         },
         {
-          "item": "面對大砍重做時心態穩不慌亂",
+          "facet": "anger",
+          "item": "不容易被惹毛，出狀況時還算平穩",
+          "score": 1,
+          "evidence": "工具一再出錯時會抱怨，但很快回到正題。"
+        },
+        {
+          "facet": "depression",
+          "item": "不在公開頁面評估",
+          "score": null,
+          "evidence": "不在公開頁面評估"
+        },
+        {
+          "facet": "self_consciousness",
+          "item": "不在公開頁面評估",
+          "score": null,
+          "evidence": "不在公開頁面評估"
+        },
+        {
+          "facet": "immoderation",
+          "item": "克制得住衝動，不暴買、不一時興起",
+          "score": 1,
+          "evidence": "裝備會一時興起買，但最後都會退掉多的。"
+        },
+        {
+          "facet": "vulnerability",
+          "item": "壓力大或受挫時還撐得住、照常運作",
           "score": 2,
-          "evidence": "願意為整體手感一口氣捨棄兩個月成品，不陷入沉沒成本焦慮。"
-        },
-        {
-          "item": "對話少見失控情緒化感嘆詞",
-          "score": 1,
-          "evidence": "句型偶爾銳利催促，核心仍然圍繞具體問題。"
-        },
-        {
-          "item": "一旦定位卡點就立刻冷靜收尾",
-          "score": 1,
-          "evidence": "找到幀數或硬體瓶頸後馬上切入執行，偶爾還是會吐槽幾句多餘設計。"
+          "evidence": "修錶失敗三次還是照樣再試。"
         }
       ]
     }
@@ -256,132 +311,176 @@
       {
         "axis": "EI",
         "lean": "I",
-        "strength": 80,
+        "strength": 92,
         "note": "最清楚的靈感幾乎都在沒有訊號的山徑上或深夜工作檯前一個人想出來的。",
         "checks": [
           {
-            "item": "靠長程獨走與深夜獨處恢復專注",
+            "facet": "recharge",
+            "item": "靠跟人相處、出門充電（E）還是靠獨處（I）",
             "lean": 1,
-            "evidence": "常透過無訊號山徑縱走或深夜工作檯整理思路。"
+            "evidence": "休假就一個人上山。"
           },
           {
-            "item": "追求極簡精準對話、不愛寒暄",
+            "facet": "think_mode",
+            "item": "邊跟人講邊想清楚（E）還是自己先想好（I）",
             "lean": 1,
-            "evidence": "問題直指規格、重量與幀數，省掉多餘社交詞令。"
+            "evidence": "想清楚才開口問。"
           },
           {
-            "item": "遇到失敗多半默默在桌前重測消化",
+            "facet": "work_setting",
+            "item": "喜歡跟大家一起做（E）還是自己做（I）",
             "lean": 1,
-            "evidence": "不把情緒丟進人群，習慣一個人搞懂零件哪裡出錯。"
+            "evidence": "整個遊戲一個人做。"
           },
           {
-            "item": "深夜個人時段活躍度最高",
+            "facet": "breadth",
+            "item": "認識很多人、到處參與（E）還是少數熟人、深入專注（I）",
             "lean": 1,
-            "evidence": "22:00 前後與深夜研究密度明顯高於白天。"
+            "evidence": "只跟固定幾個玩家往來。"
           },
           {
-            "item": "偶爾與同好交流測試數據與備品",
-            "lean": -1,
-            "evidence": "會跟朋友一起試玩找卡點並交流設定檔。"
+            "facet": "visibility",
+            "item": "喜歡被看見、上台、當中心（E）還是避開鎂光燈（I）",
+            "lean": 0,
+            "evidence": "會公開發表模組，但不露臉。"
+          },
+          {
+            "facet": "talk_ratio",
+            "item": "講得比聽得多（E）還是聽得比講得多（I）",
+            "lean": 1,
+            "evidence": "訊息都很短，重點講完就停。"
           }
         ]
       },
       {
         "axis": "SN",
         "lean": "S",
-        "strength": 60,
+        "strength": 83,
         "note": "判斷基準永遠落回拿得到、秤得出、量測得到的真實重量與幀數手感。",
         "checks": [
           {
-            "item": "判斷依真實手感、克數與幀數出發",
+            "facet": "facts_vs_why",
+            "item": "要知道誰、什麼、何時和確切步驟（S）還是要知道為什麼和原理（N）",
             "lean": -1,
-            "evidence": "每一克裝備上秤、每段攻擊抓實際幀數曲線。"
+            "evidence": "一直要幀數曲線和確切數字。"
           },
           {
-            "item": "信賴親自拆裝與實地極端測試",
+            "facet": "present_future",
+            "item": "專注眼前（S）還是想之後會往哪走（N）",
             "lean": -1,
-            "evidence": "淋雨測試帳篷、實際拔硬碟驗證救援流程。"
+            "evidence": "談的都是這一版的手感。"
           },
           {
-            "item": "從具體物理限制中提煉通用規律",
+            "facet": "proven_vs_theory",
+            "item": "相信試過、量過的（S）還是從模型和理論推（N）",
+            "lean": -1,
+            "evidence": "裝備一定實地淋過雨才算數。"
+          },
+          {
+            "facet": "retelling",
+            "item": "講事情講發生什麼（S）還是講代表什麼（N）",
+            "lean": -1,
+            "evidence": "回報時講的是發生了什麼。"
+          },
+          {
+            "facet": "status_quo",
+            "item": "接受現狀、一步步改（S）還是一直想整個重來（N）",
             "lean": 1,
-            "evidence": "能把散熱風道跟機械機芯原則對比成一致的設計哲學。"
+            "evidence": "兩次把工具整個砍掉重寫。"
           },
           {
-            "item": "先做能摸到的原型再修正理論",
+            "facet": "details_first",
+            "item": "從細節往上堆（S）還是從大方向往下補（N）",
             "lean": -1,
-            "evidence": "與其紙上談兵，更信任進測試房直接打幾場後的真實反應。"
-          },
-          {
-            "item": "願意預留未來架構乾淨空間",
-            "lean": 1,
-            "evidence": "把混亂腳本整塊砍掉改資料驅動，顧及半年後維護性。"
+            "evidence": "從一刀一刀的打擊回饋開始調。"
           }
         ]
       },
       {
         "axis": "TF",
         "lean": "T",
-        "strength": 90,
+        "strength": 92,
         "note": "就算花了兩個月做的系統，只要實測拖慢節奏，一樣說砍就砍不手軟。",
         "checks": [
           {
-            "item": "靠手感實效與結構重量做取捨",
+            "facet": "decision_basis",
+            "item": "看邏輯、代價、後果決定（T）還是看價值和人的感受（F）",
             "lean": -1,
-            "evidence": "任何多餘系統只要拖累節奏就整塊移除，不受情懷左右。"
+            "evidence": "用重量和效益決定留什麼。"
           },
           {
-            "item": "挑毛病直截了當不拐彎抹角",
+            "facet": "feedback",
+            "item": "有問題直接講（T）還是講得委婉顧感受（F）",
             "lean": -1,
-            "evidence": "看介面混亂直接點出責任在設計方，不靠模糊安撫。"
+            "evidence": "直接說哪裡卡。"
           },
           {
-            "item": "相信物理與測試數據勝過口頭安慰",
+            "facet": "fairness",
+            "item": "同一套規則對所有人（T）還是看情況通融（F）",
             "lean": -1,
-            "evidence": "散熱溫度、日差秒數與幀數表現擺在最高權重。"
+            "evidence": "平衡數值不為任何玩家破例。"
           },
           {
-            "item": "果斷認賠砍掉做完一半的冗餘系統",
+            "facet": "fix_things_people",
+            "item": "想解決問題（T）還是想照顧人（F）",
             "lean": -1,
-            "evidence": "試玩前三週毫不猶豫捨棄兩個月的合成樹。"
+            "evidence": "聊的都是怎麼修好。"
           },
           {
-            "item": "做設計仍保有對使用者的同理直覺",
+            "facet": "emotion_comfort",
+            "item": "把情緒排除在判斷外（T）還是把感受當判斷的一部分（F）",
+            "lean": -1,
+            "evidence": "做了兩個月的系統說砍就砍。"
+          },
+          {
+            "facet": "respect_vs_liked",
+            "item": "想要講對、被尊重（T）還是想被喜歡、親近（F）",
             "lean": 0,
-            "evidence": "站在玩家視角要求介面一看就懂，反對把麻煩轉嫁使用者。"
+            "evidence": "看不太出偏哪邊。"
           }
         ]
       },
       {
         "axis": "JP",
         "lean": "P",
-        "strength": 70,
+        "strength": 75,
         "note": "摸索核心手感時保持開放試錯，一旦抓準手感立刻收緊規格與公差。",
         "checks": [
           {
-            "item": "探索階段先保持原型彈性邊打邊調",
-            "lean": 1,
-            "evidence": "找尋核心打擊感時願意持續反覆推翻重試直到手感對味。"
-          },
-          {
-            "item": "一旦手感到位就收緊公差與冷凍版本",
-            "lean": -1,
-            "evidence": "定版前會用明確規格與檢查清單鎖死品質。"
-          },
-          {
-            "item": "享受即時拆解與應變實戰狀況",
-            "lean": 1,
-            "evidence": "擅長在實戰雨夜或突發機況中就地調整裝備配置。"
-          },
-          {
-            "item": "偏好從混亂原型中慢慢雕出最終輪廓",
-            "lean": 1,
-            "evidence": "習慣讓實測反應帶領刪減方向，不死守最初紙上排程。"
-          },
-          {
-            "item": "跨項目會隨興在多種手作嗜好間切換",
+            "facet": "plan_ahead",
+            "item": "很早就規劃、訂好（J）還是快到了才決定（P）",
             "lean": 0,
-            "evidence": "工作日寫遊戲系統，假日切進拆錶或暗房，保持清楚區隔。"
+            "evidence": "登山行程提早規劃，遊戲功能卻常臨時改。"
+          },
+          {
+            "facet": "lists_specs",
+            "item": "開始前先列清單、規格（J）還是放腦袋邊做邊調（P）",
+            "lean": -1,
+            "evidence": "每次出發前都列裝備清單。"
+          },
+          {
+            "facet": "closure",
+            "item": "想把事情定案、結束（J）還是保留選項（P）",
+            "lean": 1,
+            "evidence": "原型常常同時開好幾個。"
+          },
+          {
+            "facet": "tidy",
+            "item": "東西歸位（J）還是先堆著之後再整理（P）",
+            "lean": 1,
+            "evidence": "工作檔案常常先堆著。"
+          },
+          {
+            "facet": "start_finish",
+            "item": "拿到就做完（J）還是快到期限才衝（P）",
+            "lean": 1,
+            "evidence": "多半在試玩前一兩週集中衝。"
+          },
+          {
+            "facet": "prepare_improvise",
+            "item": "先準備好再上（J）還是臨場發揮（P）",
+            "lean": 1,
+            "evidence": "調手感時邊玩邊改。"
           }
         ]
       }
@@ -553,16 +652,39 @@
       "count": 188
     },
     {
+      "phrase": "靠",
+      "count": 171,
+      "kind": "profanity"
+    },
+    {
       "phrase": "幀數曲線給我看",
       "count": 135
+    },
+    {
+      "phrase": "欸",
+      "count": 120,
+      "kind": "fillers"
     },
     {
       "phrase": "幹嘛多一層",
       "count": 109
     },
     {
+      "phrase": "ok",
+      "count": 96,
+      "kind": "shortcuts"
+    },
+    {
       "phrase": "手感很卡",
       "count": 82
+    },
+    {
+      "phrase": "先備份",
+      "count": 64
+    },
+    {
+      "phrase": "差不多啦",
+      "count": 51
     }
   ],
   "sources": [
@@ -608,5 +730,10 @@
       "date": "2026-12-14",
       "summary": "產出完全獨立的虛擬角色 Milo 公開展示資料。"
     }
+  ],
+  "catchphrase_ignore": [
+    "profanity",
+    "fillers",
+    "shortcuts"
   ]
 }

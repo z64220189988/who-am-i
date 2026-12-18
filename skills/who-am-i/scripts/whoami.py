@@ -1072,8 +1072,8 @@ def cmd_extract(args):
         # ready to copy into data.json
         "page_activity": _activity(convs_by_source),
         "page_hours": _hours(convs_by_source),
-        # more candidates than the page shows: the agent drops the categories in catchphrase_ignore
-        "page_catchphrases": _catchphrases(convs_by_source, limit=30),
+        # every candidate goes on the page tagged with its kind; the page's switches hide the kinds in catchphrase_ignore
+        "page_catchphrases": _catchphrases(convs_by_source, limit=60),
         "catchphrase_ignore": _ignore_choice(config),
         "page_sources": [{"name": SOURCES[sid]["label"], "messages": sum(len(c["messages"]) for c in convs),
                           "from": summarize(convs)["first"], "to": summarize(convs)["last"]}
@@ -1290,6 +1290,22 @@ def cmd_mark_done(args):
 
 BIG_FIVE = ("openness", "conscientiousness", "extraversion", "agreeableness", "emotional_stability")
 MBTI_AXES = ("EI", "SN", "TF", "JP")
+# references/rubric.md: IPIP-NEO facets for the Big Five, the four MBTI preference pairs
+BIG_FIVE_FACETS = {
+    "openness": ("imagination", "artistic_interests", "emotionality", "adventurousness", "intellect", "liberalism"),
+    "conscientiousness": ("self_efficacy", "orderliness", "dutifulness", "achievement_striving", "self_discipline", "cautiousness"),
+    "extraversion": ("friendliness", "gregariousness", "assertiveness", "activity_level", "excitement_seeking", "cheerfulness"),
+    "agreeableness": ("trust", "morality", "altruism", "cooperation", "modesty", "sympathy"),
+    "emotional_stability": ("anxiety", "anger", "depression", "self_consciousness", "immoderation", "vulnerability"),
+}
+PRIVATE_FACETS = ("depression", "self_consciousness")
+MBTI_FACETS = {
+    "EI": ("recharge", "think_mode", "work_setting", "breadth", "visibility", "talk_ratio"),
+    "SN": ("facts_vs_why", "present_future", "proven_vs_theory", "retelling", "status_quo", "details_first"),
+    "TF": ("decision_basis", "feedback", "fairness", "fix_things_people", "emotion_comfort", "respect_vs_liked"),
+    "JP": ("plan_ahead", "lists_specs", "closure", "tidy", "start_finish", "prepare_improvise"),
+}
+MIN_OBSERVED = 3
 
 
 def _norm(s):
@@ -1332,19 +1348,28 @@ def validate_data(data, corpus_text):
         v = t.get("score")
         need(isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 100, f"big_five.{k}.score must be a number 0-100")
         checks = t.get("checks")
-        if checks is not None:
-            need(isinstance(checks, list) and len(checks) == 5, f"big_five.{k}.checks must have exactly 5 items")
-            if isinstance(checks, list):
-                valid_items = True
-                for i, c in enumerate(checks):
-                    ok_c = (isinstance(c, dict) and _is_text(c.get("item")) and _is_text(c.get("evidence"))
-                            and isinstance(c.get("score"), int) and not isinstance(c.get("score"), bool) and c.get("score") in (0, 1, 2))
-                    need(ok_c, f"big_five.{k}.checks[{i}] needs item, evidence, and score in (0, 1, 2)")
-                    if not ok_c:
-                        valid_items = False
-                if valid_items and len(checks) == 5:
-                    expected = sum(c["score"] for c in checks) * 10
-                    need(v == expected, f"big_five.{k}.score ({v}) must match rubric sum*10 ({expected})")
+        need(isinstance(checks, list), f"big_five.{k}.checks: give the 6 rubric checks (references/rubric.md)")
+        if isinstance(checks, list):
+            want = BIG_FIVE_FACETS[k]
+            got = [c.get("facet") if isinstance(c, dict) else None for c in checks]
+            need(got == list(want), f"big_five.{k}.checks: facets must be exactly, in order: {', '.join(want)}")
+            valid_items = True
+            for i, c in enumerate(checks):
+                sc = c.get("score") if isinstance(c, dict) else "x"
+                ok_c = (isinstance(c, dict) and _is_text(c.get("item"))
+                        and (sc is None or (isinstance(sc, int) and not isinstance(sc, bool) and sc in (0, 1, 2)))
+                        and (sc is None or _is_text(c.get("evidence"))))
+                need(ok_c, f"big_five.{k}.checks[{i}] needs item, evidence, and score 0, 1, 2 or null")
+                if isinstance(c, dict) and c.get("facet") in PRIVATE_FACETS:
+                    need(sc is None, f"big_five.{k}.checks[{i}]: {c.get('facet')} is never scored on a public page - set score null")
+                if not ok_c:
+                    valid_items = False
+            if valid_items and got == list(want):
+                seen = [c["score"] for c in checks if c["score"] is not None]
+                need(len(seen) >= MIN_OBSERVED, f"big_five.{k}: at least {MIN_OBSERVED} checks must be observed (not null), got {len(seen)}")
+                if seen:
+                    expected = round(sum(seen) / (2 * len(seen)) * 100)
+                    need(v == expected, f"big_five.{k}.score ({v}) must match round(sum / (2 x observed) x 100) = {expected}")
     mbti = data.get("mbti") if isinstance(data.get("mbti"), dict) else {}
     axes = {a.get("axis"): a for a in mbti.get("axes") or [] if isinstance(a, dict)}
     need(set(axes) == set(MBTI_AXES), "mbti.axes must have exactly EI, SN, TF, JP")
@@ -1357,20 +1382,27 @@ def validate_data(data, corpus_text):
         need(isinstance(s, (int, float)) and not isinstance(s, bool) and 50 <= s <= 100,
              f"mbti {ax}: strength must be 50-100 (percent toward the lean)")
         ax_checks = a.get("checks")
-        if ax_checks is not None:
-            need(isinstance(ax_checks, list) and len(ax_checks) == 5, f"mbti {ax}: checks must have exactly 5 items")
-            if isinstance(ax_checks, list):
-                valid_ax = True
-                for i, c in enumerate(ax_checks):
-                    ok_c = (isinstance(c, dict) and _is_text(c.get("item")) and _is_text(c.get("evidence"))
-                            and isinstance(c.get("lean"), int) and not isinstance(c.get("lean"), bool) and c.get("lean") in (-1, 0, 1))
-                    need(ok_c, f"mbti {ax}: checks[{i}] needs item, evidence, and lean in (-1, 0, 1)")
-                    if not ok_c:
-                        valid_ax = False
-                if valid_ax and len(ax_checks) == 5:
-                    tot = sum(c["lean"] for c in ax_checks)
-                    exp_s = 50 + abs(tot) * 10
-                    need(s == exp_s, f"mbti {ax}: strength ({s}) must match 50+abs(sum)*10 ({exp_s})")
+        need(isinstance(ax_checks, list), f"mbti {ax}: give the 6 rubric checks (references/rubric.md)")
+        if isinstance(ax_checks, list):
+            want = MBTI_FACETS.get(ax, ())
+            got = [c.get("facet") if isinstance(c, dict) else None for c in ax_checks]
+            need(got == list(want), f"mbti {ax}: facets must be exactly, in order: {', '.join(want)}")
+            valid_ax = True
+            for i, c in enumerate(ax_checks):
+                ln = c.get("lean") if isinstance(c, dict) else "x"
+                ok_c = (isinstance(c, dict) and _is_text(c.get("item"))
+                        and (ln is None or (isinstance(ln, int) and not isinstance(ln, bool) and ln in (-1, 0, 1)))
+                        and (ln is None or _is_text(c.get("evidence"))))
+                need(ok_c, f"mbti {ax}: checks[{i}] needs item, evidence, and lean -1, 0, 1 or null")
+                if not ok_c:
+                    valid_ax = False
+            if valid_ax and got == list(want):
+                seen = [c["lean"] for c in ax_checks if c["lean"] is not None]
+                need(len(seen) >= MIN_OBSERVED, f"mbti {ax}: at least {MIN_OBSERVED} checks must be observed (not null), got {len(seen)}")
+                if seen:
+                    tot = sum(seen)
+                    exp_s = 50 + round(abs(tot) / len(seen) * 50)
+                    need(s == exp_s, f"mbti {ax}: strength ({s}) must match 50 + round(abs(sum) / observed x 50) = {exp_s}")
                     if tot < 0:
                         need(lean == ax[0], f"mbti {ax}: rubric sum ({tot}) implies lean {ax[0]}, got {lean}")
                     elif tot > 0:
@@ -1388,8 +1420,17 @@ def validate_data(data, corpus_text):
          "every topic needs a name, a numeric share and a one-sentence summary")
     timeline = data.get("timeline") if isinstance(data.get("timeline"), list) else []
     need(3 <= len(timeline) <= 10, "timeline: give 3-10 turning points")
-    need(all(isinstance(t, dict) and _is_text(t.get("when")) and _is_text(t.get("title")) for t in timeline),
-         "every timeline item needs when and title")
+    need(all(isinstance(t, dict) and _is_text(t.get("when")) and _is_text(t.get("title")) and _is_text(t.get("body")) for t in timeline),
+         "every timeline item needs when, title and body (what they were stuck on, what they did, what changed)")
+    cps = data.get("catchphrases")
+    if cps is not None:
+        need(isinstance(cps, list) and all(isinstance(c, dict) and _is_text(c.get("phrase")) and isinstance(c.get("count"), int)
+                                           and c.get("kind") in (None,) + IGNORE_CHOICES for c in cps),
+             f"catchphrases: each needs phrase, count and optional kind ({', '.join(IGNORE_CHOICES)})")
+    hide = data.get("catchphrase_ignore")
+    if hide is not None:
+        need(isinstance(hide, list) and all(h in IGNORE_CHOICES for h in hide),
+             f"catchphrase_ignore: a list from {', '.join(IGNORE_CHOICES)}")
     aph = data.get("aphorisms")
     if aph is not None:
         need(isinstance(aph, list) and 1 <= len(aph) <= 16, "aphorisms: give 1-16 items when provided")

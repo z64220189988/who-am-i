@@ -44,12 +44,12 @@ When you want to pull in newer chats later without re-reading everything:
 
 ## What comes out
 
-- **Zero-token Python stats** — active 24h curve, night-owl ratio, top topics, and recurring catchphrases computed locally before an AI even looks at your text.
+- **Zero-token Python stats** — active 24h curve, night-owl ratio, top topics, and recurring catchphrases computed locally before an AI even looks at your text. Switches on the page count or hide profanity, fillers and shortcuts without another run.
 - **Situational quote wall** — standout lines from your real logs paired with one-line context explaining when you said them.
 
 ![Situational quote cards](docs/quotes.en.png)
 
-- **Big Five + behavior-backed MBTI** — scores grounded in concrete decision patterns instead of multiple-choice guessing.
+- **Big Five + behavior-backed MBTI** — 30 Big Five checks follow the public IPIP-NEO facets and 24 MBTI checks follow the four preference pairs, each rewritten as behavior you can see in chats. Anything the chats cannot show is marked "not seen" and left out of the score instead of counted as low.
 
 ![Big Five radar and MBTI breakdown](docs/mbti.en.png)
 

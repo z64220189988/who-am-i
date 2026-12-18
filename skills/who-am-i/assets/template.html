@@ -717,6 +717,49 @@
     }
 
     /* Catchphrases */
+    /* 三個開關：亮的就是有算進排行 */
+    .phrase-kinds {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: -6px 0 16px;
+    }
+
+    .phrase-kinds-label {
+      font-size: 13px;
+      color: var(--ink-dim);
+      margin-right: 2px;
+    }
+
+    .phrase-kind {
+      min-height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: var(--ink-dim);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .phrase-kind[aria-pressed="true"] {
+      color: #ffffff;
+      border-color: rgba(255, 92, 168, 0.6);
+      background: rgba(244, 63, 142, 0.18);
+    }
+
+    .phrase-kind:focus-visible {
+      outline: 2px solid #ff5ca8;
+      outline-offset: 2px;
+    }
+
+    @media (pointer: coarse) {
+      .phrase-kind { min-height: 44px; }
+    }
+
     .phrase-list {
       list-style: none;
       margin: 0;
@@ -924,8 +967,9 @@
 
     /* Share Card Preview Modal */
     .share-modal {
-      width: min(680px, 100%);
-      max-height: 90vh;
+      width: min(1000px, 100%);
+      max-height: 94vh;
+      max-height: 94dvh;
       overflow: hidden;
       border-radius: 20px;
       background: #0d0c18;
@@ -970,9 +1014,18 @@
       padding: 12px;
     }
 
+    /* 預覽撐到視窗高度：扣掉上面標題列、下面按鈕列和留白 */
+    /* 手機上預覽圖要盡量寬：分享卡視窗兩邊和框的留白縮小 */
+    @media (max-width: 560px) {
+      #share-modal { padding: 10px; }
+      #share-modal .share-modal { padding: 16px 14px 16px; }
+      #share-modal .share-preview-stage { padding: 4px; }
+    }
+
     .share-preview-stage img {
       display: block;
-      max-height: 60vh;
+      max-height: calc(94vh - 210px);
+      max-height: calc(94dvh - 210px);
       width: auto;
       max-width: 100%;
       border-radius: 10px;
@@ -1191,6 +1244,14 @@
       color: #c084fc;
       background: rgba(168, 85, 247, 0.16);
       border: 1px solid rgba(192, 132, 252, 0.3);
+    }
+
+    /* 看不出來的題目不計分：灰色，跟有分數的分開 */
+    .rubric-score-pill.unseen {
+      font-family: inherit;
+      color: var(--ink-dim);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.14);
     }
 
     .mbti-axes {
@@ -1717,6 +1778,7 @@
           <article class="glass-card col-5 reveal">
             <p class="card-kicker" data-i18n="phrasesKicker">高頻語氣</p>
             <h3 class="card-title" data-i18n="phrasesTitle">最常講的詞</h3>
+            <div class="phrase-kinds" id="phrase-kinds" role="group" hidden></div>
             <ul class="phrase-list" id="phrase-list"></ul>
           </article>
         </div>
@@ -2004,7 +2066,6 @@
         shareCopy: '複製圖片',
         shareCopied: '已複製 ✓',
         shareDownload: '下載圖片',
-        shareCardCatchTitle: '高頻口頭禪',
         scrollDown: '往下滑',
         heroUnit: '則真實提問',
         convsUnit: '段對話',
@@ -2020,14 +2081,18 @@
         nightOwlLabel: '深夜時段佔比',
         phrasesKicker: '高頻語氣',
         phrasesTitle: '最常講的詞',
+        phraseKindsLabel: '算進排行：',
+        phraseKinds: { profanity: '髒話', fillers: '語助詞', shortcuts: '快捷指令' },
         traitsEyebrow: '人格幾何',
         traitsTitle: '五大人格與認知傾向',
         traitsSub: '從長期真實行為與選擇梳理出的思考輪廓。',
         bigFiveTitle: '五大人格維度',
         mbtiTitle: '認知傾向',
         rubricBtn: 'ⓘ 計分依據',
-        rubricTitle: '{行為檢核計分依據}{（25＋20 題）}',
-        rubricFormula: '{五大人格}每維度 {5 題}：{0＝未出現}、{1＝偶爾}、{2＝反覆出現}\n{總分＝五題加總 × 10（0–100）}\n{MBTI} 每軸 {5 題}：{-1＝偏左極}、{0＝中性}、{+1＝偏右極}\n{傾向強度＝50＋|加總| × 10（50–100%）}',
+        rubricTitle: '{行為檢核計分依據}{（%B＋%M 題）}',
+        rubricFormula: '{五大人格}每維度 {%b 題}：{0＝看到相反的}、{1＝有時候}、{2＝反覆出現}、{看不出來＝不計分}\n{分數＝加總 ÷（看得出來的題數 × 2）× 100}\n{MBTI} 每軸 {%m 題}：{-1＝偏左極}、{0＝兩邊都有}、{+1＝偏右極}、{看不出來＝不計分}\n{傾向強度＝50＋|加總| ÷ 看得出來的題數 × 50}\n題目照公開的 {IPIP-NEO} 人格面向和 {MBTI} 四組偏好，改寫成對話裡看得到的行為',
+        rubricFormulaLegacy: '{五大人格}每維度 {5 題}：{0＝未出現}、{1＝偶爾}、{2＝反覆出現}\n{總分＝五題加總 × 10（0–100）}\n{MBTI} 每軸 {5 題}：{-1＝偏左極}、{0＝中性}、{+1＝偏右極}\n{傾向強度＝50＋|加總| × 10（50–100%）}',
+        rubricUnseen: '看不出來',
         decisionsEyebrow: '思考迴圈與驅動引擎',
         decisionsTitle: '決策與動力',
         decisionsSub: '遇到問題時反覆出現的判斷順序與核心動力。',
@@ -2065,11 +2130,10 @@
         navTimeline: 'Timeline',
         shareBtn: 'Share Card',
         shareModalTitle: 'Share Card Preview',
-        shareToggleCatch: 'Include catchphrases',
+        shareToggleCatch: 'Include catchphrase',
         shareCopy: 'Copy Image',
         shareCopied: 'Copied ✓',
         shareDownload: 'Download PNG',
-        shareCardCatchTitle: 'TOP VOICE',
         scrollDown: 'Scroll',
         heroUnit: 'Real Prompts',
         convsUnit: 'Conversations',
@@ -2085,14 +2149,18 @@
         nightOwlLabel: 'Late Night',
         phrasesKicker: 'Voice',
         phrasesTitle: 'Top Catchphrases',
+        phraseKindsLabel: 'Count:',
+        phraseKinds: { profanity: 'Profanity', fillers: 'Fillers', shortcuts: 'Shortcuts' },
         traitsEyebrow: 'Geometry',
         traitsTitle: 'Big Five & Cognitive Style',
         traitsSub: 'Sustained patterns observed across months of real decisions.',
         bigFiveTitle: 'Five Dimensions',
         mbtiTitle: 'MBTI Profile',
         rubricBtn: 'ⓘ Scoring Rubric',
-        rubricTitle: '{Behavior Scoring Rubric} {(25 + 20 Checks)}',
-        rubricFormula: '{Big Five}: {5 observable checks} per dimension — {0 absent}, {1 occasional}, {2 repeated}\n{Score = sum × 10 (0–100)}\n{MBTI}: {5 behavior checks} per axis — {-1 left pole}, {0 mixed}, {+1 right pole}\n{Strength = 50 + |sum| × 10 (50–100%)}',
+        rubricTitle: '{Behavior Scoring Rubric} {(%B + %M Checks)}',
+        rubricFormula: '{Big Five}: {%b checks} per dimension — {0 opposite seen}, {1 sometimes}, {2 repeated}, {not seen = skipped}\n{Score = sum ÷ (checks seen × 2) × 100}\n{MBTI}: {%m checks} per axis — {-1 left pole}, {0 both}, {+1 right pole}, {not seen = skipped}\n{Strength = 50 + |sum| ÷ checks seen × 50}\nChecks follow the public {IPIP-NEO} facets and the four {MBTI} preference pairs, rewritten as behavior you can see in chats.',
+        rubricFormulaLegacy: '{Big Five}: {5 observable checks} per dimension — {0 absent}, {1 occasional}, {2 repeated}\n{Score = sum × 10 (0–100)}\n{MBTI}: {5 behavior checks} per axis — {-1 left pole}, {0 mixed}, {+1 right pole}\n{Strength = 50 + |sum| × 10 (50–100%)}',
+        rubricUnseen: 'Not seen',
         decisionsEyebrow: 'Operating Loop',
         decisionsTitle: 'Decisions & Drive',
         decisionsSub: 'How choices happen from first framing to final call.',
@@ -2458,15 +2526,30 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueHours);
       queueHours();
 
-      // Catchphrases
+      // Catchphrases：每個詞有標類別（髒話、語助詞、快捷指令），頁面上的開關決定哪幾類算進排行，不用重跑
       const phraseList = document.getElementById('phrase-list');
-      const phrases = Array.isArray(DATA.catchphrases) ? DATA.catchphrases.slice(0, 5) : [];
-      if (!phrases.length) {
-        const li = document.createElement('li');
-        li.className = 'phrase-row';
-        li.textContent = L.noPhrases;
-        phraseList.appendChild(li);
-      } else {
+      const phraseKindsBox = document.getElementById('phrase-kinds');
+      const allPhrases = Array.isArray(DATA.catchphrases) ? DATA.catchphrases : [];
+      const KIND_IDS = ['profanity', 'fillers', 'shortcuts'];
+      const presentKinds = KIND_IDS.filter((k) => allPhrases.some((p) => p.kind === k));
+      const hiddenKinds = new Set(Array.isArray(DATA.catchphrase_ignore) ? DATA.catchphrase_ignore : KIND_IDS);
+      const KIND_STORE = 'whoami-phrase-kinds';
+      try {
+        const saved = JSON.parse(localStorage.getItem(KIND_STORE) || 'null');
+        if (Array.isArray(saved)) { hiddenKinds.clear(); saved.forEach((k) => hiddenKinds.add(k)); }
+      } catch (e) { /* 存不了就用預設 */ }
+      const visibleCatch = () => allPhrases.filter((p) => !p.kind || !hiddenKinds.has(p.kind));
+      const phraseListeners = [];
+      const renderPhrases = () => {
+        phraseList.textContent = '';
+        const phrases = visibleCatch().slice(0, 5);
+        if (!phrases.length) {
+          const li = document.createElement('li');
+          li.className = 'phrase-row';
+          li.textContent = L.noPhrases;
+          phraseList.appendChild(li);
+          return;
+        }
         phrases.forEach((p, i) => {
           const li = document.createElement('li');
           li.className = 'phrase-row';
@@ -2482,7 +2565,31 @@
           li.append(rank, txt, cnt);
           phraseList.appendChild(li);
         });
+      };
+      if (presentKinds.length && phraseKindsBox) {
+        phraseKindsBox.hidden = false;
+        phraseKindsBox.setAttribute('aria-label', L.phraseKindsLabel);
+        const lab = document.createElement('span');
+        lab.className = 'phrase-kinds-label';
+        lab.textContent = L.phraseKindsLabel;
+        phraseKindsBox.appendChild(lab);
+        presentKinds.forEach((k) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'phrase-kind';
+          b.textContent = L.phraseKinds[k];
+          b.setAttribute('aria-pressed', String(!hiddenKinds.has(k)));
+          b.addEventListener('click', () => {
+            if (hiddenKinds.has(k)) hiddenKinds.delete(k); else hiddenKinds.add(k);
+            b.setAttribute('aria-pressed', String(!hiddenKinds.has(k)));
+            try { localStorage.setItem(KIND_STORE, JSON.stringify([...hiddenKinds])); } catch (e) { /* 只是記住選擇 */ }
+            renderPhrases();
+            phraseListeners.forEach((fn) => fn());
+          });
+          phraseKindsBox.appendChild(b);
+        });
       }
+      renderPhrases();
 
       // Big Five Pentagon Radar (pink/purple neon)
       const bf = DATA.big_five || {};
@@ -2997,22 +3104,22 @@
         eyGrad.addColorStop(0, '#ff5ca8');
         eyGrad.addColorStop(1, '#c084fc');
         ctx.fillStyle = eyGrad;
-        ctx.font = `800 28px ${fontBase}`;
-        ctx.fillText(DATA.subject || DATA.title || 'Who Am I', 84, 118);
+        ctx.font = `800 34px ${fontBase}`;
+        ctx.fillText(DATA.subject || DATA.title || 'Who Am I', 84, 120);
 
         const countChip = `${fmtNum(totalMsgs)} ${L.heroUnit} · ${fmtNum(stats.conversations)} ${L.convsUnit}`;
-        ctx.font = `600 18px ${fontBase}`;
-        const chipW = ctx.measureText(countChip).width + 34;
+        ctx.font = `600 22px ${fontBase}`;
+        const chipW = ctx.measureText(countChip).width + 40;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
         ctx.strokeStyle = 'rgba(192, 132, 252, 0.35)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.roundRect(W - 84 - chipW, 88, chipW, 38, 19);
+        ctx.roundRect(W - 84 - chipW, 86, chipW, 46, 23);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#e9d5ff';
         ctx.textAlign = 'right';
-        ctx.fillText(countChip, W - 101, 114);
+        ctx.fillText(countChip, W - 104, 117);
         ctx.textAlign = 'left';
 
         // Vertical layout: quote, pills and catchphrases keep their own height, the hero takes what is left
@@ -3025,10 +3132,10 @@
         const quoteFit = fitText(DATA.headline || '', 800, [34, 32, 30, 28, 26], quoteMaxW, 3);
         const quoteLH = Math.round(quoteFit.size * 1.45);
         const quoteBoxH = Math.max(124, 56 + quoteFit.lines.length * quoteLH);
-        const pillH = 48;
-        const catchH = 40;
-        const topCatch = (Array.isArray(DATA.catchphrases) ? DATA.catchphrases : []).slice(0, 3);
-        const catchShown = showCatch && topCatch.length > 0;
+        const pillH = 54;
+        const catchH = 56;
+        const topCatch = visibleCatch()[0];
+        const catchShown = showCatch && !!topCatch;
         const baseGaps = catchShown ? [44, 36, 28, 52] : [44, 36, 52];
         const fixedH = quoteBoxH + pillH + (catchShown ? catchH : 0) + baseGaps.reduce((a, b) => a + b, 0);
         const heroH = Math.max(540, Math.min(HERO_MAX, dividerY - heroY - fixedH));
@@ -3078,8 +3185,8 @@
         // Left Column of Hero: MBTI Code + Archetype + Tagline + Compact Big Five Radar
         const lx0 = 124;
         ctx.fillStyle = '#9ca3c9';
-        ctx.font = `700 15px ui-monospace, monospace`;
-        ctx.fillText('MBTI · COGNITIVE ARCHETYPE', lx0, heroY + 48);
+        ctx.font = `700 20px ui-monospace, monospace`;
+        ctx.fillText('MBTI · COGNITIVE ARCHETYPE', lx0, heroY + 50);
 
         const mGrad = ctx.createLinearGradient(lx0, heroY + 60, lx0 + 260, heroY + 140);
         mGrad.addColorStop(0, '#ff5ca8');
@@ -3099,13 +3206,13 @@
           ctx.fillText(archTitle, lx0 + codeWExact + 18, heroY + 130);
 
           ctx.fillStyle = '#c4b5fd';
-          ctx.font = `600 18px ${fontBase}`;
-          ctx.fillText(archSub, lx0, heroY + 168);
+          ctx.font = `600 22px ${fontBase}`;
+          ctx.fillText(archSub, lx0, heroY + 172);
         }
 
         // Compact Pentagon Radar inside bottom-left of Hero panel
-        const rcx = 316;
-        const rcy = heroY + Math.round(200 + (heroH - 200) / 2);
+        const rcx = 330;
+        const rcy = heroY + Math.round(214 + (heroH - 214) / 2);
         const rMax = Math.min(108, 96 + Math.round((heroH - 540) * 0.15));
         const pPt = (idx, rad) => {
           const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
@@ -3133,11 +3240,17 @@
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
           ctx.stroke();
 
-          const [plx, ply] = pPt(idx, rMax + 24);
-          ctx.fillStyle = '#e9e4ff';
-          ctx.font = `600 14px ${fontBase}`;
+          // 名稱在上、分數在下：上面那個往上疊，下面兩個往下疊，左右兩個以端點為中心
+          const [plx, ply] = pPt(idx, rMax + 22);
+          const lh = 24;
+          const top = ply < rcy - rMax * 0.6 ? ply - lh * 2 + 8 : ply > rcy + rMax * 0.3 ? ply - 2 : ply - lh + 4;
           ctx.textAlign = Math.abs(plx - rcx) < 14 ? 'center' : plx > rcx ? 'left' : 'right';
-          ctx.fillText(`${L.bfNames[k]} ${Math.round(Number((bf[k] || {}).score) || 0)}`, plx, ply + 5);
+          ctx.fillStyle = '#e9e4ff';
+          ctx.font = `600 20px ${fontBase}`;
+          ctx.fillText(L.bfNames[k], plx, top + 18);
+          ctx.fillStyle = '#ff8cc6';
+          ctx.font = `800 20px ui-monospace, monospace`;
+          ctx.fillText(String(Math.round(Number((bf[k] || {}).score) || 0)), plx, top + 18 + lh);
         });
         ctx.textAlign = 'left';
 
@@ -3197,9 +3310,9 @@
 
         // Trait Pills + Optional Catchphrases Bar
         let kx = 80;
-        ctx.font = `700 20px ${fontBase}`;
+        ctx.font = `700 24px ${fontBase}`;
         (DATA.keywords || []).slice(0, 3).forEach((kw) => {
-          const pw = ctx.measureText(kw).width + 44;
+          const pw = ctx.measureText(kw).width + 48;
           ctx.fillStyle = 'rgba(168, 85, 247, 0.14)';
           ctx.strokeStyle = 'rgba(255, 92, 168, 0.45)';
           ctx.lineWidth = 1.5;
@@ -3208,32 +3321,35 @@
           ctx.fill();
           ctx.stroke();
           ctx.fillStyle = '#f7f5ff';
-          ctx.fillText(kw, kx + 22, pillY + 31);
+          ctx.fillText(kw, kx + 24, pillY + 35);
           kx += pw + 14;
         });
 
-        // Optional Catchphrases Strip
+        // 口頭禪只放第一名：「名字：「那句話。」」，名字用主題色，那句話白色
         if (catchShown) {
-          ctx.fillStyle = '#9ca3c9';
-          ctx.font = `700 15px ${fontBase}`;
-          ctx.fillText(L.shareCardCatchTitle, 80, catchY + 26);
-          let cxPos = 80 + ctx.measureText(L.shareCardCatchTitle).width + 18;
-          ctx.font = `600 18px ${fontBase}`;
-          topCatch.forEach((c) => {
-            const label = `${c.phrase || ''} ×${c.count || 0}`;
-            const cw = ctx.measureText(label).width + 32;
-            if (cxPos + cw > W - 80) return;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.roundRect(cxPos, catchY, cw, catchH, catchH / 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#f9a8d4';
-            ctx.fillText(label, cxPos + 16, catchY + 26);
-            cxPos += cw + 12;
-          });
+          const who = DATA.subject || DATA.title || '';
+          const raw = String(topCatch.phrase || '').trim();
+          // 英文照句子寫法：第一個字母大寫
+          const said = isZh ? raw : raw.charAt(0).toUpperCase() + raw.slice(1);
+          const ends = /[。！？.!?…]$/.test(said);
+          const head = isZh ? `${who}：` : `${who}: `;
+          const body = isZh ? `「${said}${ends ? '' : '。'}」` : `“${said}${ends ? '' : '.'}”`;
+          let size = 40;
+          for (; size > 26; size -= 2) {
+            ctx.font = `800 ${size}px ${fontBase}`;
+            if (ctx.measureText(head + body).width <= W - 160) break;
+          }
+          ctx.font = `800 ${size}px ${fontBase}`;
+          const baseY = catchY + Math.round(catchH / 2 + size * 0.36);
+          const headW = ctx.measureText(head).width;
+          const nameGrad = ctx.createLinearGradient(80, 0, 80 + headW, 0);
+          nameGrad.addColorStop(0, '#ff5ca8');
+          nameGrad.addColorStop(1, '#c084fc');
+          ctx.fillStyle = nameGrad;
+          ctx.fillText(head, 80, baseY);
+          ctx.fillStyle = '#ffffff';
+          // 中文的「：」右半和「「」左半都是空白，連在一起會空出一整個字，擠掉半個字
+          ctx.fillText(body, 80 + headW - (isZh ? Math.round(size * 0.5) : 0), baseY);
         }
 
         // Minimal Footer Inside Frame
@@ -3247,29 +3363,29 @@
         // 右下角的日期先量好寬度，來源只排到它左邊為止
         const span = stats.from && stats.to ? `${stats.from} — ${stats.to}` : (DATA.generated_at || '');
         const footRight = `who-am-i · ${span}`;
-        ctx.font = `600 16px ui-monospace, monospace`;
+        ctx.font = `600 19px ui-monospace, monospace`;
         const sourcesEnd = W - 80 - ctx.measureText(footRight).width - 24;
         let sx = 80;
         let full = false;
-        ctx.font = `600 15px ${fontBase}`;
+        ctx.font = `600 19px ${fontBase}`;
         // 分享卡只放得下幾個來源：照則數由多到少，放不下就停
         SOURCES_BY_COUNT.slice(0, 4).forEach((s) => {
           const stxt = `${s.name || ''} ${fmtNum(s.messages)}`;
-          const sw = ctx.measureText(stxt).width + 24;
+          const sw = ctx.measureText(stxt).width + 28;
           if (full || sx + sw > sourcesEnd) { full = true; return; }
           ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
           ctx.beginPath();
-          ctx.roundRect(sx, footY - 12, sw, 30, 15);
+          ctx.roundRect(sx, footY - 16, sw, 38, 19);
           ctx.fill();
           ctx.fillStyle = '#9ca3c9';
-          ctx.fillText(stxt, sx + 12, footY + 8);
+          ctx.fillText(stxt, sx + 14, footY + 9);
           sx += sw + 10;
         });
 
         ctx.fillStyle = '#8a86a5';
-        ctx.font = `600 16px ui-monospace, monospace`;
+        ctx.font = `600 19px ui-monospace, monospace`;
         ctx.textAlign = 'right';
-        ctx.fillText(footRight, W - 80, footY + 8);
+        ctx.fillText(footRight, W - 80, footY + 9);
         ctx.textAlign = 'left';
 
         return canvas.toDataURL('image/png');
@@ -3290,8 +3406,10 @@
       if (shareCopyBtn) shareCopyBtn.textContent = L.shareCopy;
       if (shareDlBtn) shareDlBtn.textContent = L.shareDownload;
 
-      const hasAnyCatch = Array.isArray(DATA.catchphrases) && DATA.catchphrases.length > 0;
+      const hasAnyCatch = allPhrases.length > 0;
       if (shareCatchWrap) shareCatchWrap.hidden = !hasAnyCatch;
+      // 口頭禪的開關切了，分享卡下次打開就換成新的第一名
+      phraseListeners.push(() => { lastShareDataUrl = ''; if (shareModal && shareModal.classList.contains('open')) refreshSharePreview(); });
 
       const refreshSharePreview = async () => {
         const showCatch = hasAnyCatch && shareCatchToggle ? shareCatchToggle.checked : false;
@@ -3387,8 +3505,16 @@
             if (row !== el) el.appendChild(row);
           });
         };
-        setGrouped(document.getElementById('rubric-modal-title'), L.rubricTitle);
-        setGrouped(document.getElementById('rubric-formula'), L.rubricFormula);
+        // 題數照資料算：新版每項 6 題、可以「看不出來」；舊版（25＋20 題）照舊的說明
+        const bfLists = bfKeys.map((k) => (bf[k] || {}).checks).filter(Array.isArray);
+        const axLists = (mbti.axes || []).map((a) => a.checks).filter(Array.isArray);
+        const countOf = (lists) => lists.reduce((n, l) => n + l.length, 0);
+        const perOf = (lists) => (lists[0] ? lists[0].length : 0);
+        const isNewRubric = [...bfLists, ...axLists].some((l) => l.some((c) => c && c.facet));
+        const fill = (t) => t.replace('%B', countOf(bfLists)).replace('%M', countOf(axLists))
+          .replace('%b', perOf(bfLists)).replace('%m', perOf(axLists));
+        setGrouped(document.getElementById('rubric-modal-title'), fill(L.rubricTitle));
+        setGrouped(document.getElementById('rubric-formula'), fill(isNewRubric ? L.rubricFormula : L.rubricFormulaLegacy));
         bfKeys.forEach((k) => {
           const entry = bf[k] || {};
           if (!Array.isArray(entry.checks)) return;
@@ -3410,7 +3536,8 @@
             left.append(ttl, ev);
             const pill = document.createElement('span');
             pill.className = 'rubric-score-pill';
-            pill.textContent = `${c.score}/2`;
+            if (c.score === null || c.score === undefined) pill.classList.add('unseen');
+            pill.textContent = c.score === null || c.score === undefined ? L.rubricUnseen : `${c.score}/2`;
             item.append(left, pill);
             list.appendChild(item);
           });
@@ -3437,7 +3564,9 @@
             left.append(ttl, ev);
             const pill = document.createElement('span');
             pill.className = 'rubric-score-pill';
-            pill.textContent = c.lean < 0 ? `${poles[0].split(' ')[0]} (-1)` : c.lean > 0 ? `${poles[1].split(' ')[0]} (+1)` : '0';
+            const unseen = c.lean === null || c.lean === undefined;
+            if (unseen) pill.classList.add('unseen');
+            pill.textContent = unseen ? L.rubricUnseen : c.lean < 0 ? `${poles[0].split(' ')[0]} (-1)` : c.lean > 0 ? `${poles[1].split(' ')[0]} (+1)` : '0';
             item.append(left, pill);
             list.appendChild(item);
           });
