@@ -122,7 +122,7 @@
     }
 
     .nav-inner {
-      max-width: var(--container);
+      max-width: calc(var(--container) + 48px);
       margin: 0 auto;
       padding: 0 24px;
       height: 56px;
@@ -393,8 +393,8 @@
     }
 
     @keyframes float-cue {
-      0%, 100% { transform: translate(-50%, 0); opacity: 0.6; }
-      50% { transform: translate(-50%, 6px); opacity: 1; }
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 6px); }
     }
 
     /* Cosmic Glass Cards with Spotlight */
@@ -667,13 +667,20 @@
       display: block;
     }
 
-    .hours-svg rect.hbar {
+    .hours-svg {
       cursor: pointer;
-      transition: opacity 0.15s ease, filter 0.15s ease;
+      touch-action: pan-y;
     }
 
-    .hours-svg rect.hbar:hover {
-      filter: brightness(1.3);
+    .hours-svg rect.hbar {
+      transition: filter 0.15s ease;
+    }
+
+    /* 點到、滑到的那一根亮起來 */
+    .hours-svg rect.hbar.on {
+      filter: brightness(1.8);
+      stroke: #ffffff;
+      stroke-width: 1.5;
     }
 
     /* Catchphrases */
@@ -888,6 +895,7 @@
       max-height: 90vh;
       overflow-y: auto;
       clip-path: inset(0 round 20px);
+      scrollbar-width: thin;
       border-radius: 20px;
       background: #0d0c18;
       border: 1px solid rgba(192, 132, 252, 0.35);
@@ -1020,6 +1028,7 @@
       overflow-y: auto;
       /* 捲動條也照圓角切齊 */
       clip-path: inset(0 round 20px);
+      scrollbar-width: thin;
       padding: 28px;
       border-radius: 20px;
       background: rgba(16, 13, 28, 0.96);
@@ -1951,7 +1960,7 @@
         mbtiTitle: 'MBTI Profile',
         rubricBtn: 'ⓘ Scoring Rubric',
         rubricTitle: 'Behavior Scoring Rubric (25 + 20 Checks)',
-        rubricFormula: 'Big Five scores 5 observable checks per dimension (0 absent, 1 occasional, 2 repeated); dimension score = sum × 10 (0–100). MBTI scores 5 behavior checks per axis (-1 left pole, 0 mixed, +1 right pole); strength = 50 + |sum| × 10 (50–100%).',
+        rubricFormula: 'Big Five scores 5 observable checks per dimension (0 absent, 1 occasional, 2 repeated); dimension score = sum × 10 (0–100). MBTI scores 5 behavior checks per axis (-1 left pole, 0 mixed, +1 right pole); strength = 50 + |sum| × 10 (50–100%).',
         decisionsEyebrow: 'Operating Loop',
         decisionsTitle: 'Decisions & Drive',
         decisionsSub: 'How choices happen from first framing to final call.',
@@ -2148,7 +2157,7 @@
 
         const lbl = document.createElement('span');
         lbl.className = 'planet-lbl';
-        lbl.textContent = tp.name || '';
+        lbl.textContent = (tp.name || '').replace(/(\w)-(?=\w)/g, '$1‑');
 
         const pct = document.createElement('span');
         pct.className = 'planet-pct';
@@ -2207,11 +2216,22 @@
 
       const hoursSvg = document.getElementById('hours-svg');
       const maxBin = Math.max(1, ...bins);
-      // 圖的高度跟著卡片：旁邊卡片比較高時，長條拉高把空白補滿
-      const drawHours = (vbH) => {
+      // 圖照實際寬度畫（字不會跟著縮小）；高度跟著卡片，旁邊卡片比較高時，長條拉高把空白補滿
+      const hoursGeo = { padL: 8, barSlot: 26 };
+      const bars = [];
+      let chosenHour = peakHour;
+      const chooseHour = (h) => {
+        chosenHour = h;
+        bars.forEach((b, i) => b.classList.toggle('on', i === h));
+        setText('hours-hover', `${String(h).padStart(2, '0')}:00 — ${fmtNum(bins[h] || 0)} ${L.msgsUnit.trim()}`);
+      };
+      const drawHours = (vbW, vbH) => {
         hoursSvg.textContent = '';
-        hoursSvg.setAttribute('viewBox', `0 0 640 ${vbH.toFixed(1)}`);
-        const padL = 8, padR = 8, padT = 14, chartH = vbH - 58, barSlot = (640 - padL - padR) / 24;
+        bars.length = 0;
+        hoursSvg.setAttribute('viewBox', `0 0 ${vbW.toFixed(1)} ${vbH.toFixed(1)}`);
+        const padL = 8, padR = 8, padT = 14, chartH = vbH - 58, barSlot = (vbW - padL - padR) / 24;
+        hoursGeo.padL = padL;
+        hoursGeo.barSlot = barSlot;
 
         // Late-night subtle zone tint
         hoursSvg.appendChild(mkSvg('rect', {
@@ -2233,8 +2253,8 @@
 
         bins.forEach((val, h) => {
           const barH = Math.max(6, Math.round((val / maxBin) * (chartH - 10)));
-          const x = padL + h * barSlot + 4;
-          const w = barSlot - 8;
+          const x = padL + h * barSlot + barSlot * 0.15;
+          const w = barSlot * 0.7;
           const y = padT + chartH - barH;
           const isPeak = h === peakHour;
           const isNight = h === 23 || h < 5;
@@ -2248,9 +2268,8 @@
             rx: 4,
             fill
           });
-          const labelStr = `${String(h).padStart(2, '0')}:00 — ${fmtNum(val)} ${L.msgsUnit.trim()}`;
-          bar.addEventListener('mouseenter', () => setText('hours-hover', labelStr));
-          bar.addEventListener('click', () => setText('hours-hover', labelStr));
+          if (h === chosenHour) bar.classList.add('on');
+          bars.push(bar);
           hoursSvg.appendChild(bar);
 
           if (h === 0 || h === 6 || h === 12 || h === 18 || h === 23) {
@@ -2268,14 +2287,24 @@
         });
       };
       const fitHours = () => {
-        drawHours(210);
+        const vbW = hoursSvg.getBoundingClientRect().width || 640;
+        const baseH = Math.min(210, Math.max(170, vbW * 0.5));
+        drawHours(vbW, baseH);
         const card = hoursSvg.closest('.glass-card');
         const svgRect = hoursSvg.getBoundingClientRect();
         if (!card || !svgRect.width) return;
         const blank = card.getBoundingClientRect().bottom - parseFloat(getComputedStyle(card).paddingBottom) - svgRect.bottom;
-        if (blank > 4) drawHours(210 + (blank * 640) / svgRect.width);
+        if (blank > 4) drawHours(vbW, baseH + blank);
       };
       fitHours();
+      chooseHour(peakHour);
+      // 整張圖都能點、能用手指左右滑：照手指或滑鼠的位置選那一小時
+      const hourAt = (e) => {
+        const x = e.clientX - hoursSvg.getBoundingClientRect().left;
+        return Math.max(0, Math.min(23, Math.floor((x - hoursGeo.padL) / hoursGeo.barSlot)));
+      };
+      hoursSvg.addEventListener('pointermove', (e) => chooseHour(hourAt(e)));
+      hoursSvg.addEventListener('pointerdown', (e) => chooseHour(hourAt(e)));
       let hoursQueued = false;
       const queueHours = () => {
         if (hoursQueued) return;
