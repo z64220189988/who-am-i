@@ -1072,7 +1072,7 @@ def cmd_extract(args):
         # ready to copy into data.json
         "page_activity": _activity(convs_by_source),
         "page_hours": _hours(convs_by_source),
-        # every candidate goes on the page tagged with its kind; the page's switches hide the kinds in catchphrase_ignore
+        # every candidate is kept in data.json tagged with its kind; render leaves out the kinds in catchphrase_ignore
         "page_catchphrases": _catchphrases(convs_by_source, limit=60),
         "catchphrase_ignore": _ignore_choice(config),
         "page_sources": [{"name": SOURCES[sid]["label"], "messages": sum(len(c["messages"]) for c in convs),
@@ -1423,9 +1423,22 @@ def validate_data(data, corpus_text):
              for t in topics),
          "every topic needs a name, a numeric share and a one-sentence summary")
     timeline = data.get("timeline") if isinstance(data.get("timeline"), list) else []
-    need(3 <= len(timeline) <= 10, "timeline: give 3-10 turning points")
+    need(3 <= len(timeline) <= 8, "timeline: give 5-7 turning points (3-8 at most)")
     need(all(isinstance(t, dict) and _is_text(t.get("when")) and _is_text(t.get("title")) and _is_text(t.get("body")) for t in timeline),
-         "every timeline item needs when, title and body (what they were stuck on, what they did, what changed)")
+         "every timeline item needs when, title and body (one plain sentence: what they did and what it settled)")
+    cjk = str(data.get("lang") or "").lower()[:2] in ("zh", "ja", "ko")
+    for t in timeline:
+        if not isinstance(t, dict) or not _is_text(t.get("title")) or not _is_text(t.get("body")):
+            continue
+        title, body = t["title"].strip(), t["body"].strip()
+        if cjk:
+            need(len(title) <= 18, f"timeline title too long (keep it about 6-14 characters): {title}")
+            need(len(body) <= 42, f"timeline body too long (one sentence, about 20-35 characters): {body}")
+            need(not re.search(r"(?<![其吉])[他她]", body), f"timeline body has no subject (no 他/她): {body}")
+        else:
+            need(len(title.split()) <= 8, f"timeline title too long (3-6 words): {title}")
+            need(len(body.split()) <= 26, f"timeline body too long (one sentence, 12-20 words): {body}")
+            need(not re.search(r"\b(he|she|his|her|him)\b", body, re.I), f"timeline body has no subject (no he/she): {body}")
     cps = data.get("catchphrases")
     if cps is not None:
         need(isinstance(cps, list) and all(isinstance(c, dict) and _is_text(c.get("phrase")) and isinstance(c.get("count"), int)
@@ -1476,6 +1489,30 @@ def cmd_validate(args):
     errors, warnings = validate_data(data, "" if args.skip_quotes else _corpus_text())
     out({"ok": not errors, "errors": errors, "warnings": warnings})
     sys.exit(0 if not errors else 1)
+
+
+def _ignored_kinds(data):
+    # the user's current choice wins; a run made before any choice keeps what it was made with
+    cfg = load_json(CONFIG) or {}
+    if isinstance(cfg.get("ignore"), list):
+        return [x for x in cfg["ignore"] if x in IGNORE_CHOICES]
+    if isinstance(data.get("catchphrase_ignore"), list):
+        return [x for x in data["catchphrase_ignore"] if x in IGNORE_CHOICES]
+    return list(IGNORE_CHOICES)
+
+
+def public_view(data):
+    """What goes into the page: phrases of the left-out kinds never reach the HTML.
+    data.json on disk keeps every phrase, so changing the choice only needs configure + render."""
+    if not isinstance(data, dict) or not isinstance(data.get("catchphrases"), list):
+        return data
+    drop = set(_ignored_kinds(data))
+    shown = dict(data)
+    shown["catchphrases"] = [{k: v for k, v in c.items() if k != "kind"}
+                             for c in data["catchphrases"]
+                             if isinstance(c, dict) and c.get("kind") not in drop][:15]
+    shown.pop("catchphrase_ignore", None)
+    return shown
 
 
 def render(data, out_path):
@@ -1547,7 +1584,7 @@ def _all_runs():
         label = name.replace("_", " ")
         if len(name) >= 15 and name[10] == "_":
             label = f"{name[:10]} {name[11:13]}:{name[13:15]}" + (f" ({name[16:]})" if len(name) > 16 else "")
-        runs.append({"id": name, "label": label, "data": with_mbti_image(d)})
+        runs.append({"id": name, "label": label, "data": with_mbti_image(public_view(d))})
     return runs
 
 
@@ -1565,7 +1602,7 @@ def cmd_render(args):
     run = None
     if args.out or args.data:
         # a one-off page (demo, preview): only this data, no run is saved
-        render(with_mbti_image(data), target)
+        render(with_mbti_image(public_view(data)), target)
     else:
         run = _save_run(data)
         render({"runs": _all_runs()}, target)

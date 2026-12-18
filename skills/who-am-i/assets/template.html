@@ -717,54 +717,6 @@
     }
 
     /* Catchphrases */
-    /* 三個開關：亮的就是有算進排行 */
-    .phrase-kinds {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin: -6px 0 16px;
-    }
-
-    .phrase-kinds-label {
-      font-size: 13px;
-      color: var(--ink-dim);
-      margin-right: 2px;
-    }
-
-    .phrase-kind {
-      min-height: 34px;
-      padding: 0 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: transparent;
-      color: var(--ink-dim);
-      font: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .phrase-kind[aria-pressed="true"] {
-      color: #ffffff;
-      border-color: rgba(255, 92, 168, 0.6);
-      background: rgba(244, 63, 142, 0.18);
-    }
-
-    .phrase-kind:focus-visible {
-      outline: 2px solid #ff5ca8;
-      outline-offset: 2px;
-    }
-
-    @media (pointer: coarse) {
-      .phrase-kind { min-height: 44px; min-width: 44px; }
-    }
-
-    @media (max-width: 400px) {
-      .phrase-kinds { gap: 6px; }
-      .phrase-kind { padding: 0 8px; }
-    }
-
     .phrase-list {
       list-style: none;
       margin: 0;
@@ -979,10 +931,10 @@
       background: #0d0c18;
       border: 1px solid rgba(192, 132, 252, 0.35);
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
-      padding: 20px 22px 22px;
+      padding: 12px 16px 14px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 10px;
     }
 
     .rubric-modal-scroll,
@@ -1015,10 +967,13 @@
       background: rgba(5, 5, 11, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
-      padding: 12px;
+      padding: 6px;
     }
 
     /* 預覽撐到視窗高度：扣掉上面標題列、下面按鈕列和留白 */
+    #share-modal { padding: 12px; }
+    #share-modal .share-modal { max-height: 97vh; max-height: 97dvh; }
+    #share-modal .share-preview-stage img { max-height: calc(97vh - 160px); max-height: calc(97dvh - 160px); }
     /* 手機上預覽圖要盡量寬：分享卡視窗兩邊和框的留白縮小 */
     @media (max-width: 560px) {
       #share-modal { padding: 10px; }
@@ -1028,8 +983,8 @@
 
     .share-preview-stage img {
       display: block;
-      max-height: calc(94vh - 210px);
-      max-height: calc(94dvh - 210px);
+      max-height: calc(94vh - 150px);
+      max-height: calc(94dvh - 150px);
       width: auto;
       max-width: 100%;
       border-radius: 10px;
@@ -1784,7 +1739,6 @@
           <article class="glass-card col-5 reveal">
             <p class="card-kicker" data-i18n="phrasesKicker">高頻語氣</p>
             <h3 class="card-title" data-i18n="phrasesTitle">最常講的詞</h3>
-            <div class="phrase-kinds" id="phrase-kinds" role="group" hidden></div>
             <ul class="phrase-list" id="phrase-list"></ul>
           </article>
         </div>
@@ -2087,8 +2041,6 @@
         nightOwlLabel: '深夜時段佔比',
         phrasesKicker: '高頻語氣',
         phrasesTitle: '最常講的詞',
-        phraseKindsLabel: '算進排行：',
-        phraseKinds: { profanity: '髒話', fillers: '語助詞', shortcuts: '快捷指令' },
         traitsEyebrow: '人格幾何',
         traitsTitle: '五大人格與認知傾向',
         traitsSub: '從長期真實行為與選擇梳理出的思考輪廓。',
@@ -2155,8 +2107,6 @@
         nightOwlLabel: 'Late Night',
         phrasesKicker: 'Voice',
         phrasesTitle: 'Top Catchphrases',
-        phraseKindsLabel: 'Count:',
-        phraseKinds: { profanity: 'Profanity', fillers: 'Fillers', shortcuts: 'Shortcuts' },
         traitsEyebrow: 'Geometry',
         traitsTitle: 'Big Five & Cognitive Style',
         traitsSub: 'Sustained patterns observed across months of real decisions.',
@@ -2532,23 +2482,12 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueHours);
       queueHours();
 
-      // Catchphrases：每個詞有標類別（髒話、語助詞、快捷指令），頁面上的開關決定哪幾類算進排行，不用重跑
+      // Catchphrases：產生頁面時已照設定濾掉不算的那幾類，頁面上只有要給人看的詞
       const phraseList = document.getElementById('phrase-list');
-      const phraseKindsBox = document.getElementById('phrase-kinds');
       const allPhrases = Array.isArray(DATA.catchphrases) ? DATA.catchphrases : [];
-      const KIND_IDS = ['profanity', 'fillers', 'shortcuts'];
-      const presentKinds = KIND_IDS.filter((k) => allPhrases.some((p) => p.kind === k));
-      const hiddenKinds = new Set(Array.isArray(DATA.catchphrase_ignore) ? DATA.catchphrase_ignore : KIND_IDS);
-      const KIND_STORE = 'whoami-phrase-kinds';
-      try {
-        const saved = JSON.parse(localStorage.getItem(KIND_STORE) || 'null');
-        if (Array.isArray(saved)) { hiddenKinds.clear(); saved.forEach((k) => hiddenKinds.add(k)); }
-      } catch (e) { /* 存不了就用預設 */ }
-      const visibleCatch = () => allPhrases.filter((p) => !p.kind || !hiddenKinds.has(p.kind));
-      const phraseListeners = [];
       const renderPhrases = () => {
         phraseList.textContent = '';
-        const phrases = visibleCatch().slice(0, 5);
+        const phrases = allPhrases.slice(0, 5);
         if (!phrases.length) {
           const li = document.createElement('li');
           li.className = 'phrase-row';
@@ -2572,29 +2511,6 @@
           phraseList.appendChild(li);
         });
       };
-      if (presentKinds.length && phraseKindsBox) {
-        phraseKindsBox.hidden = false;
-        phraseKindsBox.setAttribute('aria-label', L.phraseKindsLabel);
-        const lab = document.createElement('span');
-        lab.className = 'phrase-kinds-label';
-        lab.textContent = L.phraseKindsLabel;
-        phraseKindsBox.appendChild(lab);
-        presentKinds.forEach((k) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'phrase-kind';
-          b.textContent = L.phraseKinds[k];
-          b.setAttribute('aria-pressed', String(!hiddenKinds.has(k)));
-          b.addEventListener('click', () => {
-            if (hiddenKinds.has(k)) hiddenKinds.delete(k); else hiddenKinds.add(k);
-            b.setAttribute('aria-pressed', String(!hiddenKinds.has(k)));
-            try { localStorage.setItem(KIND_STORE, JSON.stringify([...hiddenKinds])); } catch (e) { /* 只是記住選擇 */ }
-            renderPhrases();
-            phraseListeners.forEach((fn) => fn());
-          });
-          phraseKindsBox.appendChild(b);
-        });
-      }
       renderPhrases();
 
       // Big Five Pentagon Radar (pink/purple neon)
@@ -3042,7 +2958,7 @@
             let lines = wrapTokens(str, maxW);
             if (lines.length > maxLines) continue;
             if (lines.length > 1 && isWidow(lines[lines.length - 1])) lines = fixWidow(lines, maxW);
-            if (lines) return { size, lines: lines.map((l) => l.join('').trim()) };
+            if (lines) return { size, lines: lines.map((l) => l.join('').trim()), cut: false };
           }
           // Still too long at the smallest size: cut the last line with an ellipsis
           const size = sizes[sizes.length - 1];
@@ -3054,7 +2970,7 @@
             while (tail.length > 1 && lineWidth([...tail, '…']) > maxW) tail.pop();
             tail.push('…');
           }
-          return { size, lines: lines.map((l) => l.join('').trim()) };
+          return { size, lines: lines.map((l) => l.join('').trim()), cut: all.length > maxLines };
         };
 
         // Deep cosmic background & ambient nebulae
@@ -3105,53 +3021,61 @@
         ctx.fill();
         ctx.stroke();
 
-        // Top Bar: Identity + Conversation Count Pill
-        const eyGrad = ctx.createLinearGradient(84, 0, 500, 0);
-        eyGrad.addColorStop(0, '#ff5ca8');
-        eyGrad.addColorStop(1, '#c084fc');
-        ctx.fillStyle = eyGrad;
-        ctx.font = `800 40px ${fontBase}`;
-        ctx.fillText(DATA.subject || DATA.title || 'Who Am I', 84, 124);
-
+        // 卡片只放：名字、提問數、MBTI、五大人格、人物、代表句、口頭禪、日期
+        // 字最小 28px：分享到手機縮成 400 寬（約 0.37 倍）還有 10px 以上
+        const who = DATA.subject || DATA.title || 'Who Am I';
+        const nameGrad = ctx.createLinearGradient(84, 0, 480, 0);
+        nameGrad.addColorStop(0, '#ff5ca8');
+        nameGrad.addColorStop(1, '#c084fc');
         const countChip = `${fmtNum(totalMsgs)} ${L.heroUnit} · ${fmtNum(stats.conversations)} ${L.convsUnit}`;
-        ctx.font = `700 26px ${fontBase}`;
-        const chipW = ctx.measureText(countChip).width + 40;
+        ctx.font = `700 30px ${fontBase}`;
+        const chipW = ctx.measureText(countChip).width + 48;
+        // 名字放大到不碰到右邊的提問數為止
+        const nameRoom = W - 80 - chipW - 28 - 84;
+        let nameSize = 56;
+        for (; nameSize > 36; nameSize -= 2) {
+          ctx.font = `800 ${nameSize}px ${fontBase}`;
+          if (ctx.measureText(who).width <= nameRoom) break;
+        }
+        ctx.fillStyle = nameGrad;
+        ctx.font = `800 ${nameSize}px ${fontBase}`;
+        ctx.fillText(who, 84, 132);
+        ctx.font = `700 30px ${fontBase}`;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
         ctx.strokeStyle = 'rgba(192, 132, 252, 0.35)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.roundRect(W - 84 - chipW, 84, chipW, 52, 26);
+        ctx.roundRect(W - 80 - chipW, 82, chipW, 62, 31);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#e9d5ff';
         ctx.textAlign = 'right';
-        ctx.fillText(countChip, W - 104, 119);
+        ctx.fillText(countChip, W - 104, 124);
         ctx.textAlign = 'left';
 
-        // Vertical layout: quote, pills and catchphrases keep their own height, the hero takes what is left
-        // (within limits) and any remainder is spread evenly over the gaps, so nothing piles up above the footer
-        const footY = H - 88;
-        const dividerY = footY - 44;
-        const heroY = 158;
-        const quoteX = 114;
-        const quoteMaxW = W - 80 - 34 - quoteX; // same inner padding on both sides of the quote box
-        const quoteFit = fitText(DATA.headline || '', 800, [34, 32, 30, 28, 26], quoteMaxW, 3);
-        const quoteLH = Math.round(quoteFit.size * 1.45);
-        const quoteBoxH = Math.max(124, 56 + quoteFit.lines.length * quoteLH);
-        const pillH = 58;
-        const catchH = 56;
-        const topCatch = visibleCatch()[0];
+        // 由下往上排：最下面一行日期，上面口頭禪、代表句，剩下的高度全給人格那塊
+        const footBase = H - 74;
+        const contentBottom = footBase - 50;
+        const heroY = 172;
+        const G = 28;
+        const quoteX = 122;
+        const quoteMaxW = W - 80 - 42 - quoteX;
+        let quoteFit = fitText(DATA.headline || '', 800, [46, 44, 42, 40], quoteMaxW, 2);
+        if (quoteFit.cut) quoteFit = fitText(DATA.headline || '', 800, [38, 36, 34], quoteMaxW, 3);
+        const quoteLH = Math.round(quoteFit.size * 1.42);
+        const quoteBoxH = 68 + quoteFit.lines.length * quoteLH;
+        const topCatch = allPhrases[0];
         const catchShown = showCatch && !!topCatch;
-        const baseGaps = catchShown ? [44, 36, 28, 52] : [44, 36, 52];
-        const fixedH = quoteBoxH + pillH + (catchShown ? catchH : 0) + baseGaps.reduce((a, b) => a + b, 0);
-        const heroH = Math.max(540, Math.min(HERO_MAX, dividerY - heroY - fixedH));
-        const extraGap = Math.max(0, Math.floor((dividerY - heroY - fixedH - heroH) / baseGaps.length));
-        const gaps = baseGaps.map((g) => g + extraGap);
-        const quoteY = heroY + heroH + gaps[0];
-        const pillY = quoteY + quoteBoxH + gaps[1];
-        const catchY = pillY + pillH + (catchShown ? gaps[2] : 0);
+        const catchH = 112;
+        const below = quoteBoxH + (catchShown ? catchH + G : 0);
+        const heroRoom = contentBottom - heroY - G - below;
+        const heroH = Math.min(760, heroRoom);
+        const spare = heroRoom - heroH;
+        const gap = G + Math.floor(spare / (catchShown ? 2 : 1));
+        const quoteY = heroY + heroH + gap;
+        const catchY = quoteY + quoteBoxH + gap;
 
-        // Hero Showcase Panel (MBTI + Archetype + Radar Left | Huge Transparent Chibi Right)
+        // 人格那塊：左邊 MBTI＋雷達，右邊人物
         ctx.fillStyle = 'rgba(18, 16, 36, 0.84)';
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
         ctx.lineWidth = 1.5;
@@ -3160,84 +3084,104 @@
         ctx.fill();
         ctx.stroke();
 
-        // Chibi backdrop spotlight on right side
+        const artCX = 826;
+        const artW = 330;
         const spotY = heroY + Math.round(heroH / 2);
-        const spotR = Math.round(heroH * 0.46);
-        const spot = ctx.createRadialGradient(775, spotY, 20, 775, spotY, spotR);
+        const spotR = Math.round(Math.min(heroH * 0.46, 260));
+        const spot = ctx.createRadialGradient(artCX, spotY, 20, artCX, spotY, spotR);
         spot.addColorStop(0, 'rgba(168, 85, 247, 0.36)');
         spot.addColorStop(0.55, 'rgba(56, 189, 248, 0.14)');
         spot.addColorStop(1, 'rgba(18, 16, 36, 0)');
         ctx.fillStyle = spot;
         ctx.beginPath();
-        ctx.arc(775, spotY, spotR, 0, Math.PI * 2);
+        ctx.arc(artCX, spotY, spotR, 0, Math.PI * 2);
         ctx.fill();
 
         const chibi = await loadImg(mbti.image || '');
         if (chibi && chibi.naturalWidth > 0) {
-          const maxH = heroH - 100;
-          const maxW = 360;
-          const sc = Math.min(maxH / chibi.naturalHeight, maxW / chibi.naturalWidth);
+          const sc = Math.min((heroH - 60) / chibi.naturalHeight, artW / chibi.naturalWidth);
           const dw = Math.round(chibi.naturalWidth * sc);
           const dh = Math.round(chibi.naturalHeight * sc);
-          const dx = 775 - Math.round(dw / 2);
-          const dy = heroY + Math.round((heroH - dh) / 2);
           ctx.save();
           ctx.shadowColor = 'rgba(168, 85, 247, 0.45)';
           ctx.shadowBlur = 32;
-          ctx.drawImage(chibi, dx, dy, dw, dh);
+          ctx.drawImage(chibi, artCX - Math.round(dw / 2), heroY + Math.round((heroH - dh) / 2), dw, dh);
           ctx.restore();
         }
 
-        // Left Column of Hero: MBTI Code + Archetype + Tagline + Compact Big Five Radar
-        const lx0 = 124;
-        ctx.fillStyle = '#9ca3c9';
-        ctx.font = `700 26px ui-monospace, monospace`;
-        ctx.fillText('MBTI · COGNITIVE ARCHETYPE', lx0, heroY + 54);
-
-        const mGrad = ctx.createLinearGradient(lx0, heroY + 60, lx0 + 260, heroY + 140);
+        // MBTI：四個字母加中文名，放不下就把中文名換到下一行
+        const lx0 = 120;
+        const leftEnd = artCX - artW / 2 - 12;
+        ctx.font = `800 104px ui-monospace, monospace`;
+        const codeW = ctx.measureText(mbtiCode || '--').width;
+        const codeBase = heroY + 128;
+        const mGrad = ctx.createLinearGradient(lx0, heroY + 40, lx0 + codeW, heroY + 140);
         mGrad.addColorStop(0, '#ff5ca8');
         mGrad.addColorStop(0.55, '#c084fc');
         mGrad.addColorStop(1, '#38bdf8');
         ctx.fillStyle = mGrad;
-        ctx.font = `800 84px ui-monospace, monospace`;
-        ctx.fillText(mbtiCode || '--', lx0, heroY + 132);
-
+        ctx.fillText(mbtiCode || '--', lx0, codeBase);
+        let headBottom = codeBase;
         if (archInfo) {
           const archTitle = isZh ? archInfo[0] : archInfo[1];
-          const archSub = isZh ? archInfo[2] : archInfo[3];
-          ctx.font = `800 84px ui-monospace, monospace`;
-          const codeWExact = ctx.measureText(mbtiCode || '--').width;
+          ctx.font = `800 48px ${fontBase}`;
           ctx.fillStyle = '#ffffff';
-          ctx.font = `800 30px ${fontBase}`;
-          ctx.fillText(archTitle, lx0 + codeWExact + 18, heroY + 130);
-
-          ctx.fillStyle = '#c4b5fd';
-          ctx.font = `700 28px ${fontBase}`;
-          ctx.fillText(archSub, lx0, heroY + 178);
+          if (lx0 + codeW + 20 + ctx.measureText(archTitle).width <= leftEnd) {
+            ctx.fillText(archTitle, lx0 + codeW + 20, codeBase - 4);
+          } else {
+            headBottom = codeBase + 62;
+            ctx.fillText(archTitle, lx0, headBottom);
+          }
         }
 
-        // Compact Pentagon Radar inside bottom-left of Hero panel
-        const rcx = 345;
-        const rcy = heroY + Math.round(236 + (heroH - 236) / 2);
-        const rMax = Math.min(96, 84 + Math.round((heroH - 540) * 0.15));
-        const pPt = (idx, rad) => {
+        // 五大人格雷達：照剩下的高度放到最大，名稱和分數上下疊
+        const nameOf = (i) => L.bfNames[bfKeys[i]] || '';
+        const areaTop = headBottom + 24;
+        const areaBottom = heroY + heroH - 22;
+        const above = (fs) => 18 + fs + (fs + 8);
+        const belowR = (fs) => 18 + fs + (fs + 8) + 6;
+        // 先求字大，雷達半徑至少 110；字最大也放不下才再縮雷達
+        let rad = null;
+        for (const minR of [110, 90]) {
+          for (const fs of [32, 30, 28]) {
+            ctx.font = `700 ${fs}px ${fontBase}`;
+            const wR = ctx.measureText(nameOf(1)).width;
+            const wBR = ctx.measureText(nameOf(2)).width;
+            const wBL = ctx.measureText(nameOf(3)).width;
+            const wL = ctx.measureText(nameOf(4)).width;
+            const rH = Math.min(170, (areaBottom - areaTop - above(fs) - belowR(fs)) / 1.809);
+            for (let r = Math.floor(rH); r >= minR; r -= 2) {
+              const lo = Math.max(96 + wL + 16 + 0.951 * r, 96 + wBL + 0.588 * r - 20);
+              const hi = Math.min(leftEnd - wR - 16 - 0.951 * r, leftEnd - wBR - 0.588 * r + 20);
+              if (lo <= hi) { rad = { fs, r, cx: Math.min(Math.max((lx0 + leftEnd) / 2 - 20, lo), hi) }; break; }
+            }
+            if (rad) break;
+          }
+          if (rad) break;
+        }
+        if (!rad) rad = { fs: 28, r: 90, cx: 360 };
+        const { fs: lfs, r: rMax, cx: rcx } = rad;
+        const used = above(lfs) + rMax * 1.809 + belowR(lfs);
+        const rcy = Math.round(areaTop + (areaBottom - areaTop - used) / 2 + above(lfs) + rMax);
+        const pPt = (idx, rr) => {
           const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
-          return [rcx + rad * Math.cos(ang), rcy + rad * Math.sin(ang)];
+          return [rcx + rr * Math.cos(ang), rcy + rr * Math.sin(ang)];
         };
 
-        [0.33, 0.66, 1].forEach((s) => {
+        [0.33, 0.66, 1].forEach((sv) => {
           ctx.beginPath();
           bfKeys.forEach((_, idx) => {
-            const [vx, vy] = pPt(idx, rMax * s);
+            const [vx, vy] = pPt(idx, rMax * sv);
             if (idx === 0) ctx.moveTo(vx, vy);
             else ctx.lineTo(vx, vy);
           });
           ctx.closePath();
-          ctx.strokeStyle = s === 1 ? 'rgba(255, 255, 255, 0.24)' : 'rgba(255, 255, 255, 0.1)';
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = sv === 1 ? 'rgba(255, 255, 255, 0.24)' : 'rgba(255, 255, 255, 0.1)';
+          ctx.lineWidth = 1.2;
           ctx.stroke();
         });
 
+        const lh = lfs + 8;
         bfKeys.forEach((k, idx) => {
           const [ox, oy] = pPt(idx, rMax);
           ctx.beginPath();
@@ -3246,17 +3190,19 @@
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
           ctx.stroke();
 
-          // 名稱在上、分數在下：上面那個往上疊，下面兩個往下疊，左右兩個以端點為中心
-          const [plx, ply] = pPt(idx, rMax + 20);
-          const lh = 30;
-          const top = ply < rcy - rMax * 0.6 ? ply - lh * 2 + 8 : ply > rcy + rMax * 0.3 ? ply - 2 : ply - lh + 4;
-          ctx.textAlign = Math.abs(plx - rcx) < 14 ? 'center' : plx > rcx ? 'left' : 'right';
+          // 上面那個疊在頂點上方；左右兩個貼在頂點外側；下面兩個疊在頂點下方、往外靠
+          let tx = ox, nameY;
+          if (idx === 0) { ctx.textAlign = 'center'; nameY = oy - 18 - lh; }
+          else if (idx === 1) { ctx.textAlign = 'left'; tx = ox + 16; nameY = oy - 4; }
+          else if (idx === 4) { ctx.textAlign = 'right'; tx = ox - 16; nameY = oy - 4; }
+          else if (idx === 2) { ctx.textAlign = 'left'; tx = ox - 20; nameY = oy + 18 + lfs; }
+          else { ctx.textAlign = 'right'; tx = ox + 20; nameY = oy + 18 + lfs; }
           ctx.fillStyle = '#e9e4ff';
-          ctx.font = `700 26px ${fontBase}`;
-          ctx.fillText(L.bfNames[k], plx, top + 22);
+          ctx.font = `700 ${lfs}px ${fontBase}`;
+          ctx.fillText(L.bfNames[k], tx, nameY);
           ctx.fillStyle = '#ff8cc6';
-          ctx.font = `800 26px ui-monospace, monospace`;
-          ctx.fillText(String(Math.round(Number((bf[k] || {}).score) || 0)), plx, top + 22 + lh);
+          ctx.font = `800 ${lfs}px ui-monospace, monospace`;
+          ctx.fillText(String(Math.round(Number((bf[k] || {}).score) || 0)), tx, nameY + lh);
         });
         ctx.textAlign = 'left';
 
@@ -3276,35 +3222,33 @@
         ctx.fillStyle = polyG;
         ctx.fill();
         ctx.strokeStyle = '#ff5ca8';
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 3;
         ctx.stroke();
         vPts.forEach(([vx, vy]) => {
           ctx.fillStyle = '#ff5ca8';
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.arc(vx, vy, 4.5, 0, Math.PI * 2);
+          ctx.arc(vx, vy, 5.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
         });
 
-        // Signature Core Statement (Hero Headline)
+        // 代表句
         ctx.fillStyle = 'rgba(20, 18, 36, 0.72)';
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.roundRect(80, quoteY, W - 160, quoteBoxH, 20);
+        ctx.roundRect(80, quoteY, W - 160, quoteBoxH, 22);
         ctx.fill();
         ctx.stroke();
-
         const barG = ctx.createLinearGradient(0, quoteY, 0, quoteY + quoteBoxH);
         barG.addColorStop(0, '#ff5ca8');
         barG.addColorStop(1, '#38bdf8');
         ctx.fillStyle = barG;
         ctx.beginPath();
-        ctx.roundRect(80, quoteY, 6, quoteBoxH, 3);
+        ctx.roundRect(80, quoteY, 7, quoteBoxH, 3.5);
         ctx.fill();
-
         ctx.fillStyle = '#ffffff';
         ctx.font = `800 ${quoteFit.size}px ${fontBase}`;
         ctx.textBaseline = 'middle';
@@ -3314,86 +3258,62 @@
         });
         ctx.textBaseline = 'alphabetic';
 
-        // Trait Pills + Optional Catchphrases Bar
-        let kx = 80;
-        ctx.font = `700 28px ${fontBase}`;
-        (DATA.keywords || []).slice(0, 3).forEach((kw) => {
-          const pw = ctx.measureText(kw).width + 48;
-          ctx.fillStyle = 'rgba(168, 85, 247, 0.14)';
-          ctx.strokeStyle = 'rgba(255, 92, 168, 0.45)';
+        // 口頭禪：一條對話框，「名字：」小而淡，那句話大而亮
+        if (catchShown) {
+          ctx.fillStyle = 'rgba(168, 85, 247, 0.13)';
+          ctx.strokeStyle = 'rgba(192, 132, 252, 0.4)';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.roundRect(kx, pillY, pw, pillH, pillH / 2);
+          ctx.roundRect(80, catchY, W - 160, catchH, catchH / 2);
           ctx.fill();
           ctx.stroke();
-          ctx.fillStyle = '#f7f5ff';
-          ctx.fillText(kw, kx + 24, pillY + 37);
-          kx += pw + 14;
-        });
 
-        // 口頭禪只放第一名：「名字：「那句話。」」，名字用主題色，那句話白色
-        if (catchShown) {
-          const who = DATA.subject || DATA.title || '';
+          const ic = 46;
+          const ix = 80 + 38;
+          const iy = catchY + Math.round((catchH - ic) / 2);
+          ctx.save();
+          ctx.translate(ix, iy);
+          ctx.scale(ic / 24, ic / 24);
+          ctx.strokeStyle = '#c084fc';
+          ctx.lineWidth = 2;
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.stroke(new Path2D('M7.9 20A9 9 0 1 0 4 16.1L2 22Z'));
+          ctx.restore();
+
           const raw = String(topCatch.phrase || '').trim();
           // 英文照句子寫法：第一個字母大寫
           const said = isZh ? raw : raw.charAt(0).toUpperCase() + raw.slice(1);
           const ends = /[。！？.!?…]$/.test(said);
           const head = isZh ? `${who}：` : `${who}: `;
           const body = isZh ? `「${said}${ends ? '' : '。'}」` : `“${said}${ends ? '' : '.'}”`;
-          let size = 40;
-          for (; size > 26; size -= 2) {
-            ctx.font = `800 ${size}px ${fontBase}`;
-            if (ctx.measureText(head + body).width <= W - 160) break;
-          }
-          ctx.font = `800 ${size}px ${fontBase}`;
-          const baseY = catchY + Math.round(catchH / 2 + size * 0.36);
+          const textX = ix + ic + 24;
+          const textEnd = W - 80 - 48;
+          ctx.font = `700 32px ${fontBase}`;
           const headW = ctx.measureText(head).width;
-          const nameGrad = ctx.createLinearGradient(80, 0, 80 + headW, 0);
-          nameGrad.addColorStop(0, '#ff5ca8');
-          nameGrad.addColorStop(1, '#c084fc');
-          ctx.fillStyle = nameGrad;
-          ctx.fillText(head, 80, baseY);
+          let size = 48;
+          // 「「」左半是空白，接在「：」後面會空一大塊，往回收一點
+          const tuck = (sz) => (isZh ? Math.round(sz * 0.32) : 0);
+          for (; size > 32; size -= 2) {
+            ctx.font = `800 ${size}px ${fontBase}`;
+            if (textX + headW - tuck(size) + ctx.measureText(body).width <= textEnd) break;
+          }
+          const baseY = catchY + Math.round(catchH / 2 + size * 0.36);
+          ctx.font = `700 32px ${fontBase}`;
+          ctx.fillStyle = 'rgba(233, 228, 255, 0.62)';
+          ctx.fillText(head, textX, baseY);
+          ctx.font = `800 ${size}px ${fontBase}`;
           ctx.fillStyle = '#ffffff';
-          // 中文的「：」右半和「「」左半都是空白，連在一起會空出一整個字，擠掉半個字
-          ctx.fillText(body, 80 + headW - (isZh ? Math.round(size * 0.5) : 0), baseY);
+          ctx.fillText(body, textX + headW - tuck(size), baseY);
         }
 
-        // Minimal Footer Inside Frame
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(80, dividerY);
-        ctx.lineTo(W - 80, dividerY);
-        ctx.stroke();
-
-        // 右下角的日期先量好寬度，來源只排到它左邊為止
+        // 最下面一行：工具名和對話的年月
         const ym = (d) => String(d || '').slice(0, 7);
         const span = stats.from && stats.to ? `${ym(stats.from)} — ${ym(stats.to)}` : ym(DATA.generated_at);
-        const footRight = `who-am-i · ${span}`;
-        ctx.font = `600 26px ui-monospace, monospace`;
-        const sourcesEnd = W - 80 - ctx.measureText(footRight).width - 24;
-        let sx = 80;
-        let full = false;
-        ctx.font = `600 26px ${fontBase}`;
-        // 分享卡只放得下幾個來源：照則數由多到少，放不下就停
-        SOURCES_BY_COUNT.slice(0, 4).forEach((s) => {
-          // 只放名稱：右上角的則數是全部來源加總，這裡再放單一來源的數字會對不起來
-          const stxt = `${s.name || ''}`;
-          const sw = ctx.measureText(stxt).width + 28;
-          if (full || sx + sw > sourcesEnd) { full = true; return; }
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-          ctx.beginPath();
-          ctx.roundRect(sx, footY - 22, sw, 46, 23);
-          ctx.fill();
-          ctx.fillStyle = '#9ca3c9';
-          ctx.fillText(stxt, sx + 14, footY + 10);
-          sx += sw + 10;
-        });
-
         ctx.fillStyle = '#8a86a5';
-        ctx.font = `600 26px ui-monospace, monospace`;
-        ctx.textAlign = 'right';
-        ctx.fillText(footRight, W - 80, footY + 10);
+        ctx.font = `600 28px ui-monospace, monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(`who-am-i · ${span}`, W / 2, footBase);
         ctx.textAlign = 'left';
 
         return canvas.toDataURL('image/png');
@@ -3416,8 +3336,6 @@
 
       const hasAnyCatch = allPhrases.length > 0;
       if (shareCatchWrap) shareCatchWrap.hidden = !hasAnyCatch;
-      // 口頭禪的開關切了，分享卡下次打開就換成新的第一名
-      phraseListeners.push(() => { lastShareDataUrl = ''; if (shareModal && shareModal.classList.contains('open')) refreshSharePreview(); });
 
       const refreshSharePreview = async () => {
         const showCatch = hasAnyCatch && shareCatchToggle ? shareCatchToggle.checked : false;

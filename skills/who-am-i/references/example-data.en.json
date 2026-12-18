@@ -540,28 +540,28 @@
   "timeline": [
     {
       "when": "2024-06",
-      "title": "Rebuilt a janky mod toolkit from scratch",
-      "body": "After years of shipping community balance mods after industrial design school, he binned his spaghetti scripts and wrote a clean data-driven engine."
+      "title": "Rebuilt the mod toolkit from scratch",
+      "body": "Scrapped years of patched-together mod scripts and rewrote them as a clean data-driven engine."
     },
     {
       "when": "2025-02",
-      "title": "Dropped base pack weight under 4 kg",
-      "body": "Stopped carrying backup gadgets on week-long ridge hikes and learned what fails—and what never gets missed—in real weather."
+      "title": "Base pack weight under 4 kg",
+      "body": "Dropped the just-in-case spares and got the four-day ridge-hike base weight under 4 kg."
     },
     {
       "when": "2025-10",
-      "title": "Ditched streaming subscriptions for a home NAS",
-      "body": "Set up a quiet 4-bay box under the desk with local backups and automated disc ripping after watching favorite films vanish overnight."
+      "title": "Home NAS replaces streaming",
+      "body": "Cancelled streaming and built a quiet four-bay server under the desk with local backups."
     },
     {
       "when": "2026-04",
-      "title": "Cut half of a finished game's crafting tree",
-      "body": "Threw away two months of busywork recipes three weeks before playtest because the core combat felt sharper without them."
+      "title": "Cut the crafting system before playtest",
+      "body": "Pulled two months of crafting recipes three weeks before playtest to keep combat at the center."
     },
     {
       "when": "2026-11",
-      "title": "Regulated his first vintage chronograph within 4 sec/day",
-      "body": "Took three broken attempts and two bent hairsprings before patience finally beat force at the bench."
+      "title": "First vintage chronograph within 4 sec/day",
+      "body": "After three tries and two bent hairsprings, regulated a first vintage chronograph to within four seconds a day."
     }
   ],
   "activity": [

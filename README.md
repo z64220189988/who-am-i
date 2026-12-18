@@ -44,7 +44,7 @@ When you want to pull in newer chats later without re-reading everything:
 
 ## What comes out
 
-- **Zero-token Python stats** — active 24h curve, night-owl ratio, top topics, and recurring catchphrases computed locally before an AI even looks at your text. Switches on the page count or hide profanity, fillers and shortcuts without another run.
+- **Zero-token Python stats** — active 24h curve, night-owl ratio, top topics, and recurring catchphrases computed locally before an AI even looks at your text. Profanity, fillers and shortcuts are left out of the page by default; to change that, just tell the AI — it re-renders from the local data without another run.
 - **Situational quote wall** — standout lines from your real logs paired with one-line context explaining when you said them.
 
 ![Situational quote cards](docs/quotes.en.png)

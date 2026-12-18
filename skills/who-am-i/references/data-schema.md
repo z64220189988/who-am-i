@@ -40,13 +40,13 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
   },
 
   "topics":   [{ "name": "topic", "share": 34, "summary": "one sentence" }],        // 3–10, shares add up to about 100
-  "timeline": [{ "when": "2024-02", "title": "turning point", "body": "stuck on → did (concrete thing) → what changed, one sentence" }],   // 4–8, oldest first
+  "timeline": [{ "when": "2026-08", "title": "Home NAS replaces streaming", "body": "Cancelled streaming and built a quiet four-bay server under the desk with local backups." }],   // 5–7, oldest first; title short, body one plain sentence with no subject
 
   // activity, hours, catchphrases, sources and stats: copy page_activity, page_hours, page_catchphrases, page_sources and page_stats from the extract output
   "activity": [{ "month": "2026-03", "messages": 788 }],
   "hours": { "hours": [12, 4, 0, ...], "peak_hour": 22, "night_owl_pct": 24, "tz": "UTC+08:00" },
   "catchphrases": [{ "phrase": "先講理解", "count": 42 }, { "phrase": "gg", "count": 30, "kind": "shortcuts" }],  // all candidates; kind: profanity | fillers | shortcuts
-  "catchphrase_ignore": ["profanity", "fillers", "shortcuts"],   // kinds the page hides at first (its switches can show them)
+  "catchphrase_ignore": ["profanity", "fillers", "shortcuts"],   // kinds render leaves out of the page (config.ignore wins when set)
   "sources": [{ "name": "Claude Code", "messages": 1840, "from": "2025-08-02", "to": "2026-12-09" }],
   "stats":   { "messages": 4560, "conversations": 612, "from": "2024-02-11", "to": "2026-12-09" },
   "updates": [{ "date": "2026-12-10", "summary": "First profile created." }]

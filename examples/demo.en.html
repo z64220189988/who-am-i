@@ -717,54 +717,6 @@
     }
 
     /* Catchphrases */
-    /* 三個開關：亮的就是有算進排行 */
-    .phrase-kinds {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin: -6px 0 16px;
-    }
-
-    .phrase-kinds-label {
-      font-size: 13px;
-      color: var(--ink-dim);
-      margin-right: 2px;
-    }
-
-    .phrase-kind {
-      min-height: 34px;
-      padding: 0 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: transparent;
-      color: var(--ink-dim);
-      font: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .phrase-kind[aria-pressed="true"] {
-      color: #ffffff;
-      border-color: rgba(255, 92, 168, 0.6);
-      background: rgba(244, 63, 142, 0.18);
-    }
-
-    .phrase-kind:focus-visible {
-      outline: 2px solid #ff5ca8;
-      outline-offset: 2px;
-    }
-
-    @media (pointer: coarse) {
-      .phrase-kind { min-height: 44px; min-width: 44px; }
-    }
-
-    @media (max-width: 400px) {
-      .phrase-kinds { gap: 6px; }
-      .phrase-kind { padding: 0 8px; }
-    }
-
     .phrase-list {
       list-style: none;
       margin: 0;
@@ -979,10 +931,10 @@
       background: #0d0c18;
       border: 1px solid rgba(192, 132, 252, 0.35);
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
-      padding: 20px 22px 22px;
+      padding: 12px 16px 14px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 10px;
     }
 
     .rubric-modal-scroll,
@@ -1015,10 +967,13 @@
       background: rgba(5, 5, 11, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
-      padding: 12px;
+      padding: 6px;
     }
 
     /* 預覽撐到視窗高度：扣掉上面標題列、下面按鈕列和留白 */
+    #share-modal { padding: 12px; }
+    #share-modal .share-modal { max-height: 97vh; max-height: 97dvh; }
+    #share-modal .share-preview-stage img { max-height: calc(97vh - 130px); max-height: calc(97dvh - 130px); }
     /* 手機上預覽圖要盡量寬：分享卡視窗兩邊和框的留白縮小 */
     @media (max-width: 560px) {
       #share-modal { padding: 10px; }
@@ -1028,8 +983,8 @@
 
     .share-preview-stage img {
       display: block;
-      max-height: calc(94vh - 210px);
-      max-height: calc(94dvh - 210px);
+      max-height: calc(94vh - 150px);
+      max-height: calc(94dvh - 150px);
       width: auto;
       max-width: 100%;
       border-radius: 10px;
@@ -1784,7 +1739,6 @@
           <article class="glass-card col-5 reveal">
             <p class="card-kicker" data-i18n="phrasesKicker">高頻語氣</p>
             <h3 class="card-title" data-i18n="phrasesTitle">最常講的詞</h3>
-            <div class="phrase-kinds" id="phrase-kinds" role="group" hidden></div>
             <ul class="phrase-list" id="phrase-list"></ul>
           </article>
         </div>
@@ -1905,7 +1859,7 @@
   </div>
 
   <script>
-    const PAYLOAD = {"schema": 1, "lang": "en", "generated_at": "2026-12-14", "subject": "Milo · Demo", "title": "Systems Skeptic", "keywords": ["Cut Fat", "Own Gear", "Zero Jargon"], "headline": "Cut every redundant mechanic until only the feeling in your hands stays.", "portrait": ["Milo designs combat loops and crafting economies for indie games, and runs his life like a piece of ultralight hiking gear: if something costs weight without pulling its weight on a wet ridge at mile twelve, it stays in the drawer.", "He takes mechanical watches apart on Sundays, maintains a self-hosted media server at home, and treats AI as a blunt sounding board—zero patience for hype words, vague apologies, or patchwork settings layered over a crooked base."], "drivers": [{"title": "Make every gram earn its place", "body": "Whether balancing a backpack load, a skill tree, or a server setup, dead weight slows down everything else that actually matters.", "quote": "don't add another toggle—tell me what we can delete"}, {"title": "Trust parts you can take apart", "body": "Sealed black boxes annoy him. He wants gear, watch calibers, and toolchains he can inspect, clean, and repair himself.", "quote": "if I can't open the case back, I don't trust it"}, {"title": "Judge by hand-feel, not spec sheets", "body": "Numbers only matter up to the point you press the trigger, hoist the pack, or wind the crown. Feel breaks the tie.", "quote": "the sheet looks great, yet it feels stiff in play"}], "decisions": [{"title": "Delete before adding", "body": "Whenever a mechanic or workflow feels sluggish, he looks for two moving parts to remove before inventing a third.", "quote": "what happens if we cut this step completely?"}, {"title": "Stress-test the worst edge first", "body": "Pack gear gets tested in cold rain, combat gets tested at 30 FPS, and backups get tested by unplugging a drive.", "quote": "don't show me the happy path—break it on purpose"}, {"title": "Measure once with real load", "body": "Kitchen scale for tent stakes, frame-time graph for bosses, SMART telemetry for NAS drives—zero guessing from memory.", "quote": "put it on the scale before calling it light"}, {"title": "Sleep on big rewrites, ship small fixes live", "body": "Small balance tweaks go straight in; architectural rewrites wait for a clear head and a blank whiteboard.", "quote": "stop patching at midnight, redraw it tomorrow"}], "aphorisms": [{"tag": "Game Feel", "context": "Critiquing a combat system overloaded with status buffs", "text": "If a player needs a spreadsheet to tell whether a hit landed hard, the animation already failed."}, {"tag": "Base Weight", "context": "Sorting backpacking gear before a four-day alpine loop", "text": "Every extra feature you pack out of fear turns into dead weight by day three."}, {"tag": "Watchmaking", "context": "Regulating a vintage mechanical caliber on the bench", "text": "You can't polish away a bent pivot—clean the movement first, oil last."}, {"tag": "Cut Scope", "context": "Reviewing a bloated skill tree full of 2% stat nodes", "text": "Ten weak choices feel worse than two sharp ones that actually change how you move."}, {"tag": "Self-Hosted", "context": "Migrating movies and photos off a third-party cloud plan", "text": "Renting convenience feels cheap until someone flips a pricing switch overnight."}, {"tag": "Darkroom", "context": "Comparing film grain with presets added in post", "text": "Real flaws have texture; fake imperfections always look rehearsed."}, {"tag": "Playtesting", "context": "Watching friends stumble over a tutorial prompt", "text": "Never blame players for reading poorly when the screen asked them to work for free."}, {"tag": "Hardware", "context": "Fixing fan noise and thermal throttling in a compact ITX rig", "text": "Airflow beats RGB every time—physics doesn't care how clean your cables look."}, {"tag": "Soundness", "context": "Rejecting a brittle mod loader workaround", "text": "A clever hack you're scared to touch six months later isn't clever, it's debt."}], "big_five": {"openness": {"score": 90, "note": "Jumps easily from shader math and balance curves to watchmaking, film chemistry, and trail shelters.", "checks": [{"facet": "imagination", "item": "Spins out hypotheticals and what-if scenarios", "score": 1, "evidence": "Often asks what happens if a mechanic is removed, but stays close to what he can test."}, {"facet": "artistic_interests", "item": "Cares how things look, sound or feel, with taste", "score": 2, "evidence": "Dozens of threads on hit feel, film grain and darkroom print tones."}, {"facet": "emotionality", "item": "Notices and names their own feelings", "score": null, "evidence": "Nothing in the chats either way"}, {"facet": "adventurousness", "item": "Tries unfamiliar places, tools and ways of doing things", "score": 2, "evidence": "Tried three new ridge routes in a year and rebuilt his own stove kit."}, {"facet": "intellect", "item": "Takes things apart to understand the principle", "score": 2, "evidence": "Takes watch movements apart and works out balance frequencies to see why."}, {"facet": "liberalism", "item": "Questions conventions and authority; rewrites the rules", "score": 2, "evidence": "Keeps cutting systems that every game in the genre ships with."}]}, "conscientiousness": {"score": 67, "note": "Weighs gear to the gram, keeps clean RAID backups, and refuses to leave edge cases sloppy.", "checks": [{"facet": "self_efficacy", "item": "Expects to work problems out and does", "score": 2, "evidence": "Fixes his server, his watches and his mod tools himself."}, {"facet": "orderliness", "item": "Keeps names, structure, files and plans organized", "score": 1, "evidence": "Gear lists are tracked to the gram, work files less so."}, {"facet": "dutifulness", "item": "Keeps their word and follows their own rules", "score": 1, "evidence": "Mostly ships what he promised the mod community, sometimes late."}, {"facet": "achievement_striving", "item": "Sets a high bar, not just passable", "score": 2, "evidence": "Will not ship until the frame-time curve is clean."}, {"facet": "self_discipline", "item": "Finishes what they start", "score": 1, "evidence": "Finishes the main project; side tools often stall halfway."}, {"facet": "cautiousness", "item": "Checks, backs up and confirms before acting", "score": 1, "evidence": "Backs up the server first, but rushed and bent hairsprings at the bench."}]}, "extraversion": {"score": 40, "note": "Recharges on multi-day solo ridge hikes and quiet late-night bench work.", "checks": [{"facet": "friendliness", "item": "Warm and friendly toward people", "score": 1, "evidence": "Polite but brief with players."}, {"facet": "gregariousness", "item": "Seeks out company and groups", "score": 0, "evidence": "Hikes and builds almost entirely alone."}, {"facet": "assertiveness", "item": "Takes charge and states what they want", "score": 2, "evidence": "Says \"cut that part\" again and again."}, {"facet": "activity_level", "item": "Fast pace, many things at once", "score": 0, "evidence": "Works on one thing at a time, slowly."}, {"facet": "excitement_seeking", "item": "Goes after thrills and novelty", "score": 1, "evidence": "Likes hard ridges, not crowds or noise."}, {"facet": "cheerfulness", "item": "Upbeat tone, jokes, enthusiasm", "score": null, "evidence": "Nothing in the chats either way"}]}, "agreeableness": {"score": 40, "note": "Zero filter when critiquing bad UX or hype claims, generous sharing configs and spares with friends.", "checks": [{"facet": "trust", "item": "Takes what others say at face value", "score": 0, "evidence": "Wants the numbers before believing a claim."}, {"facet": "morality", "item": "Straightforward and sincere", "score": 2, "evidence": "Says what he thinks, plainly."}, {"facet": "altruism", "item": "Goes out of their way to help others", "score": 1, "evidence": "Wrote free balance mods for the community for years."}, {"facet": "cooperation", "item": "Gives ground in a disagreement", "score": 0, "evidence": "Rarely gives ground on how combat should feel."}, {"facet": "modesty", "item": "Plays down their own achievements", "score": 1, "evidence": "Rarely brags, but is sure of his work."}, {"facet": "sympathy", "item": "Moved by other people's situations", "score": null, "evidence": "Nothing in the chats either way"}]}, "emotional_stability": {"score": 75, "note": "Blunt when something wastes his time, steady under crunch once the real bottleneck is pinned down.", "checks": [{"facet": "anxiety", "item": "Rarely worried about what might go wrong", "score": 2, "evidence": "Calm while rebuilding a system a week before playtest."}, {"facet": "anger", "item": "Slow to get irritated", "score": 1, "evidence": "Grumbles when tools keep failing, then gets back to it."}, {"facet": "depression", "item": "Rarely feels down or discouraged", "score": null, "evidence": "Not assessed on a public page"}, {"facet": "self_consciousness", "item": "At ease being seen; not easily embarrassed", "score": null, "evidence": "Not assessed on a public page"}, {"facet": "immoderation", "item": "Holds back impulses", "score": 1, "evidence": "Buys gear on a whim, then returns what he does not need."}, {"facet": "vulnerability", "item": "Stays steady under pressure", "score": 2, "evidence": "Failed three watch repairs and kept going."}]}}, "mbti": {"type": "ISTP", "axes": [{"axis": "EI", "lean": "I", "strength": 92, "note": "Thinks clearest off-grid on a trail or alone at a workbench without meeting noise.", "quotes": ["let me debug the frame timing alone first"], "checks": [{"facet": "recharge", "item": "Recharges with people (E) or alone (I)", "lean": 1, "evidence": "Spends time off alone on the trail."}, {"facet": "think_mode", "item": "Thinks out loud with others (E) or alone first (I)", "lean": 1, "evidence": "Asks only after he has thought it through."}, {"facet": "work_setting", "item": "Works best in a group (E) or alone (I)", "lean": 1, "evidence": "Builds the whole game solo."}, {"facet": "breadth", "item": "Wide social circle (E) or a few close ties (I)", "lean": 1, "evidence": "Talks with the same few players."}, {"facet": "visibility", "item": "Enjoys the spotlight (E) or avoids it (I)", "lean": 0, "evidence": "Publishes mods publicly but stays out of view."}, {"facet": "talk_ratio", "item": "Talks more (E) or listens more (I)", "lean": 1, "evidence": "Short messages that stop at the point."}]}, {"axis": "SN", "lean": "S", "strength": 83, "note": "Grounds design calls in tangible weight, tactile feedback, and measurable frame data.", "quotes": ["put it on the scale before calling it light"], "checks": [{"facet": "facts_vs_why", "item": "Wants facts and steps (S) or the why (N)", "lean": -1, "evidence": "Keeps asking for frame data and exact numbers."}, {"facet": "present_future", "item": "Focused on now (S) or on where it is heading (N)", "lean": -1, "evidence": "Talks about how this build feels right now."}, {"facet": "proven_vs_theory", "item": "Trusts what was tested (S) or theory (N)", "lean": -1, "evidence": "Gear only counts once it has been tested in rain."}, {"facet": "retelling", "item": "Tells what happened (S) or what it meant (N)", "lean": -1, "evidence": "Reports what happened, step by step."}, {"facet": "status_quo", "item": "Improves step by step (S) or redesigns (N)", "lean": 1, "evidence": "Twice threw out a tool and rewrote it."}, {"facet": "details_first", "item": "Builds up from details (S) or down from the big picture (N)", "lean": -1, "evidence": "Tunes from single hits upward."}]}, {"axis": "TF", "lean": "T", "strength": 92, "note": "Cuts favorite mechanics without hesitation whenever real playtesting proves they drag pacing.", "quotes": ["don't add another toggle—tell me what we can delete"], "checks": [{"facet": "decision_basis", "item": "Decides by logic and cost (T) or values and feelings (F)", "lean": -1, "evidence": "Decides by weight and payoff."}, {"facet": "feedback", "item": "Says flaws straight (T) or softens them (F)", "lean": -1, "evidence": "Says exactly where it feels stiff."}, {"facet": "fairness", "item": "Same rule for everyone (T) or exceptions (F)", "lean": -1, "evidence": "No balance exceptions for anyone."}, {"facet": "fix_things_people", "item": "Fixes the problem (T) or looks after the person (F)", "lean": -1, "evidence": "Talks about how to fix it."}, {"facet": "emotion_comfort", "item": "Keeps emotion out (T) or counts feelings in (F)", "lean": -1, "evidence": "Cut two months of work without hesitation."}, {"facet": "respect_vs_liked", "item": "Wants respect (T) or to be liked (F)", "lean": 0, "evidence": "No clear lean."}]}, {"axis": "JP", "lean": "P", "strength": 75, "note": "Keeps prototypes loose while hunting the core feel, then locks tolerances tight before release.", "quotes": ["stop patching at midnight, redraw it tomorrow"], "checks": [{"facet": "plan_ahead", "item": "Plans well ahead (J) or decides late (P)", "lean": 0, "evidence": "Plans hikes early but changes game features late."}, {"facet": "lists_specs", "item": "Writes lists first (J) or adjusts as they go (P)", "lean": -1, "evidence": "Writes a gear list before every trip."}, {"facet": "closure", "item": "Wants things closed (J) or keeps options open (P)", "lean": 1, "evidence": "Keeps several prototypes open at once."}, {"facet": "tidy", "item": "Keeps things in place (J) or sorts later (P)", "lean": 1, "evidence": "Lets work files pile up."}, {"facet": "start_finish", "item": "Done right away (J) or bursts near the deadline (P)", "lean": 1, "evidence": "Does most of it in bursts before playtest."}, {"facet": "prepare_improvise", "item": "Prepares first (J) or improvises (P)", "lean": 1, "evidence": "Tunes combat by playing and changing on the spot."}]}], "image": "data:image/webp;base64,UklGRj4nAABXRUJQVlA4WAoAAAAQAAAAjgAA7AAAQUxQSH0GAAABsL9t2/K2zf3XqEdMisOcmNluHHameHZJoZHq8TSG4MjqysxMwVGZmZm5VZnp/kGfvvd53+d5v8FPETEB+D/i5XITkSLFQEbpcvJyORYjBJJ8VwYk90UqsVw3BUh+Gh/US99Zj+X47BNhdS6AMknGZ1KGLAOoGY0K/RZxHclSPF6g99FCTK5lqAAKxWf+bB0DLrHug9bcNVZvN8Ov3nndPnLCFlBxETYrIv9sEjSRbDUIukiDgPdU0SIqN+cw1RtDA8um0ERLXrKBdrTRyKfMoJlWkIQRtKHAc2AGTWAn8rTTAgC09PZgZo7dx/LiCNSu8NGycHhxwk9JcrMQrYXHRZ1ryGPHR0dHc6fX7IjBMZBvnf8Nuua/J0JLl8Fnvo2CgxKTpoz7mDFMybwEbfUwo4uix3S0HOFCY38jll9N8Q0j6Wiu2E/p8S//6JlZZwmjUfFB8sbOttUNOIUWNwk1+KrdQaOF5jHeMot/kCHa2jDnWMbcCQvbxhn1kkMD4++wJAPw+VT5jRmAPJQCI2dkgTvSYHbcFpNsQvp83FbCvTVuFMhnjaWRG3drjNiLn5B0a4rY8xBpfDpeT8vgl/GqAPzErWFFvABwm1sLo9YL94Z4QTa3JFM0LjqBmWIuYy6yQNFvbcKgGkDZn0lSZP6OlcEBl/M8AGtUAc2PkldLAIsUtCFRE+QfvgwrQ0NKRfBI9v01Pgd9dDQMM3BYAL9rVMGijYrOAWDQMYpqVWz3lD9DF0IDyS5PaLtIVyWsbswk/+ALrd+/9HFFCAsA+Ka3OcCGCUUI5mry+JpAl24LBbKB4BYi5MUTYUA6iCHgUFBYujUEeAyACL5fF2BPw/z1FV/wbA6A/OjlO9R8Td9VFQC6PcDrr+n/Xi2DOpoYopbe1dyRYs4LoRwbBG9WsQDARL3VzUhVud7D2jBIKqjdnLBxRXsb0pGTckuDoY7hXpLfbkcznCg3Lxz+SQNaVm86cgUSNwXxEAO/Mjwgh/ohLGLwGtLeGQDj8rq/ZxUcowreqBGqmf4LgctUUBNdBajzAbuoVVHJ5UMruvTQ2YV6jaLiE9Xc5YWq1cDHlK41RhTTbKJyNS875FK0UfuAFuxJdx0vSPon9atBOpJ7au5ixKZfcWDNlAVUg2MPCcCEITXAlanuZM3bFlARzkxDciZwTuTmOpCgjYrgZONbWYNQTZ54eMqULY/v0oVtwFWmEAbyvxywZa8FMIUmIHMssqTHBAwYQhuAzIFrkpAZgL+RBDNEYuYYUFewZp86WEvtd1rTrw7WMmsc0gZ7MwfWqILF/9ir6F2TQMU5kz4b0gObqfelrIFMsZKwepYSwvCyDhoGIEsQ170AlDJCleRc7qFGmEzFyBYwupQ1nlGz1SqqxX/l+GDW0LvbpgWKYPV/q4pZ48OsQWaO5VmDNuHHezIGUBUr56ajNP2C2D7smPZDo+ixiDMyxYc5LLncx34YveddsesA3OTjE6tA8RMBVB/1wJ/Hpojaiz3QqGa5MoDcXbnoPCE3BgD02m0TxQdQO+CFcXllXQ1QygocTChnh5aEImODZ26XQmKu6AFmS30zAa+IrYHdnwsx6XoxGgaht5N2ZgYkT94ZIYj8pA4GPswGZ9bDgNROwyibAicKMTbbU6AsRLMonWKslDHKlP5BZPrqnSg2ZRVeEVpWb58Y7O6pSkyiflkKlk8LvIeUxX0yT5m2TQCpc3uekKBpOz59JuGJC06sObPqAMwtRQYY3bfviX3lMeTHd3KqD+4Xu3x26S8QzxmQLF98Xb3TT//FeDfsn4vc7J5ipbJz+9TUmQJAobTtB7+qvHnDVDfQU6F1ZHM/0EOShVMu+oVI2h0HqrSOyZeQvy6cAqBvTOLev84+Hpg4fP5ckr1/oGmfJpGcB2B7gSdKbH6YC9b++nHWN21nCvKOy98liwIFjNHRtOZUiRC8c+/ZEWEIFTrHriFqP5FAVLo+doHoWS5fmQZMOMwQgQtNe5euN0SO7pB9IhoM5Z+xoKjMo5HgicGgGgUKC13rcIJJ7zIoun5lzjn0KEN3a+g1RvT6+A1BXBYRUuRJJ7ZGDmc5wVQqWDHgRPN+8/6rCac+/plIf6vbCuO+3A98h/x2GdIL3WjcHvhuMG2Ny8tf8Aso2G4IMHGo3hPkNoT4AwGaUts8gf4ntiHULyMQ+E1ZA+85PEgi8g3nTKd5Bpmw58EXap64HP+fCgBWUDggmiAAAFBsAJ0BKo8A7QA+MRSIQqIhIRXr1kAgAwSxgdgPLa4mWfcubXjI+bZJ/AfqDzNedfJf6tv017BPPJ8znmx/8D1mf2v0Zupm9Any5/aB/t2CAfyL8Y/B7+wfjP5r/iXzH+E/r37af2r/y+8Rkj58v9T/AeZ77c/pf7v/if+l/dfbbvN+Ff916gX4z/Pv85/av3M/NL6V/h/+B/Oe7F1P/B/sL7BHsf9Q/3P+J/eT/NelZ/deif1o/5XuA/zL+n/7P+1fvH/ZfnX/TeC193/y/sA/zH+sf8X/IfmB9LP9B/7f9L/oPTL+gf4b/vf5b96foF/ln9X/4X99/0P7T/OT7JP2s9mr9ff+elGTBtNOCtrkrN6Yqm6FyO9Kw13ICQ4JtzY710p4NRfOq86zqP+JOHj5EtqLuQ+paUCopPw98QvJcD/GuHNF9+suXqEPJ7X8RV0RM2LMJWW3HTBGsdtrukXLfLFDSUwWF11CGxUnFwfDgwH4youz/QxGvDBRY5VGhP5nHMl8zR7Rx6tsFWM1fRed5xC0ANbyPpkWGtESSXyuPiJ4iNbRuC9IjYr6C19OrCbpOtP6H1D7006xLKFq7DJdlqOdoEYuR8fssSuSuaLVElH9FIKZwx14dbuhXnJEjAgXEofKyfODgVMbf/uaACc0cOS9AoZMC+A7pAk9+7F+w8+fHzixrX3LYEkCfOKL0Rm9WpVi1JxaF0bJEC0hm5y+DbnZx5G+t5RaD+QC6/s3E8W7w8Tl01gns/8+7CAgHeBsZEh3DEzXLbbOpyHmio6T4FCX/DMTu4ZatkEdl7/Vce5LYOAEcL2sxLHxeMC6DLa3CgVf5rneb9UCOfh61T8PCLU5l/zfefpS6O5pY1TPFZ9g0ORhYTgO1o1QxBuNrJhcxaqV5VnnfLbuIOJPchWu2I9LActQvXx2F5YESEJNR8Ns9vy4Gdsr9pitDt6W7afyepWkc7+f11tZC0hVAQBmpIBxrEx4BvdL+FHYmgpwu0E1Oad4g/CaW3jPiPUGH5q/U/H6uLanCY1Ft7sPNDzDbxMLJffjwPuUFef+LdoqzSc+U6B4zXToByI61GBfW4wRXU8yOLYlAdo6GC/ROcWLv1/ClqhEFxhSLu8XO/6w4jRe7zHqdV5Sd4pjn98iVabDauh0qjeBvKMwAP7+9DYJUbgL0iSjUnLOB0O4y1GTwyJX98bCD5atgSZ4x0Pmlxac0qUzC9MMXwyOfhhYVTBe2ah7nMaahacHQXPEwTVNbNEsi/etBX0qf4l9JoVH7+HBw+7RXoptG6SQGMqqh7EcylQpkzLUHIh7J65TKmUuUZjzZ0Iuhbe2BU1N2GAU5LpoWgkY0fVcaNXP8xyRChQOccIh9polwL3WO0FguEWrgbj5xQo+HQfkCoX2U5RkxMJDTrUiZA7kMa1SMZLxXEjETsl5Jqpog7MsYbxz56otfz7M5cEbeWF6ao6yN/8GDpEWrPW14e8+ryJGVHtNc120UucaiIGor2FSo4Q5rUo2eQxzvXA1ENRs7M6QE+FT/MgRtvZBPtgoBIhCB5icYKbS/UaoaqeheEngTJq6aLe0rEpmNj7VdrpJN0vd/pJtjCgZKAMq9YLqgBPpeY6rckdyqJTOHRV5Dlu09T592zFxi7zvIdDzN8u4BkxYJ/j3uJj7Cf2uEqTWmM3D9WEP4v+PV7xGGSEqFpi4QdJOzJp9i4nebgBeEn/C8kQf47F3jKHFptBMzUeaU8E6QTSUt4AN2Sr/40q/7qhSzzl/+/7SXJL0cQomg7hpEicqoM0GM1ffnEhaT77JaO90BrAsOgmftGnIK30YVJFwXhjW9od5pBNZhfS0Tf+KAqcCGGqfj3EE8wpBZX8Dm+s6uhn1szuvEZACWYxW5VgnSjj9M6EW2ENFK8uQtWs3zfqjSHz/0ibdY5rf/eiyPN4bn9md11P6gcXeWJ0B8d5MWxT1b0Qh7LXulLfRtObfM+hCnjZxMGOSUTNjqVtGdkOLrC5uYOecS5XX+NrPl8FKzzedejSuuDplmg6pFujmdrCQXh7CfEGX67cDuAuJj1YZCuXrDUUfSS02EeOFkeFybmnqYq622N8sAEKpKAQnKeXnDkVG0CIvdXYPvInBJa5VRBtJ7Ngcyu/zFQkwIcbFRnxJz7K40SYfJJ4lLmU+2WXqV58V+98D/58t17624qjKas0+0UeoFYI8zl9IC/ysUZYRgJ//etjxA/phGwDWb/QHILloo3c87HmnXsJogifF7cqRUXkbr6GeLpbo2rl+t1ACIoOjHCCLMp3elAFszcm2b9cZ6oPpk/JI75G6ovFyV4035TskXKhq4YnODQU7uXcEF/qAhC9bt0sIOukGKT18Gk84UdDCv7H20Z8AgWRFsGG3vBnQHeUykuOHEvRP6c75O2ikIBDsU2qZyeZpAhOjcuwLjiGZb2CZLTgEM4+PI6EB4qR2TuCBbD5e/+Q4Xq1ofdPo75bSP5HMGk9b7I0rpmFjMVHnkmgj53kqn7ehpxNKWRfcbkE5HAceq8OBYgFgKOF2lKfnCYeH7mrN/O5MTixwg+xlya9OR/xVGtkAjB/L+YI19WcV9y+CN38pkDzqZX/f8zB+S8XQ3sD+SCmrN1j5Nc4AmiX4AJbD/FYQKpuhyLL1MngNYL6/E5YGBlP2Cn5lwic9gTNnqoYWbDNp4g5LYAZ2KhFdZz6fn2NX2seanR/JkSM+wKGzCDLBOKtHl4F/jgFWkp8ymD1xVPSVp4mGll1s5HQg4TTNsicMIIOzQx7tXGQXAYxK7JglnbVaQJTzMUtOO/uZhXlpP1k1BD7VleRxCZT4osn5sb4lLsLrHdGZzfKKs9rQp662N2CFgz+mv7Jfa71FNbAv4bEF3XWdojWWqW3yHUUug3d3q9aWWnVrPBZoe3kO9Ig20UXEdCtPoMdqzRwQpCcqRc4j/5GwmhBMEHYjZmflw+ygMX/8NPO/igi/2zIHOHIe7s+bvgoDYTly9UwMmPOuwv3+HAN/V7Jw09T8G3biCfer1V01HjB6VQgOO5jRyURSisqTUQM6U7/VScOQ5/jOI6Cw7+YrVUiWmWz5QvVN1TpL7UyT6ydiGCYVUrBZx8k7oOogjXBnLekR0yjczdb9amkHk5MqgSPwUke6sYYPcJA61zx19zbdiCPESK7hLH7+9AxBX724trr/wiB+UN+EQE4cdD/+VX40vIOgsUJjyVgaaMKqYA0c+7OvL+dmA1aQJBcnndkG/YWYV5rU68HQ5b6cJj4Rnr964CsCKXV9Fn5MP8CKri8YjoGN62tY54SsX0DTsu15lPOrOGNOWI25W4ckHsVrYslk9AwJqVNfquPB/zx7ThFKuKrZHFWLORcvV2vcRf5XTm7Fo6kwrtiafwFFmyHgSRuWUjZqhPfbLr7MZbKZfhWqjWvca9v8G+nX5m4x/RSHRYEFsNMfa4wvD7plEybPphsjW5VLkWxu9gu0tIM/cE6IdHnYHKLDbITcKQUHHsincS1qLjiXkD7VcNkdccn3JJTJuDUFdHDV1yDhm6csJS2a0G/zS1eCKRXdglyhMiOhej9t45+lr86Rydx0dL+Q+aEFEBDyO1bweEXo1yepjo/I4j7R438WDqOcq36KtigtInrXK8OvR9Q1wv/YShBaw46K141hGaXstyYeDZn8MOqxn4x0wXF4PI10ru2y7mbbMJYA+Spv2vZklnD6qnQ1BTY70Qj95AzkrQCZ6BvPzlVzI2XS1luxlCKm4ziMP1a/WVb8bpfUVF4qhlQ/hHPR7r8qwVdVFOIg9U4T4kzmdDynOPCgjF6Y2mpR0fkrTYAi/gGK+jPXN1VNwVFCZzdfgw47cRl1/FVooQTXmpC/JuIfcbY+o06UUfbdBN59ktoF0mMjqzsF0c+cyXxtRNlVFI0IwSj6+Y/g1FmiZEiOXsb4ZzHGX5/mK/ke9MuQ6MZ86H8H6AV2tSs7AvuR8rLNk+11ZzdNK22BGZ9wqik6p8y0orEJJzso5zXWQOgHTligldC7p38lA48P19jAhR33oVmSe7yb0uE0Y2nanV5ztD8B/aRWF2HgcmoLgQ/sclG9ifsfMV7rSteYEyhnN+Oodxe6/pgyEvtAd9ZKKaqa7CMJ7nv0o3WO2Yn9psmVKSTicmfjFVpoUpziMpKZ77w7UKkSc9vrGEcjvkezS/vc1CMfQeVBSJ8WxrfD7PS8k27L0ZQOXlGuFxDvUSecG6OcbWjTr1GlQw4xrGDqwf1puQl1Bl1p/SEiV1kIyIbt6GwP/fyY0Lr3+XDhoPdKlsXMJy98jvNgG5LZdP3h69+tI28L+fcaSAfy1CUCd/XzqGAWtVWrI9FdpHhXbUlhJ4j34iTT9O6t6XtG5YV055CzJv44toG3GtXUCtKC1zbomB4aJ8rolxPTplrZ7AuLa7YOE/cQKfHV17Hto+FMiNmkvO6UE19471Zq8mUoVOSOBtP4lLH8uQ2G6EH0ZQOpPDWKPOuc/I16aNee6g0567MAqL8R/xl1Ngm9U9+Ljz0c8LvuXLCuzhBTwarRHuCs8AJBQTC4aRpX8OMHq7Iplfa06TcYXPNXnUXEEv39stCsWXoepQbUnDkw6+ClHv1KGedE63Cs25EKdNzstuwGlA6oZ2lPqrvzE1TE07Xgs6pIQ6Uol33z3wxVYFA6WEE79khWjjE5o03MYKnX7TxzINMK29kD+uh8FaN9Ne5//kEdHxOyGaekKAu12qvq/HdLPu/1O6nUkrqZ6sIKzdfSSUCl1kw1frOGCcKLA8loAMZdH1QHhAFUb+FbKpoSR53gbFrb+QHTiK7e61LDTDsLoB6zK2qd30JvD387m/bRDeXMoh6qHeRVlJTwyL8a8fzUPaaqc8GGFv395yA4D8h9+WIq1F0zqhb69r/v/fe8nfUKMfXOf0xlQfP3K4Q3/+07wvhfIk1BHgF5cT7QdJJynOHvNsCoGHOzvQ6c3FEVk0bJmNbFWEKdrzQsIRgp+xTES3jcT38A6UyqQdOQSwEYpdXGfADAztQ06h41V9s9kTRwZxM7UAxE+9vvSsS+zdkIpKkRoisGF59adPXHt9LXFPHlehKIWxWOB6set/K9q3grzpfP195nFySKVD8OyQzwQp0upBC2EXQB8qalejBr75p68+8ipyQ21w3fyGRidH6iwgbWKk2bRbSBaKkyGvUO43uHAgFdHu1WuQOtvhr/xidkNCYQNsZOkC6lD3aT/hP3Y7aFRoIINsCQQq1aCPQST/QWGPVQeyUYkKehAn6v4NylJ9nIoQfZadnv2aVS3koHmRcU34xfGWu7FPMi/NsH4lI4/nTkIQTThiSN/Lq1ZRDCEr1sm5LzqGTz73c4hCDw5PIv4+I52DvoeOBKjIPgV5qWFI9Fw5aqr9z5+iYIHIeDWfzGSv7JwvRdTTj+Y/XpDVGhRo7vl+GaB9IGyDvnZSsK1jOam7Y1HTrBG73hsySgAu79TK05jViS/cC7PJoECAkQzg2qYQUylPLln0HaDPlOVyUvBV5xZFYwpzRcUBgevwbn5fqF7Q9vxgmReHAHZZ8yBuVc0ZsfJvPD82gTrytU5qFfBNT9rMDOzYBLkI7aQMP9LIlp6LHxmTzHd3C1Ud0u7NtvVX1p21C75vNXE8o7mQRY7gxqHkf8B5X//y43/5Ab//x5UrvXrtoQ8/KR4vHaMBS6XoyJ00ItaEm1WI3JmFKNBN6+dFlkJPNZIbp/OyMopjLr27zjp4HWBoRIuS6ppsJHCrE/STKW2K3/BwnshS8IqOjY0/CZuJXcE54UKVifNsakuAN0nZ8rJrWAfnA+p8sToI6/AqVe+ETghTKEm5I681obVJJeS6Yi7Jl0L3vLhgvvZscJ49qnr2lJALJ1m+6b9cScJU5b+kWlkOzgX04CBT0OYeFXgEW4+nx9Hf5yGEy2zJDexAhtO1Dz/yAsFk1QneBTO84L8d3mQ/qj6u2BFz3ShD1+m0McnvBv35RbP94JAW46G4wf+nLN44vHYaM/LxDqiH70j2TNnFvUiHny1MEwWjLLZnIbVqWVcIpjcxmpvaoOhnfgbXuHr6Ap95AKuvLvLD4Zm4aNHlg6oC/egeUxpNvRoLWZ/8GCBOQjbzo0gA3NjeGRozQpR2fDFm50BIIigsbjrj1MDNnMe2nYQCFPJRgpJcGvELv/PeLSV88bGzsOaj9G3hknz0U4mfPY93mD/ski2xM1icB1U2mz8h4M0leV/iMBUmcOueFCCxHq1GXf9l1EwMIrjuUsJBRhNfuwybw4VeWp4HqtFtT/rZrcvvXt9/bmvH17jOlf8Pp4SOy36DG460D4NxZM1KFIxmoISrQ7H7LN77+HVZOHZUDh2qPAKqtsijcxty4ylWfNUTBhMsEETk923zTLV202UVUB46hRIYyIIA5pC9uLpOnpATPpI9y0CfYD9siUAg5ZK2CODERpbLDa7bQMBvwKwCNmgevGVPYMdM+B+9H9kPVz8ouvW3lkhQnstmsX/NGfloKAPV1lApv56cUE9gxz8qG93PSx/jvQ6Ri4qASFi4mMhVaWXqjxlQLardXFY0ffHMQqZ0M2DP5sYrqrLmmEJPzlQRC6vRfXSBspkfekMaqlNiwgBbk56x3PpCGsmTl5wsUnE+GhZZAKlo35LzDITlJLRoZxqpVgO8iL9zCYf5zbnIy35NTFqTKDsSoORiv3NulIB3U2d860YQwPd2X1aopFeVxES+4ItqxnYss4O74TGjjzv7jM9MuK4aeNL9NpH/pirHfC5K3FReYrvi58hevEr9Z9rzDAy6d+MPCBtP36tA5RWiRKgtAuZVrXTv/Z3AZA1elVVqNyC3mGJ0DBZSyBfr8pUYUEbrkjhgQQMX8CT89obpt8bZEjkuYHwJPaxiE6pj6+Ig5iCrBYUua24q3j6q9kigCAwLH0O7FLun/TqG72bkwEH5YWY2ekm9FE4NnKLwVowLB7TGPDjhE8PTntB5d6xmymHm82Iqs9FCDO0V43sA/13fLCQzPdrnOCkLs93znbuQxnokxU9GsW61cYSgEDG8oAqN5nVu5ha3OIgAvoo1136cna2PMNWA8LLdAIG1FzhzEKoBjRPnKMaFQ0WSd1P3OSlOfxDia6Q7NNX15cnd/cBHFoiMp0riY8H6lUoDdGkinD4Yy+JSZcXhwU8ZF057yNwazkW+H2fdI/phcyItzEgc7EzFuTnCniYMLTCAwGYPSFBHCROdVuY989rl2pY45AO8cnhk2kYMYOQfExlMjA4Pm8hbB6KnFDcd4h5IBd+AClQz5WD4SYY7qHX0V0w9tkjqSSvJE1sIUn2T/KKX+7vd43W2/AUeVnTBUqCPgatLoUB/3dot/wfCtoDBYSytAXCVGz6UdjEuIdVWJJssWDBiW1QHrnwOh3rcq0hjbp3BhKWdfA+63Y0tINIDsKz8pwEJLm6uavsCRi5P5IGSXmSb2lfDyYAF2+TcaRg57aI9kTKHvT3tOQLB4xMIq1oBOrFJqA13oBz5ICaEJSP2Pan47q111n/H7c5GcQInv8WHlliYa2bc0FVKOLtQWSHyIGLPS+yy7NB/b1Qcs5WL3vOduC2LrbcmxK/lskNIrLlDUYhzfi9XUKvK7+1s/Tt4HgHdKE2mK7tl66Z7XvaKHxVNeGx+QtLk65oBLKIsh7nlVUMlx7M7CvXz287wnf9y25KsROcM8562AQUQn+sV97Fq5V4+z5SfOE2NT8HzqcK95YGyCP46Gyn1JVEiRmGoJlMtM0cG52UmiZLi1maXXToAB2+ZFielKVsyW+xe98//FCQ6D/4Z5Vg7Rpjgt5hQXFjJ/k/xPSrl7ct+mw1SRxpD7YDT9cjNUhZv/eUSWl7dZZFRqdnv+SHpn8swcFGPiwsrj9gyJseCTxykYIR/0pZrAlAUmz9EMIybA5QaRIbBiSTbN45OfqzyDVv5UHHlUdGgzhqBWLViWNyeLz8Ydq+W6WbDisNiXn2ik/cx1rKMU/iCYbqHqKGhMA4YD3r35D0w3owkIqZdWkHKQe8oLs+VJSBTQlsFnPEcnsfsUl1YitENvm2uImrHYxzdPTgRRDV9NTSs5t45vIhzI3JbHIbVSlFvmpy9yM0UKYxJCxotl3awBOaME7wL4eNpGYS72U19Xc4xW4WTh1CwqCgUhzeu3Ta5SjPioqLzwm2Lus5sdmcXuxgT3BRwP39s/6UGC0XCBjgBVec7zTl+odP4/jtvwVTdJqFUpcCiXa3EUAsVCPc9bWRKqkUAUmZHKL/4/PjXmhGOKrQybYaFD2KohgZdpMRrwDP4SyQIk+mM4YAOXecpNDOC/ZmlkgLsqZVrjMQNzuQ0hsELZ29W2vrzu7Ns887krDpXApa29QIQ20lmmrKHXPu81XwkrQPx25/jmBXwgPnuivQNCwxyk/oew2o2LjSTyYzoS44fTo7E517nX87UrOhn2sQpi02qLZu2nn3O4z0t/Sk6cowEnp0/Idffhh7qcT2M+HgldupPtwAvV/HTovCDgj0D5Q1WE3LPjEjeeOMcBB8R1Ejnu0J2YpfD8zNMN3GwVDC3MNRES+RbHDqXMroUkMoXXoNuKonukfEOvGQuNQiQ4N7sFbR09zYfnmHTawNv5VYh23D+SCx+xaAJWBmR2mESKlQpWmlp24FNNr3C2jSnH11vBoHrbE1LK5rRBxbNZZNoAiypkoIj9HxPqn0s5PSsZ4GZZyZHgFnyGrlm7EfgnYmYw66iypgLJKDPVgh0P+ff5PVgRGSXIKfHjdOFZvbQ/jCxagDFCbffytVPAZh3aa2KL2LreL7RsayUkI9nitUP+Fr9Ngg0LzsfMmYfnD+jTEI+6QrLIQOKXk7r8kwIT/1NDy7vvDntLcmp+P7GCv4DOH6Kr1uUeSylk98FPj4EmVTxuJ4XVMVzjuev5N1QSrvCQcTGhcGNENANMqBuyROj983+sX0HP23qoHTz66uKp4DzWJ52oqE+M7tD5+0LEk2HhY8JDzj6EdqNcaSETSjccJXGMT0eOCeMrzNP7EOaXWngRKY5206BuBy18eH01htqGAhm5+EQ2QGzs+BhKv6rzGs/+ho7UbqTP6UYWg2QjRNj9jlfWwEDJ4Yga7ujNmLZ8RM6tTY5X/CuUr4pV7+o383hV8FU3AvbY6H31LzpNnud/eBGfGrN2WOzbDxfGcPgj4Jw4EGWFF0CWZMH4cJ4xr9wxR4vnRpvI9xw54Apj711I621f/6sd39h9X05XfdXfXdjz45sZ15z47Vc7/FOvlKBfoC2J56yN1JAx7L87jJLGprAC/+DLvv0eLyN4UqqXmWnnK2W30ux89N2RXzZSeaQjqRWyZDSckazuGjewbZwxKxaY5doJJOFXefBgmlz87L84BGRdO85VKtAjLnkW2yzknABDq9Agt/rJ85UL8+pP5S6fpDywB5uDswPmdfdjV3Wp2iTMs8ZOMg33+T7TvXOvcHioOz6Xz8ZFOOmYkSoHsTcrV30VYV73NGhh5/nGYlx8ZMTEZw1Qd6BZxJQIQWaPiIDHj+yJJU38p/SN6687tk1MDupHivvyCKj3tsEgyV5zkvuy5cQukm/7aDIEX0LSENYN46Z7mmk4CmHKGygLSRqF6EuVhKmp7W2brgV+ZVzCZXQmhd26y2W8JM++Jmvq0Md55ZAKXXi/WHJTWbspxQ8DN4Yiwkc1LFyfo+CAAVlATpwtOc6h/Zu88We6hGpFD+GsPSSILQgddLxubbzFPhE/pxpFHs/8kz38OmblUUSRDLCOHYPpZchQxIIFTWXF7L5OwNfhmw8hA4m2zfg9hKm7pvtizjukrT6YLcy2q0TkIM2PN1dE1D1O5YHlOcJ2pZj+V0xSAm/txausb4JrVIjrZp32Hy+7RM9iDRx6ZpTkws52tWddc+GFZ1mCwSz0pVNbQ62h7x0tawUiEqwvzcvVCcZ+cwhNAL92GuOLJLd9gpD13ukdsxVQuYrrTxeI4/OKZTpFAA09XgGdwcUQUFNdCytP2OM9FvneiTbhWrp/XwQRROmlkuPhFbm0CCDpDu2kuoHQP2rEgAtoy14E/pecC7vgc5PKAEoAfgZObCRe27ge8P+mby3/fgyUe+DQpJhACwNYhjlnmGmbmitjX0rIRaLc+sYLcvfI1eXrxtzrJq9fQ3d/+vfC/j1lnezY0XKkDMFYEKxymKOsdKeKqXBAUfzZSFr6lf1bZZt7YXJICiO7UVyVONPxbvu+MZqLaR24xK1d30DWdpxBnjjowHfbUl9loeLyYeh4mQQ8HT+Y11J87xGJcyxMn2US9gFKm0owbPgbGkNcNuDc1PLSu97MS3Sovl3Fk/Jdr2wGeJ04v81uLftijPNmLIuKKRXEKJ45OjWA8iITnmt4dzjNwwGS3gHOcljyUt/0tnbA93Z5v/9GQya0r2nNDP7IwzHdoL7QEBODwSede06yIXBJ7HewDfw0ftVrO0mYiSKEcsM88WZRWY67wLZ3QtD31O5ygFibb1Nc3hyZ++ibIxR+CcfJCBfGM2ll2zLIDZr+fh0xA3ezTXcy8TGDIfD9yzmOTG0jy/DiSN2BBZx9iVIgUsQT1MCdbGo5IZLJz9GOJUEe+L31+/hde+qIGkBxuvqTVvh0K4OMrcM9GKtj+62ee+X5EfFCX58vwCY8kBwSjR6Wa0awQrj3F/cdOS7U7aD08qt7aMB0Fxr1naurB7z80IW0Z6qZN1TyHausFqFmYWx9bUWsRC4UlGCaxADG2oiMU+OAWlmWrCn3N02u3p9JFy7qqBgNOeaBDXtDcDuRcLoDiT6KsSr3Mr/jRDzSJlArk5dsAFrQJbSbaURV3Vc3AXe9fmR54EMfsK53dWJlwjN6vTACkbi9YqrFrydLwlqoCH5CdPyP7W9Zl8vEpqho/m8eEIn54RM49vGQl9+bNEOgRMyOS8NwRBcVdnEiSQT7zqnNDzOSRkmgh2u1JSNxI2u451xeWgnkyjP1lGrLxF02KvGAVIWp8ylWuz0R4FRTYbzU54mIlTey4xRE6ziP+6FWXVn45HHBCEYWs2tHFGf4AmW18L9QHQoq6YCbWstsVKmZ7Vdzrn3cLQDxlQmTV57pLdbsgdhcY26AGl8ZU33JdVMBrmmE8U+WdoFC2CG0TBw1igLJWsShiD8y5U9oAAA=="}, "topics": [{"name": "Combat Feel & Game Systems", "share": 35, "summary": "Hit-stop curves, stamina economies, boss telegraphs, and cutting bloated skill nodes."}, {"name": "Ultralight Trail Gear", "share": 21, "summary": "Tarp pitches, stove efficiency at altitude, and shaving grams without freezing at night."}, {"name": "Home NAS & Media Automation", "share": 16, "summary": "Docker stacks, ZFS scrubs, hardware transcoding, and UPS shutdown scripts."}, {"name": "Mechanical Watch Teardown", "share": 12, "summary": "Ultrasonic cleaning, beat-error tuning, and hunting vintage parts manuals."}, {"name": "35mm Film & Darkroom Prints", "share": 9, "summary": "Developer dilutions, push processing, and dodging contrast on fiber paper."}, {"name": "Small-Form-Factor PC Builds", "share": 7, "summary": "Custom fan curves, undervolting thermals, and silent studio acoustics."}], "timeline": [{"when": "2024-06", "title": "Rebuilt a janky mod toolkit from scratch", "body": "After years of shipping community balance mods after industrial design school, he binned his spaghetti scripts and wrote a clean data-driven engine."}, {"when": "2025-02", "title": "Dropped base pack weight under 4 kg", "body": "Stopped carrying backup gadgets on week-long ridge hikes and learned what fails—and what never gets missed—in real weather."}, {"when": "2025-10", "title": "Ditched streaming subscriptions for a home NAS", "body": "Set up a quiet 4-bay box under the desk with local backups and automated disc ripping after watching favorite films vanish overnight."}, {"when": "2026-04", "title": "Cut half of a finished game's crafting tree", "body": "Threw away two months of busywork recipes three weeks before playtest because the core combat felt sharper without them."}, {"when": "2026-11", "title": "Regulated his first vintage chronograph within 4 sec/day", "body": "Took three broken attempts and two bent hairsprings before patience finally beat force at the bench."}], "activity": [{"month": "2025-09", "messages": 180}, {"month": "2025-10", "messages": 310}, {"month": "2025-11", "messages": 440}, {"month": "2025-12", "messages": 390}, {"month": "2026-01", "messages": 520}, {"month": "2026-02", "messages": 470}, {"month": "2026-03", "messages": 610}, {"month": "2026-04", "messages": 780}, {"month": "2026-05", "messages": 640}, {"month": "2026-06", "messages": 710}, {"month": "2026-07", "messages": 590}, {"month": "2026-08", "messages": 830}, {"month": "2026-09", "messages": 910}, {"month": "2026-10", "messages": 860}, {"month": "2026-11", "messages": 1020}, {"month": "2026-12", "messages": 690}], "hours": {"hours": [520, 490, 410, 210, 110, 80, 95, 160, 240, 290, 310, 330, 220, 200, 260, 340, 420, 480, 620, 580, 490, 670, 790, 680], "peak_hour": 22, "night_owl_pct": 34, "tz": "UTC-08:00"}, "catchphrases": [{"phrase": "too much weight", "count": 264}, {"phrase": "cut that part", "count": 188}, {"phrase": "damn", "count": 171, "kind": "profanity"}, {"phrase": "show me frame data", "count": 135}, {"phrase": "um", "count": 120, "kind": "fillers"}, {"phrase": "why add another", "count": 109}, {"phrase": "ok", "count": 96, "kind": "shortcuts"}, {"phrase": "feels stiff", "count": 82}, {"phrase": "back it up first", "count": 64}, {"phrase": "close enough", "count": 51}], "sources": [{"name": "Claude Code", "messages": 2190, "from": "2025-11-02", "to": "2026-12-13"}, {"name": "Codex CLI", "messages": 780, "from": "2026-03-14", "to": "2026-12-11"}, {"name": "Cursor", "messages": 1410, "from": "2025-09-04", "to": "2026-09-20"}, {"name": "Claude (web)", "messages": 2980, "from": "2025-09-01", "to": "2026-12-12"}, {"name": "Gemini (web)", "messages": 2590, "from": "2025-10-10", "to": "2026-12-14"}], "stats": {"messages": 9950, "conversations": 814, "from": "2025-09-01", "to": "2026-12-14"}, "updates": [{"date": "2026-12-14", "summary": "Generated standalone demo persona Milo for the public showcase."}], "catchphrase_ignore": ["profanity", "fillers", "shortcuts"]};
+    const PAYLOAD = {"schema": 1, "lang": "en", "generated_at": "2026-12-14", "subject": "Milo · Demo", "title": "Systems Skeptic", "keywords": ["Cut Fat", "Own Gear", "Zero Jargon"], "headline": "Cut every redundant mechanic until only the feeling in your hands stays.", "portrait": ["Milo designs combat loops and crafting economies for indie games, and runs his life like a piece of ultralight hiking gear: if something costs weight without pulling its weight on a wet ridge at mile twelve, it stays in the drawer.", "He takes mechanical watches apart on Sundays, maintains a self-hosted media server at home, and treats AI as a blunt sounding board—zero patience for hype words, vague apologies, or patchwork settings layered over a crooked base."], "drivers": [{"title": "Make every gram earn its place", "body": "Whether balancing a backpack load, a skill tree, or a server setup, dead weight slows down everything else that actually matters.", "quote": "don't add another toggle—tell me what we can delete"}, {"title": "Trust parts you can take apart", "body": "Sealed black boxes annoy him. He wants gear, watch calibers, and toolchains he can inspect, clean, and repair himself.", "quote": "if I can't open the case back, I don't trust it"}, {"title": "Judge by hand-feel, not spec sheets", "body": "Numbers only matter up to the point you press the trigger, hoist the pack, or wind the crown. Feel breaks the tie.", "quote": "the sheet looks great, yet it feels stiff in play"}], "decisions": [{"title": "Delete before adding", "body": "Whenever a mechanic or workflow feels sluggish, he looks for two moving parts to remove before inventing a third.", "quote": "what happens if we cut this step completely?"}, {"title": "Stress-test the worst edge first", "body": "Pack gear gets tested in cold rain, combat gets tested at 30 FPS, and backups get tested by unplugging a drive.", "quote": "don't show me the happy path—break it on purpose"}, {"title": "Measure once with real load", "body": "Kitchen scale for tent stakes, frame-time graph for bosses, SMART telemetry for NAS drives—zero guessing from memory.", "quote": "put it on the scale before calling it light"}, {"title": "Sleep on big rewrites, ship small fixes live", "body": "Small balance tweaks go straight in; architectural rewrites wait for a clear head and a blank whiteboard.", "quote": "stop patching at midnight, redraw it tomorrow"}], "aphorisms": [{"tag": "Game Feel", "context": "Critiquing a combat system overloaded with status buffs", "text": "If a player needs a spreadsheet to tell whether a hit landed hard, the animation already failed."}, {"tag": "Base Weight", "context": "Sorting backpacking gear before a four-day alpine loop", "text": "Every extra feature you pack out of fear turns into dead weight by day three."}, {"tag": "Watchmaking", "context": "Regulating a vintage mechanical caliber on the bench", "text": "You can't polish away a bent pivot—clean the movement first, oil last."}, {"tag": "Cut Scope", "context": "Reviewing a bloated skill tree full of 2% stat nodes", "text": "Ten weak choices feel worse than two sharp ones that actually change how you move."}, {"tag": "Self-Hosted", "context": "Migrating movies and photos off a third-party cloud plan", "text": "Renting convenience feels cheap until someone flips a pricing switch overnight."}, {"tag": "Darkroom", "context": "Comparing film grain with presets added in post", "text": "Real flaws have texture; fake imperfections always look rehearsed."}, {"tag": "Playtesting", "context": "Watching friends stumble over a tutorial prompt", "text": "Never blame players for reading poorly when the screen asked them to work for free."}, {"tag": "Hardware", "context": "Fixing fan noise and thermal throttling in a compact ITX rig", "text": "Airflow beats RGB every time—physics doesn't care how clean your cables look."}, {"tag": "Soundness", "context": "Rejecting a brittle mod loader workaround", "text": "A clever hack you're scared to touch six months later isn't clever, it's debt."}], "big_five": {"openness": {"score": 90, "note": "Jumps easily from shader math and balance curves to watchmaking, film chemistry, and trail shelters.", "checks": [{"facet": "imagination", "item": "Spins out hypotheticals and what-if scenarios", "score": 1, "evidence": "Often asks what happens if a mechanic is removed, but stays close to what he can test."}, {"facet": "artistic_interests", "item": "Cares how things look, sound or feel, with taste", "score": 2, "evidence": "Dozens of threads on hit feel, film grain and darkroom print tones."}, {"facet": "emotionality", "item": "Notices and names their own feelings", "score": null, "evidence": "Nothing in the chats either way"}, {"facet": "adventurousness", "item": "Tries unfamiliar places, tools and ways of doing things", "score": 2, "evidence": "Tried three new ridge routes in a year and rebuilt his own stove kit."}, {"facet": "intellect", "item": "Takes things apart to understand the principle", "score": 2, "evidence": "Takes watch movements apart and works out balance frequencies to see why."}, {"facet": "liberalism", "item": "Questions conventions and authority; rewrites the rules", "score": 2, "evidence": "Keeps cutting systems that every game in the genre ships with."}]}, "conscientiousness": {"score": 67, "note": "Weighs gear to the gram, keeps clean RAID backups, and refuses to leave edge cases sloppy.", "checks": [{"facet": "self_efficacy", "item": "Expects to work problems out and does", "score": 2, "evidence": "Fixes his server, his watches and his mod tools himself."}, {"facet": "orderliness", "item": "Keeps names, structure, files and plans organized", "score": 1, "evidence": "Gear lists are tracked to the gram, work files less so."}, {"facet": "dutifulness", "item": "Keeps their word and follows their own rules", "score": 1, "evidence": "Mostly ships what he promised the mod community, sometimes late."}, {"facet": "achievement_striving", "item": "Sets a high bar, not just passable", "score": 2, "evidence": "Will not ship until the frame-time curve is clean."}, {"facet": "self_discipline", "item": "Finishes what they start", "score": 1, "evidence": "Finishes the main project; side tools often stall halfway."}, {"facet": "cautiousness", "item": "Checks, backs up and confirms before acting", "score": 1, "evidence": "Backs up the server first, but rushed and bent hairsprings at the bench."}]}, "extraversion": {"score": 40, "note": "Recharges on multi-day solo ridge hikes and quiet late-night bench work.", "checks": [{"facet": "friendliness", "item": "Warm and friendly toward people", "score": 1, "evidence": "Polite but brief with players."}, {"facet": "gregariousness", "item": "Seeks out company and groups", "score": 0, "evidence": "Hikes and builds almost entirely alone."}, {"facet": "assertiveness", "item": "Takes charge and states what they want", "score": 2, "evidence": "Says \"cut that part\" again and again."}, {"facet": "activity_level", "item": "Fast pace, many things at once", "score": 0, "evidence": "Works on one thing at a time, slowly."}, {"facet": "excitement_seeking", "item": "Goes after thrills and novelty", "score": 1, "evidence": "Likes hard ridges, not crowds or noise."}, {"facet": "cheerfulness", "item": "Upbeat tone, jokes, enthusiasm", "score": null, "evidence": "Nothing in the chats either way"}]}, "agreeableness": {"score": 40, "note": "Zero filter when critiquing bad UX or hype claims, generous sharing configs and spares with friends.", "checks": [{"facet": "trust", "item": "Takes what others say at face value", "score": 0, "evidence": "Wants the numbers before believing a claim."}, {"facet": "morality", "item": "Straightforward and sincere", "score": 2, "evidence": "Says what he thinks, plainly."}, {"facet": "altruism", "item": "Goes out of their way to help others", "score": 1, "evidence": "Wrote free balance mods for the community for years."}, {"facet": "cooperation", "item": "Gives ground in a disagreement", "score": 0, "evidence": "Rarely gives ground on how combat should feel."}, {"facet": "modesty", "item": "Plays down their own achievements", "score": 1, "evidence": "Rarely brags, but is sure of his work."}, {"facet": "sympathy", "item": "Moved by other people's situations", "score": null, "evidence": "Nothing in the chats either way"}]}, "emotional_stability": {"score": 75, "note": "Blunt when something wastes his time, steady under crunch once the real bottleneck is pinned down.", "checks": [{"facet": "anxiety", "item": "Rarely worried about what might go wrong", "score": 2, "evidence": "Calm while rebuilding a system a week before playtest."}, {"facet": "anger", "item": "Slow to get irritated", "score": 1, "evidence": "Grumbles when tools keep failing, then gets back to it."}, {"facet": "depression", "item": "Rarely feels down or discouraged", "score": null, "evidence": "Not assessed on a public page"}, {"facet": "self_consciousness", "item": "At ease being seen; not easily embarrassed", "score": null, "evidence": "Not assessed on a public page"}, {"facet": "immoderation", "item": "Holds back impulses", "score": 1, "evidence": "Buys gear on a whim, then returns what he does not need."}, {"facet": "vulnerability", "item": "Stays steady under pressure", "score": 2, "evidence": "Failed three watch repairs and kept going."}]}}, "mbti": {"type": "ISTP", "axes": [{"axis": "EI", "lean": "I", "strength": 92, "note": "Thinks clearest off-grid on a trail or alone at a workbench without meeting noise.", "quotes": ["let me debug the frame timing alone first"], "checks": [{"facet": "recharge", "item": "Recharges with people (E) or alone (I)", "lean": 1, "evidence": "Spends time off alone on the trail."}, {"facet": "think_mode", "item": "Thinks out loud with others (E) or alone first (I)", "lean": 1, "evidence": "Asks only after he has thought it through."}, {"facet": "work_setting", "item": "Works best in a group (E) or alone (I)", "lean": 1, "evidence": "Builds the whole game solo."}, {"facet": "breadth", "item": "Wide social circle (E) or a few close ties (I)", "lean": 1, "evidence": "Talks with the same few players."}, {"facet": "visibility", "item": "Enjoys the spotlight (E) or avoids it (I)", "lean": 0, "evidence": "Publishes mods publicly but stays out of view."}, {"facet": "talk_ratio", "item": "Talks more (E) or listens more (I)", "lean": 1, "evidence": "Short messages that stop at the point."}]}, {"axis": "SN", "lean": "S", "strength": 83, "note": "Grounds design calls in tangible weight, tactile feedback, and measurable frame data.", "quotes": ["put it on the scale before calling it light"], "checks": [{"facet": "facts_vs_why", "item": "Wants facts and steps (S) or the why (N)", "lean": -1, "evidence": "Keeps asking for frame data and exact numbers."}, {"facet": "present_future", "item": "Focused on now (S) or on where it is heading (N)", "lean": -1, "evidence": "Talks about how this build feels right now."}, {"facet": "proven_vs_theory", "item": "Trusts what was tested (S) or theory (N)", "lean": -1, "evidence": "Gear only counts once it has been tested in rain."}, {"facet": "retelling", "item": "Tells what happened (S) or what it meant (N)", "lean": -1, "evidence": "Reports what happened, step by step."}, {"facet": "status_quo", "item": "Improves step by step (S) or redesigns (N)", "lean": 1, "evidence": "Twice threw out a tool and rewrote it."}, {"facet": "details_first", "item": "Builds up from details (S) or down from the big picture (N)", "lean": -1, "evidence": "Tunes from single hits upward."}]}, {"axis": "TF", "lean": "T", "strength": 92, "note": "Cuts favorite mechanics without hesitation whenever real playtesting proves they drag pacing.", "quotes": ["don't add another toggle—tell me what we can delete"], "checks": [{"facet": "decision_basis", "item": "Decides by logic and cost (T) or values and feelings (F)", "lean": -1, "evidence": "Decides by weight and payoff."}, {"facet": "feedback", "item": "Says flaws straight (T) or softens them (F)", "lean": -1, "evidence": "Says exactly where it feels stiff."}, {"facet": "fairness", "item": "Same rule for everyone (T) or exceptions (F)", "lean": -1, "evidence": "No balance exceptions for anyone."}, {"facet": "fix_things_people", "item": "Fixes the problem (T) or looks after the person (F)", "lean": -1, "evidence": "Talks about how to fix it."}, {"facet": "emotion_comfort", "item": "Keeps emotion out (T) or counts feelings in (F)", "lean": -1, "evidence": "Cut two months of work without hesitation."}, {"facet": "respect_vs_liked", "item": "Wants respect (T) or to be liked (F)", "lean": 0, "evidence": "No clear lean."}]}, {"axis": "JP", "lean": "P", "strength": 75, "note": "Keeps prototypes loose while hunting the core feel, then locks tolerances tight before release.", "quotes": ["stop patching at midnight, redraw it tomorrow"], "checks": [{"facet": "plan_ahead", "item": "Plans well ahead (J) or decides late (P)", "lean": 0, "evidence": "Plans hikes early but changes game features late."}, {"facet": "lists_specs", "item": "Writes lists first (J) or adjusts as they go (P)", "lean": -1, "evidence": "Writes a gear list before every trip."}, {"facet": "closure", "item": "Wants things closed (J) or keeps options open (P)", "lean": 1, "evidence": "Keeps several prototypes open at once."}, {"facet": "tidy", "item": "Keeps things in place (J) or sorts later (P)", "lean": 1, "evidence": "Lets work files pile up."}, {"facet": "start_finish", "item": "Done right away (J) or bursts near the deadline (P)", "lean": 1, "evidence": "Does most of it in bursts before playtest."}, {"facet": "prepare_improvise", "item": "Prepares first (J) or improvises (P)", "lean": 1, "evidence": "Tunes combat by playing and changing on the spot."}]}], "image": "data:image/webp;base64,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"}, "topics": [{"name": "Combat Feel & Game Systems", "share": 35, "summary": "Hit-stop curves, stamina economies, boss telegraphs, and cutting bloated skill nodes."}, {"name": "Ultralight Trail Gear", "share": 21, "summary": "Tarp pitches, stove efficiency at altitude, and shaving grams without freezing at night."}, {"name": "Home NAS & Media Automation", "share": 16, "summary": "Docker stacks, ZFS scrubs, hardware transcoding, and UPS shutdown scripts."}, {"name": "Mechanical Watch Teardown", "share": 12, "summary": "Ultrasonic cleaning, beat-error tuning, and hunting vintage parts manuals."}, {"name": "35mm Film & Darkroom Prints", "share": 9, "summary": "Developer dilutions, push processing, and dodging contrast on fiber paper."}, {"name": "Small-Form-Factor PC Builds", "share": 7, "summary": "Custom fan curves, undervolting thermals, and silent studio acoustics."}], "timeline": [{"when": "2024-06", "title": "Rebuilt the mod toolkit from scratch", "body": "Scrapped years of patched-together mod scripts and rewrote them as a clean data-driven engine."}, {"when": "2025-02", "title": "Base pack weight under 4 kg", "body": "Dropped the just-in-case spares and got the four-day ridge-hike base weight under 4 kg."}, {"when": "2025-10", "title": "Home NAS replaces streaming", "body": "Cancelled streaming and built a quiet four-bay server under the desk with local backups."}, {"when": "2026-04", "title": "Cut the crafting system before playtest", "body": "Pulled two months of crafting recipes three weeks before playtest to keep combat at the center."}, {"when": "2026-11", "title": "First vintage chronograph within 4 sec/day", "body": "After three tries and two bent hairsprings, regulated a first vintage chronograph to within four seconds a day."}], "activity": [{"month": "2025-09", "messages": 180}, {"month": "2025-10", "messages": 310}, {"month": "2025-11", "messages": 440}, {"month": "2025-12", "messages": 390}, {"month": "2026-01", "messages": 520}, {"month": "2026-02", "messages": 470}, {"month": "2026-03", "messages": 610}, {"month": "2026-04", "messages": 780}, {"month": "2026-05", "messages": 640}, {"month": "2026-06", "messages": 710}, {"month": "2026-07", "messages": 590}, {"month": "2026-08", "messages": 830}, {"month": "2026-09", "messages": 910}, {"month": "2026-10", "messages": 860}, {"month": "2026-11", "messages": 1020}, {"month": "2026-12", "messages": 690}], "hours": {"hours": [520, 490, 410, 210, 110, 80, 95, 160, 240, 290, 310, 330, 220, 200, 260, 340, 420, 480, 620, 580, 490, 670, 790, 680], "peak_hour": 22, "night_owl_pct": 34, "tz": "UTC-08:00"}, "catchphrases": [{"phrase": "too much weight", "count": 264}, {"phrase": "cut that part", "count": 188}, {"phrase": "show me frame data", "count": 135}, {"phrase": "why add another", "count": 109}, {"phrase": "feels stiff", "count": 82}, {"phrase": "back it up first", "count": 64}, {"phrase": "close enough", "count": 51}], "sources": [{"name": "Claude Code", "messages": 2190, "from": "2025-11-02", "to": "2026-12-13"}, {"name": "Codex CLI", "messages": 780, "from": "2026-03-14", "to": "2026-12-11"}, {"name": "Cursor", "messages": 1410, "from": "2025-09-04", "to": "2026-09-20"}, {"name": "Claude (web)", "messages": 2980, "from": "2025-09-01", "to": "2026-12-12"}, {"name": "Gemini (web)", "messages": 2590, "from": "2025-10-10", "to": "2026-12-14"}], "stats": {"messages": 9950, "conversations": 814, "from": "2025-09-01", "to": "2026-12-14"}, "updates": [{"date": "2026-12-14", "summary": "Generated standalone demo persona Milo for the public showcase."}]};
     // 每跑一次存一份：PAYLOAD.runs 由新到舊，頂端日期選單切換，選過的記在這個分頁裡；之後多了新的一份，就回到最新的
     const RUNS = PAYLOAD && Array.isArray(PAYLOAD.runs) && PAYLOAD.runs.length ? PAYLOAD.runs : null;
     const RUN_KEY = 'who-am-i-run';
@@ -2087,8 +2041,6 @@
         nightOwlLabel: '深夜時段佔比',
         phrasesKicker: '高頻語氣',
         phrasesTitle: '最常講的詞',
-        phraseKindsLabel: '算進排行：',
-        phraseKinds: { profanity: '髒話', fillers: '語助詞', shortcuts: '快捷指令' },
         traitsEyebrow: '人格幾何',
         traitsTitle: '五大人格與認知傾向',
         traitsSub: '從長期真實行為與選擇梳理出的思考輪廓。',
@@ -2155,8 +2107,6 @@
         nightOwlLabel: 'Late Night',
         phrasesKicker: 'Voice',
         phrasesTitle: 'Top Catchphrases',
-        phraseKindsLabel: 'Count:',
-        phraseKinds: { profanity: 'Profanity', fillers: 'Fillers', shortcuts: 'Shortcuts' },
         traitsEyebrow: 'Geometry',
         traitsTitle: 'Big Five & Cognitive Style',
         traitsSub: 'Sustained patterns observed across months of real decisions.',
@@ -2532,23 +2482,12 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueHours);
       queueHours();
 
-      // Catchphrases：每個詞有標類別（髒話、語助詞、快捷指令），頁面上的開關決定哪幾類算進排行，不用重跑
+      // Catchphrases：產生頁面時已照設定濾掉不算的那幾類，頁面上只有要給人看的詞
       const phraseList = document.getElementById('phrase-list');
-      const phraseKindsBox = document.getElementById('phrase-kinds');
       const allPhrases = Array.isArray(DATA.catchphrases) ? DATA.catchphrases : [];
-      const KIND_IDS = ['profanity', 'fillers', 'shortcuts'];
-      const presentKinds = KIND_IDS.filter((k) => allPhrases.some((p) => p.kind === k));
-      const hiddenKinds = new Set(Array.isArray(DATA.catchphrase_ignore) ? DATA.catchphrase_ignore : KIND_IDS);
-      const KIND_STORE = 'whoami-phrase-kinds';
-      try {
-        const saved = JSON.parse(localStorage.getItem(KIND_STORE) || 'null');
-        if (Array.isArray(saved)) { hiddenKinds.clear(); saved.forEach((k) => hiddenKinds.add(k)); }
-      } catch (e) { /* 存不了就用預設 */ }
-      const visibleCatch = () => allPhrases.filter((p) => !p.kind || !hiddenKinds.has(p.kind));
-      const phraseListeners = [];
       const renderPhrases = () => {
         phraseList.textContent = '';
-        const phrases = visibleCatch().slice(0, 5);
+        const phrases = allPhrases.slice(0, 5);
         if (!phrases.length) {
           const li = document.createElement('li');
           li.className = 'phrase-row';
@@ -2572,29 +2511,6 @@
           phraseList.appendChild(li);
         });
       };
-      if (presentKinds.length && phraseKindsBox) {
-        phraseKindsBox.hidden = false;
-        phraseKindsBox.setAttribute('aria-label', L.phraseKindsLabel);
-        const lab = document.createElement('span');
-        lab.className = 'phrase-kinds-label';
-        lab.textContent = L.phraseKindsLabel;
-        phraseKindsBox.appendChild(lab);
-        presentKinds.forEach((k) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'phrase-kind';
-          b.textContent = L.phraseKinds[k];
-          b.setAttribute('aria-pressed', String(!hiddenKinds.has(k)));
-          b.addEventListener('click', () => {
-            if (hiddenKinds.has(k)) hiddenKinds.delete(k); else hiddenKinds.add(k);
-            b.setAttribute('aria-pressed', String(!hiddenKinds.has(k)));
-            try { localStorage.setItem(KIND_STORE, JSON.stringify([...hiddenKinds])); } catch (e) { /* 只是記住選擇 */ }
-            renderPhrases();
-            phraseListeners.forEach((fn) => fn());
-          });
-          phraseKindsBox.appendChild(b);
-        });
-      }
       renderPhrases();
 
       // Big Five Pentagon Radar (pink/purple neon)
@@ -3042,7 +2958,7 @@
             let lines = wrapTokens(str, maxW);
             if (lines.length > maxLines) continue;
             if (lines.length > 1 && isWidow(lines[lines.length - 1])) lines = fixWidow(lines, maxW);
-            if (lines) return { size, lines: lines.map((l) => l.join('').trim()) };
+            if (lines) return { size, lines: lines.map((l) => l.join('').trim()), cut: false };
           }
           // Still too long at the smallest size: cut the last line with an ellipsis
           const size = sizes[sizes.length - 1];
@@ -3054,7 +2970,7 @@
             while (tail.length > 1 && lineWidth([...tail, '…']) > maxW) tail.pop();
             tail.push('…');
           }
-          return { size, lines: lines.map((l) => l.join('').trim()) };
+          return { size, lines: lines.map((l) => l.join('').trim()), cut: all.length > maxLines };
         };
 
         // Deep cosmic background & ambient nebulae
@@ -3105,53 +3021,61 @@
         ctx.fill();
         ctx.stroke();
 
-        // Top Bar: Identity + Conversation Count Pill
-        const eyGrad = ctx.createLinearGradient(84, 0, 500, 0);
-        eyGrad.addColorStop(0, '#ff5ca8');
-        eyGrad.addColorStop(1, '#c084fc');
-        ctx.fillStyle = eyGrad;
-        ctx.font = `800 40px ${fontBase}`;
-        ctx.fillText(DATA.subject || DATA.title || 'Who Am I', 84, 124);
-
+        // 卡片只放：名字、提問數、MBTI、五大人格、人物、代表句、口頭禪、日期
+        // 字最小 28px：分享到手機縮成 400 寬（約 0.37 倍）還有 10px 以上
+        const who = DATA.subject || DATA.title || 'Who Am I';
+        const nameGrad = ctx.createLinearGradient(84, 0, 480, 0);
+        nameGrad.addColorStop(0, '#ff5ca8');
+        nameGrad.addColorStop(1, '#c084fc');
         const countChip = `${fmtNum(totalMsgs)} ${L.heroUnit} · ${fmtNum(stats.conversations)} ${L.convsUnit}`;
-        ctx.font = `700 26px ${fontBase}`;
-        const chipW = ctx.measureText(countChip).width + 40;
+        ctx.font = `700 30px ${fontBase}`;
+        const chipW = ctx.measureText(countChip).width + 48;
+        // 名字放大到不碰到右邊的提問數為止
+        const nameRoom = W - 80 - chipW - 28 - 84;
+        let nameSize = 56;
+        for (; nameSize > 36; nameSize -= 2) {
+          ctx.font = `800 ${nameSize}px ${fontBase}`;
+          if (ctx.measureText(who).width <= nameRoom) break;
+        }
+        ctx.fillStyle = nameGrad;
+        ctx.font = `800 ${nameSize}px ${fontBase}`;
+        ctx.fillText(who, 84, 132);
+        ctx.font = `700 30px ${fontBase}`;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
         ctx.strokeStyle = 'rgba(192, 132, 252, 0.35)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.roundRect(W - 84 - chipW, 84, chipW, 52, 26);
+        ctx.roundRect(W - 80 - chipW, 82, chipW, 62, 31);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#e9d5ff';
         ctx.textAlign = 'right';
-        ctx.fillText(countChip, W - 104, 119);
+        ctx.fillText(countChip, W - 104, 124);
         ctx.textAlign = 'left';
 
-        // Vertical layout: quote, pills and catchphrases keep their own height, the hero takes what is left
-        // (within limits) and any remainder is spread evenly over the gaps, so nothing piles up above the footer
-        const footY = H - 88;
-        const dividerY = footY - 44;
-        const heroY = 158;
-        const quoteX = 114;
-        const quoteMaxW = W - 80 - 34 - quoteX; // same inner padding on both sides of the quote box
-        const quoteFit = fitText(DATA.headline || '', 800, [34, 32, 30, 28, 26], quoteMaxW, 3);
-        const quoteLH = Math.round(quoteFit.size * 1.45);
-        const quoteBoxH = Math.max(124, 56 + quoteFit.lines.length * quoteLH);
-        const pillH = 58;
-        const catchH = 56;
-        const topCatch = visibleCatch()[0];
+        // 由下往上排：最下面一行日期，上面口頭禪、代表句，剩下的高度全給人格那塊
+        const footBase = H - 74;
+        const contentBottom = footBase - 50;
+        const heroY = 172;
+        const G = 28;
+        const quoteX = 122;
+        const quoteMaxW = W - 80 - 42 - quoteX;
+        let quoteFit = fitText(DATA.headline || '', 800, [46, 44, 42, 40], quoteMaxW, 2);
+        if (quoteFit.cut) quoteFit = fitText(DATA.headline || '', 800, [38, 36, 34], quoteMaxW, 3);
+        const quoteLH = Math.round(quoteFit.size * 1.42);
+        const quoteBoxH = 68 + quoteFit.lines.length * quoteLH;
+        const topCatch = allPhrases[0];
         const catchShown = showCatch && !!topCatch;
-        const baseGaps = catchShown ? [44, 36, 28, 52] : [44, 36, 52];
-        const fixedH = quoteBoxH + pillH + (catchShown ? catchH : 0) + baseGaps.reduce((a, b) => a + b, 0);
-        const heroH = Math.max(540, Math.min(HERO_MAX, dividerY - heroY - fixedH));
-        const extraGap = Math.max(0, Math.floor((dividerY - heroY - fixedH - heroH) / baseGaps.length));
-        const gaps = baseGaps.map((g) => g + extraGap);
-        const quoteY = heroY + heroH + gaps[0];
-        const pillY = quoteY + quoteBoxH + gaps[1];
-        const catchY = pillY + pillH + (catchShown ? gaps[2] : 0);
+        const catchH = 112;
+        const below = quoteBoxH + (catchShown ? catchH + G : 0);
+        const heroRoom = contentBottom - heroY - G - below;
+        const heroH = Math.min(760, heroRoom);
+        const spare = heroRoom - heroH;
+        const gap = G + Math.floor(spare / (catchShown ? 2 : 1));
+        const quoteY = heroY + heroH + gap;
+        const catchY = quoteY + quoteBoxH + gap;
 
-        // Hero Showcase Panel (MBTI + Archetype + Radar Left | Huge Transparent Chibi Right)
+        // 人格那塊：左邊 MBTI＋雷達，右邊人物
         ctx.fillStyle = 'rgba(18, 16, 36, 0.84)';
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
         ctx.lineWidth = 1.5;
@@ -3160,84 +3084,104 @@
         ctx.fill();
         ctx.stroke();
 
-        // Chibi backdrop spotlight on right side
+        const artCX = 826;
+        const artW = 330;
         const spotY = heroY + Math.round(heroH / 2);
-        const spotR = Math.round(heroH * 0.46);
-        const spot = ctx.createRadialGradient(775, spotY, 20, 775, spotY, spotR);
+        const spotR = Math.round(Math.min(heroH * 0.46, 260));
+        const spot = ctx.createRadialGradient(artCX, spotY, 20, artCX, spotY, spotR);
         spot.addColorStop(0, 'rgba(168, 85, 247, 0.36)');
         spot.addColorStop(0.55, 'rgba(56, 189, 248, 0.14)');
         spot.addColorStop(1, 'rgba(18, 16, 36, 0)');
         ctx.fillStyle = spot;
         ctx.beginPath();
-        ctx.arc(775, spotY, spotR, 0, Math.PI * 2);
+        ctx.arc(artCX, spotY, spotR, 0, Math.PI * 2);
         ctx.fill();
 
         const chibi = await loadImg(mbti.image || '');
         if (chibi && chibi.naturalWidth > 0) {
-          const maxH = heroH - 100;
-          const maxW = 360;
-          const sc = Math.min(maxH / chibi.naturalHeight, maxW / chibi.naturalWidth);
+          const sc = Math.min((heroH - 60) / chibi.naturalHeight, artW / chibi.naturalWidth);
           const dw = Math.round(chibi.naturalWidth * sc);
           const dh = Math.round(chibi.naturalHeight * sc);
-          const dx = 775 - Math.round(dw / 2);
-          const dy = heroY + Math.round((heroH - dh) / 2);
           ctx.save();
           ctx.shadowColor = 'rgba(168, 85, 247, 0.45)';
           ctx.shadowBlur = 32;
-          ctx.drawImage(chibi, dx, dy, dw, dh);
+          ctx.drawImage(chibi, artCX - Math.round(dw / 2), heroY + Math.round((heroH - dh) / 2), dw, dh);
           ctx.restore();
         }
 
-        // Left Column of Hero: MBTI Code + Archetype + Tagline + Compact Big Five Radar
-        const lx0 = 124;
-        ctx.fillStyle = '#9ca3c9';
-        ctx.font = `700 26px ui-monospace, monospace`;
-        ctx.fillText('MBTI · COGNITIVE ARCHETYPE', lx0, heroY + 54);
-
-        const mGrad = ctx.createLinearGradient(lx0, heroY + 60, lx0 + 260, heroY + 140);
+        // MBTI：四個字母加中文名，放不下就把中文名換到下一行
+        const lx0 = 120;
+        const leftEnd = artCX - artW / 2 - 12;
+        ctx.font = `800 104px ui-monospace, monospace`;
+        const codeW = ctx.measureText(mbtiCode || '--').width;
+        const codeBase = heroY + 128;
+        const mGrad = ctx.createLinearGradient(lx0, heroY + 40, lx0 + codeW, heroY + 140);
         mGrad.addColorStop(0, '#ff5ca8');
         mGrad.addColorStop(0.55, '#c084fc');
         mGrad.addColorStop(1, '#38bdf8');
         ctx.fillStyle = mGrad;
-        ctx.font = `800 84px ui-monospace, monospace`;
-        ctx.fillText(mbtiCode || '--', lx0, heroY + 132);
-
+        ctx.fillText(mbtiCode || '--', lx0, codeBase);
+        let headBottom = codeBase;
         if (archInfo) {
           const archTitle = isZh ? archInfo[0] : archInfo[1];
-          const archSub = isZh ? archInfo[2] : archInfo[3];
-          ctx.font = `800 84px ui-monospace, monospace`;
-          const codeWExact = ctx.measureText(mbtiCode || '--').width;
+          ctx.font = `800 48px ${fontBase}`;
           ctx.fillStyle = '#ffffff';
-          ctx.font = `800 30px ${fontBase}`;
-          ctx.fillText(archTitle, lx0 + codeWExact + 18, heroY + 130);
-
-          ctx.fillStyle = '#c4b5fd';
-          ctx.font = `700 28px ${fontBase}`;
-          ctx.fillText(archSub, lx0, heroY + 178);
+          if (lx0 + codeW + 20 + ctx.measureText(archTitle).width <= leftEnd) {
+            ctx.fillText(archTitle, lx0 + codeW + 20, codeBase - 4);
+          } else {
+            headBottom = codeBase + 62;
+            ctx.fillText(archTitle, lx0, headBottom);
+          }
         }
 
-        // Compact Pentagon Radar inside bottom-left of Hero panel
-        const rcx = 345;
-        const rcy = heroY + Math.round(236 + (heroH - 236) / 2);
-        const rMax = Math.min(96, 84 + Math.round((heroH - 540) * 0.15));
-        const pPt = (idx, rad) => {
+        // 五大人格雷達：照剩下的高度放到最大，名稱和分數上下疊
+        const nameOf = (i) => L.bfNames[bfKeys[i]] || '';
+        const areaTop = headBottom + 24;
+        const areaBottom = heroY + heroH - 22;
+        const above = (fs) => 18 + fs + (fs + 8);
+        const belowR = (fs) => 18 + fs + (fs + 8) + 6;
+        // 先求字大，雷達半徑至少 110；字最大也放不下才再縮雷達
+        let rad = null;
+        for (const minR of [110, 90]) {
+          for (const fs of [32, 30, 28]) {
+            ctx.font = `700 ${fs}px ${fontBase}`;
+            const wR = ctx.measureText(nameOf(1)).width;
+            const wBR = ctx.measureText(nameOf(2)).width;
+            const wBL = ctx.measureText(nameOf(3)).width;
+            const wL = ctx.measureText(nameOf(4)).width;
+            const rH = Math.min(170, (areaBottom - areaTop - above(fs) - belowR(fs)) / 1.809);
+            for (let r = Math.floor(rH); r >= minR; r -= 2) {
+              const lo = Math.max(96 + wL + 16 + 0.951 * r, 96 + wBL + 0.588 * r - 20);
+              const hi = Math.min(leftEnd - wR - 16 - 0.951 * r, leftEnd - wBR - 0.588 * r + 20);
+              if (lo <= hi) { rad = { fs, r, cx: Math.min(Math.max((lx0 + leftEnd) / 2 - 20, lo), hi) }; break; }
+            }
+            if (rad) break;
+          }
+          if (rad) break;
+        }
+        if (!rad) rad = { fs: 28, r: 90, cx: 360 };
+        const { fs: lfs, r: rMax, cx: rcx } = rad;
+        const used = above(lfs) + rMax * 1.809 + belowR(lfs);
+        const rcy = Math.round(areaTop + (areaBottom - areaTop - used) / 2 + above(lfs) + rMax);
+        const pPt = (idx, rr) => {
           const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
-          return [rcx + rad * Math.cos(ang), rcy + rad * Math.sin(ang)];
+          return [rcx + rr * Math.cos(ang), rcy + rr * Math.sin(ang)];
         };
 
-        [0.33, 0.66, 1].forEach((s) => {
+        [0.33, 0.66, 1].forEach((sv) => {
           ctx.beginPath();
           bfKeys.forEach((_, idx) => {
-            const [vx, vy] = pPt(idx, rMax * s);
+            const [vx, vy] = pPt(idx, rMax * sv);
             if (idx === 0) ctx.moveTo(vx, vy);
             else ctx.lineTo(vx, vy);
           });
           ctx.closePath();
-          ctx.strokeStyle = s === 1 ? 'rgba(255, 255, 255, 0.24)' : 'rgba(255, 255, 255, 0.1)';
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = sv === 1 ? 'rgba(255, 255, 255, 0.24)' : 'rgba(255, 255, 255, 0.1)';
+          ctx.lineWidth = 1.2;
           ctx.stroke();
         });
 
+        const lh = lfs + 8;
         bfKeys.forEach((k, idx) => {
           const [ox, oy] = pPt(idx, rMax);
           ctx.beginPath();
@@ -3246,17 +3190,19 @@
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
           ctx.stroke();
 
-          // 名稱在上、分數在下：上面那個往上疊，下面兩個往下疊，左右兩個以端點為中心
-          const [plx, ply] = pPt(idx, rMax + 20);
-          const lh = 30;
-          const top = ply < rcy - rMax * 0.6 ? ply - lh * 2 + 8 : ply > rcy + rMax * 0.3 ? ply - 2 : ply - lh + 4;
-          ctx.textAlign = Math.abs(plx - rcx) < 14 ? 'center' : plx > rcx ? 'left' : 'right';
+          // 上面那個疊在頂點上方；左右兩個貼在頂點外側；下面兩個疊在頂點下方、往外靠
+          let tx = ox, nameY;
+          if (idx === 0) { ctx.textAlign = 'center'; nameY = oy - 18 - lh; }
+          else if (idx === 1) { ctx.textAlign = 'left'; tx = ox + 16; nameY = oy - 4; }
+          else if (idx === 4) { ctx.textAlign = 'right'; tx = ox - 16; nameY = oy - 4; }
+          else if (idx === 2) { ctx.textAlign = 'left'; tx = ox - 20; nameY = oy + 18 + lfs; }
+          else { ctx.textAlign = 'right'; tx = ox + 20; nameY = oy + 18 + lfs; }
           ctx.fillStyle = '#e9e4ff';
-          ctx.font = `700 26px ${fontBase}`;
-          ctx.fillText(L.bfNames[k], plx, top + 22);
+          ctx.font = `700 ${lfs}px ${fontBase}`;
+          ctx.fillText(L.bfNames[k], tx, nameY);
           ctx.fillStyle = '#ff8cc6';
-          ctx.font = `800 26px ui-monospace, monospace`;
-          ctx.fillText(String(Math.round(Number((bf[k] || {}).score) || 0)), plx, top + 22 + lh);
+          ctx.font = `800 ${lfs}px ui-monospace, monospace`;
+          ctx.fillText(String(Math.round(Number((bf[k] || {}).score) || 0)), tx, nameY + lh);
         });
         ctx.textAlign = 'left';
 
@@ -3276,35 +3222,33 @@
         ctx.fillStyle = polyG;
         ctx.fill();
         ctx.strokeStyle = '#ff5ca8';
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 3;
         ctx.stroke();
         vPts.forEach(([vx, vy]) => {
           ctx.fillStyle = '#ff5ca8';
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.arc(vx, vy, 4.5, 0, Math.PI * 2);
+          ctx.arc(vx, vy, 5.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
         });
 
-        // Signature Core Statement (Hero Headline)
+        // 代表句
         ctx.fillStyle = 'rgba(20, 18, 36, 0.72)';
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.roundRect(80, quoteY, W - 160, quoteBoxH, 20);
+        ctx.roundRect(80, quoteY, W - 160, quoteBoxH, 22);
         ctx.fill();
         ctx.stroke();
-
         const barG = ctx.createLinearGradient(0, quoteY, 0, quoteY + quoteBoxH);
         barG.addColorStop(0, '#ff5ca8');
         barG.addColorStop(1, '#38bdf8');
         ctx.fillStyle = barG;
         ctx.beginPath();
-        ctx.roundRect(80, quoteY, 6, quoteBoxH, 3);
+        ctx.roundRect(80, quoteY, 7, quoteBoxH, 3.5);
         ctx.fill();
-
         ctx.fillStyle = '#ffffff';
         ctx.font = `800 ${quoteFit.size}px ${fontBase}`;
         ctx.textBaseline = 'middle';
@@ -3314,86 +3258,62 @@
         });
         ctx.textBaseline = 'alphabetic';
 
-        // Trait Pills + Optional Catchphrases Bar
-        let kx = 80;
-        ctx.font = `700 28px ${fontBase}`;
-        (DATA.keywords || []).slice(0, 3).forEach((kw) => {
-          const pw = ctx.measureText(kw).width + 48;
-          ctx.fillStyle = 'rgba(168, 85, 247, 0.14)';
-          ctx.strokeStyle = 'rgba(255, 92, 168, 0.45)';
+        // 口頭禪：一條對話框，「名字：」小而淡，那句話大而亮
+        if (catchShown) {
+          ctx.fillStyle = 'rgba(168, 85, 247, 0.13)';
+          ctx.strokeStyle = 'rgba(192, 132, 252, 0.4)';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.roundRect(kx, pillY, pw, pillH, pillH / 2);
+          ctx.roundRect(80, catchY, W - 160, catchH, catchH / 2);
           ctx.fill();
           ctx.stroke();
-          ctx.fillStyle = '#f7f5ff';
-          ctx.fillText(kw, kx + 24, pillY + 37);
-          kx += pw + 14;
-        });
 
-        // 口頭禪只放第一名：「名字：「那句話。」」，名字用主題色，那句話白色
-        if (catchShown) {
-          const who = DATA.subject || DATA.title || '';
+          const ic = 46;
+          const ix = 80 + 38;
+          const iy = catchY + Math.round((catchH - ic) / 2);
+          ctx.save();
+          ctx.translate(ix, iy);
+          ctx.scale(ic / 24, ic / 24);
+          ctx.strokeStyle = '#c084fc';
+          ctx.lineWidth = 2;
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.stroke(new Path2D('M7.9 20A9 9 0 1 0 4 16.1L2 22Z'));
+          ctx.restore();
+
           const raw = String(topCatch.phrase || '').trim();
           // 英文照句子寫法：第一個字母大寫
           const said = isZh ? raw : raw.charAt(0).toUpperCase() + raw.slice(1);
           const ends = /[。！？.!?…]$/.test(said);
           const head = isZh ? `${who}：` : `${who}: `;
           const body = isZh ? `「${said}${ends ? '' : '。'}」` : `“${said}${ends ? '' : '.'}”`;
-          let size = 40;
-          for (; size > 26; size -= 2) {
-            ctx.font = `800 ${size}px ${fontBase}`;
-            if (ctx.measureText(head + body).width <= W - 160) break;
-          }
-          ctx.font = `800 ${size}px ${fontBase}`;
-          const baseY = catchY + Math.round(catchH / 2 + size * 0.36);
+          const textX = ix + ic + 24;
+          const textEnd = W - 80 - 48;
+          ctx.font = `700 32px ${fontBase}`;
           const headW = ctx.measureText(head).width;
-          const nameGrad = ctx.createLinearGradient(80, 0, 80 + headW, 0);
-          nameGrad.addColorStop(0, '#ff5ca8');
-          nameGrad.addColorStop(1, '#c084fc');
-          ctx.fillStyle = nameGrad;
-          ctx.fillText(head, 80, baseY);
+          let size = 48;
+          // 「「」左半是空白，接在「：」後面會空一大塊，往回收一點
+          const tuck = (sz) => (isZh ? Math.round(sz * 0.32) : 0);
+          for (; size > 32; size -= 2) {
+            ctx.font = `800 ${size}px ${fontBase}`;
+            if (textX + headW - tuck(size) + ctx.measureText(body).width <= textEnd) break;
+          }
+          const baseY = catchY + Math.round(catchH / 2 + size * 0.36);
+          ctx.font = `700 32px ${fontBase}`;
+          ctx.fillStyle = 'rgba(233, 228, 255, 0.62)';
+          ctx.fillText(head, textX, baseY);
+          ctx.font = `800 ${size}px ${fontBase}`;
           ctx.fillStyle = '#ffffff';
-          // 中文的「：」右半和「「」左半都是空白，連在一起會空出一整個字，擠掉半個字
-          ctx.fillText(body, 80 + headW - (isZh ? Math.round(size * 0.5) : 0), baseY);
+          ctx.fillText(body, textX + headW - tuck(size), baseY);
         }
 
-        // Minimal Footer Inside Frame
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(80, dividerY);
-        ctx.lineTo(W - 80, dividerY);
-        ctx.stroke();
-
-        // 右下角的日期先量好寬度，來源只排到它左邊為止
+        // 最下面一行：工具名和對話的年月
         const ym = (d) => String(d || '').slice(0, 7);
         const span = stats.from && stats.to ? `${ym(stats.from)} — ${ym(stats.to)}` : ym(DATA.generated_at);
-        const footRight = `who-am-i · ${span}`;
-        ctx.font = `600 26px ui-monospace, monospace`;
-        const sourcesEnd = W - 80 - ctx.measureText(footRight).width - 24;
-        let sx = 80;
-        let full = false;
-        ctx.font = `600 26px ${fontBase}`;
-        // 分享卡只放得下幾個來源：照則數由多到少，放不下就停
-        SOURCES_BY_COUNT.slice(0, 4).forEach((s) => {
-          // 只放名稱：右上角的則數是全部來源加總，這裡再放單一來源的數字會對不起來
-          const stxt = `${s.name || ''}`;
-          const sw = ctx.measureText(stxt).width + 28;
-          if (full || sx + sw > sourcesEnd) { full = true; return; }
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-          ctx.beginPath();
-          ctx.roundRect(sx, footY - 22, sw, 46, 23);
-          ctx.fill();
-          ctx.fillStyle = '#9ca3c9';
-          ctx.fillText(stxt, sx + 14, footY + 10);
-          sx += sw + 10;
-        });
-
         ctx.fillStyle = '#8a86a5';
-        ctx.font = `600 26px ui-monospace, monospace`;
-        ctx.textAlign = 'right';
-        ctx.fillText(footRight, W - 80, footY + 10);
+        ctx.font = `600 28px ui-monospace, monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(`who-am-i · ${span}`, W / 2, footBase);
         ctx.textAlign = 'left';
 
         return canvas.toDataURL('image/png');
@@ -3416,8 +3336,6 @@
 
       const hasAnyCatch = allPhrases.length > 0;
       if (shareCatchWrap) shareCatchWrap.hidden = !hasAnyCatch;
-      // 口頭禪的開關切了，分享卡下次打開就換成新的第一名
-      phraseListeners.push(() => { lastShareDataUrl = ''; if (shareModal && shareModal.classList.contains('open')) refreshSharePreview(); });
 
       const refreshSharePreview = async () => {
         const showCatch = hasAnyCatch && shareCatchToggle ? shareCatchToggle.checked : false;
