@@ -112,6 +112,12 @@
       transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
+    .scroll-dot:focus-visible {
+      outline: 2px solid #ff5ca8;
+      outline-offset: 2px;
+      border-radius: 50%;
+    }
+
     .scroll-dot:hover::before {
       background: rgba(255, 255, 255, 0.85);
     }
@@ -367,7 +373,7 @@
     }
     /* 大字照逗號、分號切段，一段不從中間斷開；有一段放不下一行時改成一般換行，一行排滿 */
     .hl-clause { display: inline-block; text-wrap: balance; }
-    .hl-flow { text-wrap: pretty; }
+    .hl-flow { text-wrap: wrap; }
     .hl-flow .hl-clause { display: inline; }
     /* 段落最後一行不要只剩一兩個字 */
     body { text-wrap: pretty; }
@@ -684,6 +690,12 @@
     .hours-svg {
       cursor: pointer;
       touch-action: pan-y;
+      border-radius: 8px;
+    }
+
+    .hours-svg:focus-visible {
+      outline: 2px solid #ff5ca8;
+      outline-offset: 4px;
     }
 
     .hours-svg rect.hbar {
@@ -1053,6 +1065,17 @@
 
     .rubric-modal-backdrop.open {
       display: flex;
+    }
+
+    /* 視窗開著時後面的頁面不捲 */
+    html:has(.rubric-modal-backdrop.open) {
+      overflow: hidden;
+    }
+
+    .rubric-modal-backdrop,
+    .rubric-modal-scroll,
+    .share-preview-stage {
+      overscroll-behavior: contain;
     }
 
     /* 視窗本身不捲：上面的標題和關閉鈕固定，只有中間內容捲，捲動條離圓角遠遠的 */
@@ -1495,6 +1518,9 @@
       .stage {
         padding: 68px 18px;
       }
+      .nav-inner {
+        padding: 0 18px;
+      }
       .portrait-card {
         padding: 28px 22px;
       }
@@ -1583,7 +1609,7 @@
     </div>
   </nav>
 
-  <div class="scroll-dots" id="scroll-dots" aria-hidden="true"></div>
+  <nav class="scroll-dots" id="scroll-dots"></nav>
 
   <main>
     <section class="hero-stage" id="top" data-stage="0">
@@ -1660,7 +1686,7 @@
               </div>
             </div>
             <div class="hours-hover-bar" id="hours-hover"></div>
-            <svg class="hours-svg" id="hours-svg" viewBox="0 0 640 210" role="img" aria-label="24-hour distribution"></svg>
+            <svg class="hours-svg" id="hours-svg" viewBox="0 0 640 210" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="23"></svg>
           </article>
 
           <article class="glass-card col-5 reveal">
@@ -2258,8 +2284,18 @@
       const chooseHour = (h) => {
         chosenHour = h;
         bars.forEach((b, i) => b.classList.toggle('on', i === h));
-        setText('hours-hover', `${String(h).padStart(2, '0')}:00 — ${fmtNum(bins[h] || 0)} ${L.msgsUnit.trim()}`);
+        const said = `${String(h).padStart(2, '0')}:00 — ${fmtNum(bins[h] || 0)} ${L.msgsUnit.trim()}`;
+        setText('hours-hover', said);
+        hoursSvg.setAttribute('aria-valuenow', String(h));
+        hoursSvg.setAttribute('aria-valuetext', said);
       };
+      hoursSvg.setAttribute('aria-label', isZh ? '每小時提問量，用左右鍵換時段' : 'Messages per hour, use left and right arrows to change the hour');
+      hoursSvg.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        chooseHour((chosenHour + step + 24) % 24);
+      });
       const drawHours = (vbW, vbH) => {
         hoursSvg.textContent = '';
         bars.length = 0;
@@ -2692,6 +2728,11 @@
         const d = document.createElement('button');
         d.type = 'button';
         d.className = 'scroll-dot' + (idx === 0 ? ' active' : '');
+        // 滑鼠移上去、讀屏軟體都看得到是哪一段
+        const link = document.querySelector(`.nav-links a[href="#${st.id}"]`);
+        const name = link ? link.textContent.trim() : (isZh ? '開頭' : 'Top');
+        d.title = name;
+        d.setAttribute('aria-label', name);
         d.addEventListener('click', () => st.scrollIntoView({ behavior: 'smooth' }));
         dotsWrap.appendChild(d);
         return d;
