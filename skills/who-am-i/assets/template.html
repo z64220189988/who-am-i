@@ -1272,7 +1272,7 @@
       line-height: 1.65;
     }
 
-    /* Aphorisms：一行一張，第一行標籤＋情境，第二行原話 */
+    /* Aphorisms：一行一張，上面小標籤，下面一句話 */
     .aphorism-grid {
       display: flex;
       flex-direction: column;
@@ -1307,13 +1307,6 @@
       color: #c084fc;
       background: rgba(168, 85, 247, 0.14);
       border: 1px solid rgba(192, 132, 252, 0.35);
-    }
-
-    .aphorism-context {
-      font-size: 13.5px;
-      font-weight: 500;
-      line-height: 1.55;
-      color: rgba(208, 200, 232, 0.74);
     }
 
     .aphorism-text {
@@ -2689,21 +2682,13 @@
         aphs.forEach((ap) => {
           const card = document.createElement('article');
           card.className = 'glass-card aphorism-card reveal';
-          if (ap.tag || ap.context) {
+          if (ap.tag) {
             const head = document.createElement('p');
             head.className = 'aphorism-head';
-            if (ap.tag) {
-              const tag = document.createElement('span');
-              tag.className = 'aphorism-tag';
-              tag.textContent = ap.tag;
-              head.appendChild(tag);
-            }
-            if (ap.context) {
-              const ctx = document.createElement('span');
-              ctx.className = 'aphorism-context';
-              ctx.textContent = ap.context;
-              head.appendChild(ctx);
-            }
+            const tag = document.createElement('span');
+            tag.className = 'aphorism-tag';
+            tag.textContent = ap.tag;
+            head.appendChild(tag);
             card.appendChild(head);
           }
           const txt = document.createElement('p');

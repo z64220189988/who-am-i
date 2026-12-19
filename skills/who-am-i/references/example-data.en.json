@@ -49,27 +49,22 @@
   "aphorisms": [
     {
       "tag": "Game Feel",
-      "context": "Looking at a combat screen crowded with status effects",
       "text": "If players need a spreadsheet to tell whether a hit landed hard, the animation and sound already failed."
     },
     {
       "tag": "Base Weight",
-      "context": "Clearing out the pack before a four-day hike",
       "text": "Whatever you pack because you are nervous turns into knee pain by day three."
     },
     {
       "tag": "Watchmaking",
-      "context": "Regulating an old watch movement",
       "text": "You can't oil a worn pivot back to life; clean the movement before you adjust anything."
     },
     {
       "tag": "Self-Hosted",
-      "context": "Moving movies and photos off a streaming plan that went up",
       "text": "Renting convenience is cheap until the platform changes the rules and you have nowhere to go."
     },
     {
       "tag": "Darkroom",
-      "context": "Comparing darkroom grain with a digital filter",
       "text": "Real flaws look natural; fake aging always shows."
     }
   ],

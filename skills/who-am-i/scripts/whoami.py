@@ -1319,8 +1319,27 @@ def _is_text(v):
 
 
 TAG_MIN, TAG_MAX = 3, 8          # trait tags picked in Step 6.5
-HEADLINE_MAX, APHORISM_MAX = 5, 10  # candidates shown to the user in Step 7.6
+HEADLINE_MAX = 5                 # headline candidates shown to the user in Step 7.6
+APHORISM_CANDIDATES_MAX = 40     # quote-card candidates listed for the user to pick from
+APHORISM_MAX = 20                # quote cards on the page; no minimum, never padded
 POOL_MAX = 50                    # bank lines the program pulls by tag before the AI reads each one
+STEPS = {"drivers": (3, 5), "decisions": (3, 6)}  # as many as the notes show, never a fixed count
+
+
+def _lang_pack(lang):
+    """The language pack every run must load (references/lang/<lang>.md): the exact language first, then its base."""
+    lang = str(lang or "").strip()
+    packs = {p.stem.lower(): p for p in (SKILL_DIR / "references" / "lang").glob("*.md")}
+    for name in (lang.lower(), lang.lower().split("-")[0]):
+        if name in packs:
+            return packs[name]
+    return None
+
+
+def _in_corpus(original, corpus):
+    # an original may skip words with … between the kept pieces; every piece must be the user's own words
+    pieces = [p for p in re.split(r"…+|\.\.\.+", str(original or "")) if _norm(p)]
+    return bool(pieces) and all(_norm(p) in corpus for p in pieces)
 
 
 def _tag_ids():
@@ -1388,7 +1407,7 @@ def validate_data(data, corpus_text, candidates=None):
         need(isinstance(tags, list) and TAG_MIN <= len(tags) <= TAG_MAX and all(t in _tag_ids() for t in tags),
              f"tags: give the {TAG_MIN}-{TAG_MAX} trait tag ids from Step 6.5 (references/tags.json)")
     if isinstance(candidates, dict):
-        # Step 7.6: at most 5 headlines and 10 quote cards, each one read and checked by the AI, not matched by tag
+        # Step 7.6: headlines are checked line by line; quote cards list the rewrite next to the original words
         heads = [x for x in candidates.get("headlines", []) if isinstance(x, dict)]
         need(len(heads) <= HEADLINE_MAX, f"candidates.json: at most {HEADLINE_MAX} headline candidates, each checked line by line")
         for x in heads:
@@ -1396,22 +1415,33 @@ def validate_data(data, corpus_text, candidates=None):
             if bank is not None:
                 need(_norm(x.get("text")) in {_norm(b.get("text")) for b in bank if b.get("type") == "headline"},
                      f"headline candidate must be a line from the phrase bank: {x.get('text')}")
-        need(len([x for x in candidates.get("aphorisms", []) if isinstance(x, dict)]) <= APHORISM_MAX,
-             f"candidates.json: at most {APHORISM_MAX} quote candidates")
+        quote_cands = [x for x in candidates.get("aphorisms", []) if isinstance(x, dict)]
+        need(len(quote_cands) <= APHORISM_CANDIDATES_MAX, f"candidates.json: at most {APHORISM_CANDIDATES_MAX} quote candidates")
+        for x in quote_cands:
+            # each rewrite is listed next to the user's own words it came from (Step 7: faithfulness check)
+            need(_is_text(x.get("text")) and _is_text(x.get("tag")) and _is_text(x.get("original")),
+                 f"quote candidate needs tag, text and original (the user's own words it was rewritten from): {str(x.get('text'))[:40]}")
         # what the user picked goes on the page word for word
         picked = [_norm(x.get("text")) for x in heads]
         if picked and _is_text(data.get("headline")):
             need(_norm(data["headline"]) in picked, f"headline must be one of the candidates the user picked from: {data['headline']}")
-        cards = {(_norm(x.get("context")), _norm(x.get("text")), _norm(x.get("tag")))
-                 for x in candidates.get("aphorisms", []) if isinstance(x, dict)}
+        cards = {(_norm(x.get("text")), _norm(x.get("tag"))) for x in quote_cands}
         if cards:
             for i, x in enumerate(data.get("aphorisms") or []):
                 if isinstance(x, dict):
-                    need((_norm(x.get("context")), _norm(x.get("text")), _norm(x.get("tag"))) in cards,
+                    need((_norm(x.get("text")), _norm(x.get("tag"))) in cards,
                          f"aphorisms[{i}] must be copied exactly from the candidate the user picked: {str(x.get('text'))[:40]}")
+        if corpus_text and quote_cands:
+            corpus_n = _norm(corpus_text)
+            for x in quote_cands:
+                if _is_text(x.get("original")):
+                    need(_in_corpus(x["original"], corpus_n),
+                         f"quote candidate: original not found word for word in the user's messages: {x['original'][:50]}")
     portrait = data.get("portrait")
     need(isinstance(portrait, list) and portrait and all(_is_text(p) for p in portrait), "portrait must be a non-empty list of paragraphs")
-    for group, lo, hi in (("drivers", 2, 4), ("decisions", 3, 5)):
+    need(_lang_pack(data.get("lang")) is not None,
+         f"no language pack for {data.get('lang')}: write references/lang/<lang>.md the way en.md is written before Step 7")
+    for group, (lo, hi) in STEPS.items():
         items = data.get(group)
         if not isinstance(items, list):
             errors.append(f"{group} must be a list")
@@ -1538,10 +1568,11 @@ def validate_data(data, corpus_text, candidates=None):
              f"catchphrase_ignore: a list from {', '.join(IGNORE_CHOICES)}")
     aph = data.get("aphorisms")
     if aph is not None:
-        need(isinstance(aph, list) and 1 <= len(aph) <= APHORISM_MAX, f"aphorisms: give 1-{APHORISM_MAX} items when provided")
+        need(isinstance(aph, list) and len(aph) <= APHORISM_MAX, f"aphorisms: at most {APHORISM_MAX} cards, never padded")
         if isinstance(aph, list):
             for i, x in enumerate(aph):
-                need(isinstance(x, dict) and _is_text(x.get("text")), f"aphorisms[{i}] needs non-empty text")
+                need(isinstance(x, dict) and _is_text(x.get("text")) and _is_text(x.get("tag")),
+                     f"aphorisms[{i}] needs a tag and one line of text")
     # every quote must be the user's real words
     if corpus_text:
         corpus = _norm(corpus_text)

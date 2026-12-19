@@ -17,9 +17,9 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
 
   "portrait": ["2–3 short paragraphs in plain everyday words on how they think and work."],
 
-  "drivers":   [{ "title": "short established term", "body": "one or two plain sentences" }],   // 2–4; title 2-4 Chinese characters or 1-3 English words
-  "decisions": [{ "title": "short established term", "body": "one or two plain sentences" }],   // 3–5 steps; same title length
-  "aphorisms": [{ "context": "one-line situational setup", "text": "a line the user really said, lightly cleaned up", "tag": "2-4 char tag" }], // optional; only cards the user picked from candidates.json, copied exactly
+  "drivers":   [{ "title": "short established term", "body": "one or two plain sentences" }],   // 3–5, as many as the notes show; title 2-4 Chinese characters or 1-3 English words
+  "decisions": [{ "title": "short established term", "body": "one or two plain sentences" }],   // 3–6 steps, as many as the notes show; same title length
+  "aphorisms": [{ "tag": "2-4 char tag (1-3 English words)", "text": "one line: the user's stance, rewritten by the Step 7 rules" }], // optional, at most 20, no minimum; only cards the user picked from candidates.json (where each also has its "original"), tag and text copied exactly
 
   "big_five": {
     "openness":            { "score": 0-100, "note": "one sentence of evidence", "checks": [{ "facet": "imagination", "item": "rubric check in the user's language", "score": 2, "evidence": "what they did, how often" }] },  // 6 checks, facets in rubric order; score 0/1/2 or null
