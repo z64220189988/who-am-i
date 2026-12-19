@@ -50,6 +50,14 @@ Each is original → rewrite → which step did the work:
 - "He always says 'eh, that's fine', and I always say 'what do you mean that's fine?'" → "Don't call it good enough until you've run out of ideas." → two people's catchphrases turned into a rule about behaviour.
 - "Trying things costs almost nothing with AI coding now, and if someone already did it you'd never build anything — successful people learn as they go." → "Don't decide you'll fail before you've started." → support cut, stance kept.
 
+## Driver card bodies
+
+Say what the want makes them do; never list events as proof.
+
+- Bad: "Never stops at how. Chased why freezing and baking soda work in the kitchen, read acoustics papers when the car speakers distorted, and asked forty questions in one night about a cartoon." — a pile of details only the owner knows, with a count as proof.
+- Bad: "Not about saving money — just won't pay for the part that isn't worth it. Took the train one stop to skip an airport taxi, never bought the heat gun…" — the title says it isn't about saving money, and every example is saving money.
+- Good rhythm: "Says out loud what will be built and how far it goes, and only starts once both sides agree." "When the base turns out wrong halfway, rebuilds it the way it should have been from the start instead of patching."
+
 ## Parallelism (English)
 
 - Use a balanced structure only when the contrast is the stance itself, never for its own sake.
