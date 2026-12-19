@@ -1,257 +1,254 @@
 {
   "schema": 1,
   "lang": "en",
-  "generated_at": "2026-12-14",
+  "generated_at": "2026-12-19",
   "subject": "Milo · Demo",
-  "title": "Cuts Before Adding",
+  "title": "Why first, build second",
+  "tags": [
+    "system",
+    "calculating",
+    "taste",
+    "deep",
+    "minimal",
+    "disrupt",
+    "critical",
+    "perfection"
+  ],
   "keywords": [
-    "Cut first",
-    "Feel first",
-    "Self-repair"
+    "Leave no stone unturned",
+    "Seeing is believing",
+    "Connect the dots"
   ],
   "headline": "Simplicity is the ultimate sophistication.",
   "portrait": [
-    "Whether something works comes down to how it feels in the hand, not the numbers on a spec sheet. If it isn't pulling its weight, a spare in the pack or an option on a skill tree, it goes.",
-    "Talks straight and has no patience for small talk or patches stacked on a crooked base. Would rather tear a broken thing down and start over than keep taping it. Likes to open things up; anything that can't be opened never feels safe to rely on."
+    "He asks why about everything and doesn't stop until he gets how it works. Once the principle clicks, he applies it elsewhere—halfway through explaining something, he'll say, \"That's actually the same thing as this.\"",
+    "He hates doing the same thing twice. Anything manual or repetitive, he'd rather spend a full day turning it into a tool or a rule so he never has to touch it again. If an off-the-shelf option feels clunky, he just builds his own until it's right.",
+    "He runs the math before spending a dime—generous when it's worth it, refuses to pay a single dollar for anything that isn't. Other people's claims don't count until he's checked them and tried them himself. And if a project heads the wrong way halfway through, he scraps it and starts over instead of patching the old version."
   ],
   "drivers": [
     {
-      "title": "Every gram has a job",
-      "body": "Things that don't help drag down the things that matter, in a backpack and in a game system alike."
+      "title": "Root cause",
+      "body": "Just knowing the steps isn't enough. If you don't know how it works underneath, you don't really know it."
     },
     {
-      "title": "Only trusts what opens",
-      "body": "Sealed boxes feel risky; gear that can be opened and fixed at home is the gear that stays."
+      "title": "Once and done",
+      "body": "Before doing anything, he asks: will I have to do this again? If yes, do it right once so it never needs touching again."
     },
     {
-      "title": "Feel beats specs",
-      "body": "Nice numbers don't count if it feels wrong in the hand; when the feel is off, it gets retuned."
+      "title": "High bar",
+      "body": "Functional isn't the finish line. Almost right is still wrong. Until it's dialed in, it's not done."
+    },
+    {
+      "title": "Smart spending",
+      "body": "Expensive isn't the problem—overpaying is. If taking a detour keeps him from getting ripped off, he takes it."
     }
   ],
   "decisions": [
     {
-      "title": "Remove before adding",
-      "body": "When something feels clunky, find two things to take out before adding a third button."
+      "title": "Align first",
+      "body": "Spell out what's getting built and where it stops before starting. Double-check it, then get to work."
     },
     {
-      "title": "Try the worst case first",
-      "body": "Tents get tested in wind and rain, combat at a low frame rate, backups by pulling a drive."
+      "title": "Do your homework",
+      "body": "Look it up first and see how others usually handle it. Unsourced claims don't count, and there's no point reinventing the wheel."
     },
     {
-      "title": "Measure, don't guess",
-      "body": "Tent stakes weighed to the gram, frame times graphed, drive temperatures logged, then decide."
+      "title": "Small test",
+      "body": "Test small first: order the small bowl, buy fractional shares, try cheap cables. If he can test it in a store, he does before buying."
     },
     {
-      "title": "Small fixes now, rewrites tomorrow",
-      "body": "Small tweaks go straight in; anything bent out of shape waits for a night of sleep and a fresh sketch."
-    }
-  ],
-  "aphorisms": [
-    {
-      "tag": "Game Feel",
-      "text": "If players need a spreadsheet to tell whether a hit landed hard, the animation and sound already failed."
+      "title": "Start over",
+      "body": "If the foundation's wrong halfway through, rebuild the whole thing how it should've been from day one. No endless patching."
     },
     {
-      "tag": "Base Weight",
-      "text": "Whatever you pack because you are nervous turns into knee pain by day three."
-    },
-    {
-      "tag": "Watchmaking",
-      "text": "You can't oil a worn pivot back to life; clean the movement before you adjust anything."
-    },
-    {
-      "tag": "Self-Hosted",
-      "text": "Renting convenience is cheap until the platform changes the rules and you have nowhere to go."
-    },
-    {
-      "tag": "Darkroom",
-      "text": "Real flaws look natural; fake aging always shows."
+      "title": "Cross-check",
+      "body": "Walk through the finished work like a user, then bring in another perspective to poke holes in it until there's nothing left to find."
     }
   ],
   "big_five": {
     "openness": {
-      "score": 90,
-      "note": "Curious about a lot of things, and goes deep on each one.",
+      "score": 92,
+      "note": "Asks why about everything and loves drawing parallels across different fields.",
       "checks": [
         {
           "facet": "imagination",
           "item": "Spins out hypotheticals and what-if scenarios",
-          "score": 1,
-          "evidence": "Often asks what happens if a mechanic is removed, but stays close to what he can test."
+          "score": 2,
+          "evidence": "Asks hypotheticals like whether the world is a simulation, how to cash in on a cloning superpower, or if AI could derive relativity from century-old knowledge—at least six times across several months."
         },
         {
           "facet": "artistic_interests",
           "item": "Cares how things look, sound or feel, with taste",
           "score": 2,
-          "evidence": "Dozens of threads on hit feel, film grain and darkroom print tones."
+          "evidence": "Cares about sound quality, phone cases, keyboard feel, and UIs with a \"wow\" factor across seven topics, at least ten times; broke down a group meal dish by dish to point out what went wrong."
         },
         {
           "facet": "emotionality",
           "item": "Notices and names their own feelings",
-          "score": null,
-          "evidence": "Nothing in the chats either way"
+          "score": 1,
+          "evidence": "Says things like \"I'm exhausted,\" \"so satisfying,\" or \"I'm impressed with myself,\" mostly in passing—rarely stops to dwell on feelings."
         },
         {
           "facet": "adventurousness",
           "item": "Tries unfamiliar places, tools and ways of doing things",
           "score": 2,
-          "evidence": "Tried three new ridge routes in a year and rebuilt his own stove kit."
+          "evidence": "Picked up at least eight new areas in a year—audio, woodworking, electronics, 3D printing, the I Ching, Chinese comics; wants travel to feel like unlocking a map."
         },
         {
           "facet": "intellect",
           "item": "Takes things apart to understand the principle",
           "score": 2,
-          "evidence": "Takes watch movements apart and works out balance frequencies to see why."
+          "evidence": "Traces cooking, acoustics, stocks, and work specs all the way down to fundamentals, applying first principles across six fields."
         },
         {
           "facet": "liberalism",
           "item": "Questions conventions and authority; rewrites the rules",
           "score": 2,
-          "evidence": "Keeps cutting systems that every game in the genre ships with."
+          "evidence": "Pushed back on mainstream takes around twenty-four times: rethought online car reviews, branded speakers, aiming tweeters straight at your ears, and common views on food additives."
         }
       ]
     },
     "conscientiousness": {
-      "score": 67,
-      "note": "Weighs gear to the gram, tests backups by pulling a drive, and does not hand over work with an obvious flaw.",
+      "score": 83,
+      "note": "Aligns and researches before starting. Organized, with high standards.",
       "checks": [
         {
           "facet": "self_efficacy",
           "item": "Expects to work problems out and does",
           "score": 2,
-          "evidence": "Fixes his server, his watches and his mod tools himself."
+          "evidence": "Debugged certificate renewals until 5 a.m., read acoustics articles to track down audio distortion, and wrote his own scraper when reviews wouldn't load—lots of examples like this."
         },
         {
           "facet": "orderliness",
           "item": "Keeps names, structure, files and plans organized",
-          "score": 1,
-          "evidence": "Gear lists are tracked to the gram, work files less so."
+          "score": 2,
+          "evidence": "Sets custom formats for itineraries, packing lists, and notes; asked for consistent formatting across similar items and timestamps over a dozen times."
         },
         {
           "facet": "dutifulness",
           "item": "Keeps their word and follows their own rules",
           "score": 1,
-          "evidence": "Mostly ships what he promised the mod community, sometimes late."
+          "evidence": "Writes rules into files and expects everyone to follow them, though he's broken his own investing rules a few times and changed strategies several times in a single day."
         },
         {
           "facet": "achievement_striving",
           "item": "Sets a high bar, not just passable",
           "score": 2,
-          "evidence": "Will not ship until the frame-time curve is clean."
+          "evidence": "Chases alignment down to the pixel, went through eight rounds on weather icons, and says \"cars are either 60 or 100, never 80\"—same standard across multiple topics."
         },
         {
           "facet": "self_discipline",
           "item": "Finishes what they start",
           "score": 1,
-          "evidence": "Finishes the main project; side tools often stall halfway."
+          "evidence": "Refused to delay a travel feature and shipped it in three days, and kept tuning his car audio until it was right; still, over twenty side-project ideas mostly stayed ideas."
         },
         {
           "facet": "cautiousness",
           "item": "Checks, backs up and confirms before acting",
-          "score": 1,
-          "evidence": "Backs up the server first, but rushed and bent hairsprings at the bench."
+          "score": 2,
+          "evidence": "Confirms understanding and backs things up before making changes, tests small and tries things in person before buying—shows up every month."
         }
       ]
     },
     "extraversion": {
-      "score": 40,
-      "note": "Thinks best alone, on a trail or at the workbench late at night.",
+      "score": 58,
+      "note": "Takes the lead on work and juggles multiple projects, but prefers being alone to recharge.",
       "checks": [
         {
           "facet": "friendliness",
           "item": "Warm and friendly toward people",
           "score": 1,
-          "evidence": "Polite but brief with players."
+          "evidence": "Helps friends troubleshoot computers, marinates meat for them, and shares investing basics; says being around strangers on group tours feels awkward."
         },
         {
           "facet": "gregariousness",
           "item": "Seeks out company and groups",
           "score": 0,
-          "evidence": "Hikes and builds almost entirely alone."
+          "evidence": "Says he likes traveling solo, asked eight times whether restaurants take solo reservations, and feels boxed in on group tours."
         },
         {
           "facet": "assertiveness",
           "item": "Takes charge and states what they want",
           "score": 2,
-          "evidence": "Says \"cut that part\" again and again."
+          "evidence": "Says \"I only set the direction,\" walked bootcamp teammates through code line by line, compares work to a chef running a kitchen, and assigns the roles himself."
         },
         {
           "facet": "activity_level",
           "item": "Fast pace, many things at once",
-          "score": 0,
-          "evidence": "Works on one thing at a time, slowly."
+          "score": 2,
+          "evidence": "Built a finance tracker, travel site, and puzzle game at the same time; logged at least twenty-eight ideas and stayed up until 4 or 5 a.m. grinding at least five times."
         },
         {
           "facet": "excitement_seeking",
           "item": "Goes after thrills and novelty",
           "score": 1,
-          "evidence": "Likes hard ridges, not crowds or noise."
+          "evidence": "Wants explosive upside in investing and loves opening new domains, but doesn't chase extreme sports or loud crowds."
         },
         {
           "facet": "cheerfulness",
           "item": "Upbeat tone, jokes, enthusiasm",
-          "score": null,
-          "evidence": "Nothing in the chats either way"
+          "score": 1,
+          "evidence": "Uses dark humor and everyday analogies to joke around, though his temper flares up pretty often when he hits a snag."
         }
       ]
     },
     "agreeableness": {
-      "score": 40,
-      "note": "Blunt about design flaws, but quick to fix things or lend spares for friends.",
+      "score": 30,
+      "note": "Helps people close to him, but fact-checks everyone's claims and rarely backs down in a disagreement.",
       "checks": [
         {
           "facet": "trust",
           "item": "Takes what others say at face value",
           "score": 0,
-          "evidence": "Wants the numbers before believing a claim."
+          "evidence": "Always fact-checks what others say: questioned investing gurus, online car reviews, and AI ratings over a dozen times."
         },
         {
           "facet": "morality",
           "item": "Straightforward and sincere",
-          "score": 2,
-          "evidence": "Says what he thinks, plainly."
+          "score": 1,
+          "evidence": "Usually says what he thinks straight up, though he pitched his own plan to AI as \"a friend's\" three times."
         },
         {
           "facet": "altruism",
           "item": "Goes out of their way to help others",
           "score": 1,
-          "evidence": "Wrote free balance mods for the community for years."
+          "evidence": "Goes along on test drives, fixes friends' computers, and teaches investing basics to people close to him; doesn't go out of his way for people he doesn't know well."
         },
         {
           "facet": "cooperation",
           "item": "Gives ground in a disagreement",
           "score": 0,
-          "evidence": "Rarely gives ground on how combat should feel."
+          "evidence": "Argued with friends about whether AI is a bubble and debated whose audio tuning sounds better—rarely gives ground when he disagrees."
         },
         {
           "facet": "modesty",
           "item": "Plays down their own achievements",
           "score": 1,
-          "evidence": "Rarely brags, but is sure of his work."
+          "evidence": "Says he's \"confident in his tuning,\" wants to enter competitions and earn GitHub stars; also calls himself just an ordinary guy with a lot of ideas."
         },
         {
           "facet": "sympathy",
           "item": "Moved by other people's situations",
           "score": null,
-          "evidence": "Nothing in the chats either way"
+          "evidence": ""
         }
       ]
     },
     "emotional_stability": {
-      "score": 75,
-      "note": "Loses patience with going in circles, calms down as soon as the real snag is found.",
+      "score": 50,
+      "note": "Quick to get annoyed, vents, then gets right back to work and sees hard things through.",
       "checks": [
         {
           "facet": "anxiety",
           "item": "Rarely worried about what might go wrong",
-          "score": 2,
-          "evidence": "Calm while rebuilding a system a week before playtest."
+          "score": 1,
+          "evidence": "Sets hard caps and makes backups so quotas and costs don't spiral, yet during crashes says \"I won't sell even down 50%\" and treats black swans as buying opportunities."
         },
         {
           "facet": "anger",
           "item": "Slow to get irritated",
-          "score": 1,
-          "evidence": "Grumbles when tools keep failing, then gets back to it."
+          "score": 0,
+          "evidence": "Quick to lose his temper when things don't go his way—admits he often snaps at bad answers, pretty much every month."
         },
         {
           "facet": "depression",
@@ -269,105 +266,105 @@
           "facet": "immoderation",
           "item": "Holds back impulses",
           "score": 1,
-          "evidence": "Buys gear on a whim, then returns what he does not need."
+          "evidence": "Always calculates whether something's worth it before paying, yet pulls all-nighters until dawn and changes investing strategies multiple times in one day."
         },
         {
           "facet": "vulnerability",
           "item": "Stays steady under pressure",
           "score": 2,
-          "evidence": "Failed three watch repairs and kept going."
+          "evidence": "Finished tuning his audio even when he said he was \"exhausted,\" debugged certificates until sunrise, and stuck to his buying plan during drops—several times over."
         }
       ]
     }
   },
   "mbti": {
-    "type": "ISTP",
+    "type": "INTJ",
     "axes": [
       {
         "axis": "EI",
         "lean": "I",
-        "strength": 92,
-        "note": "Most good ideas come alone, on a trail or at the workbench late at night.",
+        "strength": 80,
+        "note": "Thinks and builds on his own, then brings it out to compare notes once it's worked out.",
         "checks": [
           {
             "facet": "recharge",
             "item": "Recharges with people (E) or alone (I)",
             "lean": 1,
-            "evidence": "Spends time off alone on the trail."
+            "evidence": "Says he enjoys solo travel and eating alone; mostly games and watches shows solo to unwind."
           },
           {
             "facet": "think_mode",
             "item": "Thinks out loud with others (E) or alone first (I)",
             "lean": 1,
-            "evidence": "Asks only after he has thought it through."
+            "evidence": "Usually works out his argument and approach alone first, then feeds it to AI to poke holes in—same with investing, audio, and workflows."
           },
           {
             "facet": "work_setting",
             "item": "Works best in a group (E) or alone (I)",
             "lean": 1,
-            "evidence": "Builds the whole game solo."
+            "evidence": "Built his websites, audio setup, and puzzle game almost entirely alone with AI; won't let a shop tune his car audio."
           },
           {
             "facet": "breadth",
             "item": "Wide social circle (E) or a few close ties (I)",
-            "lean": 1,
-            "evidence": "Talks with the same few players."
+            "lean": 0,
+            "evidence": "Has a coworker stock chat and plenty of gaming friends, though he often disappears into one obsession for weeks."
           },
           {
             "facet": "visibility",
             "item": "Enjoys the spotlight (E) or avoids it (I)",
             "lean": 0,
-            "evidence": "Publishes mods publicly but stays out of view."
+            "evidence": "Wants to enter contests, start a sharing account, and earn stars, yet feels awkward bumping into people he knows on group tours."
           },
           {
             "facet": "talk_ratio",
             "item": "Talks more (E) or listens more (I)",
-            "lean": 1,
-            "evidence": "Short messages that stop at the point."
+            "lean": null,
+            "evidence": ""
           }
         ]
       },
       {
         "axis": "SN",
-        "lean": "S",
+        "lean": "N",
         "strength": 83,
-        "note": "Decisions come back to what can be weighed and measured: grams and frame times.",
+        "note": "Looks for the logic underneath and constantly thinks ahead to how things play out.",
         "checks": [
           {
             "facet": "facts_vs_why",
             "item": "Wants facts and steps (S) or the why (N)",
-            "lean": -1,
-            "evidence": "Keeps asking for frame data and exact numbers."
+            "lean": 1,
+            "evidence": "Demands the underlying principle in cooking, acoustics, stocks, and specs—across seven topics."
           },
           {
             "facet": "present_future",
             "item": "Focused on now (S) or on where it is heading (N)",
-            "lean": -1,
-            "evidence": "Talks about how this build feels right now."
+            "lean": 1,
+            "evidence": "Mapped out job-switch timelines, car-upgrade funds, and when to de-risk investments at least twelve times; also said \"you buy a car for right now.\""
           },
           {
             "facet": "proven_vs_theory",
             "item": "Trusts what was tested (S) or theory (N)",
-            "lean": -1,
-            "evidence": "Gear only counts once it has been tested in rain."
+            "lean": 0,
+            "evidence": "Won't trust something until it's verified and tested hands-on, yet often derives investing logic himself from first principles."
           },
           {
             "facet": "retelling",
             "item": "Tells what happened (S) or what it meant (N)",
-            "lean": -1,
-            "evidence": "Reports what happened, step by step."
+            "lean": 1,
+            "evidence": "Likes wrapping explanations in rules of thumb and analogies: turning asphalt into bridges, keeping a whole cow for one glass of milk, the multiplication principle."
           },
           {
             "facet": "status_quo",
             "item": "Improves step by step (S) or redesigns (N)",
             "lean": 1,
-            "evidence": "Twice threw out a tool and rewrote it."
+            "evidence": "When the direction's off, rebuilds the whole thing around how it should've been—about ten times."
           },
           {
             "facet": "details_first",
             "item": "Builds up from details (S) or down from the big picture (N)",
-            "lean": -1,
-            "evidence": "Tunes from single hits upward."
+            "lean": 0,
+            "evidence": "Starts with context and specs, though he'll still obsess over pixel-level alignment."
           }
         ]
       },
@@ -375,87 +372,87 @@
         "axis": "TF",
         "lean": "T",
         "strength": 92,
-        "note": "Two months of work still gets cut the moment it slows the pace down.",
+        "note": "Decides based on costs and consequences. When something breaks, he wants a fix that prevents a repeat, not an apology.",
         "checks": [
           {
             "facet": "decision_basis",
             "item": "Decides by logic and cost (T) or values and feelings (F)",
             "lean": -1,
-            "evidence": "Decides by weight and payoff."
+            "evidence": "Made decisions using cost, hourly rate, rate spreads, and probability at least twenty times."
           },
           {
             "facet": "feedback",
             "item": "Says flaws straight (T) or softens them (F)",
             "lean": -1,
-            "evidence": "Says exactly where it feels stiff."
+            "evidence": "Calls out flaws directly—group meals, souvenirs, UIs—item by item."
           },
           {
             "facet": "fairness",
             "item": "Same rule for everyone (T) or exceptions (F)",
             "lean": -1,
-            "evidence": "No balance exceptions for anyone."
+            "evidence": "Wants things in the same category to look the same with no special exceptions—brought it up about five times."
           },
           {
             "facet": "fix_things_people",
             "item": "Fixes the problem (T) or looks after the person (F)",
             "lean": -1,
-            "evidence": "Talks about how to fix it."
+            "evidence": "\"What good is an apology? I want it not to happen again.\" Pushed for root-cause prevention about twenty-one times."
           },
           {
             "facet": "emotion_comfort",
             "item": "Keeps emotion out (T) or counts feelings in (F)",
-            "lean": -1,
-            "evidence": "Cut two months of work without hesitation."
+            "lean": 0,
+            "evidence": "Mostly weighs cost, though when building products he also checks whether they're frustrating to use."
           },
           {
             "facet": "respect_vs_liked",
             "item": "Wants respect (T) or to be liked (F)",
-            "lean": 0,
-            "evidence": "No clear lean."
+            "lean": -1,
+            "evidence": "Argues disagreements out until there's a conclusion; rarely backs down just to keep the peace."
           }
         ]
       },
       {
         "axis": "JP",
-        "lean": "P",
-        "strength": 75,
-        "note": "Tries everything while hunting for the feel, then locks the specs once it clicks.",
+        "lean": "J",
+        "strength": 92,
+        "note": "Makes lists and aligns before starting, then pushes straight through to finish.",
         "checks": [
           {
             "facet": "plan_ahead",
             "item": "Plans well ahead (J) or decides late (P)",
-            "lean": 0,
-            "evidence": "Plans hikes early but changes game features late."
+            "lean": -1,
+            "evidence": "Planned his Okinawa trip for a month and compared every option before booking; even scouted the parking spot the night before flying out."
           },
           {
             "facet": "lists_specs",
             "item": "Writes lists first (J) or adjusts as they go (P)",
             "lean": -1,
-            "evidence": "Writes a gear list before every trip."
+            "evidence": "Writes specs before building sites, packs and picks outfits from lists, and asks every question upfront before starting."
           },
           {
             "facet": "closure",
             "item": "Wants things closed (J) or keeps options open (P)",
-            "lean": 1,
-            "evidence": "Keeps several prototypes open at once."
+            "lean": 0,
+            "evidence": "Wants full plans and firm decisions, though he changed his job-switch timeline seven times."
           },
           {
             "facet": "tidy",
             "item": "Keeps things in place (J) or sorts later (P)",
-            "lean": 1,
-            "evidence": "Lets work files pile up."
+            "lean": -1,
+            "evidence": "Keeps folders, notes, and rules sorted into clear categories—one topic, one place."
           },
           {
             "facet": "start_finish",
             "item": "Done right away (J) or bursts near the deadline (P)",
-            "lean": 1,
-            "evidence": "Does most of it in bursts before playtest."
+            "lean": -1,
+            "evidence": "Once a task is handed off, he wants it pushed straight through to completion—no deferring."
           },
           {
             "facet": "prepare_improvise",
             "item": "Prepares first (J) or improvises (P)",
-            "lean": 1,
-            "evidence": "Tunes combat by playing and changing on the spot."
+            "lean": -1,
+            "evidence": "Researches first, tests small, and confirms understanding before acting—shows up every single month."
           }
         ]
       }
@@ -463,287 +460,510 @@
   },
   "topics": [
     {
-      "name": "Game design",
-      "share": 35,
-      "summary": "How many frames of hit-stop, how stamina refills, how early a boss shows its move, what to cut from the skill tree."
+      "name": "Websites",
+      "share": 25,
+      "summary": "Finance trackers, trip planners, puzzle games—anything he needs, he has AI build and actually ships it live."
     },
     {
-      "name": "Hiking",
-      "share": 21,
-      "summary": "How to pitch a tarp, how well a stove burns up high, and how light to go before the nights get too cold."
+      "name": "Investing",
+      "share": 15,
+      "summary": "Holds broad-market indexes with a bit of leverage, and writes out his thesis to debate AI until it holds up."
     },
     {
-      "name": "Home server",
-      "share": 16,
-      "summary": "Running containers, checking drives, whether transcoding keeps up, and shutting down cleanly in a power cut."
+      "name": "Using AI",
+      "share": 14,
+      "summary": "Switches between tools, crunches usage quotas, and keeps trying to get AI to think the way he does."
     },
     {
-      "name": "Watches",
-      "share": 12,
-      "summary": "Cleaning parts, regulating timekeeping, and hunting down manuals for old movements."
+      "name": "Travel",
+      "share": 11,
+      "summary": "Happiest driving around solo. Plans it all upfront, then snaps photos on the road to ask what things are."
     },
     {
-      "name": "Film",
+      "name": "Career",
       "share": 9,
-      "summary": "Mixing developer, how much grain push processing adds, and where to dodge and burn a print."
+      "summary": "Went from the kitchen to writing code; drills into unclear work specs field by field until they make sense."
     },
     {
-      "name": "Small PCs",
-      "share": 7,
-      "summary": "Undervolting, routing airflow, and picking slow, quiet fans."
+      "name": "Car audio",
+      "share": 8,
+      "summary": "Assembled and tuned his car audio setup himself—took nearly two months to get it right."
+    },
+    {
+      "name": "Cooking",
+      "share": 5,
+      "summary": "Spent years in kitchens; now loves asking why a dish has to be made a certain way."
+    },
+    {
+      "name": "DIY hacks",
+      "share": 5,
+      "summary": "When something feels clunky, he figures out the least painful workaround himself."
+    },
+    {
+      "name": "Big ideas",
+      "share": 4,
+      "summary": "Late-night chats about big questions like whether reality is a simulation or what AI actually is."
+    },
+    {
+      "name": "Games & fiction",
+      "share": 4,
+      "summary": "Plays games and reads web novels while picking apart plot holes in the worldbuilding."
     }
   ],
   "timeline": [
     {
-      "when": "2024-06",
-      "topic": "Game design",
-      "title": "Rebuilt the mod toolkit",
-      "body": "Scrapped years of patched-together mod scripts and rewrote them as a clean data-driven engine."
+      "when": "2023-12",
+      "topic": "Career",
+      "title": "Left the kitchen to code",
+      "body": "Worked as a hotel head chef before deciding to switch careers and enroll in a bootcamp after a first trip to Tokyo."
     },
     {
-      "when": "2025-09",
-      "topic": "Hiking",
-      "title": "Swapped the tent for a tarp",
-      "body": "Traded the tent for a tarp and groundsheet and dropped over a kilo in one go."
+      "when": "2024-07",
+      "topic": "Career",
+      "title": "Finished bootcamp, landed dev job",
+      "body": "Completed over five hundred hours of career-change training and landed the first job as a software engineer."
     },
     {
-      "when": "2025-10",
-      "topic": "Home server",
-      "title": "Home NAS replaces streaming",
-      "body": "Cancelled streaming and built a quiet four-bay server under the desk with local backups."
-    },
-    {
-      "when": "2025-11",
-      "topic": "Hiking",
-      "title": "Base weight under 4 kg",
-      "body": "Dropped the just-in-case spares and got the four-day ridge-hike base weight under 4 kg."
-    },
-    {
-      "when": "2026-01",
-      "topic": "Home server",
-      "title": "Drives mirrored in pairs",
-      "body": "Four drives in one array meant one failure took everything down, so they now back each other up in pairs."
-    },
-    {
-      "when": "2026-02",
-      "topic": "Game design",
-      "title": "Bet on the crafting system",
-      "body": "Spent two months on crafting recipes, planning for crafting to carry the whole game."
-    },
-    {
-      "when": "2026-04",
-      "topic": "Game design",
-      "title": "Cut crafting before playtest",
-      "body": "Pulled crafting out three weeks before playtest and kept combat as the core."
+      "when": "2026-03",
+      "topic": "Websites",
+      "title": "Okinawa trip notes became website",
+      "body": "Tired of reformatting every time, turned the Okinawa itinerary into a web page with login for phone and laptop sync."
     },
     {
       "when": "2026-06",
-      "topic": "Game design",
-      "title": "Hit-stop instead of numbers",
-      "body": "Players said hits felt weightless, so a few frames of freeze replaced the damage-number effects."
+      "topic": "Investing",
+      "title": "ETFs are trees, stocks are shovels",
+      "body": "Holds broad-market ETFs long term like trees, uses promising individual stocks as shovels, and rolls stock profits back into ETFs."
+    },
+    {
+      "when": "2026-07",
+      "topic": "Car audio",
+      "title": "Switched audio signal to optical",
+      "body": "Swapped an analog DAC for direct digital optical output to dodge ground-loop noise from the car charger."
+    },
+    {
+      "when": "2026-07",
+      "topic": "Car audio",
+      "title": "Ditched optical, bought new DAC",
+      "body": "Found optical harsh over time, tested a DAC plugged into car power, bought the new unit, and switched back to analog."
     },
     {
       "when": "2026-08",
-      "topic": "Watches",
-      "title": "Practice on cheap movements",
-      "body": "Snapped a hairspring on the first vintage watch, so practice moved to cheap movements first."
+      "topic": "Websites",
+      "title": "Spreadsheet rebuilt as tracking site",
+      "body": "Hit too many limits consolidating statements in a spreadsheet, then built a login website the same day to calculate holdings automatically."
     },
     {
-      "when": "2026-11",
-      "topic": "Watches",
-      "title": "Regulated a vintage chronograph",
-      "body": "Took apart and regulated a vintage chronograph until it ran within four seconds a day."
+      "when": "2026-08",
+      "topic": "Car audio",
+      "title": "Tweeters bounced off side glass",
+      "body": "Visited an audio show, sat in all four seats, and aimed the tweeters at the quarter windows to finish nearly two months of tuning."
+    },
+    {
+      "when": "2026-12",
+      "topic": "Websites",
+      "title": "Scrapped and rewrote puzzle project",
+      "body": "Completely tore down the bootcamp puzzle game and rewrote it into a world-exploration game built to actually run live."
     }
   ],
   "activity": [
     {
-      "month": "2025-09",
-      "messages": 180
+      "month": "2024-02",
+      "messages": 2
     },
     {
-      "month": "2025-10",
-      "messages": 310
+      "month": "2024-06",
+      "messages": 7
     },
     {
-      "month": "2025-11",
-      "messages": 440
+      "month": "2024-08",
+      "messages": 6
     },
     {
-      "month": "2025-12",
-      "messages": 390
-    },
-    {
-      "month": "2026-01",
-      "messages": 520
+      "month": "2024-12",
+      "messages": 2
     },
     {
       "month": "2026-02",
-      "messages": 470
+      "messages": 321
     },
     {
       "month": "2026-03",
-      "messages": 610
+      "messages": 822
     },
     {
       "month": "2026-04",
-      "messages": 780
+      "messages": 1008
     },
     {
       "month": "2026-05",
-      "messages": 640
+      "messages": 1003
     },
     {
       "month": "2026-06",
-      "messages": 710
+      "messages": 1136
     },
     {
       "month": "2026-07",
-      "messages": 590
+      "messages": 1830
     },
     {
       "month": "2026-08",
-      "messages": 830
+      "messages": 931
     },
     {
       "month": "2026-09",
-      "messages": 910
+      "messages": 656
     },
     {
       "month": "2026-10",
-      "messages": 860
+      "messages": 758
     },
     {
       "month": "2026-11",
-      "messages": 1020
+      "messages": 2468
     },
     {
       "month": "2026-12",
-      "messages": 690
+      "messages": 1316
     }
   ],
   "hours": {
     "hours": [
-      520,
-      490,
-      410,
-      210,
-      110,
-      80,
-      95,
-      160,
-      240,
-      290,
-      310,
-      330,
-      220,
-      200,
-      260,
-      340,
-      420,
-      480,
-      620,
-      580,
-      490,
-      670,
-      790,
-      680
+      821,
+      838,
+      862,
+      359,
+      408,
+      385,
+      241,
+      249,
+      277,
+      322,
+      325,
+      463,
+      207,
+      174,
+      354,
+      464,
+      509,
+      649,
+      959,
+      879,
+      362,
+      513,
+      891,
+      755
     ],
-    "peak_hour": 22,
-    "night_owl_pct": 34,
-    "tz": "UTC-08:00"
+    "peak_hour": 18,
+    "night_owl_pct": 33,
+    "tz": "UTC+08:00"
   },
   "catchphrases": [
     {
-      "phrase": "too much weight",
-      "count": 264
+      "phrase": "wait, no",
+      "count": 140
     },
     {
-      "phrase": "cut that part",
-      "count": 188
+      "phrase": "what I mean is",
+      "count": 127
     },
     {
-      "phrase": "damn",
-      "count": 171,
-      "kind": "profanity"
+      "phrase": "I don't get it",
+      "count": 110
     },
     {
-      "phrase": "show me frame data",
-      "count": 135
+      "phrase": "you get what I'm saying",
+      "count": 106
     },
     {
-      "phrase": "um",
-      "count": 120,
-      "kind": "fillers"
+      "phrase": "no, I mean",
+      "count": 106
     },
     {
-      "phrase": "why add another",
-      "count": 109
+      "phrase": "what does that mean",
+      "count": 104
     },
     {
-      "phrase": "ok",
-      "count": 96,
-      "kind": "shortcuts"
+      "phrase": "do you get what I'm saying",
+      "count": 101
     },
     {
-      "phrase": "feels stiff",
-      "count": 82
+      "phrase": "you know what I mean",
+      "count": 79
     },
     {
-      "phrase": "back it up first",
-      "count": 64
+      "phrase": "what do you think",
+      "count": 57
     },
     {
-      "phrase": "close enough",
-      "count": 51
-    }
-  ],
-  "sources": [
-    {
-      "name": "Claude Code",
-      "messages": 2190,
-      "from": "2025-11-02",
-      "to": "2026-12-13"
+      "phrase": "TSMC",
+      "count": 52
     },
     {
-      "name": "Codex CLI",
-      "messages": 780,
-      "from": "2026-03-14",
-      "to": "2026-12-11"
+      "phrase": "what's the difference",
+      "count": 49
     },
     {
-      "name": "Cursor",
-      "messages": 1410,
-      "from": "2025-09-04",
-      "to": "2026-09-20"
+      "phrase": "that's weird",
+      "count": 45
     },
     {
-      "name": "Claude (web)",
-      "messages": 2980,
-      "from": "2025-09-01",
-      "to": "2026-12-12"
+      "phrase": "can't find it",
+      "count": 43
     },
     {
-      "name": "Gemini (web)",
-      "messages": 2590,
-      "from": "2025-10-10",
-      "to": "2026-12-14"
-    }
-  ],
-  "stats": {
-    "messages": 9950,
-    "conversations": 814,
-    "from": "2025-09-01",
-    "to": "2026-12-14"
-  },
-  "updates": [
+      "phrase": "for example",
+      "count": 42
+    },
     {
-      "date": "2026-12-14",
-      "summary": "Generated standalone demo persona Milo for the public showcase."
+      "phrase": "I'm not following",
+      "count": 42
+    },
+    {
+      "phrase": "transaction fee",
+      "count": 41
+    },
+    {
+      "phrase": "or what",
+      "count": 40
+    },
+    {
+      "phrase": "I'm dead",
+      "count": 39
+    },
+    {
+      "phrase": "get what I mean",
+      "count": 37
+    },
+    {
+      "phrase": "what happens",
+      "count": 37
+    },
+    {
+      "phrase": "if not",
+      "count": 35
+    },
+    {
+      "phrase": "hold on",
+      "count": 35
+    },
+    {
+      "phrase": "what's this",
+      "count": 35
+    },
+    {
+      "phrase": "what is this",
+      "count": 34
+    },
+    {
+      "phrase": "credit card",
+      "count": 33
+    },
+    {
+      "phrase": "it'll turn into",
+      "count": 32
+    },
+    {
+      "phrase": "either works",
+      "count": 32
+    },
+    {
+      "phrase": "software engineer",
+      "count": 31
+    },
+    {
+      "phrase": "right?",
+      "count": 30
+    },
+    {
+      "phrase": "mids and highs",
+      "count": 30
+    },
+    {
+      "phrase": "return rate",
+      "count": 28
+    },
+    {
+      "phrase": "opening hours",
+      "count": 27
+    },
+    {
+      "phrase": "still don't get it",
+      "count": 27
+    },
+    {
+      "phrase": "semiconductors",
+      "count": 27
+    },
+    {
+      "phrase": "like",
+      "count": 27
+    },
+    {
+      "phrase": "what I'm asking is",
+      "count": 26
+    },
+    {
+      "phrase": "so you're saying",
+      "count": 26
+    },
+    {
+      "phrase": "let's talk first",
+      "count": 26
+    },
+    {
+      "phrase": "isn't it",
+      "count": 26
+    },
+    {
+      "phrase": "unrealized gains",
+      "count": 25
+    },
+    {
+      "phrase": "company trip",
+      "count": 24
+    },
+    {
+      "phrase": "organize this for me",
+      "count": 24
+    },
+    {
+      "phrase": "how much",
+      "count": 24
+    },
+    {
+      "phrase": "how do I use this",
+      "count": 23
+    },
+    {
+      "phrase": "sub-brokerage",
+      "count": 23
+    },
+    {
+      "phrase": "database",
+      "count": 23
     }
   ],
   "catchphrase_ignore": [
     "profanity",
     "fillers",
     "shortcuts"
+  ],
+  "sources": [
+    {
+      "name": "Claude Code",
+      "messages": 1150,
+      "from": "2026-11-16",
+      "to": "2026-12-18"
+    },
+    {
+      "name": "Antigravity",
+      "messages": 859,
+      "from": "2026-07-04",
+      "to": "2026-12-16"
+    },
+    {
+      "name": "Cursor",
+      "messages": 39,
+      "from": "2026-03-13",
+      "to": "2026-03-21"
+    },
+    {
+      "name": "Gemini CLI",
+      "messages": 3,
+      "from": "2026-05-11",
+      "to": "2026-05-11"
+    },
+    {
+      "name": "Claude (web)",
+      "messages": 2290,
+      "from": "2024-02-25",
+      "to": "2026-12-08"
+    },
+    {
+      "name": "Gemini (web)",
+      "messages": 8021,
+      "from": "2026-02-05",
+      "to": "2026-12-10"
+    }
+  ],
+  "stats": {
+    "messages": 12362,
+    "conversations": 1110,
+    "from": "2024-02-25",
+    "to": "2026-12-18"
+  },
+  "updates": [
+    {
+      "date": "2026-12-19",
+      "summary": "A real user's page with the name changed, translated into English for the demo."
+    }
+  ],
+  "aphorisms": [
+    {
+      "tag": "Turning point",
+      "text": "Everyone calls AI a crisis for engineers. I see the only shot for people without a safety net."
+    },
+    {
+      "tag": "Thinking",
+      "text": "AI isn't here to stop us from thinking—it's here to free us up to think a level higher."
+    },
+    {
+      "tag": "Experience",
+      "text": "Customers don't care about your tech stack, only the experience. A product is just the vessel holding it."
+    },
+    {
+      "tag": "Wishes",
+      "text": "Maybe I'm just an ordinary guy with a lot of imagination who happened to be born in an era where wishes come true."
+    },
+    {
+      "tag": "Tech",
+      "text": "As long as humans are still lazy, tech will never crash."
+    },
+    {
+      "tag": "Once and done",
+      "text": "I don't want the fastest fix. I want it done once and for all."
+    },
+    {
+      "tag": "Same rule",
+      "text": "Mazda's \"less is more,\" Honda's man-maximum/machine-minimum, and DRY in code are all saying the exact same thing."
+    },
+    {
+      "tag": "Usability",
+      "text": "If you can't make something actually good to use, don't bother making it at all."
+    },
+    {
+      "tag": "Starting",
+      "text": "Don't talk yourself into failing before you've even started."
+    },
+    {
+      "tag": "Long term",
+      "text": "Being bearish for a quarter is strategy; being bearish for good is arrogance. It means betting the smartest people on earth will ruin the world."
+    },
+    {
+      "tag": "Forward",
+      "text": "Moving forward carries possible risk. Standing still carries certain cost."
+    },
+    {
+      "tag": "Hope",
+      "text": "Staying pessimistic leads straight to hell. Once everyone believes in hell, the world has no spark left."
+    },
+    {
+      "tag": "Standards",
+      "text": "Don't settle for \"good enough\" until you're actually out of ideas."
+    },
+    {
+      "tag": "Action",
+      "text": "Better to go back and weave a net than stand by the water wishing for fish. All talk and no action gets you nowhere."
+    },
+    {
+      "tag": "Creation",
+      "text": "Copying only creates output. Creating creates value."
+    },
+    {
+      "tag": "Systems",
+      "text": "If fixing one symptom breaks another, you should've treated them as the same problem from the start."
+    }
   ]
 }

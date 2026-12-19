@@ -211,7 +211,7 @@ def test_runs(tmp):
     assert payload["runs"][1]["label"] == "2025-01-02 03:04" and payload["runs"][1]["data"]["headline"] == "older headline"
     assert run(env, "status")["runs"] == ids
     # a different run in the same minute gets its own folder instead of replacing the first one
-    (home / "data.json").write_text(json.dumps(dict(data, headline="changed again")), encoding="utf-8")
+    (home / "data.json").write_text(json.dumps(dict(data, headline="Back to the drawing board.")), encoding="utf-8")
     third = run(env, "render", "--no-open", "--skip-quotes")
     assert third["run"] == first["run"] + "-2" or third["run"][:15] != first["run"][:15], third
     assert json.loads((home / "runs" / first["run"] / "data.json").read_text(encoding="utf-8")) == data
