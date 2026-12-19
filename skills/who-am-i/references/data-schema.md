@@ -11,8 +11,8 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
   "generated_at": "2026-12-10",
   "subject": "Optional display name for the browser tab",
   "title": "Understated positioning label, at most 24 characters (no cringe nicknames)",
-  "tags": ["deep", "taste", "system", "disrupt"],   // 4-6 ids from references/tags.json, never both ends of a pair; not shown on the page
-  "keywords": ["three", "from the", "bank"],         // 3 keyword lines from candidates.json (bank.<lang>.json)
+  "tags": ["deep", "taste", "system", "disrupt"],   // 3-8 ids from references/tags.json (Step 6.5); not shown on the page
+  "keywords": ["three", "from the", "bank"],         // 3 keywords read and picked from the pool in candidates.json (bank.<lang>.json)
   "headline": "A headline line from candidates.json, the one the user picked. No source, no semicolon, at most 28 characters / 12 words.",
 
   "portrait": ["2–3 short paragraphs in plain everyday words on how they think and work."],

@@ -1,2238 +1,262 @@
 {
- "lang": "zh-TW",
- "lines": [
-  {
-   "text": "刪繁就簡三秋樹，領異標新二月花",
-   "type": "headline",
-   "tags": [
-    "minimal",
-    "creative",
-    "taste"
-   ],
-   "meaning": "像秋天的樹一樣把多餘的砍掉，像二月的花一樣開得跟別人不同。",
-   "fit": "習慣做減法、對質感有要求，而且不照抄老做法的人。"
-  },
-  {
-   "text": "追根究底，眼見為憑",
-   "type": "headline",
-   "tags": [
-    "deep",
-    "empirical",
-    "critical"
-   ],
-   "meaning": "凡事要問到最底層的原因，而且親眼看到才相信。",
-   "fit": "不接受表面說法，非要查清楚、驗過才點頭的人。"
-  },
-  {
-   "text": "工欲善其事，必先利其器",
-   "type": "headline",
-   "tags": [
-    "system",
-    "pragmatic"
-   ],
-   "meaning": "想把事情做好，要先把工具準備好。",
-   "fit": "動手前先把工具和流程打點好的人。"
-  },
-  {
-   "text": "紙上得來終覺淺，絕知此事要躬行",
-   "type": "headline",
-   "tags": [
-    "empirical",
-    "pragmatic"
-   ],
-   "meaning": "書上讀來的總是不夠深，要真正懂一件事得親自去做。",
-   "fit": "不只看資料，一定要自己試過才算懂的人。"
-  },
-  {
-   "text": "學而不思則罔，思而不學則殆",
-   "type": "headline",
-   "tags": [
-    "deep",
-    "critical"
-   ],
-   "meaning": "只讀書不思考會迷惘，只空想不讀書會出問題。",
-   "fit": "讀了東西一定會自己想過一遍、也會回頭查資料的人。"
-  },
-  {
-   "text": "盡信書，則不如無書",
-   "type": "headline",
-   "tags": [
-    "critical",
-    "independent"
-   ],
-   "meaning": "書上寫的全部照單全收，還不如沒有書。",
-   "fit": "不迷信權威說法，會自己判斷真假的人。"
-  },
-  {
-   "text": "千里之行，始於足下",
-   "type": "headline",
-   "tags": [
-    "gradual",
-    "pragmatic"
-   ],
-   "meaning": "再遠的路也是從腳下第一步開始走。",
-   "fit": "不空談大目標，先把眼前第一步做好的人。"
-  },
-  {
-   "text": "路漫漫其修遠兮，吾將上下而求索",
-   "type": "headline",
-   "tags": [
-    "explore",
-    "persistent",
-    "deep"
-   ],
-   "meaning": "路又長又遠，我還是會上上下下不停地去追尋。",
-   "fit": "對想弄懂的事一直找答案、不怕路遠的人。"
-  },
-  {
-   "text": "問渠那得清如許？為有源頭活水來",
-   "type": "headline",
-   "tags": [
-    "explore",
-    "deep"
-   ],
-   "meaning": "池水為什麼這麼清？因為源頭一直有新的活水流進來。",
-   "fit": "一直在吸收新東西，讓自己保持清楚靈活的人。"
-  },
-  {
-   "text": "不識廬山真面目，只緣身在此山中",
-   "type": "headline",
-   "tags": [
-    "critical",
-    "vision"
-   ],
-   "meaning": "看不清廬山的全貌，是因為自己就站在山裡面。",
-   "fit": "知道要退一步看全局，不被眼前角度綁住的人。"
-  },
-  {
-   "text": "欲窮千里目，更上一層樓",
-   "type": "headline",
-   "tags": [
-    "driven",
-    "vision"
-   ],
-   "meaning": "想看得更遠，就要再往上爬一層樓。",
-   "fit": "不滿足於現在的位置，一直想再往上看更遠的人。"
-  },
-  {
-   "text": "長風破浪會有時，直掛雲帆濟滄海",
-   "type": "headline",
-   "tags": [
-    "driven",
-    "persistent"
-   ],
-   "meaning": "總有一天會乘風破浪，掛起船帆橫渡大海。",
-   "fit": "相信自己終究會闖出一片天、一路往前衝的人。"
-  },
-  {
-   "text": "天生我材必有用，千金散盡還復來",
-   "type": "headline",
-   "tags": [
-    "generous",
-    "chill"
-   ],
-   "meaning": "老天生了我一定有用處，錢花光了還會再賺回來。",
-   "fit": "對自己有信心、花錢不小氣，也不為得失煩惱的人。"
-  },
-  {
-   "text": "人生得意須盡歡，莫使金樽空對月",
-   "type": "headline",
-   "tags": [
-    "present",
-    "generous",
-    "freedom"
-   ],
-   "meaning": "人生開心的時候就該盡情享受，別讓酒杯空著對月亮。",
-   "fit": "懂得把握當下、好好享受生活的人。"
-  },
-  {
-   "text": "行到水窮處，坐看雲起時",
-   "type": "headline",
-   "tags": [
-    "chill",
-    "let_go",
-    "improvise"
-   ],
-   "meaning": "走到水的盡頭沒路了，就坐下來看雲慢慢升起。",
-   "fit": "遇到死路不慌，換個心情等下一個機會的人。"
-  },
-  {
-   "text": "採菊東籬下，悠然見南山",
-   "type": "headline",
-   "tags": [
-    "laid_back",
-    "chill"
-   ],
-   "meaning": "在東邊籬笆下採菊花，抬頭悠閒地看見南山。",
-   "fit": "過得悠哉、不跟人爭，享受平淡日子的人。"
-  },
-  {
-   "text": "竹杖芒鞋輕勝馬，誰怕？一蓑煙雨任平生",
-   "type": "headline",
-   "tags": [
-    "freedom",
-    "chill",
-    "casual"
-   ],
-   "meaning": "拄著竹杖穿草鞋比騎馬還輕快，怕什麼？披一件蓑衣就這樣過一生。",
-   "fit": "輕裝自在、不怕風雨，日子照自己步調過的人。"
-  },
-  {
-   "text": "山重水複疑無路，柳暗花明又一村",
-   "type": "headline",
-   "tags": [
-    "persistent",
-    "explore"
-   ],
-   "meaning": "山水重重以為沒路了，轉個彎又看到一個村子。",
-   "fit": "卡關也不放棄，再多走幾步就找到出口的人。"
-  },
-  {
-   "text": "寶劍鋒從磨礪出，梅花香自苦寒來",
-   "type": "headline",
-   "tags": [
-    "persistent",
-    "craft"
-   ],
-   "meaning": "寶劍的鋒利是磨出來的，梅花的香是熬過寒冬才有的。",
-   "fit": "肯吃苦磨練，相信好東西都是熬出來的人。"
-  },
-  {
-   "text": "三人行，必有我師焉",
-   "type": "headline",
-   "tags": [
-    "agreeable",
-    "explore"
-   ],
-   "meaning": "幾個人走在一起，裡面一定有值得我學習的人。",
-   "fit": "放得下身段，願意跟身邊每個人學的人。"
-  },
-  {
-   "text": "己所不欲，勿施於人",
-   "type": "headline",
-   "tags": [
-    "tactful",
-    "altruistic"
-   ],
-   "meaning": "自己不想要的，就不要加在別人身上。",
-   "fit": "做事會先想對方感受、不為難別人的人。"
-  },
-  {
-   "text": "不以物喜，不以己悲",
-   "type": "headline",
-   "tags": [
-    "chill",
-    "let_go"
-   ],
-   "meaning": "不因為外在得失高興，也不因為自己的處境難過。",
-   "fit": "心情穩定、得失看得開的人。"
-  },
-  {
-   "text": "非淡泊無以明志，非寧靜無以致遠",
-   "type": "headline",
-   "tags": [
-    "laid_back",
-    "vision"
-   ],
-   "meaning": "不看淡名利就看不清志向，心不靜就走不遠。",
-   "fit": "不追名利、心定得下來，所以走得長遠的人。"
-  },
-  {
-   "text": "運籌帷幄之中，決勝千里之外",
-   "type": "headline",
-   "tags": [
-    "scheming",
-    "vision",
-    "lead"
-   ],
-   "meaning": "在帳篷裡籌畫策略，就能決定千里外戰場的勝負。",
-   "fit": "不動聲色就把全局算好、在幕後掌控結果的人。"
-  },
-  {
-   "text": "知己知彼，百戰不殆",
-   "type": "headline",
-   "tags": [
-    "scheming",
-    "logical",
-    "calculating"
-   ],
-   "meaning": "了解自己也了解對手，打再多仗都不會輸。",
-   "fit": "出手前先把雙方底細摸清楚的人。"
-  },
-  {
-   "text": "上善若水，水善利萬物而不爭",
-   "type": "headline",
-   "tags": [
-    "altruistic",
-    "laid_back",
-    "agreeable"
-   ],
-   "meaning": "最好的品格像水一樣，滋養萬物卻不跟誰爭。",
-   "fit": "默默幫人、不搶功也不跟人計較的人。"
-  },
-  {
-   "text": "天下大事，必作於細",
-   "type": "headline",
-   "tags": [
-    "craft",
-    "perfection"
-   ],
-   "meaning": "天下的大事，一定是從細節做起的。",
-   "fit": "相信細節決定成敗、每個小地方都不放過的人。"
-  },
-  {
-   "text": "少則得，多則惑",
-   "type": "headline",
-   "tags": [
-    "minimal",
-    "enough"
-   ],
-   "meaning": "東西少反而有收穫，東西多反而會迷惑。",
-   "fit": "懂得取捨、只留真正需要的東西的人。"
-  },
-  {
-   "text": "天行健，君子以自強不息",
-   "type": "headline",
-   "tags": [
-    "driven",
-    "persistent",
-    "discipline"
-   ],
-   "meaning": "天體運行從不停歇，人也要像這樣不斷努力向上。",
-   "fit": "自我要求高、每天都在往前推進的人。"
-  },
-  {
-   "text": "海納百川，有容乃大",
-   "type": "headline",
-   "tags": [
-    "maximal",
-    "agreeable"
-   ],
-   "meaning": "大海能容納所有河流，有包容心才能成就大格局。",
-   "fit": "心胸寬、什麼想法都願意收進來的人。"
-  },
-  {
-   "text": "台上一分鐘，台下十年功",
-   "type": "headline",
-   "tags": [
-    "craft",
-    "discipline"
-   ],
-   "meaning": "台上表演的一分鐘，是台下練了十年的成果。",
-   "fit": "肯在看不到的地方下苦功、練到熟透的人。"
-  },
-  {
-   "text": "慢工出細活",
-   "type": "headline",
-   "tags": [
-    "craft",
-    "perfection"
-   ],
-   "meaning": "慢慢做才能做出精細的東西。",
-   "fit": "不趕工、願意花時間把細節磨好的人。"
-  },
-  {
-   "text": "讀萬卷書，行萬里路",
-   "type": "headline",
-   "tags": [
-    "explore",
-    "maximal",
-    "empirical"
-   ],
-   "meaning": "要讀很多書，也要走很多路親眼看世界。",
-   "fit": "書要讀、地方也要親自去走一趟的人。"
-  },
-  {
-   "text": "世事洞明皆學問，人情練達即文章",
-   "type": "headline",
-   "tags": [
-    "social",
-    "tactful"
-   ],
-   "meaning": "看懂世事就是學問，懂得人情世故就是一篇好文章。",
-   "fit": "很會看場合、懂人情，跟誰都處得來的人。"
-  },
-  {
-   "text": "文章本天成，妙手偶得之",
-   "type": "headline",
-   "tags": [
-    "intuition",
-    "creative"
-   ],
-   "meaning": "好文章本來就存在，是高手靈感一來偶然寫出來的。",
-   "fit": "靠靈感和直覺，常常突然冒出好點子的人。"
-  },
-  {
-   "text": "凡事預則立，不預則廢",
-   "type": "headline",
-   "tags": [
-    "vision",
-    "discipline",
-    "system"
-   ],
-   "meaning": "做任何事事先準備就會成功，沒準備就會失敗。",
-   "fit": "事情還沒開始就先把計畫排好的人。"
-  },
-  {
-   "text": "人無遠慮，必有近憂",
-   "type": "headline",
-   "tags": [
-    "vision",
-    "discipline"
-   ],
-   "meaning": "人如果不考慮長遠，眼前很快就會有麻煩。",
-   "fit": "做決定前會多想幾步、先替以後打算的人。"
-  },
-  {
-   "text": "言必信，行必果",
-   "type": "headline",
-   "tags": [
-    "decisive",
-    "discipline",
-    "direct"
-   ],
-   "meaning": "說話一定守信用，做事一定做到底。",
-   "fit": "說到做到、答應的事一定完成的人。"
-  },
-  {
-   "text": "溫故而知新",
-   "type": "headline",
-   "tags": [
-    "familiar",
-    "gradual"
-   ],
-   "meaning": "複習學過的東西，就能從中得到新的體會。",
-   "fit": "喜歡把熟悉的東西反覆琢磨、越磨越懂的人。"
-  },
-  {
-   "text": "有朋自遠方來，不亦樂乎",
-   "type": "headline",
-   "tags": [
-    "social",
-    "generous"
-   ],
-   "meaning": "有朋友從遠方來看我，不是很開心嗎？",
-   "fit": "好客、喜歡朋友來往，熱情招待的人。"
-  },
-  {
-   "text": "海內存知己，天涯若比鄰",
-   "type": "headline",
-   "tags": [
-    "social",
-    "emotional"
-   ],
-   "meaning": "只要世上有知心朋友，就算遠在天邊也像鄰居一樣近。",
-   "fit": "重感情、朋友再遠都放在心上的人。"
-  },
-  {
-   "text": "千磨萬擊還堅勁，任爾東西南北風",
-   "type": "headline",
-   "tags": [
-    "persistent",
-    "independent"
-   ],
-   "meaning": "經過千萬次的打磨還是一樣堅挺，隨便風從哪裡吹來。",
-   "fit": "立場穩、不隨外界動搖，一路堅持的人。"
-  },
-  {
-   "text": "出淤泥而不染，濯清漣而不妖",
-   "type": "headline",
-   "tags": [
-    "taste",
-    "open"
-   ],
-   "meaning": "從淤泥長出來卻不沾污，在清水裡洗過也不顯得妖豔。",
-   "fit": "身處複雜環境也保持乾淨、有自己格調的人。"
-  },
-  {
-   "text": "斯是陋室，惟吾德馨",
-   "type": "headline",
-   "tags": [
-    "utilitarian",
-    "laid_back"
-   ],
-   "meaning": "這雖然是簡陋的屋子，但因為主人品德好就顯得芬芳。",
-   "fit": "不在乎外在排場，重內在多於外表的人。"
-  },
-  {
-   "text": "沉舟側畔千帆過，病樹前頭萬木春",
-   "type": "headline",
-   "tags": [
-    "disrupt",
-    "let_go"
-   ],
-   "meaning": "沉船旁邊有千艘船駛過，枯樹前面有萬棵樹發芽。",
-   "fit": "相信舊的過去了新的會來，放得下也敢重來的人。"
-  },
-  {
-   "text": "江山代有才人出，各領風騷數百年",
-   "type": "headline",
-   "tags": [
-    "disrupt",
-    "creative"
-   ],
-   "meaning": "每個時代都有新的人才冒出來，各自引領風潮好幾百年。",
-   "fit": "不迷信前人，相信新做法能開出新局的人。"
-  },
-  {
-   "text": "熟讀唐詩三百首，不會吟詩也會吟",
-   "type": "headline",
-   "tags": [
-    "familiar",
-    "gradual"
-   ],
-   "meaning": "把唐詩三百首讀熟了，原本不會寫詩的人也能寫上幾句。",
-   "fit": "相信熟能生巧、反覆練習就會上手的人。"
-  },
-  {
-   "text": "留得青山在，不怕沒柴燒",
-   "type": "headline",
-   "tags": [
-    "let_go",
-    "vision"
-   ],
-   "meaning": "只要青山還在，就不怕以後沒有柴可以燒。",
-   "fit": "懂得先保住根本，該退的時候就退的人。"
-  },
-  {
-   "text": "塞翁失馬，焉知非福",
-   "type": "headline",
-   "tags": [
-    "chill",
-    "let_go"
-   ],
-   "meaning": "老翁丟了馬，誰知道會不會是好事？",
-   "fit": "遇到壞事也往好處想、不鑽牛角尖的人。"
-  },
-  {
-   "text": "車到山前必有路，船到橋頭自然直",
-   "type": "headline",
-   "tags": [
-    "improvise",
-    "chill",
-    "casual"
-   ],
-   "meaning": "車開到山前自然有路，船到了橋邊自然會轉正。",
-   "fit": "不過度擔心，相信到時候自然有辦法的人。"
-  },
-  {
-   "text": "兵來將擋，水來土掩",
-   "type": "headline",
-   "tags": [
-    "improvise",
-    "decisive"
-   ],
-   "meaning": "敵兵來了就派將去擋，洪水來了就用土去堵。",
-   "fit": "遇到什麼狀況就當場應對、從不慌張的人。"
-  },
-  {
-   "text": "天下沒有白吃的午餐",
-   "type": "headline",
-   "tags": [
-    "calculating",
-    "pragmatic"
-   ],
-   "meaning": "世上沒有不用付出代價就能得到的好處。",
-   "fit": "看到好康會先想代價在哪裡、不容易被騙的人。"
-  },
-  {
-   "text": "千里馬常有，而伯樂不常有",
-   "type": "headline",
-   "tags": [
-    "intuition",
-    "lead"
-   ],
-   "meaning": "好馬常常有，但能認出好馬的人卻不常有。",
-   "fit": "看人很準，懂得發掘別人潛力的人。"
-  },
-  {
-   "text": "大膽假設，小心求證",
-   "type": "headline",
-   "tags": [
-    "empirical",
-    "creative",
-    "critical"
-   ],
-   "meaning": "想法可以大膽提出，但要小心找證據證明。",
-   "fit": "點子很敢想，但一定拿證據驗過才下結論的人。"
-  },
-  {
-   "text": "打破砂鍋問到底",
-   "type": "headline",
-   "tags": [
-    "deep",
-    "persistent"
-   ],
-   "meaning": "像把砂鍋打破一樣，一路問到最底。",
-   "fit": "有疑問就一直問、問到完全弄懂為止的人。"
-  },
-  {
-   "text": "百聞不如一見",
-   "type": "headline",
-   "tags": [
-    "empirical",
-    "explore"
-   ],
-   "meaning": "聽別人講一百次，不如自己親眼看一次。",
-   "fit": "寧可自己跑去看，也不只聽別人講的人。"
-  },
-  {
-   "text": "坐而言，不如起而行",
-   "type": "headline",
-   "tags": [
-    "pragmatic",
-    "decisive"
-   ],
-   "meaning": "坐著空談，不如站起來動手做。",
-   "fit": "想到就動手、不愛空談的人。"
-  },
-  {
-   "text": "一鼓作氣，一氣呵成",
-   "type": "headline",
-   "tags": [
-    "fast",
-    "intense"
-   ],
-   "meaning": "趁著一開始的氣勢衝下去，中間不停頓一口氣做完。",
-   "fit": "趁一股氣勢一口氣衝完、不拖拖拉拉的人。"
-  },
-  {
-   "text": "不入虎穴，焉得虎子",
-   "type": "headline",
-   "tags": [
-    "explore",
-    "driven"
-   ],
-   "meaning": "不進老虎的洞，怎麼抓得到小老虎。",
-   "fit": "敢冒險闖進陌生領域、想拿到成果的人。"
-  },
-  {
-   "text": "雖千萬人，吾往矣",
-   "type": "headline",
-   "tags": [
-    "independent",
-    "critical",
-    "decisive"
-   ],
-   "meaning": "就算有千萬人反對，我也照樣往前走。",
-   "fit": "認定對的事，就算大家反對也堅持去做的人。"
-  },
-  {
-   "text": "三個臭皮匠，勝過一個諸葛亮",
-   "type": "headline",
-   "tags": [
-    "social",
-    "support",
-    "agreeable"
-   ],
-   "meaning": "幾個普通人一起想辦法，能勝過一個聰明人。",
-   "fit": "相信團隊合作、喜歡大家一起動腦的人。"
-  },
-  {
-   "text": "窮則獨善其身，達則兼善天下",
-   "type": "headline",
-   "tags": [
-    "self_first",
-    "vision"
-   ],
-   "meaning": "不得志時先把自己顧好，得志了再去照顧天下人。",
-   "fit": "先把自己站穩，有餘力再去幫別人的人。"
-  },
-  {
-   "text": "不在其位，不謀其政",
-   "type": "headline",
-   "tags": [
-    "self_first",
-    "support"
-   ],
-   "meaning": "不在那個職位上，就不去插手那個職位的事。",
-   "fit": "守好自己的分內事、不越界插手別人工作的人。"
-  },
-  {
-   "text": "量力而為，適可而止",
-   "type": "headline",
-   "tags": [
-    "self_first",
-    "enough"
-   ],
-   "meaning": "照自己的能力去做，做到剛好就停。",
-   "fit": "清楚自己的極限，不硬撐也不貪多的人。"
-  },
-  {
-   "text": "深藏不露，謀定後動",
-   "type": "headline",
-   "tags": [
-    "scheming",
-    "calculating"
-   ],
-   "meaning": "把本事藏起來不外露，想好計策才行動。",
-   "fit": "不急著表態，先把棋步想清楚再出手的人。"
-  },
-  {
-   "text": "靜如處子，動如脫兔",
-   "type": "headline",
-   "tags": [
-    "decisive",
-    "fast"
-   ],
-   "meaning": "靜下來像閨中少女一樣安靜，一動起來像逃跑的兔子一樣快。",
-   "fit": "平常低調沉穩，該出手時又快又準的人。"
-  },
-  {
-   "text": "打開天窗說亮話",
-   "type": "headline",
-   "tags": [
-    "direct",
-    "open"
-   ],
-   "meaning": "把事情攤開來，直接講清楚。",
-   "fit": "有話直接說、不喜歡拐彎抹角的人。"
-  },
-  {
-   "text": "言簡意賅，開門見山",
-   "type": "headline",
-   "tags": [
-    "direct",
-    "minimal"
-   ],
-   "meaning": "話不多但意思完整，一開口就講重點。",
-   "fit": "講話簡短、直接切入重點的人。"
-  },
-  {
-   "text": "老馬識途，駕輕就熟",
-   "type": "headline",
-   "tags": [
-    "familiar",
-    "empirical"
-   ],
-   "meaning": "老馬認得路，熟悉的事做起來輕鬆順手。",
-   "fit": "經驗豐富，熟門熟路做起來特別穩的人。"
-  },
-  {
-   "text": "按部就班，穩紮穩打",
-   "type": "headline",
-   "tags": [
-    "familiar",
-    "gradual",
-    "discipline"
-   ],
-   "meaning": "照著步驟一步一步來，每一步都踩穩。",
-   "fit": "不求快、不跳步，照順序把事做紮實的人。"
-  },
-  {
-   "text": "知足常樂，順其自然",
-   "type": "headline",
-   "tags": [
-    "enough",
-    "laid_back"
-   ],
-   "meaning": "知道滿足就常常快樂，事情就讓它自然發展。",
-   "fit": "不貪多、不強求，日子過得滿足的人。"
-  },
-  {
-   "text": "不拘小節，落落大方",
-   "type": "headline",
-   "tags": [
-    "casual",
-    "generous"
-   ],
-   "meaning": "不在意小細節，態度自然大方。",
-   "fit": "個性爽朗、不拘泥小事的人。"
-  },
-  {
-   "text": "從心所欲，不踰矩",
-   "type": "headline",
-   "tags": [
-    "freedom",
-    "casual"
-   ],
-   "meaning": "隨著心意做事，卻不會超出規矩。",
-   "fit": "活得隨性自在，但心裡自有分寸的人。"
-  },
-  {
-   "text": "不為五斗米折腰",
-   "type": "headline",
-   "tags": [
-    "freedom",
-    "independent"
-   ],
-   "meaning": "不為了一點薪水就低頭討好別人。",
-   "fit": "有骨氣、不為了小利委屈自己的人。"
-  },
-  {
-   "text": "樸實無華，物盡其用",
-   "type": "headline",
-   "tags": [
-    "utilitarian",
-    "minimal"
-   ],
-   "meaning": "樸素不花俏，每樣東西都用到最徹底。",
-   "fit": "重實用不重外表，東西用到壞才換的人。"
-  },
-  {
-   "text": "兼容並蓄，博採眾長",
-   "type": "headline",
-   "tags": [
-    "maximal",
-    "agreeable"
-   ],
-   "meaning": "不同的東西都能包容收下，吸收各家的長處。",
-   "fit": "什麼都願意試、各家優點都想收進來的人。"
-  },
-  {
-   "text": "韓信點兵，多多益善",
-   "type": "headline",
-   "tags": [
-    "maximal",
-    "lead"
-   ],
-   "meaning": "韓信帶兵，兵越多越好。",
-   "fit": "帶得動大場面，選項和人手越多越能發揮的人。"
-  },
-  {
-   "text": "寧缺勿濫，精益求精",
-   "type": "headline",
-   "tags": [
-    "taste",
-    "perfection"
-   ],
-   "meaning": "寧可缺著，也不拿差的來湊數，好了還要更好。",
-   "fit": "沒有夠好的寧可不要，有了還想再改更好的人。"
-  },
-  {
-   "text": "快刀斬亂麻",
-   "type": "headline",
-   "tags": [
-    "fast",
-    "decisive"
-   ],
-   "meaning": "用快刀一下斬斷亂成一團的麻。",
-   "fit": "遇到複雜難題，乾脆俐落一刀解決的人。"
-  },
-  {
-   "text": "拿得起，放得下",
-   "type": "headline",
-   "tags": [
-    "let_go",
-    "decisive"
-   ],
-   "meaning": "該承擔就承擔，該放手就放手。",
-   "fit": "做事敢扛，該放下時也不拖泥帶水的人。"
-  },
-  {
-   "text": "小心駛得萬年船",
-   "type": "headline",
-   "tags": [
-    "familiar",
-    "vision"
-   ],
-   "meaning": "小心駕駛，船才能用上一萬年。",
-   "fit": "做事謹慎、寧可多確認一次的人。"
-  },
-  {
-   "text": "深思熟慮，謹言慎行",
-   "type": "headline",
-   "tags": [
-    "tactful",
-    "logical"
-   ],
-   "meaning": "反覆仔細思考，說話做事都很小心。",
-   "fit": "想清楚才開口、才行動的人。"
-  },
-  {
-   "text": "人非草木，孰能無情",
-   "type": "headline",
-   "tags": [
-    "emotional",
-    "open"
-   ],
-   "meaning": "人不是草木，怎麼可能沒有感情。",
-   "fit": "真性情、喜怒哀樂不藏的人。"
-  },
-  {
-   "text": "運用之妙，存乎一心",
-   "type": "headline",
-   "tags": [
-    "intuition",
-    "improvise"
-   ],
-   "meaning": "方法要用得巧妙，全看當下怎麼靈活判斷。",
-   "fit": "不死守公式，靠臨場直覺把方法用活的人。"
-  },
-  {
-   "text": "見微知著，心領神會",
-   "type": "headline",
-   "tags": [
-    "intuition",
-    "deep"
-   ],
-   "meaning": "從小地方就看出大方向，一點就通。",
-   "fit": "觀察力敏銳，別人沒講完就懂了的人。"
-  },
-  {
-   "text": "條理分明，就事論事",
-   "type": "headline",
-   "tags": [
-    "logical",
-    "direct"
-   ],
-   "meaning": "講事情有條有理，只針對事情本身討論。",
-   "fit": "講道理、對事不對人的人。"
-  },
-  {
-   "text": "差之毫釐，謬以千里",
-   "type": "headline",
-   "tags": [
-    "perfection",
-    "logical"
-   ],
-   "meaning": "開頭差一點點，最後就會錯得很遠。",
-   "fit": "對細節很較真，知道小誤差會釀成大錯的人。"
-  },
-  {
-   "text": "授人以魚，不如授人以漁",
-   "type": "headline",
-   "tags": [
-    "system",
-    "altruistic"
-   ],
-   "meaning": "送人魚吃，不如教人怎麼釣魚。",
-   "fit": "喜歡把方法教給人，讓人以後自己來的人。"
-  },
-  {
-   "text": "綱舉目張，有條不紊",
-   "type": "headline",
-   "tags": [
-    "system",
-    "logical"
-   ],
-   "meaning": "抓住大綱，細節就跟著理順，做事有條理不亂。",
-   "fit": "先抓重點架構，再把細節排得井井有條的人。"
-  },
-  {
-   "text": "求人不如求己",
-   "type": "headline",
-   "tags": [
-    "independent",
-    "self_first"
-   ],
-   "meaning": "靠別人不如靠自己。",
-   "fit": "習慣自己想辦法、自己的事自己扛的人。"
-  },
-  {
-   "text": "吟安一個字，撚斷數莖鬚",
-   "type": "headline",
-   "tags": [
-    "hesitant",
-    "perfection",
-    "craft"
-   ],
-   "meaning": "為了把一個字擺妥當，想到把好幾根鬍子都撚斷了。",
-   "fit": "一個用詞、一個決定都要來回想很多遍才肯定案的人。"
-  },
-  {
-   "text": "兩利相權取其重，兩害相權取其輕",
-   "type": "headline",
-   "tags": [
-    "hesitant",
-    "calculating",
-    "logical"
-   ],
-   "meaning": "兩個好處擺一起選大的，兩個壞處擺一起選小的。",
-   "fit": "碰到選擇會把每條路的好壞放上天平，反覆比過才決定的人。"
-  },
-  {
-   "text": "安而後能慮，慮而後能得",
-   "type": "headline",
-   "tags": [
-    "hesitant",
-    "chill"
-   ],
-   "meaning": "心安定下來才能仔細思量，仔細思量過才會有收穫。",
-   "fit": "不急著下決定，先沉住氣把事情想透的人。"
-  },
-  {
-   "text": "花開堪折直須折，莫待無花空折枝",
-   "type": "headline",
-   "tags": [
-    "present",
-    "decisive"
-   ],
-   "meaning": "花開了能摘就趕快摘，別等花謝了只剩空枝。",
-   "fit": "機會在眼前就先抓住、不等以後的人。"
-  },
-  {
-   "text": "偷得浮生半日閒",
-   "type": "headline",
-   "tags": [
-    "present",
-    "chill"
-   ],
-   "meaning": "在忙碌的日子裡偷到半天空閒。",
-   "fit": "再忙也會留一段時間給自己放鬆的人。"
-  },
-  {
-   "text": "且將新火試新茶，詩酒趁年華",
-   "type": "headline",
-   "tags": [
-    "present",
-    "taste"
-   ],
-   "meaning": "點起新火來泡新茶，趁年輕好好享受詩和酒。",
-   "fit": "懂得趁現在好好享受生活細節的人。"
-  },
-  {
-   "text": "但願人長久，千里共嬋娟",
-   "type": "headline",
-   "tags": [
-    "emotional",
-    "social"
-   ],
-   "meaning": "只希望大家都平安長久，隔得再遠也能一起看同一個月亮。",
-   "fit": "很重感情、把身邊的人放在心上的人。"
-  },
-  {
-   "text": "身無彩鳳雙飛翼，心有靈犀一點通",
-   "type": "headline",
-   "tags": [
-    "emotional",
-    "intuition"
-   ],
-   "meaning": "身上沒有鳳凰的翅膀可以飛到對方身邊，心意卻一點就通。",
-   "fit": "跟人很有默契、一個眼神就懂對方的人。"
-  },
-  {
-   "text": "窮則變，變則通，通則久",
-   "type": "headline",
-   "tags": [
-    "disrupt",
-    "improvise"
-   ],
-   "meaning": "走到盡頭就要改變，改變了才走得通，走得通才能長久。",
-   "fit": "卡住就敢換做法，不死守舊路的人。"
-  },
-  {
-   "text": "舊的不去，新的不來",
-   "type": "headline",
-   "tags": [
-    "disrupt",
-    "let_go"
-   ],
-   "meaning": "舊東西不放掉，新東西就進不來。",
-   "fit": "捨得丟掉舊的，好讓新的進來的人。"
-  },
-  {
-   "text": "發憤忘食，樂以忘憂",
-   "type": "headline",
-   "tags": [
-    "intense",
-    "driven"
-   ],
-   "meaning": "用功起來忘了吃飯，樂在其中忘了煩惱。",
-   "fit": "一投入就停不下來、做得很開心的人。"
-  },
-  {
-   "text": "知足不辱，知止不殆",
-   "type": "headline",
-   "tags": [
-    "enough",
-    "let_go"
-   ],
-   "meaning": "懂得滿足就不會受辱，懂得適可而止就不會遇到危險。",
-   "fit": "知道夠了就停、不硬撐到底的人。"
-  },
-  {
-   "text": "天下武功，唯快不破",
-   "type": "headline",
-   "tags": [
-    "fast",
-    "decisive"
-   ],
-   "meaning": "天下所有武功，只有快是破解不了的。",
-   "fit": "相信速度就是優勢，先做先贏的人。"
-  },
-  {
-   "text": "事無不可對人言",
-   "type": "headline",
-   "tags": [
-    "open",
-    "direct"
-   ],
-   "meaning": "做過的事沒有一件是不能跟別人說的。",
-   "fit": "心裡坦蕩、做事攤在陽光下的人。"
-  },
-  {
-   "text": "將欲取之，必先予之",
-   "type": "headline",
-   "tags": [
-    "scheming",
-    "calculating"
-   ],
-   "meaning": "想要拿到什麼，要先給出去。",
-   "fit": "懂得先布局、先付出，再拿回想要的人。"
-  },
-  {
-   "text": "其身正，不令而行",
-   "type": "headline",
-   "tags": [
-    "lead",
-    "discipline"
-   ],
-   "meaning": "自己行為端正，不用下命令別人也會跟著做。",
-   "fit": "靠自己做給大家看來帶人的人。"
-  },
-  {
-   "text": "單絲不成線，獨木不成林",
-   "type": "headline",
-   "tags": [
-    "support",
-    "social"
-   ],
-   "meaning": "一根絲搓不成線，一棵樹成不了樹林。",
-   "fit": "相信大家一起才做得成事、樂意配合的人。"
-  },
-  {
-   "text": "追根究底",
-   "type": "keyword",
-   "tags": [
-    "deep",
-    "critical",
-    "persistent"
-   ],
-   "meaning": "追問事情的根源，一定要查到最底層。",
-   "fit": "不接受表面答案，非要找到真正原因的人。"
-  },
-  {
-   "text": "眼見為憑",
-   "type": "keyword",
-   "tags": [
-    "empirical",
-    "critical"
-   ],
-   "meaning": "親眼看到的才算數。",
-   "fit": "要看到實際證據才肯相信的人。"
-  },
-  {
-   "text": "一勞永逸",
-   "type": "keyword",
-   "tags": [
-    "system",
-    "vision"
-   ],
-   "meaning": "辛苦一次，以後就永遠省事。",
-   "fit": "寧可現在多花工夫，也要讓以後不用再重做的人。"
-  },
-  {
-   "text": "鞭辟入裡",
-   "type": "keyword",
-   "tags": [
-    "deep",
-    "logical"
-   ],
-   "meaning": "分析得非常透徹，直達核心。",
-   "fit": "講道理能一路講到核心的人。"
-  },
-  {
-   "text": "知足常樂",
-   "type": "keyword",
-   "tags": [
-    "enough",
-    "chill",
-    "laid_back"
-   ],
-   "meaning": "知道滿足，就能常常快樂。",
-   "fit": "不貪多、容易滿足的人。"
-  },
-  {
-   "text": "學以致用",
-   "type": "keyword",
-   "tags": [
-    "enough",
-    "pragmatic",
-    "utilitarian"
-   ],
-   "meaning": "學到的東西拿來實際應用。",
-   "fit": "學東西是為了拿來用的人。"
-  },
-  {
-   "text": "見好就收",
-   "type": "keyword",
-   "tags": [
-    "enough",
-    "let_go",
-    "calculating"
-   ],
-   "meaning": "情況好的時候就適時收手。",
-   "fit": "懂得在最好的時候停下來的人。"
-  },
-  {
-   "text": "觸類旁通",
-   "type": "keyword",
-   "tags": [
-    "explore",
-    "creative"
-   ],
-   "meaning": "懂了一件事，就能類推到相關的事。",
-   "fit": "學一樣東西能聯想到很多領域的人。"
-  },
-  {
-   "text": "博覽群書",
-   "type": "keyword",
-   "tags": [
-    "maximal",
-    "deep"
-   ],
-   "meaning": "廣泛閱讀各種書。",
-   "fit": "什麼書都讀、肚子裡很有料的人。"
-  },
-  {
-   "text": "按部就班",
-   "type": "keyword",
-   "tags": [
-    "familiar",
-    "discipline",
-    "gradual"
-   ],
-   "meaning": "照著步驟和順序一步一步做。",
-   "fit": "做事照順序來、不亂跳步的人。"
-  },
-  {
-   "text": "駕輕就熟",
-   "type": "keyword",
-   "tags": [
-    "familiar",
-    "fast"
-   ],
-   "meaning": "對熟悉的事做起來輕鬆順手。",
-   "fit": "在熟悉的領域做事又快又穩的人。"
-  },
-  {
-   "text": "老馬識途",
-   "type": "keyword",
-   "tags": [
-    "familiar",
-    "empirical"
-   ],
-   "meaning": "有經驗的人熟悉門路。",
-   "fit": "經驗老到、知道路怎麼走的人。"
-  },
-  {
-   "text": "一針見血",
-   "type": "keyword",
-   "tags": [
-    "critical",
-    "direct"
-   ],
-   "meaning": "一句話就說中要害。",
-   "fit": "說話直接戳中問題核心的人。"
-  },
-  {
-   "text": "不落俗套",
-   "type": "keyword",
-   "tags": [
-    "critical",
-    "creative",
-    "taste"
-   ],
-   "meaning": "不走一般人常走的老套路。",
-   "fit": "不跟流行、有自己想法和品味的人。"
-  },
-  {
-   "text": "從善如流",
-   "type": "keyword",
-   "tags": [
-    "agreeable",
-    "support"
-   ],
-   "meaning": "聽到好的意見就馬上接受。",
-   "fit": "願意聽別人建議、好的就照做的人。"
-  },
-  {
-   "text": "平易近人",
-   "type": "keyword",
-   "tags": [
-    "agreeable",
-    "social"
-   ],
-   "meaning": "態度親切，容易親近。",
-   "fit": "沒有架子、讓人很好相處的人。"
-  },
-  {
-   "text": "求同存異",
-   "type": "keyword",
-   "tags": [
-    "agreeable",
-    "tactful"
-   ],
-   "meaning": "找出共同點，保留不同的地方。",
-   "fit": "意見不同也能找到共識、不硬吵的人。"
-  },
-  {
-   "text": "高瞻遠矚",
-   "type": "keyword",
-   "tags": [
-    "vision",
-    "lead"
-   ],
-   "meaning": "站得高、看得遠。",
-   "fit": "做決定看的是好幾年後的人。"
-  },
-  {
-   "text": "未雨綢繆",
-   "type": "keyword",
-   "tags": [
-    "vision",
-    "discipline"
-   ],
-   "meaning": "還沒下雨就先把門窗修好。",
-   "fit": "事情還沒發生就先做好準備的人。"
-  },
-  {
-   "text": "深謀遠慮",
-   "type": "keyword",
-   "tags": [
-    "vision",
-    "scheming"
-   ],
-   "meaning": "計畫周密，考慮長遠。",
-   "fit": "想得深、算得遠的人。"
-  },
-  {
-   "text": "及時行樂",
-   "type": "keyword",
-   "tags": [
-    "present",
-    "freedom",
-    "generous"
-   ],
-   "meaning": "把握當下，及時享受生活。",
-   "fit": "懂得享受眼前、不虧待自己的人。"
-  },
-  {
-   "text": "見機行事",
-   "type": "keyword",
-   "tags": [
-    "improvise",
-    "present"
-   ],
-   "meaning": "看情況變化再決定怎麼做。",
-   "fit": "會看當下時機靈活應對的人。"
-  },
-  {
-   "text": "隨機應變",
-   "type": "keyword",
-   "tags": [
-    "improvise",
-    "decisive"
-   ],
-   "meaning": "隨著情況變化靈活應對。",
-   "fit": "狀況再怎麼變都能馬上調整的人。"
-  },
-  {
-   "text": "隨遇而安",
-   "type": "keyword",
-   "tags": [
-    "casual",
-    "present",
-    "chill"
-   ],
-   "meaning": "不管到什麼環境都能安心自在。",
-   "fit": "到哪裡都能適應、不挑剔環境的人。"
-  },
-  {
-   "text": "實事求是",
-   "type": "keyword",
-   "tags": [
-    "empirical",
-    "pragmatic"
-   ],
-   "meaning": "照實際情況找出正確答案。",
-   "fit": "一切照事實和數據說話的人。"
-  },
-  {
-   "text": "有憑有據",
-   "type": "keyword",
-   "tags": [
-    "empirical",
-    "logical"
-   ],
-   "meaning": "說話做事都有證據和根據。",
-   "fit": "講話一定拿得出根據的人。"
-  },
-  {
-   "text": "親力親為",
-   "type": "keyword",
-   "tags": [
-    "independent",
-    "empirical",
-    "craft"
-   ],
-   "meaning": "每件事都親自動手做。",
-   "fit": "不假他人之手、自己做才放心的人。"
-  },
-  {
-   "text": "福至心靈",
-   "type": "keyword",
-   "tags": [
-    "intuition",
-    "improvise"
-   ],
-   "meaning": "運氣一來，腦筋也跟著靈光起來。",
-   "fit": "關鍵時刻常常靈光一現的人。"
-  },
-  {
-   "text": "權衡利弊",
-   "type": "keyword",
-   "tags": [
-    "logical",
-    "calculating",
-    "hesitant"
-   ],
-   "meaning": "比較好處和壞處再做決定。",
-   "fit": "做決定前會把得失算清楚的人。"
-  },
-  {
-   "text": "感同身受",
-   "type": "keyword",
-   "tags": [
-    "emotional",
-    "altruistic"
-   ],
-   "meaning": "別人的感受就像自己親身經歷一樣。",
-   "fit": "很能體會別人心情的人。"
-  },
-  {
-   "text": "將心比心",
-   "type": "keyword",
-   "tags": [
-    "emotional",
-    "tactful"
-   ],
-   "meaning": "拿自己的心去體會別人的心。",
-   "fit": "會站在對方立場想事情的人。"
-  },
-  {
-   "text": "精益求精",
-   "type": "keyword",
-   "tags": [
-    "perfection",
-    "craft"
-   ],
-   "meaning": "已經很好了，還要追求更好。",
-   "fit": "做好了還想再改得更好的人。"
-  },
-  {
-   "text": "一絲不苟",
-   "type": "keyword",
-   "tags": [
-    "perfection",
-    "discipline"
-   ],
-   "meaning": "連一點細節都不馬虎。",
-   "fit": "做事嚴謹、細節不放過的人。"
-  },
-  {
-   "text": "不拘小節",
-   "type": "keyword",
-   "tags": [
-    "casual",
-    "generous"
-   ],
-   "meaning": "不在意生活上的小細節。",
-   "fit": "個性大方、不計較小事的人。"
-  },
-  {
-   "text": "率性而為",
-   "type": "keyword",
-   "tags": [
-    "casual",
-    "freedom",
-    "open"
-   ],
-   "meaning": "照自己的本性去做事。",
-   "fit": "做事隨性、真實不做作的人。"
-  },
-  {
-   "text": "落落大方",
-   "type": "keyword",
-   "tags": [
-    "casual",
-    "open",
-    "generous"
-   ],
-   "meaning": "言行舉止自然大方。",
-   "fit": "個性自然、不扭捏的人。"
-  },
-  {
-   "text": "舉一反三",
-   "type": "keyword",
-   "tags": [
-    "system",
-    "explore"
-   ],
-   "meaning": "學會一件事，就能推想到其他同類的事。",
-   "fit": "會把一次經驗變成通用做法的人。"
-  },
-  {
-   "text": "以簡馭繁",
-   "type": "keyword",
-   "tags": [
-    "system",
-    "minimal"
-   ],
-   "meaning": "用簡單的方法處理複雜的事。",
-   "fit": "擅長把複雜問題變簡單的人。"
-  },
-  {
-   "text": "見招拆招",
-   "type": "keyword",
-   "tags": [
-    "improvise",
-    "decisive"
-   ],
-   "meaning": "對方出什麼招，就當場拆解應對。",
-   "fit": "遇到狀況當下就能接住的人。"
-  },
-  {
-   "text": "破釜沉舟",
-   "type": "keyword",
-   "tags": [
-    "disrupt",
-    "decisive",
-    "intense"
-   ],
-   "meaning": "斷掉退路，下定決心拚到底。",
-   "fit": "一旦決定就不留後路的人。"
-  },
-  {
-   "text": "改弦易轍",
-   "type": "keyword",
-   "tags": [
-    "disrupt",
-    "let_go"
-   ],
-   "meaning": "改變方向或做法。",
-   "fit": "發現走錯就願意換方向的人。"
-  },
-  {
-   "text": "脫胎換骨",
-   "type": "keyword",
-   "tags": [
-    "disrupt",
-    "driven"
-   ],
-   "meaning": "徹底改變，變成全新的樣子。",
-   "fit": "願意徹底翻新自己的人。"
-  },
-  {
-   "text": "推陳出新",
-   "type": "keyword",
-   "tags": [
-    "disrupt",
-    "creative"
-   ],
-   "meaning": "從舊的東西裡創造出新的。",
-   "fit": "喜歡翻新舊做法、做出新東西的人。"
-  },
-  {
-   "text": "循序漸進",
-   "type": "keyword",
-   "tags": [
-    "gradual",
-    "discipline"
-   ],
-   "meaning": "照順序一步一步往前推進。",
-   "fit": "做事一步一步來、不躁進的人。"
-  },
-  {
-   "text": "日積月累",
-   "type": "keyword",
-   "tags": [
-    "gradual",
-    "persistent"
-   ],
-   "meaning": "長時間一點一滴累積。",
-   "fit": "相信每天累積一點就會有成果的人。"
-  },
-  {
-   "text": "步步為營",
-   "type": "keyword",
-   "tags": [
-    "gradual",
-    "scheming"
-   ],
-   "meaning": "每走一步都先站穩。",
-   "fit": "做事謹慎、每一步都想好退路的人。"
-  },
-  {
-   "text": "持之以恆",
-   "type": "keyword",
-   "tags": [
-    "persistent",
-    "discipline"
-   ],
-   "meaning": "長久堅持下去，不中斷。",
-   "fit": "能把一件事長期做下去的人。"
-  },
-  {
-   "text": "無拘無束",
-   "type": "keyword",
-   "tags": [
-    "freedom",
-    "casual"
-   ],
-   "meaning": "沒有任何約束，自由自在。",
-   "fit": "討厭被綁住、喜歡自在的人。"
-  },
-  {
-   "text": "天馬行空",
-   "type": "keyword",
-   "tags": [
-    "creative",
-    "freedom"
-   ],
-   "meaning": "想法像天上的馬一樣奔放不受限制。",
-   "fit": "想像力豐富、點子很跳的人。"
-  },
-  {
-   "text": "隨心所欲",
-   "type": "keyword",
-   "tags": [
-    "freedom",
-    "intuition"
-   ],
-   "meaning": "照著自己的心意去做。",
-   "fit": "照心情和感覺走的人。"
-  },
-  {
-   "text": "當機立斷",
-   "type": "keyword",
-   "tags": [
-    "decisive",
-    "present"
-   ],
-   "meaning": "抓住時機馬上做決定。",
-   "fit": "該決定的時候不猶豫的人。"
-  },
-  {
-   "text": "雷厲風行",
-   "type": "keyword",
-   "tags": [
-    "decisive",
-    "fast",
-    "driven"
-   ],
-   "meaning": "做事像打雷颳風一樣又快又猛。",
-   "fit": "說做就做、執行力很強的人。"
-  },
-  {
-   "text": "三思而行",
-   "type": "keyword",
-   "tags": [
-    "vision",
-    "logical"
-   ],
-   "meaning": "反覆考慮過後再行動。",
-   "fit": "行動前會多想幾遍的人。"
-  },
-  {
-   "text": "深思熟慮",
-   "type": "keyword",
-   "tags": [
-    "deep",
-    "logical"
-   ],
-   "meaning": "深入而反覆地思考。",
-   "fit": "做決定前會想得很透徹的人。"
-  },
-  {
-   "text": "全力以赴",
-   "type": "keyword",
-   "tags": [
-    "driven",
-    "intense"
-   ],
-   "meaning": "用盡全部的力量去做。",
-   "fit": "一做就拿出全力的人。"
-  },
-  {
-   "text": "順其自然",
-   "type": "keyword",
-   "tags": [
-    "laid_back",
-    "let_go",
-    "chill"
-   ],
-   "meaning": "讓事情照自然的方向發展。",
-   "fit": "不強求、看得開的人。"
-  },
-  {
-   "text": "寧缺勿濫",
-   "type": "keyword",
-   "tags": [
-    "taste",
-    "perfection",
-    "minimal"
-   ],
-   "meaning": "寧可缺少，也不要隨便湊數。",
-   "fit": "寧可沒有，也不將就次等品的人。"
-  },
-  {
-   "text": "獨具慧眼",
-   "type": "keyword",
-   "tags": [
-    "taste",
-    "intuition"
-   ],
-   "meaning": "有獨到的眼光。",
-   "fit": "眼光好、看得出別人沒看到的價值的人。"
-  },
-  {
-   "text": "物盡其用",
-   "type": "keyword",
-   "tags": [
-    "utilitarian",
-    "calculating"
-   ],
-   "meaning": "讓每樣東西都發揮最大用處。",
-   "fit": "東西一定用到最徹底的人。"
-  },
-  {
-   "text": "樸實無華",
-   "type": "keyword",
-   "tags": [
-    "utilitarian",
-    "minimal"
-   ],
-   "meaning": "樸素實在，不加裝飾。",
-   "fit": "重實際、不愛花俏的人。"
-  },
-  {
-   "text": "化繁為簡",
-   "type": "keyword",
-   "tags": [
-    "minimal",
-    "system"
-   ],
-   "meaning": "把複雜的事變簡單。",
-   "fit": "擅長把複雜的東西理成簡單版本的人。"
-  },
-  {
-   "text": "去蕪存菁",
-   "type": "keyword",
-   "tags": [
-    "minimal",
-    "taste"
-   ],
-   "meaning": "去掉雜亂的部分，留下精華。",
-   "fit": "很會刪掉多餘、只留精華的人。"
-  },
-  {
-   "text": "兼容並蓄",
-   "type": "keyword",
-   "tags": [
-    "maximal",
-    "agreeable"
-   ],
-   "meaning": "把不同的東西都包容收進來。",
-   "fit": "各種想法都願意接納的人。"
-  },
-  {
-   "text": "博學多聞",
-   "type": "keyword",
-   "tags": [
-    "maximal",
-    "explore"
-   ],
-   "meaning": "學問廣、見聞多。",
-   "fit": "什麼都懂一點、見識很廣的人。"
-  },
-  {
-   "text": "博採眾長",
-   "type": "keyword",
-   "tags": [
-    "maximal",
-    "social",
-    "explore"
-   ],
-   "meaning": "廣泛吸收大家的長處。",
-   "fit": "喜歡跟不同的人學、收集各家優點的人。"
-  },
-  {
-   "text": "別出心裁",
-   "type": "keyword",
-   "tags": [
-    "creative",
-    "independent"
-   ],
-   "meaning": "想出跟別人不一樣的新點子。",
-   "fit": "喜歡想出獨特做法的人。"
-  },
-  {
-   "text": "腳踏實地",
-   "type": "keyword",
-   "tags": [
-    "pragmatic",
-    "gradual"
-   ],
-   "meaning": "做事踏實，一步一步來。",
-   "fit": "不浮誇、一步一步做實事的人。"
-  },
-  {
-   "text": "量力而為",
-   "type": "keyword",
-   "tags": [
-    "pragmatic",
-    "self_first",
-    "enough"
-   ],
-   "meaning": "照自己的能力去做。",
-   "fit": "清楚自己能做多少、不硬撐的人。"
-  },
-  {
-   "text": "精雕細琢",
-   "type": "keyword",
-   "tags": [
-    "craft",
-    "perfection"
-   ],
-   "meaning": "非常細心地雕琢打磨。",
-   "fit": "願意花時間把作品磨到完美的人。"
-  },
-  {
-   "text": "一氣呵成",
-   "type": "keyword",
-   "tags": [
-    "fast",
-    "intense"
-   ],
-   "meaning": "一口氣完成，中間不停頓。",
-   "fit": "一開工就一口氣做完的人。"
-  },
-  {
-   "text": "事半功倍",
-   "type": "keyword",
-   "tags": [
-    "fast",
-    "system",
-    "calculating"
-   ],
-   "meaning": "花一半的力氣，得到加倍的效果。",
-   "fit": "很會找省力又有效的方法的人。"
-  },
-  {
-   "text": "全神貫注",
-   "type": "keyword",
-   "tags": [
-    "craft",
-    "discipline"
-   ],
-   "meaning": "全部精神集中在一件事上。",
-   "fit": "一投入就完全沉浸進去的人。"
-  },
-  {
-   "text": "雲淡風輕",
-   "type": "keyword",
-   "tags": [
-    "chill",
-    "let_go"
-   ],
-   "meaning": "像風一樣輕、雲一樣淡，什麼都看得開。",
-   "fit": "對得失看得很淡的人。"
-  },
-  {
-   "text": "從容不迫",
-   "type": "keyword",
-   "tags": [
-    "chill",
-    "logical"
-   ],
-   "meaning": "態度鎮定，不慌不忙。",
-   "fit": "再急的事也能冷靜處理的人。"
-  },
-  {
-   "text": "心平氣和",
-   "type": "keyword",
-   "tags": [
-    "chill",
-    "tactful"
-   ],
-   "meaning": "心情平靜，態度溫和。",
-   "fit": "講話平穩、不容易動怒的人。"
-  },
-  {
-   "text": "精打細算",
-   "type": "keyword",
-   "tags": [
-    "calculating",
-    "utilitarian"
-   ],
-   "meaning": "仔細計算，花錢花時間都很精準。",
-   "fit": "花每一分錢之前都先算過的人。"
-  },
-  {
-   "text": "獨當一面",
-   "type": "keyword",
-   "tags": [
-    "independent",
-    "lead"
-   ],
-   "meaning": "能獨自負責一整塊工作。",
-   "fit": "可以一個人扛起整件事的人。"
-  },
-  {
-   "text": "一見如故",
-   "type": "keyword",
-   "tags": [
-    "social",
-    "intuition",
-    "emotional"
-   ],
-   "meaning": "第一次見面就像老朋友一樣。",
-   "fit": "跟人很快就能熟起來的人。"
-  },
-  {
-   "text": "直言不諱",
-   "type": "keyword",
-   "tags": [
-    "direct",
-    "open"
-   ],
-   "meaning": "說話直接，不避諱。",
-   "fit": "有話就說、不怕得罪人的人。"
-  },
-  {
-   "text": "開門見山",
-   "type": "keyword",
-   "tags": [
-    "direct",
-    "fast"
-   ],
-   "meaning": "一開口就直接講重點。",
-   "fit": "講話不繞圈子的人。"
-  },
-  {
-   "text": "善解人意",
-   "type": "keyword",
-   "tags": [
-    "tactful",
-    "emotional"
-   ],
-   "meaning": "很能理解別人的心意。",
-   "fit": "懂別人沒說出口的需要的人。"
-  },
-  {
-   "text": "光明磊落",
-   "type": "keyword",
-   "tags": [
-    "open",
-    "direct"
-   ],
-   "meaning": "心地坦白，行事正大光明。",
-   "fit": "做事光明正大、沒有心機的人。"
-  },
-  {
-   "text": "開誠布公",
-   "type": "keyword",
-   "tags": [
-    "open",
-    "direct",
-    "lead"
-   ],
-   "meaning": "把誠意和想法公開講出來。",
-   "fit": "有什麼都攤開來講的人。"
-  },
-  {
-   "text": "深藏不露",
-   "type": "keyword",
-   "tags": [
-    "scheming",
-    "independent"
-   ],
-   "meaning": "有本事卻不外露。",
-   "fit": "實力藏得很深、不輕易表現的人。"
-  },
-  {
-   "text": "大智若愚",
-   "type": "keyword",
-   "tags": [
-    "scheming",
-    "laid_back"
-   ],
-   "meaning": "很有智慧，表面上卻像很憨厚。",
-   "fit": "聰明但很低調、不愛表現的人。"
-  },
-  {
-   "text": "樂於助人",
-   "type": "keyword",
-   "tags": [
-    "altruistic",
-    "social"
-   ],
-   "meaning": "很樂意幫助別人。",
-   "fit": "看到別人有需要就會幫忙的人。"
-  },
-  {
-   "text": "雪中送炭",
-   "type": "keyword",
-   "tags": [
-    "altruistic",
-    "generous"
-   ],
-   "meaning": "在別人最需要的時候給予幫助。",
-   "fit": "在別人最困難時伸出援手的人。"
-  },
-  {
-   "text": "成人之美",
-   "type": "keyword",
-   "tags": [
-    "altruistic",
-    "support"
-   ],
-   "meaning": "幫助別人完成好事。",
-   "fit": "樂於幫別人圓夢、成全別人的人。"
-  },
-  {
-   "text": "獨善其身",
-   "type": "keyword",
-   "tags": [
-    "self_first",
-    "independent"
-   ],
-   "meaning": "先把自己的品行和生活顧好。",
-   "fit": "先把自己顧好、不隨波逐流的人。"
-  },
-  {
-   "text": "知所進退",
-   "type": "keyword",
-   "tags": [
-    "self_first",
-    "let_go",
-    "tactful"
-   ],
-   "meaning": "知道什麼時候該前進、什麼時候該退。",
-   "fit": "懂得拿捏分寸、該退就退的人。"
-  },
-  {
-   "text": "愛惜羽毛",
-   "type": "keyword",
-   "tags": [
-    "self_first",
-    "taste"
-   ],
-   "meaning": "珍惜自己的名聲。",
-   "fit": "很在意自己的名聲和格調的人。"
-  },
-  {
-   "text": "以身作則",
-   "type": "keyword",
-   "tags": [
-    "lead",
-    "discipline"
-   ],
-   "meaning": "用自己的行為做大家的榜樣。",
-   "fit": "要求別人之前先要求自己的人。"
-  },
-  {
-   "text": "鼎力相助",
-   "type": "keyword",
-   "tags": [
-    "support",
-    "altruistic"
-   ],
-   "meaning": "盡全力幫忙。",
-   "fit": "朋友有事一定全力相挺的人。"
-  },
-  {
-   "text": "守望相助",
-   "type": "keyword",
-   "tags": [
-    "support",
-    "social"
-   ],
-   "meaning": "彼此照應、互相幫忙。",
-   "fit": "跟身邊的人互相照應的人。"
-  },
-  {
-   "text": "鍥而不捨",
-   "type": "keyword",
-   "tags": [
-    "persistent",
-    "driven"
-   ],
-   "meaning": "不停地刻下去，不肯放棄。",
-   "fit": "認定的事一路堅持到底的人。"
-  },
-  {
-   "text": "運籌帷幄",
-   "type": "keyword",
-   "tags": [
-    "scheming",
-    "lead"
-   ],
-   "meaning": "在幕後籌畫策略。",
-   "fit": "在幕後把全局算好的人。"
-  },
-  {
-   "text": "謀定後動",
-   "type": "keyword",
-   "tags": [
-    "scheming",
-    "calculating"
-   ],
-   "meaning": "先把計畫想好再行動。",
-   "fit": "想好每一步才出手的人。"
-  },
-  {
-   "text": "反覆推敲",
-   "type": "keyword",
-   "tags": [
-    "hesitant",
-    "craft"
-   ],
-   "meaning": "一再琢磨、比較，直到確定。",
-   "fit": "同一件事會來回想好幾遍才定案的人。"
-  },
-  {
-   "text": "慎之又慎",
-   "type": "keyword",
-   "tags": [
-    "hesitant",
-    "perfection"
-   ],
-   "meaning": "謹慎再謹慎。",
-   "fit": "重要的決定一定再三確認才動手的人。"
-  },
-  {
-   "text": "字斟句酌",
-   "type": "keyword",
-   "tags": [
-    "hesitant",
-    "perfection",
-    "tactful"
-   ],
-   "meaning": "每個字每句話都仔細斟酌。",
-   "fit": "講話寫字都會反覆挑過用詞的人。"
-  },
-  {
-   "text": "斟酌再三",
-   "type": "keyword",
-   "tags": [
-    "hesitant",
-    "logical"
-   ],
-   "meaning": "考慮了一遍又一遍。",
-   "fit": "做決定前會把選項來回想過好幾輪的人。"
-  },
-  {
-   "text": "穩紮穩打",
-   "type": "keyword",
-   "tags": [
-    "familiar",
-    "gradual"
-   ],
-   "meaning": "一步一步穩穩地做。",
-   "fit": "走熟悉、可靠的路，一步一步做紮實的人。"
-  },
-  {
-   "text": "與世無爭",
-   "type": "keyword",
-   "tags": [
-    "laid_back",
-    "chill"
-   ],
-   "meaning": "不跟別人爭搶。",
-   "fit": "不愛競爭、過自己日子的人。"
-  },
-  {
-   "text": "廢寢忘食",
-   "type": "keyword",
-   "tags": [
-    "intense",
-    "driven"
-   ],
-   "meaning": "專心到忘了睡覺和吃飯。",
-   "fit": "一投入就停不下來的人。"
-  },
-  {
-   "text": "反覆推敲，斟酌再三",
-   "type": "headline",
-   "tags": [
-    "hesitant",
-    "logical"
-   ],
-   "meaning": "同一件事來回琢磨、比較好幾遍才定案。",
-   "fit": "做決定前習慣反覆權衡、想透了才出手的人。"
-  },
-  {
-   "text": "因地制宜，就地取材",
-   "type": "headline",
-   "tags": [
-    "utilitarian",
-    "pragmatic"
-   ],
-   "meaning": "看現場條件靈活處理，手邊有什麼能用的就直接拿來解決問題。",
-   "fit": "不在乎包裝和形式，只在乎東西好不好用的人。"
-  },
-  {
-   "text": "簡明扼要，實事求是",
-   "type": "headline",
-   "tags": [
-    "utilitarian",
-    "minimal"
-   ],
-   "meaning": "簡單明瞭抓重點，一切照實際情況做事。",
-   "fit": "討厭花俏包裝、喜歡省事直接解決問題的人。"
-  },
-  {
-   "text": "廢寢忘食，全力以赴",
-   "type": "headline",
-   "tags": [
-    "intense",
-    "driven"
-   ],
-   "meaning": "專心到忘了吃飯睡覺，用盡全力把事情做好。",
-   "fit": "一頭栽進去就停不下來、非做到完不可的人。"
-  },
-  {
-   "text": "一絲不苟，精雕細琢",
-   "type": "headline",
-   "tags": [
-    "intense",
-    "perfection"
-   ],
-   "meaning": "連一點小細節都不馬虎，反覆把東西磨到滿意。",
-   "fit": "對標準抓得很緊、沒到位就放不下的人。"
-  },
-  {
-   "text": "點到為止，留有餘地",
-   "type": "headline",
-   "tags": [
-    "tactful",
-    "let_go"
-   ],
-   "meaning": "話講到剛好就收，不把對方逼到牆角。",
-   "fit": "懂分寸、顧及對方感受，講話總會留面子的人。"
-  },
-  {
-   "text": "雪中送炭，成人之美",
-   "type": "headline",
-   "tags": [
-    "altruistic",
-    "generous"
-   ],
-   "meaning": "在別人最需要時伸出援手，樂於幫人把好事做成。",
-   "fit": "看到朋友卡關就主動幫忙、希望身邊的人過得好的人。"
-  },
-  {
-   "text": "各司其職，相輔相成",
-   "type": "headline",
-   "tags": [
-    "support",
-    "system"
-   ],
-   "meaning": "每個人把自己的位置顧好，彼此補位把事做成。",
-   "fit": "不搶主導權、樂於配合團隊把支援做到位的人。"
-  }
- ]
+  "lang": "zh-TW",
+  "about": "Headlines describe how a person does things or treats people, never a lecture: each reads naturally after 「他這個人做事就是……」. Every headline is taken word for word from its source; found=classics means tools/classics.py verify finds it in the downloaded originals, found=web means the source was checked online. Keywords are common four-character idioms.",
+  "lines": [
+    {"text": "朝聞道，夕死可矣", "type": "headline", "tags": ["deep"], "source": "論語·里仁", "found": "classics", "meaning": "早上把道理搞懂了，就算晚上死掉也甘願。", "fit": "他這個人做事就是一定要把道理弄懂，弄懂了才算數。"},
+    {"text": "入太廟，每事問", "type": "headline", "tags": ["deep"], "source": "論語·八佾", "found": "classics", "meaning": "孔子進了太廟，每件事都要問清楚。", "fit": "他這個人做事就是每個細節都要問到底，不會裝懂帶過。"},
+    {"text": "究天人之際，通古今之變", "type": "headline", "tags": ["deep"], "source": "司馬遷〈報任安書〉（漢書·司馬遷傳）", "found": "web", "meaning": "要把天和人的關係追到底，把古今變化的道理看通。", "fit": "他這個人做事就是要追到最底層的原理，看懂事情為什麼會這樣變。"},
+    {"text": "路漫漫其修遠兮，吾將上下而求索", "type": "headline", "tags": ["deep", "explore", "persistent"], "source": "屈原〈離騷〉", "found": "web", "meaning": "路又長又遠，我還是會上上下下到處去找答案。", "fit": "他這個人做事就是答案再難找，也會到處翻、一路追下去。"},
+    {"text": "舊書不厭百回讀，熟讀深思子自知", "type": "headline", "tags": ["familiar", "deep"], "source": "蘇軾〈送安惇秀才失解西歸〉", "found": "web", "meaning": "讀過的書再讀一百遍也不膩，讀熟了想透了自然就懂。", "fit": "他這個人做事就是守著讀過的東西反覆讀、反覆想，直到想通。"},
+    {"text": "好讀書，不求甚解", "type": "headline", "tags": ["enough", "casual"], "source": "陶淵明〈五柳先生傳〉（古文觀止）", "found": "classics", "meaning": "愛讀書，但不硬要每個字都摳到最透。", "fit": "他這個人做事就是東西拿來會用就好，不會死鑽到最底。"},
+    {"text": "讀萬卷書，行萬里路", "type": "headline", "tags": ["explore", "maximal"], "source": "董其昌《畫禪室隨筆》", "found": "web", "meaning": "書要讀得多，路也要走得遠。", "fit": "他這個人做事就是什麼都想看、什麼都想去，見識越廣越好。"},
+    {"text": "敏而好學，不恥下問", "type": "headline", "tags": ["explore"], "source": "論語·公冶長", "found": "classics", "meaning": "腦筋靈活又愛學，問比自己資淺的人也不覺得丟臉。", "fit": "他這個人做事就是碰到不懂的就去問、去學，把不會的地方補起來。"},
+    {"text": "欲窮千里目，更上一層樓", "type": "headline", "tags": ["explore", "driven"], "source": "王之渙〈登鸛雀樓〉", "found": "web", "meaning": "想看到千里外的風景，就再往上爬一層樓。", "fit": "他這個人做事就是永遠想看到更遠、更多，會自己再往上爬一層。"},
+    {"text": "嘗百草之滋味，水泉之甘苦", "type": "headline", "tags": ["empirical", "explore"], "source": "淮南子·脩務訓", "found": "classics", "meaning": "神農把每一種草、每一口泉水都親口嚐過。", "fit": "他這個人做事就是什麼都要自己親口試過，才知道好壞。"},
+    {"text": "述而不作，信而好古", "type": "headline", "tags": ["familiar"], "source": "論語·述而", "found": "classics", "meaning": "只傳承前人留下來的，不自己亂創，相信也喜歡老東西。", "fit": "他這個人做事就是照前人驗證過的做法走，不愛自己另起爐灶。"},
+    {"text": "駕輕車就熟路", "type": "headline", "tags": ["familiar"], "source": "韓愈〈送石處士序〉（古文觀止）", "found": "classics", "meaning": "駕著輕便的車，走熟悉的路。", "fit": "他這個人做事就是挑自己熟的路走，用最上手的方式把事情做完。"},
+    {"text": "盡信書，則不如無書", "type": "headline", "tags": ["critical"], "source": "孟子·盡心下", "found": "classics", "meaning": "書上寫的全都照單全收，那還不如沒有書。", "fit": "他這個人做事就是書上、權威講的也要自己判斷，不會全盤照收。"},
+    {"text": "當仁，不讓於師", "type": "headline", "tags": ["critical", "decisive", "lead"], "source": "論語·衛靈公", "found": "classics", "meaning": "碰到對的事，就算是老師也不讓。", "fit": "他這個人做事就是對的就堅持，連老師、上司講錯也會直接反駁。"},
+    {"text": "眾人皆醉而我獨醒", "type": "headline", "tags": ["critical", "independent"], "source": "屈原〈漁父〉（史記·屈原賈生列傳）", "found": "classics", "meaning": "大家都醉了，只有我一個人是清醒的。", "fit": "他這個人做事就是大家都跟風的時候，他會停下來看出哪裡不對。"},
+    {"text": "獨立之精神，自由之思想", "type": "headline", "tags": ["critical", "independent"], "source": "陳寅恪〈清華大學王觀堂先生紀念碑銘〉", "found": "web", "meaning": "精神要獨立，想法要自由，不被誰綁住。", "fit": "他這個人做事就是自己想過才算數，不跟著主流或權威的說法走。"},
+    {"text": "和其光，同其塵", "type": "headline", "tags": ["agreeable"], "source": "道德經·第四章", "found": "classics", "meaning": "把自己的光芒收起來，跟大家混在一起。", "fit": "他待人就是不愛出鋒頭、不唱反調，跟大家打成一片。"},
+    {"text": "上善若水，水善利萬物而不爭", "type": "headline", "tags": ["agreeable", "altruistic", "laid_back"], "source": "道德經·第八章", "found": "classics", "meaning": "最好的人就像水，幫了萬物卻不跟誰爭。", "fit": "他待人就是默默幫忙，不跟人爭也不跟人吵。"},
+    {"text": "不畏浮雲遮望眼，自緣身在最高層", "type": "headline", "tags": ["vision"], "source": "王安石〈登飛來峰〉", "found": "web", "meaning": "不怕雲擋住視線，因為自己站在最高的地方。", "fit": "他這個人做事就是站得高看得遠，不被眼前的雜事擋住方向。"},
+    {"text": "狡兔有三窟", "type": "headline", "tags": ["vision", "calculating"], "source": "戰國策·齊策四", "found": "classics", "meaning": "聰明的兔子會準備三個洞，出事了有地方躲。", "fit": "他這個人做事就是先替以後留好幾條退路，不把雞蛋放在同一個籃子。"},
+    {"text": "今朝有酒今朝醉，明日愁來明日憂", "type": "headline", "tags": ["present", "chill", "casual"], "source": "增廣賢文", "found": "classics", "meaning": "今天有酒今天就喝，明天的煩惱明天再說。", "fit": "他這個人做事就是先顧好今天，明天的事明天再煩惱。"},
+    {"text": "且將新火試新茶，詩酒趁年華", "type": "headline", "tags": ["present", "taste"], "source": "蘇軾〈望江南·超然臺作〉", "found": "web", "meaning": "先用新火泡一壺新茶，趁年輕好好寫詩喝酒。", "fit": "他這個人做事就是把握眼前的好時光，好好享受當下的好東西。"},
+    {"text": "若無閒事掛心頭，便是人間好時節", "type": "headline", "tags": ["present", "chill"], "source": "無門慧開《無門關》", "found": "web", "meaning": "心裡沒有雜事掛著，每一天都是好日子。", "fit": "他這個人做事就是專心過好眼前這一天，不去煩還沒發生的事。"},
+    {"text": "紙上得來終覺淺，絕知此事要躬行", "type": "headline", "tags": ["empirical", "pragmatic"], "source": "陸游〈冬夜讀書示子聿〉", "found": "web", "meaning": "書上看來的總是淺，真的要懂一定要自己動手做。", "fit": "他這個人做事就是一定要親手做過一次，才相信自己真的懂。"},
+    {"text": "百聞不如一見", "type": "headline", "tags": ["empirical"], "source": "資治通鑑·漢紀（趙充國語）", "found": "classics", "meaning": "聽人家講一百次，不如自己親眼看一次。", "fit": "他這個人做事就是別人說的不算，要自己親眼看到才信。"},
+    {"text": "大膽的假設，小心的求證", "type": "headline", "tags": ["empirical", "creative"], "source": "胡適 治學方法", "found": "web", "meaning": "想法可以大膽提出來，但要一步一步小心查證。", "fit": "他這個人做事就是敢提新想法，但一定拿證據一條一條驗過。"},
+    {"text": "以神遇而不以目視", "type": "headline", "tags": ["intuition", "craft"], "source": "莊子·養生主", "found": "classics", "meaning": "庖丁解牛靠的是心裡的感覺，不是用眼睛看。", "fit": "他這個人做事就是做熟了靠手感和直覺，不用一步一步看說明。"},
+    {"text": "運用之妙，存乎一心", "type": "headline", "tags": ["intuition", "improvise", "creative"], "source": "宋史·岳飛傳", "found": "web", "meaning": "兵法用得好不好，全看當下心裡的判斷。", "fit": "他這個人做事就是不死守教科書，靠自己的體感拿捏怎麼做。"},
+    {"text": "此中有真意，欲辨已忘言", "type": "headline", "tags": ["intuition"], "source": "陶淵明〈飲酒·其五〉", "found": "web", "meaning": "這裡面有真正的意思，想說清楚卻說不出來。", "fit": "他這個人做事就是心裡早就感覺到答案，只是講不出道理。"},
+    {"text": "心有靈犀一點通", "type": "headline", "tags": ["intuition", "emotional"], "source": "李商隱〈無題〉（唐詩三百首）", "found": "classics", "meaning": "兩個人心意相通，不用多說就懂。", "fit": "他待人就是很會感受對方的心情，對方不用開口他就懂。"},
+    {"text": "知彼知己，百戰不殆", "type": "headline", "tags": ["logical", "calculating"], "source": "孫子兵法·謀攻", "found": "classics", "meaning": "對手和自己的底細都摸清楚，打再多仗也不會危險。", "fit": "他這個人做事就是先把雙方條件都分析清楚，才決定怎麼做。"},
+    {"text": "合於利而動，不合於利而止", "type": "headline", "tags": ["logical", "calculating"], "source": "孫子兵法·九地", "found": "classics", "meaning": "划算就動手，不划算就停。", "fit": "他這個人做事就是先算後果和成本，划算才做，不划算就不做。"},
+    {"text": "三思而後行", "type": "headline", "tags": ["logical", "hesitant"], "source": "論語·公冶長", "found": "classics", "meaning": "季文子做事前都要想三遍才行動。", "fit": "他這個人做事就是動手前先把後果想過好幾遍。"},
+    {"text": "海內存知己，天涯若比鄰", "type": "headline", "tags": ["emotional", "social"], "source": "王勃〈送杜少府之任蜀州〉（唐詩三百首）", "found": "classics", "meaning": "天下有知心朋友，再遠也像住隔壁。", "fit": "他待人就是很看重心意相通，距離再遠感情也不會淡。"},
+    {"text": "語不驚人死不休", "type": "headline", "tags": ["perfection", "intense", "creative"], "source": "杜甫〈江上值水如海勢聊短述〉", "found": "classics", "meaning": "寫出來的東西沒讓人眼睛一亮，就絕不罷手。", "fit": "他這個人做事就是標準開很高，沒做到讓人驚豔就不肯交出去。"},
+    {"text": "如切如磋，如琢如磨", "type": "headline", "tags": ["perfection", "craft"], "source": "大學（引詩經·衛風·淇奧）", "found": "classics", "meaning": "像磨骨頭、磨玉一樣，切了再磋、琢了再磨，一遍一遍修到好。", "fit": "他這個人做事就是一改再改，磨到自己滿意才算數。"},
+    {"text": "天下大事，必作於細", "type": "headline", "tags": ["perfection", "craft"], "source": "道德經·六十三章", "found": "classics", "meaning": "再大的事，都是從小地方一點一點做好的。", "fit": "他這個人做事就是連小細節都不放過，覺得大事成敗就在這些地方。"},
+    {"text": "乘興而行，興盡而返", "type": "headline", "tags": ["freedom", "casual"], "source": "世說新語·任誕", "found": "classics", "meaning": "想去就出發，興致沒了就回頭，不管原本要做什麼。", "fit": "他這個人做事就是看心情，想做就衝，沒興趣了就收手，不覺得一定要有結果。"},
+    {"text": "我醉欲眠卿且去，明朝有意抱琴來", "type": "headline", "tags": ["casual", "direct"], "source": "李白〈山中與幽人對酌〉", "found": "web", "meaning": "我喝醉想睡了，你先回去吧，明天有興致再帶琴過來。", "fit": "他待人就是隨性又直接，累了就說，不搞客套那一套。"},
+    {"text": "行到水窮處，坐看雲起時", "type": "headline", "tags": ["casual", "laid_back", "chill"], "source": "王維〈終南別業〉", "found": "classics", "meaning": "走到溪水的盡頭沒路了，就坐下來看雲飄起來。", "fit": "他這個人做事就是走到哪算到哪，沒路了也不急，順著情況走。"},
+    {"text": "工欲善其事，必先利其器", "type": "headline", "tags": ["system", "pragmatic"], "source": "論語·衛靈公", "found": "classics", "meaning": "要把事情做好，先把工具準備好。", "fit": "他這個人做事就是先把工具和流程打點好才動手。"},
+    {"text": "臨淵羨魚，不如退而結網", "type": "headline", "tags": ["system", "pragmatic"], "source": "漢書·董仲舒傳", "found": "web", "meaning": "站在水邊羨慕別人有魚，不如回家把網織好。", "fit": "他這個人做事就是不靠一次次硬撈，寧可先花時間做一套能一直用的工具。"},
+    {"text": "吾道一以貫之", "type": "headline", "tags": ["system"], "source": "論語·里仁", "found": "classics", "meaning": "我做的所有事，都用同一套道理串起來。", "fit": "他這個人做事就是有自己一套規則，什麼事都拿同一套去套。"},
+    {"text": "不以規矩，不能成方圓", "type": "headline", "tags": ["system"], "source": "孟子·離婁上", "found": "web", "meaning": "沒有圓規和尺，再巧的手也畫不出方和圓。", "fit": "他這個人做事就是先把規則定好，照著規則走才放心。"},
+    {"text": "兵無常勢，水無常形", "type": "headline", "tags": ["improvise"], "source": "孫子兵法·虛實（通行本）", "found": "web", "meaning": "打仗沒有固定的打法，就像水沒有固定的形狀。", "fit": "他這個人做事就是不死守一套，看現場狀況隨時換打法。"},
+    {"text": "窮則變，變則通，通則久", "type": "headline", "tags": ["disrupt", "improvise"], "source": "周易·繫辭下", "found": "web", "meaning": "走不下去就改，一改就通了，通了才走得長久。", "fit": "他這個人做事就是卡住了不硬撐，馬上換一條路走。"},
+    {"text": "刪繁就簡三秋樹，領異標新二月花", "type": "headline", "tags": ["minimal", "disrupt", "taste"], "source": "鄭板橋 書齋聯", "found": "web", "meaning": "像秋天的樹一樣把多餘的砍掉，像二月的花一樣開得跟別人不一樣。", "fit": "他這個人做事就是敢砍掉多餘的、也不照舊路走，要做出自己的樣子。"},
+    {"text": "千里之行，始於足下", "type": "headline", "tags": ["gradual", "pragmatic"], "source": "道德經·六十四章", "found": "classics", "meaning": "要走一千里的路，也是從腳下第一步開始。", "fit": "他這個人做事就是不急著一步到位，先從眼前做得到的一步一步來。"},
+    {"text": "苟日新，日日新，又日新", "type": "headline", "tags": ["gradual"], "source": "大學（湯之盤銘）", "found": "classics", "meaning": "今天比昨天好一點，明天再比今天好一點，天天這樣。", "fit": "他這個人做事就是每天改一點、修一點，慢慢變得更好。"},
+    {"text": "治大國若烹小鮮", "type": "headline", "tags": ["gradual"], "source": "道德經·六十章", "found": "classics", "meaning": "管大事就像煎小魚，翻來翻去就碎了。", "fit": "他這個人做事就是不亂翻、不大改，穩穩地一點一點調。"},
+    {"text": "繩鋸木斷，水滴石穿", "type": "headline", "tags": ["gradual", "persistent"], "source": "菜根譚", "found": "classics", "meaning": "繩子一直磨也能鋸斷木頭，水一直滴也能穿透石頭。", "fit": "他這個人做事就是一點一點慢慢磨，日子久了就做出來了。"},
+    {"text": "溫故而知新", "type": "headline", "tags": ["gradual", "familiar"], "source": "論語·為政", "found": "classics", "meaning": "把舊的再整理一遍，從裡面長出新的東西。", "fit": "他這個人做事就是在原本的基礎上往前推，不會全部丟掉重來。"},
+    {"text": "凡事預則立，不預則廢", "type": "headline", "tags": ["discipline", "vision"], "source": "中庸", "found": "classics", "meaning": "事情先準備好就做得成，沒準備就會搞砸。", "fit": "他這個人做事就是一定先排好計畫，不打沒準備的仗。"},
+    {"text": "吾日三省吾身", "type": "headline", "tags": ["discipline"], "source": "論語·學而", "found": "classics", "meaning": "我每天都好幾次回頭檢查自己做得對不對。", "fit": "他這個人做事就是做完一定回頭檢討，固定把自己的帳對一遍。"},
+    {"text": "言必信，行必果", "type": "headline", "tags": ["discipline"], "source": "論語·子路", "found": "classics", "meaning": "說出口的一定做到，開始做的一定做完。", "fit": "他這個人做事就是答應了就照做，開了頭就一定收尾。"},
+    {"text": "從心所欲，不踰矩", "type": "headline", "tags": ["freedom", "discipline"], "source": "論語·為政", "found": "classics", "meaning": "想怎麼做就怎麼做，卻也不會越過該守的規矩。", "fit": "他這個人做事就是很隨心，但心裡那把尺一直都在。"},
+    {"text": "安能摧眉折腰事權貴，使我不得開心顏", "type": "headline", "tags": ["freedom", "independent"], "source": "李白〈夢遊天姥吟留別〉", "found": "classics", "meaning": "怎麼能低頭彎腰去討好有權有勢的人，讓自己活得不開心。", "fit": "他這個人做事就是不願意被人管、看人臉色，寧可照自己的意思活。"},
+    {"text": "竹杖芒鞋輕勝馬，誰怕？一蓑煙雨任平生", "type": "headline", "tags": ["freedom", "chill"], "source": "蘇軾〈定風波〉", "found": "classics", "meaning": "拄著竹杖穿草鞋，比騎馬還輕快，下雨又怎樣，一件蓑衣就這樣過一輩子。", "fit": "他這個人做事就是輕裝上路、想走就走，風風雨雨也不放在心上。"},
+    {"text": "久在樊籠裡，復得返自然", "type": "headline", "tags": ["freedom"], "source": "陶淵明〈歸園田居〉其一", "found": "web", "meaning": "在籠子裡關了好久，終於又回到自由自在的日子。", "fit": "他這個人做事就是最受不了被綁住，一有機會就想掙脫出去。"},
+    {"text": "雖千萬人，吾往矣", "type": "headline", "tags": ["decisive", "independent"], "source": "孟子·公孫丑上", "found": "classics", "meaning": "只要自己覺得對，就算千萬人擋在前面，我也照樣去。", "fit": "他這個人做事就是認定了就去做，不管旁邊多少人反對。"},
+    {"text": "安而後能慮，慮而後能得", "type": "headline", "tags": ["hesitant"], "source": "大學", "found": "classics", "meaning": "心定下來才能好好想，想透了才會有收穫。", "fit": "他這個人做事就是先讓自己靜下來，把事情想透了才出手。"},
+    {"text": "會當凌絕頂，一覽眾山小", "type": "headline", "tags": ["driven"], "source": "杜甫〈望嶽〉", "found": "classics", "meaning": "總有一天要爬上最高的山頂，看底下的山都變得好小。", "fit": "他這個人做事就是一心想爬到最頂端，不甘心停在半山腰。"},
+    {"text": "長風破浪會有時，直掛雲帆濟滄海", "type": "headline", "tags": ["driven", "persistent"], "source": "李白〈行路難〉其一", "found": "web", "meaning": "總有一天會乘著大風破浪，掛起船帆橫渡大海。", "fit": "他這個人做事就是就算現在不順，也相信自己總有一天會闖出一片天。"},
+    {"text": "發憤忘食，樂以忘憂", "type": "headline", "tags": ["driven", "intense"], "source": "論語·述而", "found": "classics", "meaning": "拚起來連飯都忘了吃，做得開心連煩惱都忘了。", "fit": "他這個人做事就是一投入就停不下來，拚得很開心。"},
+    {"text": "不鳴則已，一鳴驚人", "type": "headline", "tags": ["driven", "scheming"], "source": "史記·滑稽列傳", "found": "classics", "meaning": "平常不出聲，一出聲就讓所有人嚇一跳。", "fit": "他這個人做事就是平常悶著做，一出手就想做出讓人記住的成績。"},
+    {"text": "采菊東籬下，悠然見南山", "type": "headline", "tags": ["laid_back", "chill"], "source": "陶淵明〈飲酒〉其五", "found": "web", "meaning": "在東邊籬笆下摘菊花，抬頭悠悠地看見南山。", "fit": "他這個人做事就是不跟人搶，過自己的小日子就很滿足。"},
+    {"text": "不戚戚於貧賤，不汲汲於富貴", "type": "headline", "tags": ["laid_back"], "source": "陶淵明〈五柳先生傳〉", "found": "classics", "meaning": "窮也不愁眉苦臉，有錢有地位也不拚命去追。", "fit": "他這個人做事就是不追名利，該怎樣就怎樣，順其自然。"},
+    {"text": "寵辱不驚，閒看庭前花開花落", "type": "headline", "tags": ["laid_back", "chill"], "source": "小窗幽記", "found": "classics", "meaning": "被誇被罵都不放在心上，悠閒地看院子裡的花開了又謝。", "fit": "他這個人做事就是輸贏得失看很淡，不跟人比高下。"},
+    {"text": "非梧桐不止，非練實不食，非醴泉不飲", "type": "headline", "tags": ["taste"], "source": "莊子·秋水", "found": "classics", "meaning": "不是梧桐樹不停，不是竹子結的果不吃，不是甘甜的泉水不喝。", "fit": "他這個人做事就是很挑，不夠好的東西寧可不要，也不會將就。"},
+    {"text": "寧可食無肉，不可居無竹", "type": "headline", "tags": ["taste"], "source": "蘇軾〈於潛僧綠筠軒〉", "found": "web", "meaning": "吃飯沒肉沒關係，住的地方不能沒有竹子。", "fit": "他這個人做事就是吃穿可以省，但看重的那份格調一點都不肯少。"},
+    {"text": "清水出芙蓉，天然去雕飾", "type": "headline", "tags": ["taste", "minimal"], "source": "李白〈經亂離後天恩流夜郎憶舊遊書懷贈江夏韋太守良宰〉", "found": "web", "meaning": "像清水裡長出來的荷花，乾乾淨淨，不用多餘的裝飾。", "fit": "他這個人做事就是追求自然乾淨的好看，花俏的裝飾一律拿掉。"},
+    {"text": "曾經滄海難為水，除卻巫山不是雲", "type": "headline", "tags": ["taste"], "source": "元稹〈離思五首·其四〉", "found": "web", "meaning": "看過大海，別的水都不算水；看過巫山的雲，別的雲都不算雲。", "fit": "他這個人做事就是見過最好的，標準就回不去了，普通的入不了眼。"},
+    {"text": "少則得，多則惑", "type": "headline", "tags": ["minimal"], "source": "道德經·二十二章", "found": "classics", "meaning": "東西少反而抓得住，東西多反而搞糊塗。", "fit": "他這個人做事就是寧可少做幾樣，把重點抓牢，不貪多。"},
+    {"text": "任憑弱水三千，我只取一瓢飲", "type": "headline", "tags": ["minimal"], "source": "曹雪芹《紅樓夢》第九十一回", "found": "web", "meaning": "就算有三千條河的水，我也只舀一瓢來喝。", "fit": "他這個人做事就是選擇再多，也只挑最需要的那一個，其他的都不拿。"},
+    {"text": "斯是陋室，惟吾德馨", "type": "headline", "tags": ["utilitarian"], "source": "劉禹錫〈陋室銘〉", "found": "classics", "meaning": "這間屋子雖然簡陋，但住的人有品德，就有香氣。", "fit": "他這個人做事就是不在乎外表寒不寒酸，裡面有料就好。"},
+    {"text": "食無求飽，居無求安", "type": "headline", "tags": ["utilitarian"], "source": "論語·學而", "found": "classics", "meaning": "吃不求吃到撐，住不求住得多舒服。", "fit": "他這個人做事就是生活上能過就好，不花心思在享受上。"},
+    {"text": "座上客常滿，杯中酒不空", "type": "headline", "tags": ["maximal", "generous", "social"], "source": "增廣賢文（語出孔融）", "found": "web", "meaning": "家裡座位上永遠坐滿客人，酒杯裡的酒永遠不會空。", "fit": "他待人就是愛熱鬧、愛請客，家裡天天高朋滿座。"},
+    {"text": "烹羊宰牛且為樂，會須一飲三百杯", "type": "headline", "tags": ["maximal", "generous"], "source": "李白〈將進酒〉", "found": "classics", "meaning": "殺羊宰牛盡情享樂，一喝就要喝三百杯。", "fit": "他待人就是要玩就玩大的，請客出手大方又熱鬧。"},
+    {"text": "河海不擇細流，故能就其深", "type": "headline", "tags": ["maximal"], "source": "李斯〈諫逐客書〉（史記·李斯列傳）", "found": "classics", "meaning": "大河大海連小水流都不挑，所以才能那麼深。", "fit": "他這個人做事就是什麼都收、什麼都看，大大小小的東西都留著。"},
+    {"text": "善出奇者，無窮如天地，不竭如江海", "type": "headline", "tags": ["creative"], "source": "孫子兵法·勢篇", "found": "classics", "meaning": "會出奇招的人，招數像天地一樣用不完，像江海一樣不會乾。", "fit": "他這個人做事就是點子一個接一個冒出來，怎麼想都想不完。"},
+    {"text": "文章本天成，妙手偶得之", "type": "headline", "tags": ["creative"], "source": "陸游〈文章〉", "found": "web", "meaning": "好文章本來就在那裡，是靈巧的人剛好撿到的。", "fit": "他這個人做事就是靈感說來就來，常常一下子想到別人想不到的。"},
+    {"text": "吟安一個字，撚斷數莖鬚", "type": "headline", "tags": ["craft", "intense", "perfection"], "source": "盧延讓〈苦吟〉", "found": "web", "meaning": "為了把一個字放對，鬍子都被搓斷好幾根。", "fit": "他這個人做事就是為了一個小細節可以想很久，沒弄對不肯放手。"},
+    {"text": "十年磨一劍", "type": "headline", "tags": ["craft"], "source": "賈島〈劍客〉", "found": "web", "meaning": "花十年只磨一把劍。", "fit": "他這個人做事就是願意花很長的時間，慢慢把一件作品磨到最好。"},
+    {"text": "不以物喜，不以己悲", "type": "headline", "tags": ["chill"], "source": "范仲淹〈岳陽樓記〉", "found": "classics", "meaning": "不因為外面的好事開心過頭，也不因為自己的遭遇難過。", "fit": "他這個人做事就是起起落落都看得很淡，心情不太被外面牽著走。"},
+    {"text": "天生我材必有用，千金散盡還復來", "type": "headline", "tags": ["generous", "chill"], "source": "李白〈將進酒〉", "found": "web", "meaning": "老天生了我就一定有用處，錢花光了還會再賺回來。", "fit": "他這個人做事就是花錢不心疼，也不為錢煩惱，相信自己賺得回來。"},
+    {"text": "多算勝，少算不勝", "type": "headline", "tags": ["calculating", "logical"], "source": "孫子兵法·始計篇", "found": "classics", "meaning": "事前算得多的會贏，算得少的就贏不了。", "fit": "他這個人做事就是動手前先把得失算清楚，沒算過不出手。"},
+    {"text": "量入以為出", "type": "headline", "tags": ["calculating"], "source": "禮記·王制", "found": "classics", "meaning": "先看收進來多少，再決定花出去多少。", "fit": "他這個人做事就是花錢之前先看口袋，算好了才花。"},
+    {"text": "人棄我取，人取我與", "type": "headline", "tags": ["calculating"], "source": "史記·貨殖列傳", "found": "classics", "meaning": "別人不要的時候我買進，別人搶著要的時候我賣出。", "fit": "他這個人做事就是精打細算，專挑划算的時機下手。"},
+    {"text": "求人不如求己", "type": "headline", "tags": ["independent"], "source": "增廣賢文", "found": "classics", "meaning": "與其拜託別人，不如自己想辦法。", "fit": "他這個人做事就是遇到問題先自己查、自己弄，很少開口找人幫忙。"},
+    {"text": "千磨萬擊還堅勁，任爾東西南北風", "type": "headline", "tags": ["independent", "persistent"], "source": "鄭燮〈竹石〉", "found": "web", "meaning": "被磨被打了千百次還是站得直挺挺，外面風從哪邊吹都動不了它。", "fit": "他這個人做事就是有自己的主見，被打擊再多次也不改方向，旁人怎麼說都不跟風。"},
+    {"text": "君子和而不同", "type": "headline", "tags": ["independent", "tactful"], "source": "論語·子路", "found": "classics", "meaning": "跟人相處和和氣氣，但自己的看法不會因此跟著別人走。", "fit": "他待人就是客客氣氣不傷和氣，可是該有的主見一樣都不少。"},
+    {"text": "獨上高樓，望盡天涯路", "type": "headline", "tags": ["independent"], "source": "晏殊〈蝶戀花〉", "found": "web", "meaning": "一個人登上高樓，把通往遠方的路一路望到底。", "fit": "他這個人做事就是自己一個人往前摸索，看得遠，也不怕孤單。"},
+    {"text": "有朋自遠方來，不亦樂乎", "type": "headline", "tags": ["social"], "source": "論語·學而", "found": "classics", "meaning": "朋友從大老遠來找我，真的是很開心的事。", "fit": "他待人就是很喜歡朋友來往，有人來找他聚就整個人很有精神。"},
+    {"text": "四海之內，皆兄弟也", "type": "headline", "tags": ["social"], "source": "論語·顏淵", "found": "classics", "meaning": "天底下的人，都可以當自己兄弟。", "fit": "他待人就是到哪裡都能交到朋友，很快就跟大家稱兄道弟。"},
+    {"text": "千里逢迎，高朋滿座", "type": "headline", "tags": ["social"], "source": "王勃〈滕王閣序〉", "found": "classics", "meaning": "從各地來的客人熱熱鬧鬧聚在一起，座位上全是好朋友。", "fit": "他待人就是身邊總是圍著一群朋友，越熱鬧他越有勁。"},
+    {"text": "盡忠竭慮，知無不言", "type": "headline", "tags": ["direct", "open"], "source": "資治通鑑·晉紀", "found": "classics", "meaning": "全心全意替對方想，只要知道的就全部講出來。", "fit": "他待人就是知道什麼就直接講，不藏私也不保留。"},
+    {"text": "溫良恭儉讓", "type": "headline", "tags": ["tactful"], "source": "論語·學而", "found": "classics", "meaning": "溫和、善良、恭敬、節制、謙讓。", "fit": "他待人就是溫和客氣，很少讓人覺得被冒犯。"},
+    {"text": "隱惡而揚善", "type": "headline", "tags": ["tactful"], "source": "中庸", "found": "classics", "meaning": "別人的缺點不張揚，別人的優點大方說出來。", "fit": "他待人就是會幫人留面子，誇人大聲、挑毛病小聲。"},
+    {"text": "世事洞明皆學問，人情練達即文章", "type": "headline", "tags": ["tactful"], "source": "曹雪芹《紅樓夢》第五回", "found": "web", "meaning": "把世事看透是一門學問，把人情處理得圓融也是一種本事。", "fit": "他待人就是很懂人情世故，講話做事都會顧到每個人的感受。"},
+    {"text": "君子坦蕩蕩", "type": "headline", "tags": ["open"], "source": "論語·述而", "found": "classics", "meaning": "心裡光明磊落，整個人坦坦蕩蕩。", "fit": "他這個人做事就是光明正大，心裡想什麼都擺在檯面上。"},
+    {"text": "仰不愧於天，俯不怍於人", "type": "headline", "tags": ["open"], "source": "孟子·盡心上", "found": "classics", "meaning": "抬頭對得起天，低頭對得起人。", "fit": "他這個人做事就是沒什麼見不得人的，問什麼都敢攤開來講。"},
+    {"text": "不失其赤子之心", "type": "headline", "tags": ["open"], "source": "孟子·離婁下", "found": "classics", "meaning": "長大了還保有小孩子那種單純真誠的心。", "fit": "他待人就是很真，開心難過都寫在臉上，不會裝。"},
+    {"text": "事無不可對人言", "type": "headline", "tags": ["open"], "source": "格言聯璧", "found": "classics", "meaning": "做過的事沒有一件不能講給別人聽。", "fit": "他這個人做事就是什麼都能攤開講，沒有不能說的事。"},
+    {"text": "運籌帷幄之中，決勝千里之外", "type": "headline", "tags": ["scheming", "lead"], "source": "資治通鑑·漢紀三", "found": "classics", "meaning": "坐在營帳裡把計畫想好，就能決定千里外的勝負。", "fit": "他這個人做事就是先在幕後把全盤算好、拍板定案，事情就照他的布局走。"},
+    {"text": "喜怒不形於色", "type": "headline", "tags": ["scheming"], "source": "三國志·蜀書·先主傳", "found": "classics", "meaning": "開心或生氣都不會寫在臉上。", "fit": "他待人就是情緒不外露，別人很難從表情看出他在想什麼。"},
+    {"text": "己欲立而立人，己欲達而達人", "type": "headline", "tags": ["altruistic"], "source": "論語·雍也", "found": "classics", "meaning": "自己想站穩，也幫別人站穩，自己想成功，也幫別人成功。", "fit": "他待人就是自己有進步也會拉別人一把。"},
+    {"text": "老吾老，以及人之老", "type": "headline", "tags": ["altruistic"], "source": "孟子·梁惠王上", "found": "classics", "meaning": "照顧自家長輩，也順便照顧別人家的長輩。", "fit": "他待人就是把對家人的好，也分給身邊的人。"},
+    {"text": "窮則獨善其身，達則兼善天下", "type": "headline", "tags": ["self_first", "altruistic"], "source": "孟子·盡心上", "found": "classics", "meaning": "不得志的時候先把自己顧好，得志了再去照顧天下人。", "fit": "他這個人做事就是先把自己的事顧好，有餘力了才去管別人。"},
+    {"text": "不在其位，不謀其政", "type": "headline", "tags": ["self_first", "support"], "source": "論語·泰伯", "found": "classics", "meaning": "不是自己負責的位子，就不去插手那邊的事。", "fit": "他這個人做事就是守好自己的本分，別人的事不越界、不搶著管。"},
+    {"text": "君子愛財，取之有道", "type": "headline", "tags": ["self_first"], "source": "增廣賢文", "found": "classics", "meaning": "有品格的人也愛錢，只是賺得光明正大。", "fit": "他這個人做事就是很清楚自己的利益在哪，該爭取的大大方方爭取。"},
+    {"text": "其身正，不令而行", "type": "headline", "tags": ["lead"], "source": "論語·子路", "found": "classics", "meaning": "自己做得正，不用下命令大家也會跟著做。", "fit": "他這個人做事就是自己帶頭做給大家看，大家自然跟著他走。"},
+    {"text": "知其不可而為之", "type": "headline", "tags": ["persistent"], "source": "論語·憲問", "found": "classics", "meaning": "明知道很難成功，還是堅持去做。", "fit": "他這個人做事就是認定的事就算機會不大，也會撐到做完。"},
+    {"text": "鍥而不舍，金石可鏤", "type": "headline", "tags": ["persistent"], "source": "荀子·勸學", "found": "classics", "meaning": "一直刻下去不停手，連金屬石頭都刻得穿。", "fit": "他這個人做事就是一點一點磨，不做完不停手。"},
+    {"text": "合則留，不合則去", "type": "headline", "tags": ["let_go", "decisive"], "source": "蘇軾〈范增論〉", "found": "classics", "meaning": "合得來就留下，合不來就走。", "fit": "他這個人做事就是不對盤就乾脆走人，不會勉強自己耗下去。"},
+    {"text": "事了拂衣去，深藏身與名", "type": "headline", "tags": ["let_go"], "source": "李白〈俠客行〉", "found": "web", "meaning": "事情辦完就拍拍衣服走人，不留名也不邀功。", "fit": "他這個人做事就是做完就放下，不戀棧也不計較功勞。"},
+    {"text": "去留無意，漫隨天外雲卷雲舒", "type": "headline", "tags": ["let_go"], "source": "小窗幽記", "found": "classics", "meaning": "走或留都不放在心上，就像天邊的雲一樣隨意聚散。", "fit": "他這個人做事就是拿得起放得下，什麼都不會死抓著不放。"},
+    {"text": "花看半開，酒飲微醉", "type": "headline", "tags": ["enough"], "source": "菜根譚", "found": "classics", "meaning": "花看到半開最好，酒喝到微醺就停。", "fit": "他這個人做事就是做到剛剛好就收手，不會硬要鑽到最底。"},
+    {"text": "知足不辱，知止不殆", "type": "headline", "tags": ["enough", "let_go"], "source": "道德經·第四十四章", "found": "classics", "meaning": "知道夠了就不會丟臉，知道停手就不會出事。", "fit": "他這個人做事就是知道夠了就收，不划算的也不硬撐。"},
+    {"text": "月是故鄉明", "type": "headline", "tags": ["familiar", "emotional"], "source": "杜甫〈月夜憶舍弟〉（唐詩三百首）", "found": "classics", "meaning": "看來看去，還是家鄉的月亮最亮。", "fit": "他這個人做事就是覺得熟悉的最好，對老地方、老東西特別有感情。"},
+    {"text": "禮之用，和為貴", "type": "headline", "tags": ["agreeable", "tactful"], "source": "論語·學而（史記·仲尼弟子列傳引）", "found": "classics", "meaning": "待人處事，最重要的是和氣。", "fit": "他待人就是以和為貴，大家講好了就跟著走，不特別唱反調。"},
+    {"text": "既來之，則安之", "type": "headline", "tags": ["present"], "source": "論語·季氏", "found": "classics", "meaning": "既然已經來了，就安心待下來。", "fit": "他這個人做事就是事情來了就先安頓好眼前，以後的再說。"},
+    {"text": "對酒當歌，人生幾何", "type": "headline", "tags": ["present"], "source": "曹操〈短歌行〉", "found": "web", "meaning": "對著酒就唱歌吧，人生能有多長。", "fit": "他這個人做事就是把握眼前的時光，不把快樂留到以後。"},
+    {"text": "酒逢知己飲，詩向會人吟", "type": "headline", "tags": ["emotional"], "source": "增廣賢文", "found": "classics", "meaning": "酒要跟懂自己的人喝，詩要念給聽得懂的人聽。", "fit": "他待人就是看重懂不懂、合不合得來，對上頻率才肯掏心。"},
+    {"text": "千里江陵一日還", "type": "headline", "tags": ["fast"], "source": "李白〈早發白帝城〉（唐詩三百首）", "found": "classics", "meaning": "一千里的路，一天就到了。", "fit": "他這個人做事就是挑最快的路，一口氣把事情做完。"},
+    {"text": "投我以木桃，報之以瓊瑤", "type": "headline", "tags": ["generous"], "source": "詩經·衛風·木瓜", "found": "web", "meaning": "你送我一顆桃子，我回送你一塊美玉。", "fit": "他待人就是出手大方，別人對他好一分，他還人家十分。"},
+    {"text": "知之為知之，不知為不知", "type": "headline", "tags": ["direct", "open"], "source": "論語·為政", "found": "classics", "meaning": "懂就說懂，不懂就說不懂。", "fit": "他待人就是懂不懂都直說，不會不懂裝懂。"},
+    {"text": "為而不恃，功成而弗居", "type": "headline", "tags": ["support"], "source": "道德經·第二章", "found": "classics", "meaning": "事情做了不邀功，成功了也不居功。", "fit": "他這個人做事就是默默在後面把事情做好，功勞讓給別人。"},
+    {"text": "不敢為天下先", "type": "headline", "tags": ["laid_back", "agreeable"], "source": "道德經·第六十七章", "found": "classics", "meaning": "不搶著走在大家前面。", "fit": "他這個人做事就是不搶頭香，寧可在旁邊配合、把自己那份做好。"},
+    {"text": "道不同，不相為謀", "type": "headline", "tags": ["let_go", "independent"], "source": "論語·衛靈公", "found": "classics", "meaning": "想法不同的人，就不必一起共事。", "fit": "他待人就是方向談不攏就乾脆分開，不硬湊在一起。"},
+    {"text": "花未全開月未圓", "type": "headline", "tags": ["enough"], "source": "蔡襄〈十三日吉祥院探花〉", "found": "web", "meaning": "花還沒全開、月還沒全圓，這樣剛剛好。", "fit": "他這個人做事就是做到七八分夠用就停，不硬求滿分。"},
+    {"text": "眾惡之，必察焉，眾好之，必察焉", "type": "headline", "tags": ["critical"], "source": "論語·衛靈公", "found": "classics", "meaning": "大家都說爛的要自己查，大家都說好的也要自己查。", "fit": "他這個人做事就是不跟著大家的評價走，一定自己查過才信。"},
+    {"text": "居安思危，思則有備，有備無患", "type": "headline", "tags": ["vision"], "source": "左傳·襄公十一年", "found": "classics", "meaning": "日子好過時就想到可能的風險，先準備好就不怕。", "fit": "他這個人做事就是順利的時候也在想以後，先把退路備好。"},
+    {"text": "不登高山，不知天之高也", "type": "headline", "tags": ["empirical"], "source": "荀子·勸學", "found": "web", "meaning": "沒爬上高山，不會知道天有多高。", "fit": "他這個人做事就是一定要親自走一趟、試過才相信。"},
+    {"text": "春江水暖鴨先知", "type": "headline", "tags": ["intuition"], "source": "蘇軾〈惠崇春江晚景〉", "found": "web", "meaning": "春天江水變暖，水裡的鴨子最先感覺到。", "fit": "他這個人做事就是靠體感，風向一變他最早察覺。"},
+    {"text": "利之中取大，害之中取小", "type": "headline", "tags": ["logical", "calculating"], "source": "墨子·大取", "found": "classics", "meaning": "好處裡挑最大的，壞處裡挑最小的。", "fit": "他這個人做事就是把得失攤開來比，選最划算的那條。"},
+    {"text": "但願人長久，千里共嬋娟", "type": "headline", "tags": ["emotional"], "source": "蘇軾〈水調歌頭〉", "found": "classics", "meaning": "只希望在乎的人都平安長久，隔再遠也一起看同一個月亮。", "fit": "他待人就是很重感情，人不在身邊也一直掛念著。"},
+    {"text": "行百里者半於九十", "type": "headline", "tags": ["perfection", "persistent"], "source": "戰國策·秦策五", "found": "classics", "meaning": "一百里路走到九十里，也只能算走了一半。", "fit": "他這個人做事就是做到九成還不算數，沒收尾完不放行。"},
+    {"text": "千淘萬漉雖辛苦，吹盡狂沙始到金", "type": "headline", "tags": ["perfection", "intense"], "source": "劉禹錫〈浪淘沙〉", "found": "web", "meaning": "一遍又一遍淘洗很辛苦，沙全吹掉才看得到金子。", "fit": "他這個人做事就是一篩再篩，篩到只剩最好的才停。"},
+    {"text": "見可而進，知難而退", "type": "headline", "tags": ["decisive", "let_go"], "source": "左傳·宣公十二年", "found": "classics", "meaning": "看到機會就上，發現做不到就退。", "fit": "他這個人做事就是看準就衝，不行就乾脆收手，不拖。"},
+    {"text": "先發制人，後發制於人", "type": "headline", "tags": ["fast", "decisive"], "source": "資治通鑑·唐紀", "found": "classics", "meaning": "先動手的掌握局面，晚動手的被人牽著走。", "fit": "他這個人做事就是搶第一時間出手，不等別人先動。"},
+    {"text": "大行不顧細謹，大禮不辭小讓", "type": "headline", "tags": ["fast", "decisive"], "source": "史記·項羽本紀", "found": "classics", "meaning": "做大事不拘小節，不必在小禮數上糾結。", "fit": "他這個人做事就是抓大方向先做，小地方之後再說。"},
+    {"text": "室雅何須大，花香不在多", "type": "headline", "tags": ["minimal", "taste"], "source": "鄭板橋（自題聯）", "found": "web", "meaning": "房間雅緻就好不必大，花香不在多。", "fit": "他這個人做事就是東西少但要精，寧缺勿濫。"},
+    {"text": "博觀而約取，厚積而薄發", "type": "headline", "tags": ["maximal", "minimal"], "source": "蘇軾〈稼說送張琥〉", "found": "web", "meaning": "廣泛看、精挑著用，累積得多、拿出來的少而精。", "fit": "他這個人做事就是什麼都看什麼都收，最後只挑最好的用。"},
+    {"text": "信言不美，美言不信", "type": "headline", "tags": ["direct"], "source": "道德經·第八十一章", "found": "classics", "meaning": "真話不好聽，好聽的話不見得是真的。", "fit": "他待人就是講真話不包裝，寧可難聽也不說場面話。"},
+    {"text": "能而示之不能，用而示之不用", "type": "headline", "tags": ["scheming"], "source": "孫子兵法·始計", "found": "classics", "meaning": "明明做得到，卻裝成做不到；要出手，卻裝作不打算動。", "fit": "他這個人做事就是把底牌藏好，讓別人摸不清他的實力。"},
+    {"text": "事以密成，語以洩敗", "type": "headline", "tags": ["scheming"], "source": "韓非子·說難（原文作「泄」）", "found": "classics", "meaning": "事情因為保密才成功，因為說溜嘴才失敗。", "fit": "他這個人做事就是計畫先不聲張，做成了才讓人知道。"},
+    {"text": "成人之美，不成人之惡", "type": "headline", "tags": ["support", "altruistic"], "source": "論語·顏淵", "found": "classics", "meaning": "幫別人把好事做成，不幫人做壞事。", "fit": "他待人就是樂於幫別人圓夢，出力讓別人成功。"},
+    {"text": "二人同心，其利斷金", "type": "headline", "tags": ["support"], "source": "易經·繫辭上（說苑、世說新語引）", "found": "classics", "meaning": "兩個人一條心，力量大到能切斷金屬。", "fit": "他待人就是很會跟人搭配，一起做事時全力配合。"},
+    {"text": "桃李不言，下自成蹊", "type": "headline", "tags": ["lead"], "source": "史記·李將軍列傳", "found": "classics", "meaning": "桃樹李樹不說話，人自然會走過去踩出一條路。", "fit": "他這個人做事就是不用多說，大家自然跟著他走。"},
+    {"text": "沉舟側畔千帆過，病樹前頭萬木春", "type": "headline", "tags": ["disrupt", "let_go"], "source": "劉禹錫〈酬樂天揚州初逢席上見贈〉", "found": "web", "meaning": "沉掉的船旁邊照樣有千艘船開過去，舊的過去了新的就會冒出來。", "fit": "他這個人做事就是舊的不行就放手，馬上換新的路往前走。"},
+    {"text": "兩句三年得，一吟雙淚流", "type": "headline", "tags": ["hesitant", "craft"], "source": "賈島〈題詩後〉", "found": "web", "meaning": "兩句詩磨了三年才定稿，唸出來自己都感動到流淚。", "fit": "他這個人做事就是一個地方反覆推敲很久，想到對了才肯定案。"},
+    {"text": "大巧若拙，大辯若訥", "type": "headline", "tags": ["utilitarian", "minimal"], "source": "道德經·第四十五章（通行本）", "found": "web", "meaning": "真正厲害的東西看起來樸素，真正會講的人話不多。", "fit": "他這個人做事就是不搞花俏包裝，東西好用、講到重點就好。"},
+    {"text": "追根究底", "type": "keyword", "tags": ["deep", "critical", "persistent"], "meaning": "追問事情的根源，一定要查到最底層。", "fit": "不接受表面答案，非要找到真正原因的人。"},
+    {"text": "眼見為憑", "type": "keyword", "tags": ["empirical", "critical"], "meaning": "親眼看到的才算數。", "fit": "要看到實際證據才肯相信的人。"},
+    {"text": "一勞永逸", "type": "keyword", "tags": ["system", "vision"], "meaning": "辛苦一次，以後就永遠省事。", "fit": "寧可現在多花工夫，也要讓以後不用再重做的人。"},
+    {"text": "鞭辟入裡", "type": "keyword", "tags": ["deep", "logical"], "meaning": "分析得非常透徹，直達核心。", "fit": "講道理能一路講到核心的人。"},
+    {"text": "知足常樂", "type": "keyword", "tags": ["enough", "chill", "laid_back"], "meaning": "知道滿足，就能常常快樂。", "fit": "不貪多、容易滿足的人。"},
+    {"text": "學以致用", "type": "keyword", "tags": ["enough", "pragmatic", "utilitarian"], "meaning": "學到的東西拿來實際應用。", "fit": "學東西是為了拿來用的人。"},
+    {"text": "見好就收", "type": "keyword", "tags": ["enough", "let_go", "calculating"], "meaning": "情況好的時候就適時收手。", "fit": "懂得在最好的時候停下來的人。"},
+    {"text": "觸類旁通", "type": "keyword", "tags": ["explore", "creative"], "meaning": "懂了一件事，就能類推到相關的事。", "fit": "學一樣東西能聯想到很多領域的人。"},
+    {"text": "博覽群書", "type": "keyword", "tags": ["maximal", "deep"], "meaning": "廣泛閱讀各種書。", "fit": "什麼書都讀、肚子裡很有料的人。"},
+    {"text": "按部就班", "type": "keyword", "tags": ["familiar", "discipline", "gradual"], "meaning": "照著步驟和順序一步一步做。", "fit": "做事照順序來、不亂跳步的人。"},
+    {"text": "駕輕就熟", "type": "keyword", "tags": ["familiar", "fast"], "meaning": "對熟悉的事做起來輕鬆順手。", "fit": "在熟悉的領域做事又快又穩的人。"},
+    {"text": "老馬識途", "type": "keyword", "tags": ["familiar", "empirical"], "meaning": "有經驗的人熟悉門路。", "fit": "經驗老到、知道路怎麼走的人。"},
+    {"text": "一針見血", "type": "keyword", "tags": ["critical", "direct"], "meaning": "一句話就說中要害。", "fit": "說話直接戳中問題核心的人。"},
+    {"text": "不落俗套", "type": "keyword", "tags": ["critical", "creative", "taste"], "meaning": "不走一般人常走的老套路。", "fit": "不跟流行、有自己想法和品味的人。"},
+    {"text": "從善如流", "type": "keyword", "tags": ["agreeable", "support"], "meaning": "聽到好的意見就馬上接受。", "fit": "願意聽別人建議、好的就照做的人。"},
+    {"text": "平易近人", "type": "keyword", "tags": ["agreeable", "social"], "meaning": "態度親切，容易親近。", "fit": "沒有架子、讓人很好相處的人。"},
+    {"text": "求同存異", "type": "keyword", "tags": ["agreeable", "tactful"], "meaning": "找出共同點，保留不同的地方。", "fit": "意見不同也能找到共識、不硬吵的人。"},
+    {"text": "高瞻遠矚", "type": "keyword", "tags": ["vision", "lead"], "meaning": "站得高、看得遠。", "fit": "做決定看的是好幾年後的人。"},
+    {"text": "未雨綢繆", "type": "keyword", "tags": ["vision", "discipline"], "meaning": "還沒下雨就先把門窗修好。", "fit": "事情還沒發生就先做好準備的人。"},
+    {"text": "深謀遠慮", "type": "keyword", "tags": ["vision", "scheming"], "meaning": "計畫周密，考慮長遠。", "fit": "想得深、算得遠的人。"},
+    {"text": "及時行樂", "type": "keyword", "tags": ["present", "freedom", "generous"], "meaning": "把握當下，及時享受生活。", "fit": "懂得享受眼前、不虧待自己的人。"},
+    {"text": "見機行事", "type": "keyword", "tags": ["improvise", "present"], "meaning": "看情況變化再決定怎麼做。", "fit": "會看當下時機靈活應對的人。"},
+    {"text": "隨機應變", "type": "keyword", "tags": ["improvise", "decisive"], "meaning": "隨著情況變化靈活應對。", "fit": "狀況再怎麼變都能馬上調整的人。"},
+    {"text": "隨遇而安", "type": "keyword", "tags": ["casual", "present", "chill"], "meaning": "不管到什麼環境都能安心自在。", "fit": "到哪裡都能適應、不挑剔環境的人。"},
+    {"text": "實事求是", "type": "keyword", "tags": ["empirical", "pragmatic"], "meaning": "照實際情況找出正確答案。", "fit": "一切照事實和數據說話的人。"},
+    {"text": "有憑有據", "type": "keyword", "tags": ["empirical", "logical"], "meaning": "說話做事都有證據和根據。", "fit": "講話一定拿得出根據的人。"},
+    {"text": "親力親為", "type": "keyword", "tags": ["independent", "empirical", "craft"], "meaning": "每件事都親自動手做。", "fit": "不假他人之手、自己做才放心的人。"},
+    {"text": "福至心靈", "type": "keyword", "tags": ["intuition", "improvise"], "meaning": "運氣一來，腦筋也跟著靈光起來。", "fit": "關鍵時刻常常靈光一現的人。"},
+    {"text": "權衡利弊", "type": "keyword", "tags": ["logical", "calculating", "hesitant"], "meaning": "比較好處和壞處再做決定。", "fit": "做決定前會把得失算清楚的人。"},
+    {"text": "感同身受", "type": "keyword", "tags": ["emotional", "altruistic"], "meaning": "別人的感受就像自己親身經歷一樣。", "fit": "很能體會別人心情的人。"},
+    {"text": "將心比心", "type": "keyword", "tags": ["emotional", "tactful"], "meaning": "拿自己的心去體會別人的心。", "fit": "會站在對方立場想事情的人。"},
+    {"text": "精益求精", "type": "keyword", "tags": ["perfection", "craft"], "meaning": "已經很好了，還要追求更好。", "fit": "做好了還想再改得更好的人。"},
+    {"text": "一絲不苟", "type": "keyword", "tags": ["perfection", "discipline"], "meaning": "連一點細節都不馬虎。", "fit": "做事嚴謹、細節不放過的人。"},
+    {"text": "不拘小節", "type": "keyword", "tags": ["casual", "generous"], "meaning": "不在意生活上的小細節。", "fit": "個性大方、不計較小事的人。"},
+    {"text": "率性而為", "type": "keyword", "tags": ["casual", "freedom", "open"], "meaning": "照自己的本性去做事。", "fit": "做事隨性、真實不做作的人。"},
+    {"text": "落落大方", "type": "keyword", "tags": ["casual", "open", "generous"], "meaning": "言行舉止自然大方。", "fit": "個性自然、不扭捏的人。"},
+    {"text": "舉一反三", "type": "keyword", "tags": ["system", "explore"], "meaning": "學會一件事，就能推想到其他同類的事。", "fit": "會把一次經驗變成通用做法的人。"},
+    {"text": "以簡馭繁", "type": "keyword", "tags": ["system", "minimal"], "meaning": "用簡單的方法處理複雜的事。", "fit": "擅長把複雜問題變簡單的人。"},
+    {"text": "見招拆招", "type": "keyword", "tags": ["improvise", "decisive"], "meaning": "對方出什麼招，就當場拆解應對。", "fit": "遇到狀況當下就能接住的人。"},
+    {"text": "破釜沉舟", "type": "keyword", "tags": ["disrupt", "decisive", "intense"], "meaning": "斷掉退路，下定決心拚到底。", "fit": "一旦決定就不留後路的人。"},
+    {"text": "改弦易轍", "type": "keyword", "tags": ["disrupt", "let_go"], "meaning": "改變方向或做法。", "fit": "發現走錯就願意換方向的人。"},
+    {"text": "脫胎換骨", "type": "keyword", "tags": ["disrupt", "driven"], "meaning": "徹底改變，變成全新的樣子。", "fit": "願意徹底翻新自己的人。"},
+    {"text": "推陳出新", "type": "keyword", "tags": ["disrupt", "creative"], "meaning": "從舊的東西裡創造出新的。", "fit": "喜歡翻新舊做法、做出新東西的人。"},
+    {"text": "循序漸進", "type": "keyword", "tags": ["gradual", "discipline"], "meaning": "照順序一步一步往前推進。", "fit": "做事一步一步來、不躁進的人。"},
+    {"text": "日積月累", "type": "keyword", "tags": ["gradual", "persistent"], "meaning": "長時間一點一滴累積。", "fit": "相信每天累積一點就會有成果的人。"},
+    {"text": "步步為營", "type": "keyword", "tags": ["gradual", "scheming"], "meaning": "每走一步都先站穩。", "fit": "做事謹慎、每一步都想好退路的人。"},
+    {"text": "持之以恆", "type": "keyword", "tags": ["persistent", "discipline"], "meaning": "長久堅持下去，不中斷。", "fit": "能把一件事長期做下去的人。"},
+    {"text": "無拘無束", "type": "keyword", "tags": ["freedom", "casual"], "meaning": "沒有任何約束，自由自在。", "fit": "討厭被綁住、喜歡自在的人。"},
+    {"text": "天馬行空", "type": "keyword", "tags": ["creative", "freedom"], "meaning": "想法像天上的馬一樣奔放不受限制。", "fit": "想像力豐富、點子很跳的人。"},
+    {"text": "隨心所欲", "type": "keyword", "tags": ["freedom", "intuition"], "meaning": "照著自己的心意去做。", "fit": "照心情和感覺走的人。"},
+    {"text": "當機立斷", "type": "keyword", "tags": ["decisive", "present"], "meaning": "抓住時機馬上做決定。", "fit": "該決定的時候不猶豫的人。"},
+    {"text": "雷厲風行", "type": "keyword", "tags": ["decisive", "fast", "driven"], "meaning": "做事像打雷颳風一樣又快又猛。", "fit": "說做就做、執行力很強的人。"},
+    {"text": "三思而行", "type": "keyword", "tags": ["vision", "logical"], "meaning": "反覆考慮過後再行動。", "fit": "行動前會多想幾遍的人。"},
+    {"text": "深思熟慮", "type": "keyword", "tags": ["deep", "logical"], "meaning": "深入而反覆地思考。", "fit": "做決定前會想得很透徹的人。"},
+    {"text": "全力以赴", "type": "keyword", "tags": ["driven", "intense"], "meaning": "用盡全部的力量去做。", "fit": "一做就拿出全力的人。"},
+    {"text": "順其自然", "type": "keyword", "tags": ["laid_back", "let_go", "chill"], "meaning": "讓事情照自然的方向發展。", "fit": "不強求、看得開的人。"},
+    {"text": "寧缺勿濫", "type": "keyword", "tags": ["taste", "perfection", "minimal"], "meaning": "寧可缺少，也不要隨便湊數。", "fit": "寧可沒有，也不將就次等品的人。"},
+    {"text": "獨具慧眼", "type": "keyword", "tags": ["taste", "intuition"], "meaning": "有獨到的眼光。", "fit": "眼光好、看得出別人沒看到的價值的人。"},
+    {"text": "物盡其用", "type": "keyword", "tags": ["utilitarian", "calculating"], "meaning": "讓每樣東西都發揮最大用處。", "fit": "東西一定用到最徹底的人。"},
+    {"text": "樸實無華", "type": "keyword", "tags": ["utilitarian", "minimal"], "meaning": "樸素實在，不加裝飾。", "fit": "重實際、不愛花俏的人。"},
+    {"text": "化繁為簡", "type": "keyword", "tags": ["minimal", "system"], "meaning": "把複雜的事變簡單。", "fit": "擅長把複雜的東西理成簡單版本的人。"},
+    {"text": "去蕪存菁", "type": "keyword", "tags": ["minimal", "taste"], "meaning": "去掉雜亂的部分，留下精華。", "fit": "很會刪掉多餘、只留精華的人。"},
+    {"text": "兼容並蓄", "type": "keyword", "tags": ["maximal", "agreeable"], "meaning": "把不同的東西都包容收進來。", "fit": "各種想法都願意接納的人。"},
+    {"text": "博學多聞", "type": "keyword", "tags": ["maximal", "explore"], "meaning": "學問廣、見聞多。", "fit": "什麼都懂一點、見識很廣的人。"},
+    {"text": "博採眾長", "type": "keyword", "tags": ["maximal", "social", "explore"], "meaning": "廣泛吸收大家的長處。", "fit": "喜歡跟不同的人學、收集各家優點的人。"},
+    {"text": "別出心裁", "type": "keyword", "tags": ["creative", "independent"], "meaning": "想出跟別人不一樣的新點子。", "fit": "喜歡想出獨特做法的人。"},
+    {"text": "腳踏實地", "type": "keyword", "tags": ["pragmatic", "gradual"], "meaning": "做事踏實，一步一步來。", "fit": "不浮誇、一步一步做實事的人。"},
+    {"text": "量力而為", "type": "keyword", "tags": ["pragmatic", "self_first", "enough"], "meaning": "照自己的能力去做。", "fit": "清楚自己能做多少、不硬撐的人。"},
+    {"text": "精雕細琢", "type": "keyword", "tags": ["craft", "perfection"], "meaning": "非常細心地雕琢打磨。", "fit": "願意花時間把作品磨到完美的人。"},
+    {"text": "一氣呵成", "type": "keyword", "tags": ["fast", "intense"], "meaning": "一口氣完成，中間不停頓。", "fit": "一開工就一口氣做完的人。"},
+    {"text": "事半功倍", "type": "keyword", "tags": ["fast", "system", "calculating"], "meaning": "花一半的力氣，得到加倍的效果。", "fit": "很會找省力又有效的方法的人。"},
+    {"text": "全神貫注", "type": "keyword", "tags": ["craft", "discipline"], "meaning": "全部精神集中在一件事上。", "fit": "一投入就完全沉浸進去的人。"},
+    {"text": "雲淡風輕", "type": "keyword", "tags": ["chill", "let_go"], "meaning": "像風一樣輕、雲一樣淡，什麼都看得開。", "fit": "對得失看得很淡的人。"},
+    {"text": "從容不迫", "type": "keyword", "tags": ["chill", "logical"], "meaning": "態度鎮定，不慌不忙。", "fit": "再急的事也能冷靜處理的人。"},
+    {"text": "心平氣和", "type": "keyword", "tags": ["chill", "tactful"], "meaning": "心情平靜，態度溫和。", "fit": "講話平穩、不容易動怒的人。"},
+    {"text": "精打細算", "type": "keyword", "tags": ["calculating", "utilitarian"], "meaning": "仔細計算，花錢花時間都很精準。", "fit": "花每一分錢之前都先算過的人。"},
+    {"text": "獨當一面", "type": "keyword", "tags": ["independent", "lead"], "meaning": "能獨自負責一整塊工作。", "fit": "可以一個人扛起整件事的人。"},
+    {"text": "一見如故", "type": "keyword", "tags": ["social", "intuition", "emotional"], "meaning": "第一次見面就像老朋友一樣。", "fit": "跟人很快就能熟起來的人。"},
+    {"text": "直言不諱", "type": "keyword", "tags": ["direct", "open"], "meaning": "說話直接，不避諱。", "fit": "有話就說、不怕得罪人的人。"},
+    {"text": "開門見山", "type": "keyword", "tags": ["direct", "fast"], "meaning": "一開口就直接講重點。", "fit": "講話不繞圈子的人。"},
+    {"text": "善解人意", "type": "keyword", "tags": ["tactful", "emotional"], "meaning": "很能理解別人的心意。", "fit": "懂別人沒說出口的需要的人。"},
+    {"text": "光明磊落", "type": "keyword", "tags": ["open", "direct"], "meaning": "心地坦白，行事正大光明。", "fit": "做事光明正大、沒有心機的人。"},
+    {"text": "開誠布公", "type": "keyword", "tags": ["open", "direct", "lead"], "meaning": "把誠意和想法公開講出來。", "fit": "有什麼都攤開來講的人。"},
+    {"text": "深藏不露", "type": "keyword", "tags": ["scheming", "independent"], "meaning": "有本事卻不外露。", "fit": "實力藏得很深、不輕易表現的人。"},
+    {"text": "大智若愚", "type": "keyword", "tags": ["scheming", "laid_back"], "meaning": "很有智慧，表面上卻像很憨厚。", "fit": "聰明但很低調、不愛表現的人。"},
+    {"text": "樂於助人", "type": "keyword", "tags": ["altruistic", "social"], "meaning": "很樂意幫助別人。", "fit": "看到別人有需要就會幫忙的人。"},
+    {"text": "雪中送炭", "type": "keyword", "tags": ["altruistic", "generous"], "meaning": "在別人最需要的時候給予幫助。", "fit": "在別人最困難時伸出援手的人。"},
+    {"text": "成人之美", "type": "keyword", "tags": ["altruistic", "support"], "meaning": "幫助別人完成好事。", "fit": "樂於幫別人圓夢、成全別人的人。"},
+    {"text": "獨善其身", "type": "keyword", "tags": ["self_first", "independent"], "meaning": "先把自己的品行和生活顧好。", "fit": "先把自己顧好、不隨波逐流的人。"},
+    {"text": "知所進退", "type": "keyword", "tags": ["self_first", "let_go", "tactful"], "meaning": "知道什麼時候該前進、什麼時候該退。", "fit": "懂得拿捏分寸、該退就退的人。"},
+    {"text": "愛惜羽毛", "type": "keyword", "tags": ["self_first", "taste"], "meaning": "珍惜自己的名聲。", "fit": "很在意自己的名聲和格調的人。"},
+    {"text": "以身作則", "type": "keyword", "tags": ["lead", "discipline"], "meaning": "用自己的行為做大家的榜樣。", "fit": "要求別人之前先要求自己的人。"},
+    {"text": "鼎力相助", "type": "keyword", "tags": ["support", "altruistic"], "meaning": "盡全力幫忙。", "fit": "朋友有事一定全力相挺的人。"},
+    {"text": "守望相助", "type": "keyword", "tags": ["support", "social"], "meaning": "彼此照應、互相幫忙。", "fit": "跟身邊的人互相照應的人。"},
+    {"text": "鍥而不捨", "type": "keyword", "tags": ["persistent", "driven"], "meaning": "不停地刻下去，不肯放棄。", "fit": "認定的事一路堅持到底的人。"},
+    {"text": "運籌帷幄", "type": "keyword", "tags": ["scheming", "lead"], "meaning": "在幕後籌畫策略。", "fit": "在幕後把全局算好的人。"},
+    {"text": "謀定後動", "type": "keyword", "tags": ["scheming", "calculating"], "meaning": "先把計畫想好再行動。", "fit": "想好每一步才出手的人。"},
+    {"text": "反覆推敲", "type": "keyword", "tags": ["hesitant", "craft"], "meaning": "一再琢磨、比較，直到確定。", "fit": "同一件事會來回想好幾遍才定案的人。"},
+    {"text": "慎之又慎", "type": "keyword", "tags": ["hesitant", "perfection"], "meaning": "謹慎再謹慎。", "fit": "重要的決定一定再三確認才動手的人。"},
+    {"text": "字斟句酌", "type": "keyword", "tags": ["hesitant", "perfection", "tactful"], "meaning": "每個字每句話都仔細斟酌。", "fit": "講話寫字都會反覆挑過用詞的人。"},
+    {"text": "斟酌再三", "type": "keyword", "tags": ["hesitant", "logical"], "meaning": "考慮了一遍又一遍。", "fit": "做決定前會把選項來回想過好幾輪的人。"},
+    {"text": "穩紮穩打", "type": "keyword", "tags": ["familiar", "gradual"], "meaning": "一步一步穩穩地做。", "fit": "走熟悉、可靠的路，一步一步做紮實的人。"},
+    {"text": "與世無爭", "type": "keyword", "tags": ["laid_back", "chill"], "meaning": "不跟別人爭搶。", "fit": "不愛競爭、過自己日子的人。"},
+    {"text": "廢寢忘食", "type": "keyword", "tags": ["intense", "driven"], "meaning": "專心到忘了睡覺和吃飯。", "fit": "一投入就停不下來的人。"}
+  ]
 }

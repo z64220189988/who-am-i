@@ -1318,9 +1318,14 @@ def _is_text(v):
     return isinstance(v, str) and v.strip() != ""
 
 
-def _tag_pairs():
+TAG_MIN, TAG_MAX = 3, 8          # trait tags picked in Step 6.5
+HEADLINE_MAX, APHORISM_MAX = 5, 10  # candidates shown to the user in Step 7.6
+POOL_MAX = 50                    # bank lines the program pulls by tag before the AI reads each one
+
+
+def _tag_ids():
     t = load_json(TAGS_FILE) or {}
-    return [(x["left"]["id"], x["right"]["id"]) for x in t.get("pairs", [])]
+    return {x["id"] for x in t.get("tags", [])}
 
 
 def _bank_path(lang):
@@ -1380,16 +1385,21 @@ def validate_data(data, corpus_text, candidates=None):
                 if _is_text(data.get("headline")):
                     need(_norm(k) not in _norm(data["headline"]), f"keyword repeats an idiom already in the headline: {k}")
         tags = data.get("tags")
-        pairs = _tag_pairs()
-        ids = {i for pr in pairs for i in pr}
-        need(isinstance(tags, list) and 4 <= len(tags) <= 6 and all(t in ids for t in tags),
-             "tags: give the 4-6 trait tag ids from Step 6.5 (references/tags.json)")
-        if isinstance(tags, list):
-            for a, b in pairs:
-                need(not (a in tags and b in tags), f"tags: never both ends of one pair ({a} / {b})")
+        need(isinstance(tags, list) and TAG_MIN <= len(tags) <= TAG_MAX and all(t in _tag_ids() for t in tags),
+             f"tags: give the {TAG_MIN}-{TAG_MAX} trait tag ids from Step 6.5 (references/tags.json)")
     if isinstance(candidates, dict):
-        # what the user picked in Step 7.6 goes on the page word for word
-        picked = [_norm(x.get("text")) for x in candidates.get("headlines", []) if isinstance(x, dict)]
+        # Step 7.6: at most 5 headlines and 10 quote cards, each one read and checked by the AI, not matched by tag
+        heads = [x for x in candidates.get("headlines", []) if isinstance(x, dict)]
+        need(len(heads) <= HEADLINE_MAX, f"candidates.json: at most {HEADLINE_MAX} headline candidates, each checked line by line")
+        for x in heads:
+            need(_is_text(x.get("why")), f"headline candidate needs why: which driver or decision each half of the line matches: {x.get('text')}")
+            if bank is not None:
+                need(_norm(x.get("text")) in {_norm(b.get("text")) for b in bank if b.get("type") == "headline"},
+                     f"headline candidate must be a line from the phrase bank: {x.get('text')}")
+        need(len([x for x in candidates.get("aphorisms", []) if isinstance(x, dict)]) <= APHORISM_MAX,
+             f"candidates.json: at most {APHORISM_MAX} quote candidates")
+        # what the user picked goes on the page word for word
+        picked = [_norm(x.get("text")) for x in heads]
         if picked and _is_text(data.get("headline")):
             need(_norm(data["headline"]) in picked, f"headline must be one of the candidates the user picked from: {data['headline']}")
         cards = {(_norm(x.get("context")), _norm(x.get("text")), _norm(x.get("tag")))
@@ -1528,7 +1538,7 @@ def validate_data(data, corpus_text, candidates=None):
              f"catchphrase_ignore: a list from {', '.join(IGNORE_CHOICES)}")
     aph = data.get("aphorisms")
     if aph is not None:
-        need(isinstance(aph, list) and 1 <= len(aph) <= 15, "aphorisms: give 1-15 items when provided")
+        need(isinstance(aph, list) and 1 <= len(aph) <= APHORISM_MAX, f"aphorisms: give 1-{APHORISM_MAX} items when provided")
         if isinstance(aph, list):
             for i, x in enumerate(aph):
                 need(isinstance(x, dict) and _is_text(x.get("text")), f"aphorisms[{i}] needs non-empty text")
@@ -1702,36 +1712,34 @@ def cmd_render(args):
 
 
 def cmd_candidates(args):
-    """Rank the phrase bank by the person's trait tags; save the top headlines and keywords for Step 7.6."""
-    pairs = _tag_pairs()
-    ids = {i for pr in pairs for i in pr}
+    """Pull the bank lines that share the person's trait tags (Step 7.6 pool). The AI then reads every line."""
+    ids = _tag_ids()
     tags = [t.strip() for t in (args.tags or "").split(",") if t.strip()]
     bad = [t for t in tags if t not in ids]
-    if bad or not 4 <= len(tags) <= 6:
-        out({"ok": False, "error": "give 4-6 tag ids from references/tags.json", "unknown": bad})
+    if bad or not TAG_MIN <= len(tags) <= TAG_MAX:
+        out({"ok": False, "error": f"give {TAG_MIN}-{TAG_MAX} tag ids from references/tags.json", "unknown": bad})
         sys.exit(1)
     lang = args.lang or (load_json(DATA) or {}).get("lang") or (load_json(CONFIG) or {}).get("lang") or "en"
     bank = _bank(lang)
     if bank is None:
-        out({"ok": True, "bank": None, "note": "no phrase bank for this language: pick a well-known saying from it yourself"})
+        out({"ok": True, "bank": None, "note": "no phrase bank for this language: pick well-known sayings from it yourself"})
         return
     want = set(tags)
 
-    def ranked(kind):
+    def pool(kind):
         rows = []
         for i, x in enumerate(bank):
-            if x.get("type") != kind:
-                continue
-            hits = len(want & set(x.get("tags") or []))
-            if hits:
-                # more matched tags first; among equals, a line with fewer tags is the more specific one
-                rows.append((-hits, len(x.get("tags") or []), i, x))
-        return [{**r[3], "hits": -r[0]} for r in sorted(rows)[:args.limit]]
+            if x.get("type") == kind and want & set(x.get("tags") or []):
+                rows.append((-len(want & set(x["tags"])), i, x))
+        # a tag match only puts a line in the pool; whether it fits the person is decided by reading it
+        return [r[2] for r in sorted(rows, key=lambda r: r[:2])[:POOL_MAX]]
 
     cands = load_json(CANDIDATES) or {}
-    cands.update({"tags": tags, "lang": lang, "headlines": ranked("headline"), "keywords": ranked("keyword")})
+    cands.update({"tags": tags, "lang": lang, "pool": {"headlines": pool("headline"), "keywords": pool("keyword")}})
+    cands.pop("headlines", None)  # the AI writes these after reading the pool
     save_json(CANDIDATES, cands)
-    out({"ok": True, "saved": str(CANDIDATES), "headlines": cands["headlines"], "keywords": cands["keywords"]})
+    out({"ok": True, "saved": str(CANDIDATES), "pool": cands["pool"],
+         "next": f"read every pool line against the notes and keep at most {HEADLINE_MAX} headlines (SKILL.md Step 7.6)"})
 
 
 def cmd_status(args):
@@ -1765,9 +1773,8 @@ def main():
     p.add_argument("--skip-quotes", action="store_true")
     sub.add_parser("status")
     p = sub.add_parser("candidates")
-    p.add_argument("--tags", required=True, help="4-6 trait tag ids from references/tags.json, comma-separated")
+    p.add_argument("--tags", required=True, help="3-8 trait tag ids from references/tags.json, comma-separated")
     p.add_argument("--lang")
-    p.add_argument("--limit", type=int, default=15)
     p = sub.add_parser("configure")
     p.add_argument("--sources", help="comma-separated source ids to read")
     p.add_argument("--lang", help="language of the page, e.g. en, zh-TW, ja")

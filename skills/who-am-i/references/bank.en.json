@@ -1,2151 +1,250 @@
 {
- "lang": "en",
- "lines": [
-  {
-   "text": "Simplicity is the ultimate sophistication.",
-   "type": "headline",
-   "tags": [
-    "minimal",
-    "taste"
-   ],
-   "meaning": "The most refined result is usually the simplest one.",
-   "fit": "Someone who strips things down until only what matters is left, and finds beauty in that."
-  },
-  {
-   "text": "The devil is in the details.",
-   "type": "headline",
-   "tags": [
-    "craft",
-    "perfection"
-   ],
-   "meaning": "Small details are where things quietly go wrong, so they deserve close attention.",
-   "fit": "Someone who checks every small detail because that is where quality is won or lost."
-  },
-  {
-   "text": "Measure twice, cut once.",
-   "type": "headline",
-   "tags": [
-    "craft",
-    "logical"
-   ],
-   "meaning": "Check carefully before an action that cannot be undone.",
-   "fit": "Someone who double-checks before committing so the work only has to be done once."
-  },
-  {
-   "text": "Practice makes perfect.",
-   "type": "headline",
-   "tags": [
-    "discipline",
-    "craft"
-   ],
-   "meaning": "Doing something again and again is how skill is built.",
-   "fit": "Someone who gets good at things through steady repetition."
-  },
-  {
-   "text": "If a job's worth doing, it's worth doing well.",
-   "type": "headline",
-   "tags": [
-    "perfection",
-    "craft",
-    "discipline"
-   ],
-   "meaning": "Anything worth starting deserves full effort.",
-   "fit": "Someone who will not hand in half-hearted work."
-  },
-  {
-   "text": "Good is the enemy of great.",
-   "type": "headline",
-   "tags": [
-    "perfection",
-    "driven"
-   ],
-   "meaning": "Settling for good stops people from reaching great.",
-   "fit": "Someone who keeps pushing past good enough toward the best version."
-  },
-  {
-   "text": "The perfect is the enemy of the good.",
-   "type": "headline",
-   "tags": [
-    "enough",
-    "fast",
-    "pragmatic"
-   ],
-   "meaning": "Chasing perfection can stop a good result from ever happening.",
-   "fit": "Someone who ships a solid result instead of polishing forever."
-  },
-  {
-   "text": "If it ain't broke, don't fix it.",
-   "type": "headline",
-   "tags": [
-    "enough",
-    "gradual",
-    "familiar"
-   ],
-   "meaning": "Leave things alone when they already work.",
-   "fit": "Someone who keeps what works and spends energy only where it is needed."
-  },
-  {
-   "text": "Don't reinvent the wheel.",
-   "type": "headline",
-   "tags": [
-    "enough",
-    "pragmatic",
-    "familiar"
-   ],
-   "meaning": "Use what already exists instead of building it again from scratch.",
-   "fit": "Someone who reuses proven solutions and saves effort for the new parts."
-  },
-  {
-   "text": "Enough is as good as a feast.",
-   "type": "headline",
-   "tags": [
-    "enough",
-    "minimal",
-    "chill"
-   ],
-   "meaning": "Having enough is as satisfying as having plenty.",
-   "fit": "Someone content with what is sufficient and not chasing more."
-  },
-  {
-   "text": "If you can't explain it simply, you don't understand it well enough.",
-   "type": "headline",
-   "tags": [
-    "deep",
-    "logical"
-   ],
-   "meaning": "Real understanding shows in being able to explain something plainly.",
-   "fit": "Someone who digs until an idea is clear enough to explain in plain words."
-  },
-  {
-   "text": "The unexamined life is not worth living.",
-   "type": "headline",
-   "tags": [
-    "deep",
-    "critical"
-   ],
-   "meaning": "A life is richer when it is questioned and thought through.",
-   "fit": "Someone who keeps asking hard questions about how and why to live."
-  },
-  {
-   "text": "Knowledge is power.",
-   "type": "headline",
-   "tags": [
-    "deep",
-    "driven"
-   ],
-   "meaning": "Knowing more gives more ability to act and win.",
-   "fit": "Someone who learns relentlessly because knowledge opens doors."
-  },
-  {
-   "text": "Still waters run deep.",
-   "type": "headline",
-   "tags": [
-    "scheming",
-    "deep"
-   ],
-   "meaning": "Quiet people often have more going on inside than they show.",
-   "fit": "Someone calm on the surface with deep thoughts and plans underneath."
-  },
-  {
-   "text": "Not all those who wander are lost.",
-   "type": "headline",
-   "tags": [
-    "explore",
-    "freedom"
-   ],
-   "meaning": "Roaming without a fixed path is not the same as being lost.",
-   "fit": "Someone who explores freely and trusts that the detours lead somewhere."
-  },
-  {
-   "text": "Variety is the spice of life.",
-   "type": "headline",
-   "tags": [
-    "explore",
-    "maximal"
-   ],
-   "meaning": "Trying many different things makes life interesting.",
-   "fit": "Someone who loves new experiences and plenty of choice."
-  },
-  {
-   "text": "Nothing ventured, nothing gained.",
-   "type": "headline",
-   "tags": [
-    "explore",
-    "decisive"
-   ],
-   "meaning": "Nothing can be won without taking a chance.",
-   "fit": "Someone willing to take a risk for a chance at something new."
-  },
-  {
-   "text": "All that glitters is not gold.",
-   "type": "headline",
-   "tags": [
-    "critical",
-    "empirical"
-   ],
-   "meaning": "Things that look attractive are not always valuable.",
-   "fit": "Someone who looks past shiny surfaces to what is really there."
-  },
-  {
-   "text": "Trust, but verify.",
-   "type": "headline",
-   "tags": [
-    "critical",
-    "empirical"
-   ],
-   "meaning": "Give trust but still check the facts.",
-   "fit": "Someone who believes people in good faith and still checks the evidence."
-  },
-  {
-   "text": "When in Rome, do as the Romans do.",
-   "type": "headline",
-   "tags": [
-    "agreeable",
-    "social",
-    "improvise"
-   ],
-   "meaning": "Follow local customs when in someone else's place.",
-   "fit": "Someone who adapts easily to the people and customs around them."
-  },
-  {
-   "text": "Live and let live.",
-   "type": "headline",
-   "tags": [
-    "agreeable",
-    "laid_back"
-   ],
-   "meaning": "Let others live their own way, as one lives one's own.",
-   "fit": "Someone relaxed about how others choose to live."
-  },
-  {
-   "text": "Pick your battles.",
-   "type": "headline",
-   "tags": [
-    "let_go",
-    "pragmatic"
-   ],
-   "meaning": "Only fight over the things that truly matter.",
-   "fit": "Someone who lets small things go and saves energy for what counts."
-  },
-  {
-   "text": "Begin with the end in mind.",
-   "type": "headline",
-   "tags": [
-    "vision",
-    "system"
-   ],
-   "meaning": "Start any effort by picturing the final goal.",
-   "fit": "Someone who works backward from a clear picture of the finish."
-  },
-  {
-   "text": "Failing to plan is planning to fail.",
-   "type": "headline",
-   "tags": [
-    "system",
-    "discipline",
-    "vision"
-   ],
-   "meaning": "Without a plan, failure is the likely outcome.",
-   "fit": "Someone who plans ahead and leaves little to chance."
-  },
-  {
-   "text": "Good things come to those who wait.",
-   "type": "headline",
-   "tags": [
-    "gradual",
-    "vision"
-   ],
-   "meaning": "Patience is often rewarded.",
-   "fit": "Someone patient enough to let good results arrive in their own time."
-  },
-  {
-   "text": "Strike while the iron is hot.",
-   "type": "headline",
-   "tags": [
-    "decisive",
-    "fast",
-    "present"
-   ],
-   "meaning": "Act quickly while the opportunity is there.",
-   "fit": "Someone who moves the moment a chance appears."
-  },
-  {
-   "text": "The proof of the pudding is in the eating.",
-   "type": "headline",
-   "tags": [
-    "empirical",
-    "pragmatic"
-   ],
-   "meaning": "Something can only be judged by trying it out.",
-   "fit": "Someone who judges ideas by how they work in practice."
-  },
-  {
-   "text": "Actions speak louder than words.",
-   "type": "headline",
-   "tags": [
-    "empirical",
-    "pragmatic",
-    "direct"
-   ],
-   "meaning": "What people do shows more than what they say.",
-   "fit": "Someone who lets results do the talking."
-  },
-  {
-   "text": "What gets measured gets managed.",
-   "type": "headline",
-   "tags": [
-    "empirical",
-    "system",
-    "calculating"
-   ],
-   "meaning": "Tracking something with numbers is the first step to improving it.",
-   "fit": "Someone who measures things so they can be improved."
-  },
-  {
-   "text": "The heart has its reasons which reason knows nothing of.",
-   "type": "headline",
-   "tags": [
-    "intuition",
-    "emotional"
-   ],
-   "meaning": "Feelings follow a logic of their own that reasoning cannot explain.",
-   "fit": "Someone who trusts feelings even when they cannot be fully explained."
-  },
-  {
-   "text": "Where there's smoke, there's fire.",
-   "type": "headline",
-   "tags": [
-    "intuition",
-    "critical"
-   ],
-   "meaning": "Signs of trouble usually point to real trouble.",
-   "fit": "Someone who reads early signs and suspects what lies behind them."
-  },
-  {
-   "text": "Imagination is more important than knowledge.",
-   "type": "headline",
-   "tags": [
-    "creative",
-    "intuition"
-   ],
-   "meaning": "Imagining new possibilities matters more than knowing existing facts.",
-   "fit": "Someone who leads with imagination and fresh ideas."
-  },
-  {
-   "text": "The heart wants what it wants.",
-   "type": "headline",
-   "tags": [
-    "emotional",
-    "intuition",
-    "freedom"
-   ],
-   "meaning": "Desire cannot be argued away by logic.",
-   "fit": "Someone who follows what they truly want, even when it is hard to explain."
-  },
-  {
-   "text": "I know it when I see it.",
-   "type": "headline",
-   "tags": [
-    "intuition",
-    "taste"
-   ],
-   "meaning": "Some qualities are hard to define but easy to recognize.",
-   "fit": "Someone with a sharp instinct for what is right when it appears."
-  },
-  {
-   "text": "I think, therefore I am.",
-   "type": "headline",
-   "tags": [
-    "deep",
-    "logical",
-    "independent"
-   ],
-   "meaning": "The act of thinking is the one certain proof of one's own existence.",
-   "fit": "Someone who reasons things out from first principles on their own."
-  },
-  {
-   "text": "Wear your heart on your sleeve.",
-   "type": "headline",
-   "tags": [
-    "open",
-    "emotional"
-   ],
-   "meaning": "Show feelings openly for everyone to see.",
-   "fit": "Someone whose feelings are always out in the open."
-  },
-  {
-   "text": "Beauty is in the eye of the beholder.",
-   "type": "headline",
-   "tags": [
-    "taste",
-    "emotional"
-   ],
-   "meaning": "What counts as beautiful depends on the person looking.",
-   "fit": "Someone with a personal sense of beauty that does not follow the crowd."
-  },
-  {
-   "text": "You get what you pay for.",
-   "type": "headline",
-   "tags": [
-    "taste",
-    "pragmatic"
-   ],
-   "meaning": "Cheap things tend to be low quality, and good things cost more.",
-   "fit": "Someone willing to pay for quality rather than settle for cheap."
-  },
-  {
-   "text": "Form follows function.",
-   "type": "headline",
-   "tags": [
-    "utilitarian",
-    "minimal",
-    "logical"
-   ],
-   "meaning": "The shape of a thing should come from what it is meant to do.",
-   "fit": "Someone who designs for use first and lets the look follow."
-  },
-  {
-   "text": "Necessity is the mother of invention.",
-   "type": "headline",
-   "tags": [
-    "creative",
-    "improvise",
-    "utilitarian"
-   ],
-   "meaning": "Real needs push people to come up with new solutions.",
-   "fit": "Someone who invents a way out when a real need appears."
-  },
-  {
-   "text": "Don't judge a book by its cover.",
-   "type": "headline",
-   "tags": [
-    "utilitarian",
-    "critical"
-   ],
-   "meaning": "Do not judge something by how it looks on the outside.",
-   "fit": "Someone who cares about what is inside more than surface looks."
-  },
-  {
-   "text": "Beauty is only skin deep.",
-   "type": "headline",
-   "tags": [
-    "utilitarian",
-    "critical"
-   ],
-   "meaning": "Good looks are surface-level and say little about real worth.",
-   "fit": "Someone who values substance over appearance."
-  },
-  {
-   "text": "Waste not, want not.",
-   "type": "headline",
-   "tags": [
-    "calculating",
-    "utilitarian",
-    "discipline"
-   ],
-   "meaning": "Using resources carefully means never running short.",
-   "fit": "Someone careful with resources who makes everything count."
-  },
-  {
-   "text": "Brevity is the soul of wit.",
-   "type": "headline",
-   "tags": [
-    "minimal",
-    "direct"
-   ],
-   "meaning": "Saying things briefly is what makes them clever.",
-   "fit": "Someone who says a lot in few words."
-  },
-  {
-   "text": "Too many cooks spoil the broth.",
-   "type": "headline",
-   "tags": [
-    "independent",
-    "minimal"
-   ],
-   "meaning": "Too many people involved can ruin a piece of work.",
-   "fit": "Someone who prefers a small team or working alone to keep things clean."
-  },
-  {
-   "text": "The more, the merrier.",
-   "type": "headline",
-   "tags": [
-    "maximal",
-    "social",
-    "generous"
-   ],
-   "meaning": "The more people join in, the more fun it is.",
-   "fit": "Someone who loves a full table and welcomes everyone in."
-  },
-  {
-   "text": "Go big or go home.",
-   "type": "headline",
-   "tags": [
-    "driven",
-    "intense",
-    "maximal"
-   ],
-   "meaning": "Do something with full ambition or do not do it at all.",
-   "fit": "Someone who goes all in with big ambitions."
-  },
-  {
-   "text": "Don't put all your eggs in one basket.",
-   "type": "headline",
-   "tags": [
-    "calculating",
-    "vision"
-   ],
-   "meaning": "Spread risk instead of betting everything on one thing.",
-   "fit": "Someone who keeps several options open to stay safe."
-  },
-  {
-   "text": "The best way to predict the future is to create it.",
-   "type": "headline",
-   "tags": [
-    "vision",
-    "creative",
-    "lead"
-   ],
-   "meaning": "Shape the future through action instead of waiting for it.",
-   "fit": "Someone who builds the future they want instead of waiting for it."
-  },
-  {
-   "text": "Move fast and break things.",
-   "type": "headline",
-   "tags": [
-    "fast",
-    "disrupt"
-   ],
-   "meaning": "Speed matters more than avoiding every mistake.",
-   "fit": "Someone who ships quickly and is not afraid to break old ways."
-  },
-  {
-   "text": "Time and tide wait for no man.",
-   "type": "headline",
-   "tags": [
-    "present",
-    "fast"
-   ],
-   "meaning": "Opportunities pass and nobody can make time stop.",
-   "fit": "Someone who acts now because the moment will not wait."
-  },
-  {
-   "text": "No pain, no gain.",
-   "type": "headline",
-   "tags": [
-    "intense",
-    "discipline",
-    "driven"
-   ],
-   "meaning": "Real progress takes hard work and discomfort.",
-   "fit": "Someone who pushes through hard work to get results."
-  },
-  {
-   "text": "If you're going through hell, keep going.",
-   "type": "headline",
-   "tags": [
-    "persistent",
-    "intense"
-   ],
-   "meaning": "When things are hardest, keep moving forward rather than stopping.",
-   "fit": "Someone who pushes on through the toughest stretches."
-  },
-  {
-   "text": "Don't sweat the small stuff.",
-   "type": "headline",
-   "tags": [
-    "chill",
-    "casual",
-    "let_go"
-   ],
-   "meaning": "Minor problems are not worth stressing over.",
-   "fit": "Someone who stays relaxed and lets little things slide."
-  },
-  {
-   "text": "Look before you leap.",
-   "type": "headline",
-   "tags": [
-    "calculating",
-    "logical"
-   ],
-   "meaning": "Think about the risks before acting.",
-   "fit": "Someone who weighs the risks carefully before jumping in."
-  },
-  {
-   "text": "There's no such thing as a free lunch.",
-   "type": "headline",
-   "tags": [
-    "calculating",
-    "critical",
-    "logical"
-   ],
-   "meaning": "Everything has a cost somewhere, even when it looks free.",
-   "fit": "Someone who always looks for the hidden cost in a deal."
-  },
-  {
-   "text": "Easy come, easy go.",
-   "type": "headline",
-   "tags": [
-    "let_go",
-    "generous",
-    "casual"
-   ],
-   "meaning": "What arrives easily can leave just as easily, so there is no point clinging to it.",
-   "fit": "Someone relaxed about gains and losses."
-  },
-  {
-   "text": "You can't take it with you.",
-   "type": "headline",
-   "tags": [
-    "generous",
-    "present"
-   ],
-   "meaning": "Money is no use after death, so it may as well be enjoyed now.",
-   "fit": "Someone who spends on what matters now instead of hoarding."
-  },
-  {
-   "text": "If you want something done right, do it yourself.",
-   "type": "headline",
-   "tags": [
-    "independent",
-    "perfection"
-   ],
-   "meaning": "The surest way to get the result one wants is to do it personally.",
-   "fit": "Someone who takes on the important work personally to get it right."
-  },
-  {
-   "text": "To thine own self be true.",
-   "type": "headline",
-   "tags": [
-    "independent",
-    "open",
-    "self_first"
-   ],
-   "meaning": "Stay honest to one's own values and nature.",
-   "fit": "Someone who stays true to who they are."
-  },
-  {
-   "text": "Two heads are better than one.",
-   "type": "headline",
-   "tags": [
-    "social",
-    "support"
-   ],
-   "meaning": "Two people working together think better than one alone.",
-   "fit": "Someone who likes to think things through with others."
-  },
-  {
-   "text": "Many hands make light work.",
-   "type": "headline",
-   "tags": [
-    "social",
-    "support"
-   ],
-   "meaning": "A job is easier when many people share it.",
-   "fit": "Someone who believes in pitching in together."
-  },
-  {
-   "text": "Honesty is the best policy.",
-   "type": "headline",
-   "tags": [
-    "open",
-    "direct"
-   ],
-   "meaning": "Being truthful is always the wisest choice.",
-   "fit": "Someone who tells the truth plainly."
-  },
-  {
-   "text": "Call a spade a spade.",
-   "type": "headline",
-   "tags": [
-    "direct",
-    "open"
-   ],
-   "meaning": "Name things plainly as they are.",
-   "fit": "Someone who speaks plainly and names things as they are."
-  },
-  {
-   "text": "What you see is what you get.",
-   "type": "headline",
-   "tags": [
-    "open",
-    "direct"
-   ],
-   "meaning": "Nothing is hidden; the surface is the whole story.",
-   "fit": "Someone with no hidden side, exactly as they appear."
-  },
-  {
-   "text": "Speech is silver, silence is golden.",
-   "type": "headline",
-   "tags": [
-    "tactful",
-    "scheming"
-   ],
-   "meaning": "Speaking has value, but knowing when to stay quiet is worth more.",
-   "fit": "Someone who knows when to keep quiet."
-  },
-  {
-   "text": "If you can't say something nice, don't say anything at all.",
-   "type": "headline",
-   "tags": [
-    "tactful",
-    "altruistic"
-   ],
-   "meaning": "Keep unkind words to oneself.",
-   "fit": "Someone kind with words who holds back hurtful remarks."
-  },
-  {
-   "text": "Play your cards close to your chest.",
-   "type": "headline",
-   "tags": [
-    "scheming",
-    "calculating"
-   ],
-   "meaning": "Keep plans and intentions private.",
-   "fit": "Someone who keeps their plans to themselves until the right time."
-  },
-  {
-   "text": "Speak softly and carry a big stick.",
-   "type": "headline",
-   "tags": [
-    "scheming",
-    "lead"
-   ],
-   "meaning": "Stay calm and polite while holding real strength in reserve.",
-   "fit": "Someone quiet in manner but with real strength in reserve."
-  },
-  {
-   "text": "Charity begins at home.",
-   "type": "headline",
-   "tags": [
-    "self_first",
-    "familiar"
-   ],
-   "meaning": "Look after one's own people first before helping others.",
-   "fit": "Someone who takes care of their own circle first."
-  },
-  {
-   "text": "You can't pour from an empty cup.",
-   "type": "headline",
-   "tags": [
-    "self_first",
-    "chill"
-   ],
-   "meaning": "One cannot care for others without first caring for oneself.",
-   "fit": "Someone who looks after their own energy so they can keep going."
-  },
-  {
-   "text": "No is a complete sentence.",
-   "type": "headline",
-   "tags": [
-    "self_first",
-    "direct"
-   ],
-   "meaning": "Saying no needs no explanation.",
-   "fit": "Someone who sets clear limits and says no without guilt."
-  },
-  {
-   "text": "The buck stops here.",
-   "type": "headline",
-   "tags": [
-    "lead",
-    "decisive"
-   ],
-   "meaning": "The final responsibility lies with the person in charge.",
-   "fit": "Someone who takes final responsibility for decisions."
-  },
-  {
-   "text": "With great power comes great responsibility.",
-   "type": "headline",
-   "tags": [
-    "lead",
-    "altruistic"
-   ],
-   "meaning": "Those with more influence owe more care to others.",
-   "fit": "Someone who uses influence with care for others."
-  },
-  {
-   "text": "There's no \"I\" in team.",
-   "type": "headline",
-   "tags": [
-    "support",
-    "social"
-   ],
-   "meaning": "Team success matters more than individual glory.",
-   "fit": "Someone who puts the team ahead of personal credit."
-  },
-  {
-   "text": "A rising tide lifts all boats.",
-   "type": "headline",
-   "tags": [
-    "support",
-    "altruistic"
-   ],
-   "meaning": "When things improve overall, everyone benefits.",
-   "fit": "Someone who wants everyone around them to win together."
-  },
-  {
-   "text": "Every little bit helps.",
-   "type": "headline",
-   "tags": [
-    "support",
-    "gradual"
-   ],
-   "meaning": "Even small contributions make a difference.",
-   "fit": "Someone who chips in, however small the part."
-  },
-  {
-   "text": "Rome wasn't built in a day.",
-   "type": "headline",
-   "tags": [
-    "gradual",
-    "persistent"
-   ],
-   "meaning": "Great things take time to build.",
-   "fit": "Someone patient with long projects that grow over time."
-  },
-  {
-   "text": "Out with the old, in with the new.",
-   "type": "headline",
-   "tags": [
-    "disrupt",
-    "explore"
-   ],
-   "meaning": "Clear away the old to make room for the new.",
-   "fit": "Someone happy to replace the old way with something new."
-  },
-  {
-   "text": "You can't make an omelette without breaking eggs.",
-   "type": "headline",
-   "tags": [
-    "disrupt",
-    "pragmatic",
-    "decisive"
-   ],
-   "meaning": "Getting something done often means some disruption or loss.",
-   "fit": "Someone who accepts some mess as the cost of getting things done."
-  },
-  {
-   "text": "Change is the only constant.",
-   "type": "headline",
-   "tags": [
-    "disrupt",
-    "improvise"
-   ],
-   "meaning": "Everything changes, so change itself is the one thing that stays.",
-   "fit": "Someone at ease with change who adapts quickly."
-  },
-  {
-   "text": "The die is cast.",
-   "type": "headline",
-   "tags": [
-    "decisive",
-    "disrupt"
-   ],
-   "meaning": "A decision has been made and there is no turning back.",
-   "fit": "Someone who commits fully once a decision is made."
-  },
-  {
-   "text": "Fortune favors the bold.",
-   "type": "headline",
-   "tags": [
-    "decisive",
-    "driven"
-   ],
-   "meaning": "Luck tends to help those who take brave action.",
-   "fit": "Someone who takes bold steps to win."
-  },
-  {
-   "text": "The early bird catches the worm.",
-   "type": "headline",
-   "tags": [
-    "discipline",
-    "driven"
-   ],
-   "meaning": "Those who start early get the best chances.",
-   "fit": "Someone who starts early and gets ahead."
-  },
-  {
-   "text": "A place for everything, and everything in its place.",
-   "type": "headline",
-   "tags": [
-    "system",
-    "discipline",
-    "minimal"
-   ],
-   "meaning": "Keep things organized, with each item where it belongs.",
-   "fit": "Someone who keeps everything neatly organized."
-  },
-  {
-   "text": "Work smarter, not harder.",
-   "type": "headline",
-   "tags": [
-    "system",
-    "calculating"
-   ],
-   "meaning": "Find a more efficient way instead of just putting in more effort.",
-   "fit": "Someone who looks for the efficient way instead of brute force."
-  },
-  {
-   "text": "Where there's a will, there's a way.",
-   "type": "headline",
-   "tags": [
-    "persistent",
-    "improvise",
-    "driven"
-   ],
-   "meaning": "With enough determination, a way can always be found.",
-   "fit": "Someone determined enough to find a way through anything."
-  },
-  {
-   "text": "Different strokes for different folks.",
-   "type": "headline",
-   "tags": [
-    "freedom",
-    "agreeable"
-   ],
-   "meaning": "Different people like different things, and that is fine.",
-   "fit": "Someone open to everyone living by their own preferences."
-  },
-  {
-   "text": "Stop and smell the roses.",
-   "type": "headline",
-   "tags": [
-    "laid_back",
-    "present"
-   ],
-   "meaning": "Slow down and enjoy the good things in life.",
-   "fit": "Someone who slows down to enjoy the moment."
-  },
-  {
-   "text": "Whatever will be, will be.",
-   "type": "headline",
-   "tags": [
-    "laid_back",
-    "let_go"
-   ],
-   "meaning": "The future will happen as it happens, so there is no use worrying.",
-   "fit": "Someone who accepts what comes without fretting."
-  },
-  {
-   "text": "Money can't buy happiness.",
-   "type": "headline",
-   "tags": [
-    "emotional",
-    "laid_back"
-   ],
-   "meaning": "Real happiness comes from things money cannot buy.",
-   "fit": "Someone who values feelings and relationships over money."
-  },
-  {
-   "text": "If at first you don't succeed, try, try again.",
-   "type": "headline",
-   "tags": [
-    "persistent",
-    "empirical"
-   ],
-   "meaning": "Keep trying after a failure.",
-   "fit": "Someone who keeps trying and learns from each attempt."
-  },
-  {
-   "text": "It ain't over till it's over.",
-   "type": "headline",
-   "tags": [
-    "persistent",
-    "intense"
-   ],
-   "meaning": "Never give up before the very end.",
-   "fit": "Someone who keeps fighting until the very end."
-  },
-  {
-   "text": "When one door closes, another opens.",
-   "type": "headline",
-   "tags": [
-    "let_go",
-    "explore"
-   ],
-   "meaning": "Losing one chance often leads to a new one.",
-   "fit": "Someone who moves on from a loss and looks for the next opening."
-  },
-  {
-   "text": "Better the devil you know.",
-   "type": "headline",
-   "tags": [
-    "familiar",
-    "pragmatic"
-   ],
-   "meaning": "A known option is safer than an unknown one.",
-   "fit": "Someone who sticks with what is proven instead of gambling on the new."
-  },
-  {
-   "text": "You catch more flies with honey than with vinegar.",
-   "type": "headline",
-   "tags": [
-    "tactful",
-    "social"
-   ],
-   "meaning": "Being kind gets better results than being harsh.",
-   "fit": "Someone who wins people over with a gentle touch."
-  },
-  {
-   "text": "Tact is the art of making a point without making an enemy.",
-   "type": "headline",
-   "tags": [
-    "tactful",
-    "logical"
-   ],
-   "meaning": "Say what needs saying without hurting the other person.",
-   "fit": "Someone who gets the message across and still leaves the other side room."
-  },
-  {
-   "text": "Take life as it comes.",
-   "type": "headline",
-   "tags": [
-    "casual",
-    "chill"
-   ],
-   "meaning": "Deal with things as they happen instead of worrying ahead.",
-   "fit": "Someone relaxed who rolls with whatever the day brings."
-  },
-  {
-   "text": "Don't take life too seriously.",
-   "type": "headline",
-   "tags": [
-    "casual",
-    "laid_back"
-   ],
-   "meaning": "Keep things light; not everything is a big deal.",
-   "fit": "Someone easygoing who keeps a light touch on life."
-  },
-  {
-   "text": "Follow your bliss.",
-   "type": "headline",
-   "tags": [
-    "freedom",
-    "emotional"
-   ],
-   "meaning": "Go where your joy leads you.",
-   "fit": "Someone who follows what lights them up rather than a set path."
-  },
-  {
-   "text": "Creativity takes courage.",
-   "type": "headline",
-   "tags": [
-    "creative",
-    "disrupt"
-   ],
-   "meaning": "Making something new means daring to be different.",
-   "fit": "Someone who dares to try what nobody else has tried."
-  },
-  {
-   "text": "No one has ever become poor by giving.",
-   "type": "headline",
-   "tags": [
-    "generous",
-    "altruistic"
-   ],
-   "meaning": "Giving to others never really leaves you worse off.",
-   "fit": "Someone who gives freely and happily."
-  },
-  {
-   "text": "Seeing is believing",
-   "type": "keyword",
-   "tags": [
-    "empirical",
-    "critical"
-   ],
-   "meaning": "Believe something only after seeing the proof.",
-   "fit": "Someone who needs to see evidence before believing."
-  },
-  {
-   "text": "Less is more",
-   "type": "keyword",
-   "tags": [
-    "minimal",
-    "taste"
-   ],
-   "meaning": "Fewer things, done well, have more impact.",
-   "fit": "Someone who cuts back to the essentials."
-  },
-  {
-   "text": "Hands-on",
-   "type": "keyword",
-   "tags": [
-    "empirical",
-    "independent"
-   ],
-   "meaning": "Learning or working by doing it oneself.",
-   "fit": "Someone who learns by doing things personally."
-  },
-  {
-   "text": "No half measures",
-   "type": "keyword",
-   "tags": [
-    "perfection",
-    "intense"
-   ],
-   "meaning": "Do things fully or not at all.",
-   "fit": "Someone who commits all the way."
-  },
-  {
-   "text": "Leave no stone unturned",
-   "type": "keyword",
-   "tags": [
-    "deep",
-    "persistent"
-   ],
-   "meaning": "Search every possible place until the answer turns up.",
-   "fit": "Someone who keeps digging until the real cause is found."
-  },
-  {
-   "text": "Go with the flow",
-   "type": "keyword",
-   "tags": [
-    "casual",
-    "chill"
-   ],
-   "meaning": "Relax and accept things as they come.",
-   "fit": "Someone relaxed who rolls with whatever happens."
-  },
-  {
-   "text": "Read between the lines",
-   "type": "keyword",
-   "tags": [
-    "deep",
-    "intuition"
-   ],
-   "meaning": "Understand the hidden meaning behind words.",
-   "fit": "Someone who picks up what is not said out loud."
-  },
-  {
-   "text": "Question everything",
-   "type": "keyword",
-   "tags": [
-    "critical",
-    "deep"
-   ],
-   "meaning": "Do not accept anything without examining it.",
-   "fit": "Someone who questions assumptions and received wisdom."
-  },
-  {
-   "text": "Whatever works",
-   "type": "keyword",
-   "tags": [
-    "enough",
-    "pragmatic",
-    "improvise"
-   ],
-   "meaning": "Use any method that gets results.",
-   "fit": "Someone flexible who cares about results, not method."
-  },
-  {
-   "text": "Keep it simple",
-   "type": "keyword",
-   "tags": [
-    "minimal",
-    "enough"
-   ],
-   "meaning": "Avoid needless complication.",
-   "fit": "Someone who prefers simple solutions."
-  },
-  {
-   "text": "Spread your wings",
-   "type": "keyword",
-   "tags": [
-    "freedom",
-    "explore"
-   ],
-   "meaning": "Try new things and become more independent.",
-   "fit": "Someone eager to try new things and grow."
-  },
-  {
-   "text": "Tried and true",
-   "type": "keyword",
-   "tags": [
-    "familiar",
-    "pragmatic"
-   ],
-   "meaning": "Proven to work over time.",
-   "fit": "Someone who sticks with proven methods."
-  },
-  {
-   "text": "Don't rock the boat",
-   "type": "keyword",
-   "tags": [
-    "agreeable",
-    "familiar"
-   ],
-   "meaning": "Avoid causing trouble or upsetting a stable situation.",
-   "fit": "Someone who keeps things steady and avoids stirring up trouble."
-  },
-  {
-   "text": "Back to basics",
-   "type": "keyword",
-   "tags": [
-    "minimal",
-    "familiar",
-    "pragmatic"
-   ],
-   "meaning": "Return to the simple, fundamental things.",
-   "fit": "Someone who returns to fundamentals when things get complicated."
-  },
-  {
-   "text": "Swim against the tide",
-   "type": "keyword",
-   "tags": [
-    "critical",
-    "independent",
-    "persistent"
-   ],
-   "meaning": "Go against what most people are doing.",
-   "fit": "Someone willing to go against the crowd."
-  },
-  {
-   "text": "Think for yourself",
-   "type": "keyword",
-   "tags": [
-    "critical",
-    "independent"
-   ],
-   "meaning": "Form one's own opinions instead of following others.",
-   "fit": "Someone who forms their own views."
-  },
-  {
-   "text": "Meet halfway",
-   "type": "keyword",
-   "tags": [
-    "agreeable",
-    "tactful"
-   ],
-   "meaning": "Compromise so both sides give a little.",
-   "fit": "Someone who looks for compromise."
-  },
-  {
-   "text": "Team player",
-   "type": "keyword",
-   "tags": [
-    "support",
-    "social",
-    "agreeable"
-   ],
-   "meaning": "Someone who works well with others toward a shared goal.",
-   "fit": "Someone who works well with others and puts the group first."
-  },
-  {
-   "text": "Keep the peace",
-   "type": "keyword",
-   "tags": [
-    "agreeable",
-    "tactful"
-   ],
-   "meaning": "Avoid conflict and keep things calm between people.",
-   "fit": "Someone who smooths over tension between people."
-  },
-  {
-   "text": "Chess, not checkers",
-   "type": "keyword",
-   "tags": [
-    "vision",
-    "scheming",
-    "logical"
-   ],
-   "meaning": "Think several moves ahead rather than just the next one.",
-   "fit": "Someone who plans several moves ahead."
-  },
-  {
-   "text": "Big picture",
-   "type": "keyword",
-   "tags": [
-    "vision",
-    "lead"
-   ],
-   "meaning": "The overall view rather than the small details.",
-   "fit": "Someone who keeps the overall goal in view."
-  },
-  {
-   "text": "Ahead of the curve",
-   "type": "keyword",
-   "tags": [
-    "vision",
-    "explore"
-   ],
-   "meaning": "Earlier or more advanced than others.",
-   "fit": "Someone who spots trends before others do."
-  },
-  {
-   "text": "Learn by doing",
-   "type": "keyword",
-   "tags": [
-    "empirical",
-    "improvise"
-   ],
-   "meaning": "Gain skill through practice rather than study.",
-   "fit": "Someone who learns best by jumping in and doing."
-  },
-  {
-   "text": "Trust your gut",
-   "type": "keyword",
-   "tags": [
-    "intuition",
-    "decisive"
-   ],
-   "meaning": "Follow one's instinct when deciding.",
-   "fit": "Someone who decides by instinct."
-  },
-  {
-   "text": "Follow your heart",
-   "type": "keyword",
-   "tags": [
-    "emotional",
-    "intuition"
-   ],
-   "meaning": "Do what feels right inside.",
-   "fit": "Someone guided by what feels right."
-  },
-  {
-   "text": "Read the room",
-   "type": "keyword",
-   "tags": [
-    "intuition",
-    "tactful",
-    "social"
-   ],
-   "meaning": "Sense the mood of the people around.",
-   "fit": "Someone who senses the mood and adjusts to it."
-  },
-  {
-   "text": "Play it by ear",
-   "type": "keyword",
-   "tags": [
-    "improvise",
-    "intuition"
-   ],
-   "meaning": "Decide as things unfold instead of planning ahead.",
-   "fit": "Someone who figures things out as they go."
-  },
-  {
-   "text": "Connect the dots",
-   "type": "keyword",
-   "tags": [
-    "logical",
-    "deep",
-    "vision"
-   ],
-   "meaning": "Link separate facts to see the full picture.",
-   "fit": "Someone who links scattered facts into one picture."
-  },
-  {
-   "text": "Heart of gold",
-   "type": "keyword",
-   "tags": [
-    "altruistic",
-    "emotional",
-    "generous"
-   ],
-   "meaning": "A truly kind and generous nature.",
-   "fit": "Someone kind and generous at heart."
-  },
-  {
-   "text": "Heart and soul",
-   "type": "keyword",
-   "tags": [
-    "emotional",
-    "intense"
-   ],
-   "meaning": "With complete passion and energy.",
-   "fit": "Someone who throws their whole self into what they love."
-  },
-  {
-   "text": "Attention to detail",
-   "type": "keyword",
-   "tags": [
-    "perfection",
-    "craft"
-   ],
-   "meaning": "Careful focus on the small things.",
-   "fit": "Someone who catches the small things others miss."
-  },
-  {
-   "text": "Cream of the crop",
-   "type": "keyword",
-   "tags": [
-    "taste",
-    "perfection"
-   ],
-   "meaning": "The very best of a group.",
-   "fit": "Someone who seeks out only the best."
-  },
-  {
-   "text": "Top-notch",
-   "type": "keyword",
-   "tags": [
-    "taste",
-    "perfection"
-   ],
-   "meaning": "Of the highest quality.",
-   "fit": "Someone who settles only for top quality."
-  },
-  {
-   "text": "Take it easy",
-   "type": "keyword",
-   "tags": [
-    "chill",
-    "laid_back"
-   ],
-   "meaning": "Relax and do not stress.",
-   "fit": "Someone relaxed who does not overdo it."
-  },
-  {
-   "text": "Life's too short",
-   "type": "keyword",
-   "tags": [
-    "casual",
-    "let_go",
-    "present"
-   ],
-   "meaning": "Life is too short to waste on worry or unhappiness.",
-   "fit": "Someone who does not waste time on what does not matter."
-  },
-  {
-   "text": "Happy-go-lucky",
-   "type": "keyword",
-   "tags": [
-    "laid_back",
-    "casual",
-    "chill"
-   ],
-   "meaning": "Cheerful and carefree.",
-   "fit": "Someone cheerful and carefree."
-  },
-  {
-   "text": "Footloose and fancy-free",
-   "type": "keyword",
-   "tags": [
-    "freedom",
-    "casual"
-   ],
-   "meaning": "Free of ties and responsibilities.",
-   "fit": "Someone unattached and free to go anywhere."
-  },
-  {
-   "text": "Method to the madness",
-   "type": "keyword",
-   "tags": [
-    "system",
-    "creative"
-   ],
-   "meaning": "A plan hidden behind something that looks chaotic.",
-   "fit": "Someone whose seemingly chaotic way of working has a plan behind it."
-  },
-  {
-   "text": "By the book",
-   "type": "keyword",
-   "tags": [
-    "discipline",
-    "system",
-    "familiar"
-   ],
-   "meaning": "Strictly following the rules.",
-   "fit": "Someone who follows the rules and the process."
-  },
-  {
-   "text": "Order out of chaos",
-   "type": "keyword",
-   "tags": [
-    "system",
-    "lead"
-   ],
-   "meaning": "Creating structure in a messy situation.",
-   "fit": "Someone who brings structure to messy situations."
-  },
-  {
-   "text": "Divide and conquer",
-   "type": "keyword",
-   "tags": [
-    "system",
-    "logical",
-    "lead"
-   ],
-   "meaning": "Break a big problem into smaller parts to solve it.",
-   "fit": "Someone who breaks big problems into manageable parts."
-  },
-  {
-   "text": "Think on your feet",
-   "type": "keyword",
-   "tags": [
-    "improvise",
-    "decisive",
-    "fast"
-   ],
-   "meaning": "Make quick decisions in the moment.",
-   "fit": "Someone who reacts quickly and well on the spot."
-  },
-  {
-   "text": "Make do",
-   "type": "keyword",
-   "tags": [
-    "improvise",
-    "utilitarian"
-   ],
-   "meaning": "Manage with what is available.",
-   "fit": "Someone who gets by with whatever is on hand."
-  },
-  {
-   "text": "Game changer",
-   "type": "keyword",
-   "tags": [
-    "disrupt",
-    "creative",
-    "vision"
-   ],
-   "meaning": "Something that completely changes the situation.",
-   "fit": "Someone who brings ideas that change how things are done."
-  },
-  {
-   "text": "Burn the boats",
-   "type": "keyword",
-   "tags": [
-    "disrupt",
-    "decisive",
-    "intense"
-   ],
-   "meaning": "Commit fully by removing any way to retreat.",
-   "fit": "Someone who commits with no way back."
-  },
-  {
-   "text": "Break the mold",
-   "type": "keyword",
-   "tags": [
-    "disrupt",
-    "creative"
-   ],
-   "meaning": "Do something in a completely new way.",
-   "fit": "Someone who breaks with how things have always been done."
-  },
-  {
-   "text": "Step by step",
-   "type": "keyword",
-   "tags": [
-    "gradual",
-    "discipline"
-   ],
-   "meaning": "Progress one stage at a time.",
-   "fit": "Someone who makes progress in steady steps."
-  },
-  {
-   "text": "Baby steps",
-   "type": "keyword",
-   "tags": [
-    "gradual",
-    "hesitant"
-   ],
-   "meaning": "Small, careful moves forward.",
-   "fit": "Someone who moves forward in small, careful steps."
-  },
-  {
-   "text": "Slowly but surely",
-   "type": "keyword",
-   "tags": [
-    "gradual",
-    "persistent"
-   ],
-   "meaning": "Progress that is slow but certain.",
-   "fit": "Someone who gets there steadily, without rushing."
-  },
-  {
-   "text": "Fine-tune",
-   "type": "keyword",
-   "tags": [
-    "gradual",
-    "craft",
-    "perfection"
-   ],
-   "meaning": "Make small adjustments to get something just right.",
-   "fit": "Someone who keeps adjusting until it is just right."
-  },
-  {
-   "text": "Free spirit",
-   "type": "keyword",
-   "tags": [
-    "freedom",
-    "creative"
-   ],
-   "meaning": "Someone who lives by their own rules.",
-   "fit": "Someone independent and unconventional."
-  },
-  {
-   "text": "Bite the bullet",
-   "type": "keyword",
-   "tags": [
-    "decisive",
-    "persistent"
-   ],
-   "meaning": "Face something hard and just do it.",
-   "fit": "Someone who faces hard things head-on."
-  },
-  {
-   "text": "Cut to the chase",
-   "type": "keyword",
-   "tags": [
-    "direct",
-    "fast"
-   ],
-   "meaning": "Get straight to the point.",
-   "fit": "Someone who skips the preamble and gets to the point."
-  },
-  {
-   "text": "Now or never",
-   "type": "keyword",
-   "tags": [
-    "decisive",
-    "present"
-   ],
-   "meaning": "Act now or lose the chance.",
-   "fit": "Someone who seizes the moment."
-  },
-  {
-   "text": "Weigh your options",
-   "type": "keyword",
-   "tags": [
-    "hesitant",
-    "logical",
-    "calculating"
-   ],
-   "meaning": "Consider every choice carefully before deciding.",
-   "fit": "Someone who compares every option carefully."
-  },
-  {
-   "text": "Tread lightly",
-   "type": "keyword",
-   "tags": [
-    "tactful",
-    "gradual"
-   ],
-   "meaning": "Act carefully in a sensitive situation.",
-   "fit": "Someone careful in delicate situations."
-  },
-  {
-   "text": "Choose your words carefully",
-   "type": "keyword",
-   "tags": [
-    "tactful",
-    "logical"
-   ],
-   "meaning": "Think about how words will land before speaking.",
-   "fit": "Someone thoughtful about how their words land."
-  },
-  {
-   "text": "Work to live",
-   "type": "keyword",
-   "tags": [
-    "laid_back",
-    "self_first"
-   ],
-   "meaning": "Work is a means to enjoy life, not life itself.",
-   "fit": "Someone who keeps work in its place and puts life first."
-  },
-  {
-   "text": "Quality over quantity",
-   "type": "keyword",
-   "tags": [
-    "taste",
-    "minimal",
-    "craft"
-   ],
-   "meaning": "Better to have fewer good things than many poor ones.",
-   "fit": "Someone who prefers a few good things to many average ones."
-  },
-  {
-   "text": "No frills",
-   "type": "keyword",
-   "tags": [
-    "utilitarian",
-    "minimal",
-    "calculating"
-   ],
-   "meaning": "Basic, with no unnecessary extras.",
-   "fit": "Someone happy with the basics and no extras."
-  },
-  {
-   "text": "Gets the job done",
-   "type": "keyword",
-   "tags": [
-    "utilitarian",
-    "pragmatic",
-    "fast"
-   ],
-   "meaning": "Does what is needed effectively.",
-   "fit": "Someone practical who delivers what is needed."
-  },
-  {
-   "text": "Plain and simple",
-   "type": "keyword",
-   "tags": [
-    "minimal",
-    "utilitarian",
-    "direct"
-   ],
-   "meaning": "Clear and without complication.",
-   "fit": "Someone who keeps things clear and uncomplicated."
-  },
-  {
-   "text": "Go all out",
-   "type": "keyword",
-   "tags": [
-    "maximal",
-    "intense",
-    "generous"
-   ],
-   "meaning": "Put maximum effort or resources into something.",
-   "fit": "Someone who holds nothing back."
-  },
-  {
-   "text": "Larger than life",
-   "type": "keyword",
-   "tags": [
-    "maximal",
-    "social"
-   ],
-   "meaning": "Bigger, bolder and more striking than ordinary.",
-   "fit": "Someone with a big, vivid personality."
-  },
-  {
-   "text": "Think outside the box",
-   "type": "keyword",
-   "tags": [
-    "creative",
-    "critical"
-   ],
-   "meaning": "Think in new and unusual ways.",
-   "fit": "Someone who finds unusual angles on problems."
-  },
-  {
-   "text": "Down to earth",
-   "type": "keyword",
-   "tags": [
-    "pragmatic",
-    "open"
-   ],
-   "meaning": "Practical, realistic and unpretentious.",
-   "fit": "Someone grounded and unpretentious."
-  },
-  {
-   "text": "Labor of love",
-   "type": "keyword",
-   "tags": [
-    "craft",
-    "emotional",
-    "persistent"
-   ],
-   "meaning": "Work done for the love of it rather than for reward.",
-   "fit": "Someone who pours care into work they love."
-  },
-  {
-   "text": "Behind the scenes",
-   "type": "keyword",
-   "tags": [
-    "support",
-    "craft"
-   ],
-   "meaning": "Working out of public view.",
-   "fit": "Someone who does the important work quietly in the background."
-  },
-  {
-   "text": "Fail fast",
-   "type": "keyword",
-   "tags": [
-    "fast",
-    "empirical",
-    "disrupt"
-   ],
-   "meaning": "Try ideas quickly so failures show up early and cheaply.",
-   "fit": "Someone who tests ideas quickly and drops what does not work."
-  },
-  {
-   "text": "Burn the midnight oil",
-   "type": "keyword",
-   "tags": [
-    "intense",
-    "discipline",
-    "driven"
-   ],
-   "meaning": "Work late into the night.",
-   "fit": "Someone who works late to get it done."
-  },
-  {
-   "text": "Pay it forward",
-   "type": "keyword",
-   "tags": [
-    "altruistic",
-    "generous"
-   ],
-   "meaning": "Repay kindness by being kind to someone else.",
-   "fit": "Someone who passes kindness on to others."
-  },
-  {
-   "text": "Spare no expense",
-   "type": "keyword",
-   "tags": [
-    "generous",
-    "maximal"
-   ],
-   "meaning": "Spend whatever it takes.",
-   "fit": "Someone who spends freely to do it properly."
-  },
-  {
-   "text": "Treat yourself",
-   "type": "keyword",
-   "tags": [
-    "generous",
-    "self_first",
-    "present"
-   ],
-   "meaning": "Enjoy something nice for oneself.",
-   "fit": "Someone who enjoys rewarding themselves."
-  },
-  {
-   "text": "Lone wolf",
-   "type": "keyword",
-   "tags": [
-    "independent",
-    "self_first"
-   ],
-   "meaning": "A person who prefers to work alone.",
-   "fit": "Someone who prefers to work alone."
-  },
-  {
-   "text": "Self-made",
-   "type": "keyword",
-   "tags": [
-    "independent",
-    "driven"
-   ],
-   "meaning": "Successful through one's own efforts.",
-   "fit": "Someone who built their success on their own."
-  },
-  {
-   "text": "Under the radar",
-   "type": "keyword",
-   "tags": [
-    "scheming",
-    "independent"
-   ],
-   "meaning": "Without attracting attention.",
-   "fit": "Someone who works quietly without drawing attention."
-  },
-  {
-   "text": "Life of the party",
-   "type": "keyword",
-   "tags": [
-    "social",
-    "maximal"
-   ],
-   "meaning": "The liveliest person at a gathering.",
-   "fit": "Someone who lights up any gathering."
-  },
-  {
-   "text": "Bite your tongue",
-   "type": "keyword",
-   "tags": [
-    "tactful",
-    "scheming"
-   ],
-   "meaning": "Hold back from saying what one thinks.",
-   "fit": "Someone who holds back comments when silence is wiser."
-  },
-  {
-   "text": "Open book",
-   "type": "keyword",
-   "tags": [
-    "open",
-    "direct"
-   ],
-   "meaning": "Someone whose thoughts and life are easy to know.",
-   "fit": "Someone with nothing hidden."
-  },
-  {
-   "text": "No hidden agenda",
-   "type": "keyword",
-   "tags": [
-    "open",
-    "altruistic"
-   ],
-   "meaning": "No secret motives.",
-   "fit": "Someone whose motives are exactly what they appear to be."
-  },
-  {
-   "text": "Cards on the table",
-   "type": "keyword",
-   "tags": [
-    "open",
-    "direct"
-   ],
-   "meaning": "Being completely open about one's position.",
-   "fit": "Someone who lays out their position openly."
-  },
-  {
-   "text": "Poker face",
-   "type": "keyword",
-   "tags": [
-    "scheming",
-    "chill"
-   ],
-   "meaning": "A face that reveals no emotion.",
-   "fit": "Someone who keeps their reactions hidden."
-  },
-  {
-   "text": "Dark horse",
-   "type": "keyword",
-   "tags": [
-    "scheming",
-    "driven"
-   ],
-   "meaning": "A little-known contender who unexpectedly succeeds.",
-   "fit": "Someone who surprises others by quietly coming out ahead."
-  },
-  {
-   "text": "Go the extra mile",
-   "type": "keyword",
-   "tags": [
-    "altruistic",
-    "driven",
-    "support"
-   ],
-   "meaning": "Do more than what is expected.",
-   "fit": "Someone who does more than asked."
-  },
-  {
-   "text": "Lend a hand",
-   "type": "keyword",
-   "tags": [
-    "altruistic",
-    "support"
-   ],
-   "meaning": "Help someone.",
-   "fit": "Someone quick to help others."
-  },
-  {
-   "text": "Know your worth",
-   "type": "keyword",
-   "tags": [
-    "self_first",
-    "calculating",
-    "direct"
-   ],
-   "meaning": "Understand one's own value and do not accept less.",
-   "fit": "Someone who knows their value and asks for it."
-  },
-  {
-   "text": "Lead by example",
-   "type": "keyword",
-   "tags": [
-    "lead",
-    "discipline"
-   ],
-   "meaning": "Guide others through one's own behavior.",
-   "fit": "Someone who leads by doing it first."
-  },
-  {
-   "text": "Take the lead",
-   "type": "keyword",
-   "tags": [
-    "lead",
-    "driven"
-   ],
-   "meaning": "Take charge and go first.",
-   "fit": "Someone who steps up to take charge."
-  },
-  {
-   "text": "Set the tone",
-   "type": "keyword",
-   "tags": [
-    "lead",
-    "social"
-   ],
-   "meaning": "Establish the mood or standard for others.",
-   "fit": "Someone whose attitude shapes the whole group."
-  },
-  {
-   "text": "Got your back",
-   "type": "keyword",
-   "tags": [
-    "support",
-    "altruistic"
-   ],
-   "meaning": "Ready to support and protect someone.",
-   "fit": "Someone loyal who backs others up."
-  },
-  {
-   "text": "Cut your losses",
-   "type": "keyword",
-   "tags": [
-    "let_go",
-    "calculating",
-    "decisive"
-   ],
-   "meaning": "Stop something failing before losing more.",
-   "fit": "Someone who walks away from a losing bet early."
-  },
-  {
-   "text": "Water under the bridge",
-   "type": "keyword",
-   "tags": [
-    "let_go",
-    "chill",
-    "agreeable"
-   ],
-   "meaning": "Past problems that are no longer important.",
-   "fit": "Someone who leaves past conflicts behind."
-  },
-  {
-   "text": "Let it go",
-   "type": "keyword",
-   "tags": [
-    "let_go",
-    "chill"
-   ],
-   "meaning": "Stop holding on to something.",
-   "fit": "Someone who releases what they cannot change."
-  },
-  {
-   "text": "Good enough",
-   "type": "keyword",
-   "tags": [
-    "enough",
-    "pragmatic"
-   ],
-   "meaning": "Meets the need without going further.",
-   "fit": "Someone who stops once it works."
-  },
-  {
-   "text": "Easily pleased",
-   "type": "keyword",
-   "tags": [
-    "enough",
-    "laid_back"
-   ],
-   "meaning": "Happy without needing much.",
-   "fit": "Someone who is content with simple things."
-  },
-  {
-   "text": "Trailblazer",
-   "type": "keyword",
-   "tags": [
-    "explore",
-    "disrupt"
-   ],
-   "meaning": "The first to open a new path.",
-   "fit": "Someone who goes where nobody has gone yet."
-  },
-  {
-   "text": "Inquiring mind",
-   "type": "keyword",
-   "tags": [
-    "explore",
-    "deep"
-   ],
-   "meaning": "Always curious and asking questions.",
-   "fit": "Someone who keeps exploring and asking why."
-  },
-  {
-   "text": "Live in the moment",
-   "type": "keyword",
-   "tags": [
-    "present",
-    "chill"
-   ],
-   "meaning": "Focus on now rather than past or future.",
-   "fit": "Someone who enjoys what is happening right now."
-  },
-  {
-   "text": "Free as a bird",
-   "type": "keyword",
-   "tags": [
-    "freedom",
-    "casual"
-   ],
-   "meaning": "Completely free and unrestricted.",
-   "fit": "Someone who goes wherever they like."
-  },
-  {
-   "text": "Roll with the punches.",
-   "type": "headline",
-   "tags": [
-    "agreeable",
-    "improvise"
-   ],
-   "meaning": "Adapt smoothly to whatever comes up instead of fighting it.",
-   "fit": "Someone easygoing who adjusts to changes without making a fuss."
-  },
-  {
-   "text": "Haste makes waste.",
-   "type": "headline",
-   "tags": [
-    "hesitant",
-    "calculating"
-   ],
-   "meaning": "Rushing through a decision usually leads to mistakes and wasted effort.",
-   "fit": "Someone who refuses to rush and prefers to think things through."
-  },
-  {
-   "text": "Second thoughts are best.",
-   "type": "headline",
-   "tags": [
-    "hesitant",
-    "logical"
-   ],
-   "meaning": "Pausing to reconsider often leads to a wiser choice than the first impulse.",
-   "fit": "Someone who likes to rethink a choice before committing."
-  },
-  {
-   "text": "Make haste slowly.",
-   "type": "headline",
-   "tags": [
-    "hesitant",
-    "gradual"
-   ],
-   "meaning": "Move forward steadily and carefully rather than rushing blindly.",
-   "fit": "Someone who takes measured steps so nothing has to be undone."
-  },
-  {
-   "text": "When in doubt, leave it out.",
-   "type": "headline",
-   "tags": [
-    "hesitant",
-    "minimal"
-   ],
-   "meaning": "If something still feels uncertain after thinking it over, skip it.",
-   "fit": "Someone who weighs choices carefully and cuts what they are not sure about."
-  },
-  {
-   "text": "The world is your oyster.",
-   "type": "headline",
-   "tags": [
-    "maximal",
-    "explore"
-   ],
-   "meaning": "There are endless options and possibilities open to explore.",
-   "fit": "Someone who loves having plenty of choices and wants to try as much as possible."
-  },
-  {
-   "text": "Sleep on it",
-   "type": "keyword",
-   "tags": [
-    "hesitant",
-    "chill"
-   ],
-   "meaning": "Wait overnight and think it over before deciding.",
-   "fit": "Someone who prefers not to rush a decision."
-  },
-  {
-   "text": "Think it through",
-   "type": "keyword",
-   "tags": [
-    "hesitant",
-    "logical"
-   ],
-   "meaning": "Consider every angle carefully before acting.",
-   "fit": "Someone who weighs all sides of a choice before moving."
-  }
- ]
+  "lang": "en",
+  "about": "Headlines describe how a person does things or treats people, never a lecture: each reads naturally after \"They're the kind of person who lives by…\". Every source was checked online (found=web); misattributed lines name the real source. Keywords are short fixed expressions.",
+  "lines": [
+    {"text": "If you can't explain it simply, you don't understand it well enough.", "type": "headline", "tags": ["deep"], "source": "Attributed to Albert Einstein (no verified source)", "found": "web", "meaning": "Real understanding means you can put it in plain words.", "fit": "They're the kind of person who keeps digging until they can explain it in plain words."},
+    {"text": "The unexamined life is not worth living.", "type": "headline", "tags": ["deep"], "source": "Socrates, in Plato's Apology", "found": "web", "meaning": "A life you never stop to question is not much of a life.", "fit": "They're the kind of person who keeps asking why about how they live."},
+    {"text": "The important thing is not to stop questioning.", "type": "headline", "tags": ["deep"], "source": "Albert Einstein, quoted by William Miller in LIFE (1955)", "found": "web", "meaning": "Keep asking questions and never settle.", "fit": "They're the kind of person who never stops asking the next question."},
+    {"text": "I have no special talents. I am only passionately curious.", "type": "headline", "tags": ["deep", "explore"], "source": "Albert Einstein, letter to Carl Seelig (1952)", "found": "web", "meaning": "Curiosity, not talent, is what drives them.", "fit": "They're the kind of person whose curiosity carries them to the bottom of things."},
+    {"text": "Not all those who wander are lost.", "type": "headline", "tags": ["explore", "freedom"], "source": "J. R. R. Tolkien, The Fellowship of the Ring", "found": "web", "meaning": "Roaming without a fixed path is not the same as being lost.", "fit": "They're the kind of person who roams wherever looks interesting and is fine with that."},
+    {"text": "To boldly go where no man has gone before.", "type": "headline", "tags": ["explore"], "source": "Star Trek, opening narration (1966)", "found": "web", "meaning": "Head into places nobody has been.", "fit": "They're the kind of person who heads straight for the ground nobody has covered."},
+    {"text": "I took the one less traveled by.", "type": "headline", "tags": ["explore"], "source": "Robert Frost, The Road Not Taken (1916)", "found": "web", "meaning": "They chose the road fewer people take.", "fit": "They're the kind of person who picks the path fewer people have tried."},
+    {"text": "If it ain't broke, don't fix it.", "type": "headline", "tags": ["familiar", "enough", "utilitarian"], "source": "American saying, popularized by Bert Lance (1977)", "found": "web", "meaning": "Leave alone what already works.", "fit": "They're the kind of person who leaves a working thing alone."},
+    {"text": "Better the devil you know than the devil you don't.", "type": "headline", "tags": ["familiar"], "source": "English proverb", "found": "web", "meaning": "A known problem beats an unknown one.", "fit": "They're the kind of person who sticks with what they know over a gamble."},
+    {"text": "Don't reinvent the wheel.", "type": "headline", "tags": ["familiar", "enough"], "source": "English idiom", "found": "web", "meaning": "Use what already exists instead of building it again.", "fit": "They're the kind of person who picks up a proven tool and just uses it."},
+    {"text": "A bird in the hand is worth two in the bush.", "type": "headline", "tags": ["familiar", "pragmatic", "calculating"], "source": "English proverb", "found": "web", "meaning": "A sure thing now beats a bigger maybe.", "fit": "They're the kind of person who takes the sure thing over the bigger maybe."},
+    {"text": "The emperor has no clothes.", "type": "headline", "tags": ["critical"], "source": "Idiom from Hans Christian Andersen, The Emperor's New Clothes (1837)", "found": "web", "meaning": "Someone says out loud what everyone pretends not to see.", "fit": "They're the kind of person who points out what everyone else is pretending not to see."},
+    {"text": "Take nobody's word for it.", "type": "headline", "tags": ["critical", "empirical"], "source": "Motto of the Royal Society (Nullius in verba)", "found": "web", "meaning": "Do not accept a claim just because of who said it.", "fit": "They're the kind of person who won't believe it on anyone's say-so and checks for themselves."},
+    {"text": "Rules are made to be broken.", "type": "headline", "tags": ["critical", "freedom"], "source": "English proverb", "found": "web", "meaning": "Rules are not sacred.", "fit": "They're the kind of person who treats rules as things to question and bend."},
+    {"text": "When in Rome, do as the Romans do.", "type": "headline", "tags": ["agreeable"], "source": "English proverb (from St Ambrose, via St Augustine)", "found": "web", "meaning": "Follow the local way of doing things.", "fit": "They're the kind of person who adapts to how the group already does things."},
+    {"text": "Live and let live.", "type": "headline", "tags": ["agreeable", "laid_back"], "source": "English proverb", "found": "web", "meaning": "Let others be and expect the same.", "fit": "They're the kind of person who lets others do their thing without a fight."},
+    {"text": "Begin with the end in mind.", "type": "headline", "tags": ["vision"], "source": "Stephen Covey, The 7 Habits of Highly Effective People (1989)", "found": "web", "meaning": "Start from where you want to end up.", "fit": "They're the kind of person who pictures the end result before taking the first step."},
+    {"text": "The best way to predict the future is to invent it.", "type": "headline", "tags": ["vision", "creative"], "source": "Alan Kay (1971)", "found": "web", "meaning": "Shape the future instead of guessing at it.", "fit": "They're the kind of person who builds toward the future they want."},
+    {"text": "Hope for the best, prepare for the worst.", "type": "headline", "tags": ["vision"], "source": "English proverb", "found": "web", "meaning": "Stay hopeful but be ready for trouble.", "fit": "They're the kind of person who plans for the bad case while hoping for the good one."},
+    {"text": "Save for a rainy day.", "type": "headline", "tags": ["vision", "calculating"], "source": "English idiom", "found": "web", "meaning": "Put something aside for hard times later.", "fit": "They're the kind of person who puts something aside for the hard times ahead."},
+    {"text": "Good things come to those who wait.", "type": "headline", "tags": ["vision"], "source": "English proverb", "found": "web", "meaning": "Patience pays off.", "fit": "They're the kind of person who gives up a quick win for a bigger one later."},
+    {"text": "Carpe diem.", "type": "headline", "tags": ["present"], "source": "Horace, Odes I.11", "found": "web", "meaning": "Seize the day.", "fit": "They're the kind of person who grabs today and lets tomorrow wait."},
+    {"text": "Tomorrow is another day.", "type": "headline", "tags": ["present", "chill"], "source": "Margaret Mitchell, Gone with the Wind (1936)", "found": "web", "meaning": "Tomorrow's problems can wait for tomorrow.", "fit": "They're the kind of person who deals with today and saves the rest for tomorrow."},
+    {"text": "We'll cross that bridge when we come to it.", "type": "headline", "tags": ["present", "improvise"], "source": "English idiom", "found": "web", "meaning": "Deal with a problem when it actually arrives.", "fit": "They're the kind of person who handles problems when they arrive, not before."},
+    {"text": "Stop and smell the roses.", "type": "headline", "tags": ["present", "laid_back"], "source": "English idiom (often credited to golfer Walter Hagen)", "found": "web", "meaning": "Slow down and enjoy the moment.", "fit": "They're the kind of person who slows down to enjoy the moment."},
+    {"text": "The proof of the pudding is in the eating.", "type": "headline", "tags": ["empirical"], "source": "English proverb", "found": "web", "meaning": "You only know if it works by trying it.", "fit": "They're the kind of person who believes it once they've tried it."},
+    {"text": "In God we trust, all others must bring data.", "type": "headline", "tags": ["empirical", "critical"], "source": "Saying often attributed to W. Edwards Deming (earliest known 1978, origin unclear)", "found": "web", "meaning": "Claims need numbers behind them.", "fit": "They're the kind of person who asks for the numbers before buying the claim."},
+    {"text": "What gets measured gets managed.", "type": "headline", "tags": ["empirical", "system"], "source": "Management saying, often misattributed to Peter Drucker", "found": "web", "meaning": "Measuring a thing is how you keep it under control.", "fit": "They're the kind of person who puts numbers on things and runs them by those numbers."},
+    {"text": "The heart has its reasons which reason knows nothing of.", "type": "headline", "tags": ["intuition", "emotional"], "source": "Blaise Pascal, Pensees", "found": "web", "meaning": "Feelings know things logic can't explain.", "fit": "They're the kind of person who trusts what the heart says even when logic can't explain it."},
+    {"text": "I know it when I see it.", "type": "headline", "tags": ["intuition"], "source": "Justice Potter Stewart, Jacobellis v. Ohio (1964)", "found": "web", "meaning": "They can't define it but recognize it instantly.", "fit": "They're the kind of person who judges on sight rather than by definition."},
+    {"text": "First thought, best thought.", "type": "headline", "tags": ["intuition", "improvise"], "source": "Allen Ginsberg, condensed from Chogyam Trungpa", "found": "web", "meaning": "The first impression is the truest.", "fit": "They're the kind of person who goes with their first impression."},
+    {"text": "All you need is love.", "type": "headline", "tags": ["emotional"], "source": "The Beatles, All You Need Is Love (1967)", "found": "web", "meaning": "Love is what matters most.", "fit": "They're the kind of person who puts love and connection first."},
+    {"text": "Wear your heart on your sleeve.", "type": "headline", "tags": ["emotional", "open"], "source": "English idiom (from Shakespeare, Othello)", "found": "web", "meaning": "Show your feelings openly.", "fit": "They're the kind of person who lets their feelings show and leads with them."},
+    {"text": "Only connect!", "type": "headline", "tags": ["emotional"], "source": "E. M. Forster, Howards End (1910)", "found": "web", "meaning": "Human connection is what counts.", "fit": "They're the kind of person who cares most about real connection between people."},
+    {"text": "Measure twice, cut once.", "type": "headline", "tags": ["logical", "hesitant", "craft"], "source": "English proverb", "found": "web", "meaning": "Check carefully before you commit.", "fit": "They're the kind of person who checks everything twice before making the cut."},
+    {"text": "The needs of the many outweigh the needs of the few.", "type": "headline", "tags": ["logical"], "source": "Spock, Star Trek II: The Wrath of Khan (1982)", "found": "web", "meaning": "Weigh the outcome for the most people.", "fit": "They're the kind of person who weighs the outcome coolly and goes with what serves the most."},
+    {"text": "If a job's worth doing, it's worth doing well.", "type": "headline", "tags": ["perfection", "craft"], "source": "English proverb (from Lord Chesterfield, 1746)", "found": "web", "meaning": "If you do something, do it properly.", "fit": "They're the kind of person who won't do anything halfway."},
+    {"text": "Good is the enemy of great.", "type": "headline", "tags": ["perfection", "driven", "intense"], "source": "Jim Collins, Good to Great (2001)", "found": "web", "meaning": "Settling for good stops you from being great.", "fit": "They're the kind of person who won't settle for good when great is possible."},
+    {"text": "The devil is in the details.", "type": "headline", "tags": ["perfection", "craft"], "source": "English proverb", "found": "web", "meaning": "The small details are where things go wrong.", "fit": "They're the kind of person who sweats every detail."},
+    {"text": "Excellence is not an act, but a habit.", "type": "headline", "tags": ["perfection", "discipline"], "source": "Will Durant, The Story of Philosophy (1926), summing up Aristotle (often misattributed to Aristotle)", "found": "web", "meaning": "Excellence comes from doing it right every time.", "fit": "They're the kind of person who holds a high bar every day, not just once."},
+    {"text": "Don't sweat the small stuff.", "type": "headline", "tags": ["casual", "chill", "let_go"], "source": "English idiom, popularized by Richard Carlson's book (1997)", "found": "web", "meaning": "Small problems are not worth worrying over.", "fit": "They're the kind of person who doesn't sweat the small stuff."},
+    {"text": "Don't take life too seriously.", "type": "headline", "tags": ["casual", "chill", "laid_back"], "source": "From Elbert Hubbard, The Philistine (1900)", "found": "web", "meaning": "Lighten up.", "fit": "They're the kind of person who keeps things light."},
+    {"text": "The perfect is the enemy of the good.", "type": "headline", "tags": ["enough", "casual", "fast"], "source": "Voltaire (Le mieux est l'ennemi du bien)", "found": "web", "meaning": "Chasing perfect keeps you from getting a good result.", "fit": "They're the kind of person who stops at good and doesn't chase perfect."},
+    {"text": "On a need-to-know basis.", "type": "headline", "tags": ["enough", "scheming"], "source": "English idiom", "found": "web", "meaning": "Only as much as is needed.", "fit": "They're the kind of person who learns just as much as they need and no more."},
+    {"text": "Work smarter, not harder.", "type": "headline", "tags": ["system"], "source": "Saying often credited to Allan H. Mogensen (1930s)", "found": "web", "meaning": "Find a better method instead of more effort.", "fit": "They're the kind of person who builds a better method instead of grinding harder."},
+    {"text": "A place for everything, and everything in its place.", "type": "headline", "tags": ["system"], "source": "English proverb", "found": "web", "meaning": "Everything has an assigned spot.", "fit": "They're the kind of person who sets up a fixed place and rule for everything."},
+    {"text": "Don't repeat yourself.", "type": "headline", "tags": ["system"], "source": "Andy Hunt and Dave Thomas, The Pragmatic Programmer (1999)", "found": "web", "meaning": "Never do the same work twice.", "fit": "They're the kind of person who turns anything done twice into a rule or a tool."},
+    {"text": "A bad system will beat a good person every time.", "type": "headline", "tags": ["system"], "source": "Attributed to W. Edwards Deming (1993 seminar notes)", "found": "web", "meaning": "Fix the process, not the person.", "fit": "They're the kind of person who fixes the process rather than blaming the people."},
+    {"text": "Roll with the punches.", "type": "headline", "tags": ["improvise"], "source": "English idiom (from boxing)", "found": "web", "meaning": "Adjust to whatever hits you.", "fit": "They're the kind of person who adjusts on the fly when things go wrong."},
+    {"text": "Improvise, adapt, overcome.", "type": "headline", "tags": ["improvise"], "source": "Unofficial US Marine Corps motto, popularized by Heartbreak Ridge (1986)", "found": "web", "meaning": "Use what you have and get through it.", "fit": "They're the kind of person who works with whatever is at hand."},
+    {"text": "Necessity is the mother of invention.", "type": "headline", "tags": ["improvise"], "source": "English proverb", "found": "web", "meaning": "Need makes people inventive.", "fit": "They're the kind of person who invents a fix on the spot when they need one."},
+    {"text": "Back to the drawing board.", "type": "headline", "tags": ["disrupt"], "source": "Idiom from Peter Arno's New Yorker cartoon (1941)", "found": "web", "meaning": "Start the design over.", "fit": "They're the kind of person who goes back to the drawing board when the direction is wrong."},
+    {"text": "Out with the old, in with the new.", "type": "headline", "tags": ["disrupt"], "source": "English proverb", "found": "web", "meaning": "Replace the old thing entirely.", "fit": "They're the kind of person who clears out the old way and brings in a new one."},
+    {"text": "If you find yourself in a hole, stop digging.", "type": "headline", "tags": ["disrupt", "let_go"], "source": "The law of holes, often attributed to Denis Healey (origin earlier and unclear)", "found": "web", "meaning": "When you're going the wrong way, stop.", "fit": "They're the kind of person who stops digging the moment they see they're in a hole."},
+    {"text": "Rome wasn't built in a day.", "type": "headline", "tags": ["gradual"], "source": "English proverb", "found": "web", "meaning": "Big things take time.", "fit": "They're the kind of person who builds big things one piece at a time."},
+    {"text": "Slow and steady wins the race.", "type": "headline", "tags": ["gradual", "persistent"], "source": "Aesop, The Tortoise and the Hare", "found": "web", "meaning": "Steady progress beats bursts of speed.", "fit": "They're the kind of person who wins by steady, careful progress."},
+    {"text": "Little strokes fell great oaks.", "type": "headline", "tags": ["gradual", "persistent"], "source": "Benjamin Franklin, Poor Richard's Almanack (1750)", "found": "web", "meaning": "Small repeated efforts finish big jobs.", "fit": "They're the kind of person who chips away bit by bit until it's done."},
+    {"text": "Don't throw the baby out with the bathwater.", "type": "headline", "tags": ["gradual"], "source": "English idiom (from a German proverb)", "found": "web", "meaning": "Keep the good parts when you fix the bad.", "fit": "They're the kind of person who keeps what works while fixing what doesn't."},
+    {"text": "Failing to plan is planning to fail.", "type": "headline", "tags": ["discipline"], "source": "Anonymous saying, often misattributed to Benjamin Franklin", "found": "web", "meaning": "Without a plan you set yourself up to fail.", "fit": "They're the kind of person who always has a plan before they start."},
+    {"text": "The early bird catches the worm.", "type": "headline", "tags": ["discipline", "driven"], "source": "English proverb", "found": "web", "meaning": "Those who start early get ahead.", "fit": "They're the kind of person who is up early and gets ahead."},
+    {"text": "Never put off till tomorrow what you can do today.", "type": "headline", "tags": ["discipline"], "source": "English proverb (Lord Chesterfield, letter to his son, 1749)", "found": "web", "meaning": "Do it now, don't delay.", "fit": "They're the kind of person who gets it done today instead of putting it off."},
+    {"text": "Stay the course.", "type": "headline", "tags": ["discipline", "persistent"], "source": "English idiom", "found": "web", "meaning": "Keep going with the plan to the end.", "fit": "They're the kind of person who sticks to the plan until it's finished."},
+    {"text": "Follow your bliss.", "type": "headline", "tags": ["freedom"], "source": "Joseph Campbell, The Power of Myth (1988)", "found": "web", "meaning": "Go where your joy leads.", "fit": "They're the kind of person who goes wherever their joy leads."},
+    {"text": "Don't fence me in.", "type": "headline", "tags": ["freedom"], "source": "Cole Porter, Don't Fence Me In (1934)", "found": "web", "meaning": "Don't restrict me.", "fit": "They're the kind of person who can't stand being fenced in."},
+    {"text": "Strike while the iron is hot.", "type": "headline", "tags": ["decisive", "fast"], "source": "English proverb", "found": "web", "meaning": "Act while the chance is there.", "fit": "They're the kind of person who moves the moment the chance is clear."},
+    {"text": "The die is cast.", "type": "headline", "tags": ["decisive", "lead"], "source": "Julius Caesar, crossing the Rubicon (per Suetonius)", "found": "web", "meaning": "The decision is made, no turning back.", "fit": "They're the kind of person who decides and doesn't look back."},
+    {"text": "He who hesitates is lost.", "type": "headline", "tags": ["decisive"], "source": "English proverb (from Joseph Addison, Cato, 1713)", "found": "web", "meaning": "Delay costs you the chance.", "fit": "They're the kind of person who doesn't hesitate once it's clear."},
+    {"text": "I came, I saw, I conquered.", "type": "headline", "tags": ["decisive", "driven"], "source": "Julius Caesar (Veni, vidi, vici)", "found": "web", "meaning": "A quick, total victory.", "fit": "They're the kind of person who sizes it up fast and goes for the win."},
+    {"text": "Make haste slowly.", "type": "headline", "tags": ["hesitant", "gradual"], "source": "Augustus's motto Festina lente (per Suetonius)", "found": "web", "meaning": "Move forward, but carefully.", "fit": "They're the kind of person who moves carefully and never rushes in."},
+    {"text": "Better safe than sorry.", "type": "headline", "tags": ["familiar", "calculating"], "source": "English proverb (Samuel Lover, Rory O'More, 1837)", "found": "web", "meaning": "Caution beats regret.", "fit": "They're the kind of person who plays it safe until they're sure."},
+    {"text": "Winning isn't everything, it's the only thing.", "type": "headline", "tags": ["driven"], "source": "Henry 'Red' Sanders (1948), often misattributed to Vince Lombardi", "found": "web", "meaning": "Winning is all that counts.", "fit": "They're the kind of person who plays to win, every time."},
+    {"text": "Faster, higher, stronger.", "type": "headline", "tags": ["driven"], "source": "Olympic motto (Citius, Altius, Fortius)", "found": "web", "meaning": "Always push further.", "fit": "They're the kind of person who always wants to go further and higher."},
+    {"text": "Whatever will be, will be.", "type": "headline", "tags": ["laid_back", "casual"], "source": "Livingston and Evans, Que Sera, Sera (1956)", "found": "web", "meaning": "What happens, happens.", "fit": "They're the kind of person who lets things play out without forcing them."},
+    {"text": "Let nature take its course.", "type": "headline", "tags": ["laid_back"], "source": "English idiom", "found": "web", "meaning": "Let things develop on their own.", "fit": "They're the kind of person who lets things take their natural course."},
+    {"text": "Simplicity is the ultimate sophistication.", "type": "headline", "tags": ["minimal", "taste"], "source": "Attributed to Leonardo da Vinci without evidence (Quote Investigator); earlier form in Clare Boothe Brokaw, Stuffed Shirts (1931)", "found": "web", "meaning": "The most refined result is usually the simplest one.", "fit": "They're the kind of person who strips a thing down until only the good part is left."},
+    {"text": "I have the simplest tastes. I am always satisfied with the best.", "type": "headline", "tags": ["taste"], "source": "Oscar Wilde, as recalled by Edgar Saltus in Oscar Wilde: An Idler's Impression (1917)", "found": "web", "meaning": "Their needs are simple: they just want the best.", "fit": "They're the kind of person who is easy to please, as long as it is the best."},
+    {"text": "Only the best is good enough.", "type": "headline", "tags": ["taste", "craft", "perfection"], "source": "Ole Kirk Christiansen, founder of LEGO, company motto (1936)", "found": "web", "meaning": "Anything less than the best is not acceptable.", "fit": "They're the kind of person who will redo the work rather than ship something second-rate."},
+    {"text": "If you want something done right, do it yourself.", "type": "headline", "tags": ["independent", "taste"], "source": "English proverb, after Charles-Guillaume Etienne, Bruis et Palaprat (1807), often credited to Napoleon", "found": "web", "meaning": "When others will not meet your standard, do the job yourself.", "fit": "They're the kind of person who builds it themselves when nothing out there is good enough."},
+    {"text": "Form follows function.", "type": "headline", "tags": ["utilitarian"], "source": "Louis Sullivan, 'The Tall Office Building Artistically Considered' (1896)", "found": "web", "meaning": "What a thing has to do decides how it should look.", "fit": "They're the kind of person who asks what it is for before caring how it looks."},
+    {"text": "It's not pretty, but it works.", "type": "headline", "tags": ["utilitarian", "pragmatic"], "source": "English saying", "found": "web", "meaning": "It may look rough, but it does the job.", "fit": "They're the kind of person who is happy with an ugly fix as long as it holds."},
+    {"text": "Simplify, simplify.", "type": "headline", "tags": ["minimal"], "source": "Henry David Thoreau, Walden (1854)", "found": "web", "meaning": "Keep cutting your life and work down to the essentials.", "fit": "They're the kind of person who keeps trimming until only what matters is left."},
+    {"text": "Kill your darlings.", "type": "headline", "tags": ["minimal", "let_go"], "source": "Popular form of Arthur Quiller-Couch, On the Art of Writing (1916): 'Murder your darlings'; often misattributed to Faulkner", "found": "web", "meaning": "Cut even the parts you love if the work is better without them.", "fit": "They're the kind of person who deletes their own favorite part when it doesn't earn its place."},
+    {"text": "Brevity is the soul of wit.", "type": "headline", "tags": ["minimal", "direct"], "source": "William Shakespeare, Hamlet, Act 2, Scene 2", "found": "web", "meaning": "Saying it short is what makes it clever.", "fit": "They're the kind of person who says it in one line and stops."},
+    {"text": "Variety is the spice of life.", "type": "headline", "tags": ["maximal", "explore"], "source": "William Cowper, The Task (1785): 'Variety's the very spice of life'", "found": "web", "meaning": "Having lots of different things is what makes life interesting.", "fit": "They're the kind of person who wants to try every flavor on the menu."},
+    {"text": "The more, the merrier.", "type": "headline", "tags": ["maximal", "social"], "source": "English proverb, recorded in John Heywood's proverbs (1546)", "found": "web", "meaning": "More people make it more fun.", "fit": "They're the kind of person who always has room for one more at the table."},
+    {"text": "Go big or go home.", "type": "headline", "tags": ["maximal", "intense"], "source": "American English saying", "found": "web", "meaning": "Either do it in a big way or don't bother.", "fit": "They're the kind of person who would rather go all out than do it halfway."},
+    {"text": "Too much of a good thing can be wonderful.", "type": "headline", "tags": ["maximal"], "source": "Mae West, Goodness Had Nothing to Do With It (1959)", "found": "web", "meaning": "Having plenty of something you love is no problem at all.", "fit": "They're the kind of person whose shelves are full of the things they love."},
+    {"text": "Imagination is more important than knowledge.", "type": "headline", "tags": ["creative"], "source": "Albert Einstein, interview with George Sylvester Viereck, The Saturday Evening Post (1929)", "found": "web", "meaning": "Picturing what could be matters more than knowing what already is.", "fit": "They're the kind of person who would rather imagine a new answer than recite an old one."},
+    {"text": "I dream things that never were and say, why not?", "type": "headline", "tags": ["creative"], "source": "George Bernard Shaw, Back to Methuselah (1921), as quoted by Robert F. Kennedy", "found": "web", "meaning": "They imagine what doesn't exist yet and ask why it couldn't.", "fit": "They're the kind of person who sees something that doesn't exist and asks why not."},
+    {"text": "Go where there is no path and leave a trail.", "type": "headline", "tags": ["creative", "independent"], "source": "Muriel Strode, 'Wind-Wafted Wild Flowers' (1903); often misattributed to Ralph Waldo Emerson", "found": "web", "meaning": "Take the way nobody has taken and make it a way for others.", "fit": "They're the kind of person who makes their own way where no one has gone."},
+    {"text": "Do what you can, with what you have, where you are.", "type": "headline", "tags": ["pragmatic"], "source": "Bill Widener, quoted by Theodore Roosevelt in An Autobiography (1913)", "found": "web", "meaning": "Make the best of what is actually in front of you.", "fit": "They're the kind of person who starts with what is at hand instead of waiting for ideal conditions."},
+    {"text": "Done is better than perfect.", "type": "headline", "tags": ["fast", "pragmatic", "utilitarian"], "source": "Facebook office poster, popularized by Sheryl Sandberg in Lean In (2013)", "found": "web", "meaning": "Finishing matters more than polishing forever.", "fit": "They're the kind of person who ships it first and polishes later."},
+    {"text": "Pick your battles.", "type": "headline", "tags": ["pragmatic", "let_go", "logical"], "source": "English idiom", "found": "web", "meaning": "Only fight over the things that really matter.", "fit": "They're the kind of person who lets the small fights go and saves their energy for the big one."},
+    {"text": "Genius is an infinite capacity for taking pains.", "type": "headline", "tags": ["craft", "intense"], "source": "Jane Ellice Hopkins, Work Amongst Working Men (1870); often attributed to Thomas Carlyle", "found": "web", "meaning": "Great work comes from endless care over details.", "fit": "They're the kind of person who happily spends hours on details no one else would notice."},
+    {"text": "Move fast and break things.", "type": "headline", "tags": ["fast", "disrupt"], "source": "Mark Zuckerberg, early Facebook motto", "found": "web", "meaning": "Speed matters more than keeping everything intact.", "fit": "They're the kind of person who would rather move quickly and fix what breaks later."},
+    {"text": "He travels the fastest who travels alone.", "type": "headline", "tags": ["independent", "fast"], "source": "Rudyard Kipling, 'The Winners' (1888)", "found": "web", "meaning": "Without others to wait for, you move faster.", "fit": "They're the kind of person who gets there faster by going on their own."},
+    {"text": "In for a penny, in for a pound.", "type": "headline", "tags": ["intense"], "source": "English proverb", "found": "web", "meaning": "Once you're committed, you might as well go all the way.", "fit": "They're the kind of person who, once in, goes all the way."},
+    {"text": "Like a dog with a bone.", "type": "headline", "tags": ["intense", "persistent"], "source": "English idiom", "found": "web", "meaning": "Someone who won't let go of a problem until it's done.", "fit": "They're the kind of person who won't drop a problem until it's solved."},
+    {"text": "Like water off a duck's back.", "type": "headline", "tags": ["chill"], "source": "English idiom", "found": "web", "meaning": "Criticism and trouble slide off without leaving a mark.", "fit": "They're the kind of person who lets criticism roll right off."},
+    {"text": "A penny saved is a penny earned.", "type": "headline", "tags": ["calculating"], "source": "English proverb; Benjamin Franklin wrote 'A penny saved is two pence clear' (1737), after George Herbert (1640)", "found": "web", "meaning": "Saving money is as good as earning it.", "fit": "They're the kind of person who counts the small savings because they add up."},
+    {"text": "Is the juice worth the squeeze?", "type": "headline", "tags": ["calculating", "logical"], "source": "American English idiom", "found": "web", "meaning": "Is the reward worth the effort it takes?", "fit": "They're the kind of person who asks whether it is worth it before putting in the effort."},
+    {"text": "You can't take it with you.", "type": "headline", "tags": ["generous"], "source": "English saying; also the title of a play by Kaufman and Hart (1936)", "found": "web", "meaning": "Money is no use once you're gone, so spend it.", "fit": "They're the kind of person who spends on what matters instead of hoarding it."},
+    {"text": "Easy come, easy go.", "type": "headline", "tags": ["generous", "let_go", "chill"], "source": "English proverb", "found": "web", "meaning": "What came easily can go just as easily, and that's fine.", "fit": "They're the kind of person who doesn't fret over money that slips away."},
+    {"text": "Paddle your own canoe.", "type": "headline", "tags": ["independent"], "source": "English idiom, first recorded in Frederick Marryat, The Settlers in Canada (1844)", "found": "web", "meaning": "Rely on yourself to get where you are going.", "fit": "They're the kind of person who figures things out and gets there on their own."},
+    {"text": "No man is an island.", "type": "headline", "tags": ["social"], "source": "John Donne, Devotions upon Emergent Occasions, Meditation XVII (1624)", "found": "web", "meaning": "Nobody lives alone; we all need other people.", "fit": "They're the kind of person who feels most alive among other people."},
+    {"text": "I never met a man I didn't like.", "type": "headline", "tags": ["social"], "source": "Will Rogers (1926)", "found": "web", "meaning": "They have found something to like in everyone they've met.", "fit": "They're the kind of person who likes almost everyone they meet."},
+    {"text": "All for one, one for all.", "type": "headline", "tags": ["social", "support"], "source": "Alexandre Dumas, The Three Musketeers (1844)", "found": "web", "meaning": "Everyone backs the group and the group backs everyone.", "fit": "They're the kind of person who sticks with their crew through anything."},
+    {"text": "Call a spade a spade.", "type": "headline", "tags": ["direct", "open"], "source": "English idiom, from Nicholas Udall's translation of Erasmus's Apophthegms (1542)", "found": "web", "meaning": "Say things plainly, without dressing them up.", "fit": "They're the kind of person who names a problem plainly."},
+    {"text": "Say what you mean and mean what you say.", "type": "headline", "tags": ["direct", "open"], "source": "English saying, echoing Lewis Carroll, Alice's Adventures in Wonderland (1865)", "found": "web", "meaning": "Speak plainly and stand by your words.", "fit": "They're the kind of person whose words match exactly what they think."},
+    {"text": "No is a complete sentence.", "type": "headline", "tags": ["self_first", "direct"], "source": "Anonymous saying, used by Anne Lamott in Plan B (2005) (Quote Investigator)", "found": "web", "meaning": "You can say no without explaining yourself.", "fit": "They're the kind of person who can say no without a long excuse."},
+    {"text": "You catch more flies with honey than with vinegar.", "type": "headline", "tags": ["tactful"], "source": "English proverb", "found": "web", "meaning": "Kindness persuades better than harshness.", "fit": "They're the kind of person who wins people over by being nice."},
+    {"text": "Give every man thy ear, but few thy voice.", "type": "headline", "tags": ["tactful", "scheming"], "source": "William Shakespeare, Hamlet, Act 1, Scene 3", "found": "web", "meaning": "Listen to everyone but say little.", "fit": "They're the kind of person who listens to everyone and keeps their own counsel."},
+    {"text": "What you see is what you get.", "type": "headline", "tags": ["open"], "source": "English saying, popularized by Flip Wilson (1970s)", "found": "web", "meaning": "There is nothing hidden behind the surface.", "fit": "They're the kind of person who has nothing hidden behind the front."},
+    {"text": "Still waters run deep.", "type": "headline", "tags": ["scheming"], "source": "English proverb", "found": "web", "meaning": "Quiet people often have more going on inside than they show.", "fit": "They're the kind of person who says little but thinks a lot."},
+    {"text": "Play your cards close to your chest.", "type": "headline", "tags": ["scheming"], "source": "English idiom", "found": "web", "meaning": "Keep your plans and thoughts to yourself.", "fit": "They're the kind of person who keeps their plans to themselves until it's time."},
+    {"text": "Speak softly and carry a big stick.", "type": "headline", "tags": ["scheming", "lead"], "source": "Theodore Roosevelt, letter (1900) and Minnesota State Fair speech (1901), who called it a West African proverb", "found": "web", "meaning": "Stay calm and quiet, but have real strength behind you.", "fit": "They're the kind of person who stays quiet and polite but has a firm plan behind it."},
+    {"text": "If I am not for myself, who will be for me?", "type": "headline", "tags": ["self_first"], "source": "Hillel the Elder, Pirkei Avot 1:14", "found": "web", "meaning": "If you don't stand up for yourself, nobody else will.", "fit": "They're the kind of person who looks after their own interests because nobody else will."},
+    {"text": "Put on your own oxygen mask first.", "type": "headline", "tags": ["self_first"], "source": "Airline safety instruction, used as a saying", "found": "web", "meaning": "Take care of yourself before you try to help others.", "fit": "They're the kind of person who takes care of themselves first so they can help others."},
+    {"text": "Charity begins at home.", "type": "headline", "tags": ["self_first"], "source": "English proverb", "found": "web", "meaning": "Look after your own people first.", "fit": "They're the kind of person who looks after their own first."},
+    {"text": "The buck stops here.", "type": "headline", "tags": ["lead"], "source": "Sign on President Harry S. Truman's desk", "found": "web", "meaning": "The final decision and the blame rest with me.", "fit": "They're the kind of person who makes the final call and owns the result."},
+    {"text": "Take the bull by the horns.", "type": "headline", "tags": ["lead", "decisive"], "source": "English idiom", "found": "web", "meaning": "Face a hard situation head-on and take charge.", "fit": "They're the kind of person who grabs a hard problem and takes charge of it."},
+    {"text": "No act of kindness, no matter how small, is ever wasted.", "type": "headline", "tags": ["altruistic"], "source": "Popular wording of the moral of Aesop's fable 'The Lion and the Mouse'", "found": "web", "meaning": "Every kind act matters, however small.", "fit": "They're the kind of person who does small kindnesses without keeping score."},
+    {"text": "Only a life lived for others is a life worthwhile.", "type": "headline", "tags": ["altruistic"], "source": "Albert Einstein, reply to Youth magazine, quoted in The New York Times (1932)", "found": "web", "meaning": "A life is only worth it when it is spent for others.", "fit": "They're the kind of person who measures their life by what they do for others."},
+    {"text": "If at first you don't succeed, try, try again.", "type": "headline", "tags": ["persistent"], "source": "Thomas H. Palmer, Teacher's Manual (1840), popularized by William Edward Hickson", "found": "web", "meaning": "Keep trying after you fail.", "fit": "They're the kind of person who tries again every time it fails."},
+    {"text": "Think for yourself. Question authority.", "type": "headline", "tags": ["critical", "independent"], "source": "Timothy Leary (popularized the slogan; How to Operate Your Brain, and Rolling Stone interview, 1987)", "found": "web", "meaning": "Make up your own mind instead of taking the official answer.", "fit": "They're the kind of person who makes up their own mind and asks who says so."},
+    {"text": "Buy cheap, buy twice.", "type": "headline", "tags": ["calculating", "taste"], "source": "English proverb (often attributed to John Ruskin, unconfirmed)", "found": "web", "meaning": "Cheap things wear out, so they cost more in the end.", "fit": "They're the kind of person who works out what something really costs over time before buying."},
+    {"text": "It's not what you say, it's how you say it.", "type": "headline", "tags": ["tactful"], "source": "English saying", "found": "web", "meaning": "The way you put something matters as much as the words.", "fit": "They're the kind of person who chooses words that won't sting."},
+    {"text": "My life is an open book.", "type": "headline", "tags": ["open"], "source": "English idiom (an open book)", "found": "web", "meaning": "They have nothing to hide.", "fit": "They're the kind of person with nothing hidden, whatever you ask."},
+    {"text": "Leave this world a little better than you found it.", "type": "headline", "tags": ["altruistic"], "source": "Robert Baden-Powell, last message to Scouts (1941)", "found": "web", "meaning": "Make things better for the people who come after you.", "fit": "They're the kind of person who leaves things better for others than they found them."},
+    {"text": "Lead from the front.", "type": "headline", "tags": ["lead"], "source": "English idiom", "found": "web", "meaning": "Lead by going first and setting the example.", "fit": "They're the kind of person who sets the direction and goes first."},
+    {"text": "I've got your back.", "type": "headline", "tags": ["support"], "source": "English idiom (have someone's back)", "found": "web", "meaning": "I will support and stand behind you.", "fit": "They're the kind of person who backs up the people around them."},
+    {"text": "Many hands make light work.", "type": "headline", "tags": ["support", "social"], "source": "English proverb (John Heywood, Proverbs, 1546)", "found": "web", "meaning": "A job is easy when everyone pitches in.", "fit": "They're the kind of person who pitches in so the job goes faster for everyone."},
+    {"text": "Better to bend than to break.", "type": "headline", "tags": ["agreeable"], "source": "English proverb (\"Better bend than break\", from Aesop's The Oak and the Reeds)", "found": "web", "meaning": "Giving way a little beats a stubborn fight.", "fit": "They're the kind of person who would rather give a little than dig in and fight."},
+    {"text": "One day at a time.", "type": "headline", "tags": ["present"], "source": "English saying", "found": "web", "meaning": "Handle today and leave tomorrow for tomorrow.", "fit": "They're the kind of person who takes life one day at a time."},
+    {"text": "Trust, but verify.", "type": "headline", "tags": ["empirical"], "source": "Russian proverb, popularised in English by Ronald Reagan", "found": "web", "meaning": "Take people at their word, then check it.", "fit": "They're the kind of person who believes it once they have checked it."},
+    {"text": "Don't let your heart rule your head.", "type": "headline", "tags": ["logical"], "source": "English saying", "found": "web", "meaning": "Decide with reason, not with feelings.", "fit": "They're the kind of person who lets reason, not feelings, make the call."},
+    {"text": "Every act of creation is first an act of destruction.", "type": "headline", "tags": ["disrupt", "creative"], "source": "attributed to Pablo Picasso", "found": "web", "meaning": "To make something new you first tear down the old.", "fit": "They're the kind of person who will tear it all down to build something new."},
+    {"text": "Use it up, wear it out, make it do, or do without.", "type": "headline", "tags": ["utilitarian"], "source": "American thrift motto", "found": "web", "meaning": "Keep using what you have until it no longer works.", "fit": "They're the kind of person who keeps using a thing as long as it still works."},
+    {"text": "We rise by lifting others.", "type": "headline", "tags": ["altruistic"], "source": "attributed to Robert G. Ingersoll", "found": "web", "meaning": "You do well by helping others do well.", "fit": "They're the kind of person who puts real effort into helping others up."},
+    {"text": "A friend in need is a friend indeed.", "type": "headline", "tags": ["support", "altruistic"], "source": "English proverb", "found": "web", "meaning": "A real friend shows up when you need help.", "fit": "They're the kind of person who shows up when a friend needs help."},
+    {"text": "Two heads are better than one.", "type": "headline", "tags": ["support", "social"], "source": "English proverb (John Heywood, 1546)", "found": "web", "meaning": "Working it out together beats working alone.", "fit": "They're the kind of person who is happy to work it out together."},
+    {"text": "Haste makes waste.", "type": "headline", "tags": ["hesitant", "gradual"], "source": "English proverb (John Heywood's proverbs, 1546)", "found": "web", "meaning": "Rushing leads to mistakes and wasted effort.", "fit": "They're the kind of person who would rather take longer than redo a rushed job."},
+    {"text": "No one has ever become poor by giving.", "type": "headline", "tags": ["generous", "altruistic"], "source": "Anne Frank, essay \"Give!\" (1944), in Tales from the Secret Annex", "found": "web", "meaning": "Giving never really leaves you worse off.", "fit": "They're the kind of person who gives freely and never keeps count."},
+    {"text": "Seeing is believing", "type": "keyword", "tags": ["empirical", "critical"], "meaning": "Believe something only after seeing the proof.", "fit": "Someone who needs to see evidence before believing."},
+    {"text": "Less is more", "type": "keyword", "tags": ["minimal", "taste"], "meaning": "Fewer things, done well, have more impact.", "fit": "Someone who cuts back to the essentials."},
+    {"text": "Hands-on", "type": "keyword", "tags": ["empirical", "independent"], "meaning": "Learning or working by doing it oneself.", "fit": "Someone who learns by doing things personally."},
+    {"text": "No half measures", "type": "keyword", "tags": ["perfection", "intense"], "meaning": "Do things fully or not at all.", "fit": "Someone who commits all the way."},
+    {"text": "Leave no stone unturned", "type": "keyword", "tags": ["deep", "persistent"], "meaning": "Search every possible place until the answer turns up.", "fit": "Someone who keeps digging until the real cause is found."},
+    {"text": "Go with the flow", "type": "keyword", "tags": ["casual", "chill"], "meaning": "Relax and accept things as they come.", "fit": "Someone relaxed who rolls with whatever happens."},
+    {"text": "Read between the lines", "type": "keyword", "tags": ["deep", "intuition"], "meaning": "Understand the hidden meaning behind words.", "fit": "Someone who picks up what is not said out loud."},
+    {"text": "Question everything", "type": "keyword", "tags": ["critical", "deep"], "meaning": "Do not accept anything without examining it.", "fit": "Someone who questions assumptions and received wisdom."},
+    {"text": "Whatever works", "type": "keyword", "tags": ["enough", "pragmatic", "improvise"], "meaning": "Use any method that gets results.", "fit": "Someone flexible who cares about results, not method."},
+    {"text": "Keep it simple", "type": "keyword", "tags": ["minimal", "enough"], "meaning": "Avoid needless complication.", "fit": "Someone who prefers simple solutions."},
+    {"text": "Spread your wings", "type": "keyword", "tags": ["freedom", "explore"], "meaning": "Try new things and become more independent.", "fit": "Someone eager to try new things and grow."},
+    {"text": "Tried and true", "type": "keyword", "tags": ["familiar", "pragmatic"], "meaning": "Proven to work over time.", "fit": "Someone who sticks with proven methods."},
+    {"text": "Don't rock the boat", "type": "keyword", "tags": ["agreeable", "familiar"], "meaning": "Avoid causing trouble or upsetting a stable situation.", "fit": "Someone who keeps things steady and avoids stirring up trouble."},
+    {"text": "Back to basics", "type": "keyword", "tags": ["minimal", "familiar", "pragmatic"], "meaning": "Return to the simple, fundamental things.", "fit": "Someone who returns to fundamentals when things get complicated."},
+    {"text": "Swim against the tide", "type": "keyword", "tags": ["critical", "independent", "persistent"], "meaning": "Go against what most people are doing.", "fit": "Someone willing to go against the crowd."},
+    {"text": "Think for yourself", "type": "keyword", "tags": ["critical", "independent"], "meaning": "Form one's own opinions instead of following others.", "fit": "Someone who forms their own views."},
+    {"text": "Meet halfway", "type": "keyword", "tags": ["agreeable", "tactful"], "meaning": "Compromise so both sides give a little.", "fit": "Someone who looks for compromise."},
+    {"text": "Team player", "type": "keyword", "tags": ["support", "social", "agreeable"], "meaning": "Someone who works well with others toward a shared goal.", "fit": "Someone who works well with others and puts the group first."},
+    {"text": "Keep the peace", "type": "keyword", "tags": ["agreeable", "tactful"], "meaning": "Avoid conflict and keep things calm between people.", "fit": "Someone who smooths over tension between people."},
+    {"text": "Chess, not checkers", "type": "keyword", "tags": ["vision", "scheming", "logical"], "meaning": "Think several moves ahead rather than just the next one.", "fit": "Someone who plans several moves ahead."},
+    {"text": "Big picture", "type": "keyword", "tags": ["vision", "lead"], "meaning": "The overall view rather than the small details.", "fit": "Someone who keeps the overall goal in view."},
+    {"text": "Ahead of the curve", "type": "keyword", "tags": ["vision", "explore"], "meaning": "Earlier or more advanced than others.", "fit": "Someone who spots trends before others do."},
+    {"text": "Learn by doing", "type": "keyword", "tags": ["empirical", "improvise"], "meaning": "Gain skill through practice rather than study.", "fit": "Someone who learns best by jumping in and doing."},
+    {"text": "Trust your gut", "type": "keyword", "tags": ["intuition", "decisive"], "meaning": "Follow one's instinct when deciding.", "fit": "Someone who decides by instinct."},
+    {"text": "Follow your heart", "type": "keyword", "tags": ["emotional", "intuition"], "meaning": "Do what feels right inside.", "fit": "Someone guided by what feels right."},
+    {"text": "Read the room", "type": "keyword", "tags": ["intuition", "tactful", "social"], "meaning": "Sense the mood of the people around.", "fit": "Someone who senses the mood and adjusts to it."},
+    {"text": "Play it by ear", "type": "keyword", "tags": ["improvise", "intuition"], "meaning": "Decide as things unfold instead of planning ahead.", "fit": "Someone who figures things out as they go."},
+    {"text": "Connect the dots", "type": "keyword", "tags": ["logical", "deep", "vision"], "meaning": "Link separate facts to see the full picture.", "fit": "Someone who links scattered facts into one picture."},
+    {"text": "Heart of gold", "type": "keyword", "tags": ["altruistic", "emotional", "generous"], "meaning": "A truly kind and generous nature.", "fit": "Someone kind and generous at heart."},
+    {"text": "Heart and soul", "type": "keyword", "tags": ["emotional", "intense"], "meaning": "With complete passion and energy.", "fit": "Someone who throws their whole self into what they love."},
+    {"text": "Attention to detail", "type": "keyword", "tags": ["perfection", "craft"], "meaning": "Careful focus on the small things.", "fit": "Someone who catches the small things others miss."},
+    {"text": "Cream of the crop", "type": "keyword", "tags": ["taste", "perfection"], "meaning": "The very best of a group.", "fit": "Someone who seeks out only the best."},
+    {"text": "Top-notch", "type": "keyword", "tags": ["taste", "perfection"], "meaning": "Of the highest quality.", "fit": "Someone who settles only for top quality."},
+    {"text": "Take it easy", "type": "keyword", "tags": ["chill", "laid_back"], "meaning": "Relax and do not stress.", "fit": "Someone relaxed who does not overdo it."},
+    {"text": "Life's too short", "type": "keyword", "tags": ["casual", "let_go", "present"], "meaning": "Life is too short to waste on worry or unhappiness.", "fit": "Someone who does not waste time on what does not matter."},
+    {"text": "Happy-go-lucky", "type": "keyword", "tags": ["laid_back", "casual", "chill"], "meaning": "Cheerful and carefree.", "fit": "Someone cheerful and carefree."},
+    {"text": "Footloose and fancy-free", "type": "keyword", "tags": ["freedom", "casual"], "meaning": "Free of ties and responsibilities.", "fit": "Someone unattached and free to go anywhere."},
+    {"text": "Method to the madness", "type": "keyword", "tags": ["system", "creative"], "meaning": "A plan hidden behind something that looks chaotic.", "fit": "Someone whose seemingly chaotic way of working has a plan behind it."},
+    {"text": "By the book", "type": "keyword", "tags": ["discipline", "system", "familiar"], "meaning": "Strictly following the rules.", "fit": "Someone who follows the rules and the process."},
+    {"text": "Order out of chaos", "type": "keyword", "tags": ["system", "lead"], "meaning": "Creating structure in a messy situation.", "fit": "Someone who brings structure to messy situations."},
+    {"text": "Divide and conquer", "type": "keyword", "tags": ["system", "logical", "lead"], "meaning": "Break a big problem into smaller parts to solve it.", "fit": "Someone who breaks big problems into manageable parts."},
+    {"text": "Think on your feet", "type": "keyword", "tags": ["improvise", "decisive", "fast"], "meaning": "Make quick decisions in the moment.", "fit": "Someone who reacts quickly and well on the spot."},
+    {"text": "Make do", "type": "keyword", "tags": ["improvise", "utilitarian"], "meaning": "Manage with what is available.", "fit": "Someone who gets by with whatever is on hand."},
+    {"text": "Game changer", "type": "keyword", "tags": ["disrupt", "creative", "vision"], "meaning": "Something that completely changes the situation.", "fit": "Someone who brings ideas that change how things are done."},
+    {"text": "Burn the boats", "type": "keyword", "tags": ["disrupt", "decisive", "intense"], "meaning": "Commit fully by removing any way to retreat.", "fit": "Someone who commits with no way back."},
+    {"text": "Break the mold", "type": "keyword", "tags": ["disrupt", "creative"], "meaning": "Do something in a completely new way.", "fit": "Someone who breaks with how things have always been done."},
+    {"text": "Step by step", "type": "keyword", "tags": ["gradual", "discipline"], "meaning": "Progress one stage at a time.", "fit": "Someone who makes progress in steady steps."},
+    {"text": "Baby steps", "type": "keyword", "tags": ["gradual", "hesitant"], "meaning": "Small, careful moves forward.", "fit": "Someone who moves forward in small, careful steps."},
+    {"text": "Slowly but surely", "type": "keyword", "tags": ["gradual", "persistent"], "meaning": "Progress that is slow but certain.", "fit": "Someone who gets there steadily, without rushing."},
+    {"text": "Fine-tune", "type": "keyword", "tags": ["gradual", "craft", "perfection"], "meaning": "Make small adjustments to get something just right.", "fit": "Someone who keeps adjusting until it is just right."},
+    {"text": "Free spirit", "type": "keyword", "tags": ["freedom", "creative"], "meaning": "Someone who lives by their own rules.", "fit": "Someone independent and unconventional."},
+    {"text": "Bite the bullet", "type": "keyword", "tags": ["decisive", "persistent"], "meaning": "Face something hard and just do it.", "fit": "Someone who faces hard things head-on."},
+    {"text": "Cut to the chase", "type": "keyword", "tags": ["direct", "fast"], "meaning": "Get straight to the point.", "fit": "Someone who skips the preamble and gets to the point."},
+    {"text": "Now or never", "type": "keyword", "tags": ["decisive", "present"], "meaning": "Act now or lose the chance.", "fit": "Someone who seizes the moment."},
+    {"text": "Weigh your options", "type": "keyword", "tags": ["hesitant", "logical", "calculating"], "meaning": "Consider every choice carefully before deciding.", "fit": "Someone who compares every option carefully."},
+    {"text": "Tread lightly", "type": "keyword", "tags": ["tactful", "gradual"], "meaning": "Act carefully in a sensitive situation.", "fit": "Someone careful in delicate situations."},
+    {"text": "Choose your words carefully", "type": "keyword", "tags": ["tactful", "logical"], "meaning": "Think about how words will land before speaking.", "fit": "Someone thoughtful about how their words land."},
+    {"text": "Work to live", "type": "keyword", "tags": ["laid_back", "self_first"], "meaning": "Work is a means to enjoy life, not life itself.", "fit": "Someone who keeps work in its place and puts life first."},
+    {"text": "Quality over quantity", "type": "keyword", "tags": ["taste", "minimal", "craft"], "meaning": "Better to have fewer good things than many poor ones.", "fit": "Someone who prefers a few good things to many average ones."},
+    {"text": "No frills", "type": "keyword", "tags": ["utilitarian", "minimal", "calculating"], "meaning": "Basic, with no unnecessary extras.", "fit": "Someone happy with the basics and no extras."},
+    {"text": "Gets the job done", "type": "keyword", "tags": ["utilitarian", "pragmatic", "fast"], "meaning": "Does what is needed effectively.", "fit": "Someone practical who delivers what is needed."},
+    {"text": "Plain and simple", "type": "keyword", "tags": ["minimal", "utilitarian", "direct"], "meaning": "Clear and without complication.", "fit": "Someone who keeps things clear and uncomplicated."},
+    {"text": "Go all out", "type": "keyword", "tags": ["maximal", "intense", "generous"], "meaning": "Put maximum effort or resources into something.", "fit": "Someone who holds nothing back."},
+    {"text": "Larger than life", "type": "keyword", "tags": ["maximal", "social"], "meaning": "Bigger, bolder and more striking than ordinary.", "fit": "Someone with a big, vivid personality."},
+    {"text": "Think outside the box", "type": "keyword", "tags": ["creative", "critical"], "meaning": "Think in new and unusual ways.", "fit": "Someone who finds unusual angles on problems."},
+    {"text": "Down to earth", "type": "keyword", "tags": ["pragmatic", "open"], "meaning": "Practical, realistic and unpretentious.", "fit": "Someone grounded and unpretentious."},
+    {"text": "Labor of love", "type": "keyword", "tags": ["craft", "emotional", "persistent"], "meaning": "Work done for the love of it rather than for reward.", "fit": "Someone who pours care into work they love."},
+    {"text": "Behind the scenes", "type": "keyword", "tags": ["support", "craft"], "meaning": "Working out of public view.", "fit": "Someone who does the important work quietly in the background."},
+    {"text": "Fail fast", "type": "keyword", "tags": ["fast", "empirical", "disrupt"], "meaning": "Try ideas quickly so failures show up early and cheaply.", "fit": "Someone who tests ideas quickly and drops what does not work."},
+    {"text": "Burn the midnight oil", "type": "keyword", "tags": ["intense", "discipline", "driven"], "meaning": "Work late into the night.", "fit": "Someone who works late to get it done."},
+    {"text": "Pay it forward", "type": "keyword", "tags": ["altruistic", "generous"], "meaning": "Repay kindness by being kind to someone else.", "fit": "Someone who passes kindness on to others."},
+    {"text": "Spare no expense", "type": "keyword", "tags": ["generous", "maximal"], "meaning": "Spend whatever it takes.", "fit": "Someone who spends freely to do it properly."},
+    {"text": "Treat yourself", "type": "keyword", "tags": ["generous", "self_first", "present"], "meaning": "Enjoy something nice for oneself.", "fit": "Someone who enjoys rewarding themselves."},
+    {"text": "Lone wolf", "type": "keyword", "tags": ["independent", "self_first"], "meaning": "A person who prefers to work alone.", "fit": "Someone who prefers to work alone."},
+    {"text": "Self-made", "type": "keyword", "tags": ["independent", "driven"], "meaning": "Successful through one's own efforts.", "fit": "Someone who built their success on their own."},
+    {"text": "Under the radar", "type": "keyword", "tags": ["scheming", "independent"], "meaning": "Without attracting attention.", "fit": "Someone who works quietly without drawing attention."},
+    {"text": "Life of the party", "type": "keyword", "tags": ["social", "maximal"], "meaning": "The liveliest person at a gathering.", "fit": "Someone who lights up any gathering."},
+    {"text": "Bite your tongue", "type": "keyword", "tags": ["tactful", "scheming"], "meaning": "Hold back from saying what one thinks.", "fit": "Someone who holds back comments when silence is wiser."},
+    {"text": "Open book", "type": "keyword", "tags": ["open", "direct"], "meaning": "Someone whose thoughts and life are easy to know.", "fit": "Someone with nothing hidden."},
+    {"text": "No hidden agenda", "type": "keyword", "tags": ["open", "altruistic"], "meaning": "No secret motives.", "fit": "Someone whose motives are exactly what they appear to be."},
+    {"text": "Cards on the table", "type": "keyword", "tags": ["open", "direct"], "meaning": "Being completely open about one's position.", "fit": "Someone who lays out their position openly."},
+    {"text": "Poker face", "type": "keyword", "tags": ["scheming", "chill"], "meaning": "A face that reveals no emotion.", "fit": "Someone who keeps their reactions hidden."},
+    {"text": "Dark horse", "type": "keyword", "tags": ["scheming", "driven"], "meaning": "A little-known contender who unexpectedly succeeds.", "fit": "Someone who surprises others by quietly coming out ahead."},
+    {"text": "Go the extra mile", "type": "keyword", "tags": ["altruistic", "driven", "support"], "meaning": "Do more than what is expected.", "fit": "Someone who does more than asked."},
+    {"text": "Lend a hand", "type": "keyword", "tags": ["altruistic", "support"], "meaning": "Help someone.", "fit": "Someone quick to help others."},
+    {"text": "Know your worth", "type": "keyword", "tags": ["self_first", "calculating", "direct"], "meaning": "Understand one's own value and do not accept less.", "fit": "Someone who knows their value and asks for it."},
+    {"text": "Lead by example", "type": "keyword", "tags": ["lead", "discipline"], "meaning": "Guide others through one's own behavior.", "fit": "Someone who leads by doing it first."},
+    {"text": "Take the lead", "type": "keyword", "tags": ["lead", "driven"], "meaning": "Take charge and go first.", "fit": "Someone who steps up to take charge."},
+    {"text": "Set the tone", "type": "keyword", "tags": ["lead", "social"], "meaning": "Establish the mood or standard for others.", "fit": "Someone whose attitude shapes the whole group."},
+    {"text": "Got your back", "type": "keyword", "tags": ["support", "altruistic"], "meaning": "Ready to support and protect someone.", "fit": "Someone loyal who backs others up."},
+    {"text": "Cut your losses", "type": "keyword", "tags": ["let_go", "calculating", "decisive"], "meaning": "Stop something failing before losing more.", "fit": "Someone who walks away from a losing bet early."},
+    {"text": "Water under the bridge", "type": "keyword", "tags": ["let_go", "chill", "agreeable"], "meaning": "Past problems that are no longer important.", "fit": "Someone who leaves past conflicts behind."},
+    {"text": "Let it go", "type": "keyword", "tags": ["let_go", "chill"], "meaning": "Stop holding on to something.", "fit": "Someone who releases what they cannot change."},
+    {"text": "Good enough", "type": "keyword", "tags": ["enough", "pragmatic"], "meaning": "Meets the need without going further.", "fit": "Someone who stops once it works."},
+    {"text": "Easily pleased", "type": "keyword", "tags": ["enough", "laid_back"], "meaning": "Happy without needing much.", "fit": "Someone who is content with simple things."},
+    {"text": "Trailblazer", "type": "keyword", "tags": ["explore", "disrupt"], "meaning": "The first to open a new path.", "fit": "Someone who goes where nobody has gone yet."},
+    {"text": "Inquiring mind", "type": "keyword", "tags": ["explore", "deep"], "meaning": "Always curious and asking questions.", "fit": "Someone who keeps exploring and asking why."},
+    {"text": "Live in the moment", "type": "keyword", "tags": ["present", "chill"], "meaning": "Focus on now rather than past or future.", "fit": "Someone who enjoys what is happening right now."},
+    {"text": "Free as a bird", "type": "keyword", "tags": ["freedom", "casual"], "meaning": "Completely free and unrestricted.", "fit": "Someone who goes wherever they like."},
+    {"text": "Sleep on it", "type": "keyword", "tags": ["hesitant", "chill"], "meaning": "Wait overnight and think it over before deciding.", "fit": "Someone who prefers not to rush a decision."},
+    {"text": "Think it through", "type": "keyword", "tags": ["hesitant", "logical"], "meaning": "Consider every angle carefully before acting.", "fit": "Someone who weighs all sides of a choice before moving."}
+  ]
 }
