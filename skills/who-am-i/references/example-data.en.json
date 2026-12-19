@@ -308,7 +308,7 @@
             "facet": "breadth",
             "item": "Wide social circle (E) or a few close ties (I)",
             "lean": 0,
-            "evidence": "Has a coworker stock chat and plenty of gaming friends, though he often disappears into one obsession for weeks."
+            "evidence": "Has plenty of gaming friends, though he often disappears into one obsession for weeks."
           },
           {
             "facet": "visibility",
@@ -340,7 +340,7 @@
             "facet": "present_future",
             "item": "Focused on now (S) or on where it is heading (N)",
             "lean": 1,
-            "evidence": "Mapped out job-switch timelines, car-upgrade funds, and when to de-risk investments at least twelve times; also said \"you buy a car for right now.\""
+            "evidence": "Mapped out long-range plans at least twelve times—including car-upgrade funds and when to de-risk investments; also said \"you buy a car for right now.\""
           },
           {
             "facet": "proven_vs_theory",
@@ -434,7 +434,7 @@
             "facet": "closure",
             "item": "Wants things closed (J) or keeps options open (P)",
             "lean": 0,
-            "evidence": "Wants full plans and firm decisions, though he changed his job-switch timeline seven times."
+            "evidence": "Wants full plans and firm decisions, yet asked whether to hold or sell a stock over a dozen times in a single month."
           },
           {
             "facet": "tidy",
