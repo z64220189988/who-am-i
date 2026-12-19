@@ -12,13 +12,13 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
   "subject": "Optional display name for the browser tab",
   "title": "Understated positioning label, at most 24 characters (no cringe nicknames)",
   "keywords": ["three", "short", "words"],
-  "headline": "A line the user really said about how they think, lightly cleaned up; or one plain sentence, no semicolon, at most 28 characters / 16 words (no career/bio details).",
+  "headline": "A well-known line that fits the person: classical Chinese, a famous couplet or saying, or two idioms as a pair; in English a well-known saying. Same idea as title and keywords. No source, no semicolon, at most 28 characters / 12 words.",
 
   "portrait": ["2–3 short paragraphs in plain everyday words on how they think and work."],
 
   "drivers":   [{ "title": "short name", "body": "one or two plain sentences" }],   // 2–4
   "decisions": [{ "title": "step name",  "body": "one or two plain sentences" }],   // 3–5 steps
-  "aphorisms": [{ "context": "one-line situational setup", "text": "a line the user really said, lightly cleaned up", "tag": "2-4 char tag" }], // optional 6–12 items
+  "aphorisms": [{ "context": "one-line situational setup", "text": "a line the user really said, lightly cleaned up", "tag": "2-4 char tag" }], // optional, up to 12 items, no two saying the same thing
 
   "big_five": {
     "openness":            { "score": 0-100, "note": "one sentence of evidence", "checks": [{ "facet": "imagination", "item": "rubric check in the user's language", "score": 2, "evidence": "what they did, how often" }] },  // 6 checks, facets in rubric order; score 0/1/2 or null

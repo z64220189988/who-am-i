@@ -9,7 +9,7 @@
     "Feel first",
     "Self-repair"
   ],
-  "headline": "If it costs weight and doesn't help, it stays in the drawer.",
+  "headline": "Simplicity is the ultimate sophistication.",
   "portrait": [
     "Whether something works comes down to how it feels in the hand, not the numbers on a spec sheet. If it isn't pulling its weight, a spare in the pack or an option on a skill tree, it goes.",
     "Talks straight and has no patience for small talk or patches stacked on a crooked base. Would rather tear a broken thing down and start over than keep taping it. Likes to open things up; anything that can't be opened never feels safe to rely on."
@@ -63,11 +63,6 @@
       "text": "You can't oil a worn pivot back to life; clean the movement before you adjust anything."
     },
     {
-      "tag": "Cut Scope",
-      "context": "Looking at a skill tree full of +2% nodes",
-      "text": "Ten options you can't feel are worse than two that change how you play."
-    },
-    {
       "tag": "Self-Hosted",
       "context": "Moving movies and photos off a streaming plan that went up",
       "text": "Renting convenience is cheap until the platform changes the rules and you have nowhere to go."
@@ -76,21 +71,6 @@
       "tag": "Darkroom",
       "context": "Comparing darkroom grain with a digital filter",
       "text": "Real flaws look natural; fake aging always shows."
-    },
-    {
-      "tag": "Playtesting",
-      "context": "Watching new players stall at a tutorial prompt",
-      "text": "Don't blame players for not reading; if the screen is tiring to read, that's on the design."
-    },
-    {
-      "tag": "Hardware",
-      "context": "Retuning airflow and fans in a small case",
-      "text": "Airflow is more honest than RGB; tidy cables won't knock a degree off."
-    },
-    {
-      "tag": "Soundness",
-      "context": "Turning down a script that only runs by dodging a check",
-      "text": "A clever workaround you're scared to touch six months later isn't clever; it's debt waiting to blow."
     }
   ],
   "big_five": {

@@ -1361,59 +1361,34 @@
       line-height: 1.65;
     }
 
-    /* Aphorisms */
+    /* Aphorisms：一行一張，第一行標籤＋情境，第二行原話 */
     .aphorism-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--gap-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .aphorism-card {
-      padding: 26px 24px 22px 26px;
+      padding: 18px 24px;
       border-left: 3px solid transparent;
       background:
         linear-gradient(155deg, rgba(26, 20, 44, 0.78), rgba(12, 11, 22, 0.86)) padding-box,
         linear-gradient(180deg, #ff5ca8, #a855f7, #38bdf8) border-box;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      gap: 8px;
     }
 
-    .aphorism-mark {
-      font-family: Georgia, serif;
-      font-size: 38px;
-      line-height: 0.7;
-      font-weight: 800;
-      background: var(--grad-neon);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      opacity: 0.75;
-      margin-bottom: 10px;
-    }
-
-    .aphorism-context {
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.55;
-      color: rgba(208, 200, 232, 0.74);
-      margin: 0 0 10px 0;
-    }
-
-    .aphorism-text {
-      text-wrap: wrap;
-      font-size: clamp(16px, 1.35vw, 18.5px);
-      font-weight: 700;
-      line-height: 1.7;
-      color: #ffffff;
+    .aphorism-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
       margin: 0;
-      letter-spacing: -0.01em;
     }
 
     .aphorism-tag {
-      align-self: flex-start;
-      padding: 4px 12px;
+      flex: none;
+      padding: 3px 11px;
       border-radius: var(--radius-pill);
       font-size: 12px;
       font-weight: 700;
@@ -1421,6 +1396,23 @@
       color: #c084fc;
       background: rgba(168, 85, 247, 0.14);
       border: 1px solid rgba(192, 132, 252, 0.35);
+    }
+
+    .aphorism-context {
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: rgba(208, 200, 232, 0.74);
+    }
+
+    .aphorism-text {
+      text-wrap: wrap;
+      font-size: clamp(16px, 1.35vw, 18.5px);
+      font-weight: 700;
+      line-height: 1.65;
+      color: #ffffff;
+      margin: 0;
+      letter-spacing: -0.01em;
     }
 
     /* Timeline */
@@ -1618,12 +1610,6 @@
       .scroll-cue { animation: none; }
     }
 
-    @media (max-width: 1100px) {
-      .aphorism-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
     @media (max-width: 860px) {
       .nav-links,
       .scroll-dots {
@@ -1654,8 +1640,7 @@
         grid-column: span 12;
       }
       .traits-grid,
-      .dt-row,
-      .aphorism-grid {
+      .dt-row {
         grid-template-columns: 1fr;
       }
       .orbit-stage,
@@ -2821,40 +2806,29 @@
         aphs.forEach((ap) => {
           const card = document.createElement('article');
           card.className = 'glass-card aphorism-card reveal';
-          const top = document.createElement('div');
-          const mark = document.createElement('div');
-          mark.className = 'aphorism-mark';
-          mark.textContent = '“';
-          top.appendChild(mark);
-          if (ap.context) {
-            const ctx = document.createElement('p');
-            ctx.className = 'aphorism-context';
-            ctx.textContent = ap.context;
-            top.appendChild(ctx);
+          if (ap.tag || ap.context) {
+            const head = document.createElement('p');
+            head.className = 'aphorism-head';
+            if (ap.tag) {
+              const tag = document.createElement('span');
+              tag.className = 'aphorism-tag';
+              tag.textContent = ap.tag;
+              head.appendChild(tag);
+            }
+            if (ap.context) {
+              const ctx = document.createElement('span');
+              ctx.className = 'aphorism-context';
+              ctx.textContent = ap.context;
+              head.appendChild(ctx);
+            }
+            card.appendChild(head);
           }
           const txt = document.createElement('p');
           txt.className = 'aphorism-text';
           setClauses(txt, ap.text || '', 'flow');
-          top.appendChild(txt);
-          card.appendChild(top);
-          if (ap.tag) {
-            const tag = document.createElement('span');
-            tag.className = 'aphorism-tag';
-            tag.textContent = ap.tag;
-            card.appendChild(tag);
-          }
+          card.appendChild(txt);
           aphGrid.appendChild(card);
         });
-        // 最後一排不滿就讓最後一張拉寬補滿
-        const fillAphRow = () => {
-          const cards = [...aphGrid.children];
-          cards.forEach((c) => { c.style.gridColumn = ''; });
-          const cols = getComputedStyle(aphGrid).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
-          const rest = cards.length % cols;
-          if (rest) cards[cards.length - 1].style.gridColumn = `span ${cols - rest + 1}`;
-        };
-        fillAphRow();
-        window.addEventListener('resize', fillAphRow);
       }
 
       // Timeline

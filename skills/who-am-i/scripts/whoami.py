@@ -1331,11 +1331,11 @@ def validate_data(data, corpus_text):
     cjk = str(data.get("lang") or "").lower()[:2] in ("zh", "ja", "ko")
     if _is_text(data.get("headline")):
         hl = data["headline"].strip()
-        need("；" not in hl and ";" not in hl, f"headline: one plain spoken sentence, no semicolon (prefer a line the user really said): {hl}")
+        need("；" not in hl and ";" not in hl, f"headline: a well-known line or a pair of idioms, no semicolon: {hl}")
         if cjk:
             need(len(hl) <= 28, f"headline too long (at most 28 characters): {hl}")
         else:
-            need(len(hl.split()) <= 16, f"headline too long (at most 16 words): {hl}")
+            need(len(hl.split()) <= 12, f"headline too long (at most 12 words): {hl}")
     need(_is_text(data.get("title")) and len(data.get("title")) <= 24, "title: a short nickname, at most 24 characters")
     kws = data.get("keywords")
     need(isinstance(kws, list) and len(kws) == 3 and all(_is_text(k) and len(k) <= 12 for k in kws), "keywords: exactly 3 short words")
