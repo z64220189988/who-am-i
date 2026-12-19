@@ -45,6 +45,8 @@ CORPUS = WORK / "corpus"
 IMPORTS = WORK / "imports"
 DATA = WORK / "data.json"
 PROFILE = WORK / "profile.html"
+CANDIDATES = WORK / "candidates.json"   # headline / keyword / quote-card candidates the user picks from
+TAGS_FILE = SKILL_DIR / "references" / "tags.json"
 RUNS = WORK / "runs"     # one folder per run (date_time), each keeps its own data.json; never overwritten
 IGNORE_CHOICES = ("profanity", "fillers", "shortcuts")
 
@@ -1316,7 +1318,30 @@ def _is_text(v):
     return isinstance(v, str) and v.strip() != ""
 
 
-def validate_data(data, corpus_text):
+def _tag_pairs():
+    t = load_json(TAGS_FILE) or {}
+    return [(x["left"]["id"], x["right"]["id"]) for x in t.get("pairs", [])]
+
+
+def _bank_path(lang):
+    lang = str(lang or "").lower()
+    if lang.startswith("zh"):
+        name = "zh-TW"
+    elif lang.startswith("en"):
+        name = "en"
+    else:
+        return None
+    path = SKILL_DIR / "references" / f"bank.{name}.json"
+    return path if path.exists() else None
+
+
+def _bank(lang):
+    path = _bank_path(lang)
+    data = load_json(path) if path else None
+    return data.get("lines", []) if isinstance(data, dict) else None
+
+
+def validate_data(data, corpus_text, candidates=None):
     errors, warnings = [], []
 
     def need(cond, msg):
@@ -1338,7 +1363,40 @@ def validate_data(data, corpus_text):
             need(len(hl.split()) <= 12, f"headline too long (at most 12 words): {hl}")
     need(_is_text(data.get("title")) and len(data.get("title")) <= 24, "title: a short nickname, at most 24 characters")
     kws = data.get("keywords")
-    need(isinstance(kws, list) and len(kws) == 3 and all(_is_text(k) and len(k) <= 12 for k in kws), "keywords: exactly 3 short words")
+    need(isinstance(kws, list) and len(kws) == 3
+         and all(_is_text(k) and (len(k) <= 8 if cjk else len(k.split()) <= 4) for k in kws),
+         "keywords: exactly 3 idioms or short fixed expressions")
+    bank = _bank(data.get("lang"))
+    if bank is not None:
+        # headline and keywords only come from the phrase bank (references/bank.<lang>.json)
+        heads = {_norm(x.get("text")) for x in bank if x.get("type") == "headline"}
+        words = {_norm(x.get("text")) for x in bank if x.get("type") == "keyword"}
+        if _is_text(data.get("headline")):
+            need(_norm(data["headline"]) in heads,
+                 f"headline must be a headline line from the phrase bank (run candidates --tags ...): {data['headline']}")
+        for k in kws if isinstance(kws, list) else []:
+            if _is_text(k):
+                need(_norm(k) in words, f"keyword must be a keyword line from the phrase bank: {k}")
+        tags = data.get("tags")
+        pairs = _tag_pairs()
+        ids = {i for pr in pairs for i in pr}
+        need(isinstance(tags, list) and 4 <= len(tags) <= 6 and all(t in ids for t in tags),
+             "tags: give the 4-6 trait tag ids from Step 6.5 (references/tags.json)")
+        if isinstance(tags, list):
+            for a, b in pairs:
+                need(not (a in tags and b in tags), f"tags: never both ends of one pair ({a} / {b})")
+    if isinstance(candidates, dict):
+        # what the user picked in Step 7.6 goes on the page word for word
+        picked = [_norm(x.get("text")) for x in candidates.get("headlines", []) if isinstance(x, dict)]
+        if picked and _is_text(data.get("headline")):
+            need(_norm(data["headline"]) in picked, f"headline must be one of the candidates the user picked from: {data['headline']}")
+        cards = {(_norm(x.get("context")), _norm(x.get("text")), _norm(x.get("tag")))
+                 for x in candidates.get("aphorisms", []) if isinstance(x, dict)}
+        if cards:
+            for i, x in enumerate(data.get("aphorisms") or []):
+                if isinstance(x, dict):
+                    need((_norm(x.get("context")), _norm(x.get("text")), _norm(x.get("tag"))) in cards,
+                         f"aphorisms[{i}] must be copied exactly from the candidate the user picked: {str(x.get('text'))[:40]}")
     portrait = data.get("portrait")
     need(isinstance(portrait, list) and portrait and all(_is_text(p) for p in portrait), "portrait must be a non-empty list of paragraphs")
     for group, lo, hi in (("drivers", 2, 4), ("decisions", 3, 5)):
@@ -1350,6 +1408,10 @@ def validate_data(data, corpus_text):
         for i, x in enumerate(items):
             need(isinstance(x, dict) and _is_text(x.get("title")) and _is_text(x.get("body")),
                  f"{group}[{i}] needs a title and body")
+            if isinstance(x, dict) and _is_text(x.get("title")):
+                t = x["title"].strip()
+                need(len(t) <= 4 if cjk else len(t.split()) <= 3,
+                     f"{group}[{i}] title: a short established term (2-4 characters / 1-3 words): {t}")
     bf = data.get("big_five") if isinstance(data.get("big_five"), dict) else {}
     for k in BIG_FIVE:
         t = bf.get(k) if isinstance(bf.get(k), dict) else {}
@@ -1464,7 +1526,7 @@ def validate_data(data, corpus_text):
              f"catchphrase_ignore: a list from {', '.join(IGNORE_CHOICES)}")
     aph = data.get("aphorisms")
     if aph is not None:
-        need(isinstance(aph, list) and 1 <= len(aph) <= 16, "aphorisms: give 1-16 items when provided")
+        need(isinstance(aph, list) and 1 <= len(aph) <= 15, "aphorisms: give 1-15 items when provided")
         if isinstance(aph, list):
             for i, x in enumerate(aph):
                 need(isinstance(x, dict) and _is_text(x.get("text")), f"aphorisms[{i}] needs non-empty text")
@@ -1500,7 +1562,8 @@ def cmd_validate(args):
     if data is None:
         out({"ok": False, "errors": [f"cannot read {args.data or DATA}"]})
         sys.exit(1)
-    errors, warnings = validate_data(data, "" if args.skip_quotes else _corpus_text())
+    cands = None if args.data else load_json(CANDIDATES)
+    errors, warnings = validate_data(data, "" if args.skip_quotes else _corpus_text(), cands)
     out({"ok": not errors, "errors": errors, "warnings": warnings})
     sys.exit(0 if not errors else 1)
 
@@ -1618,7 +1681,8 @@ def cmd_render(args):
     if data is None:
         out({"ok": False, "error": f"cannot read {data_path}"})
         sys.exit(1)
-    errors, warnings = validate_data(data, "" if args.skip_quotes else _corpus_text())
+    cands = None if (args.data or args.out) else load_json(CANDIDATES)
+    errors, warnings = validate_data(data, "" if args.skip_quotes else _corpus_text(), cands)
     if errors and not args.force:
         out({"ok": False, "errors": errors, "hint": "fix data.json, then render again"})
         sys.exit(1)
@@ -1633,6 +1697,39 @@ def cmd_render(args):
     if not args.no_open:
         webbrowser.open(target.resolve().as_uri())
     out({"ok": True, "profile": str(target), "run": run, "runs_dir": str(RUNS), "warnings": warnings})
+
+
+def cmd_candidates(args):
+    """Rank the phrase bank by the person's trait tags; save the top headlines and keywords for Step 7.6."""
+    pairs = _tag_pairs()
+    ids = {i for pr in pairs for i in pr}
+    tags = [t.strip() for t in (args.tags or "").split(",") if t.strip()]
+    bad = [t for t in tags if t not in ids]
+    if bad or not 4 <= len(tags) <= 6:
+        out({"ok": False, "error": "give 4-6 tag ids from references/tags.json", "unknown": bad})
+        sys.exit(1)
+    lang = args.lang or (load_json(DATA) or {}).get("lang") or (load_json(CONFIG) or {}).get("lang") or "en"
+    bank = _bank(lang)
+    if bank is None:
+        out({"ok": True, "bank": None, "note": "no phrase bank for this language: pick a well-known saying from it yourself"})
+        return
+    want = set(tags)
+
+    def ranked(kind):
+        rows = []
+        for i, x in enumerate(bank):
+            if x.get("type") != kind:
+                continue
+            hits = len(want & set(x.get("tags") or []))
+            if hits:
+                # more matched tags first; among equals, a line with fewer tags is the more specific one
+                rows.append((-hits, len(x.get("tags") or []), i, x))
+        return [{**r[3], "hits": -r[0]} for r in sorted(rows)[:args.limit]]
+
+    cands = load_json(CANDIDATES) or {}
+    cands.update({"tags": tags, "lang": lang, "headlines": ranked("headline"), "keywords": ranked("keyword")})
+    save_json(CANDIDATES, cands)
+    out({"ok": True, "saved": str(CANDIDATES), "headlines": cands["headlines"], "keywords": cands["keywords"]})
 
 
 def cmd_status(args):
@@ -1665,6 +1762,10 @@ def main():
     p.add_argument("--force", action="store_true")
     p.add_argument("--skip-quotes", action="store_true")
     sub.add_parser("status")
+    p = sub.add_parser("candidates")
+    p.add_argument("--tags", required=True, help="4-6 trait tag ids from references/tags.json, comma-separated")
+    p.add_argument("--lang")
+    p.add_argument("--limit", type=int, default=15)
     p = sub.add_parser("configure")
     p.add_argument("--sources", help="comma-separated source ids to read")
     p.add_argument("--lang", help="language of the page, e.g. en, zh-TW, ja")
@@ -1673,7 +1774,8 @@ def main():
     p.add_argument("--ignore", help="phrase kinds to leave out of most-said phrases: profanity,fillers,shortcuts (empty for none)")
     args = ap.parse_args()
     {"discover": cmd_discover, "find-exports": cmd_find_exports, "import": cmd_import, "extract": cmd_extract,
-     "mark-done": cmd_mark_done, "configure": cmd_configure, "validate": cmd_validate, "render": cmd_render, "status": cmd_status}[args.cmd](args)
+     "mark-done": cmd_mark_done, "configure": cmd_configure, "validate": cmd_validate, "render": cmd_render, "status": cmd_status,
+     "candidates": cmd_candidates}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -11,14 +11,15 @@ A complete example is next to this file: `example-data.en.json` (and `example-da
   "generated_at": "2026-12-10",
   "subject": "Optional display name for the browser tab",
   "title": "Understated positioning label, at most 24 characters (no cringe nicknames)",
-  "keywords": ["three", "short", "words"],
-  "headline": "A well-known line that fits the person: classical Chinese, a famous couplet or saying, or two idioms as a pair; in English a well-known saying. Same idea as title and keywords. No source, no semicolon, at most 28 characters / 12 words.",
+  "tags": ["deep", "taste", "system", "disrupt"],   // 4-6 ids from references/tags.json, never both ends of a pair; not shown on the page
+  "keywords": ["three", "from the", "bank"],         // 3 keyword lines from candidates.json (bank.<lang>.json)
+  "headline": "A headline line from candidates.json, the one the user picked. No source, no semicolon, at most 28 characters / 12 words.",
 
   "portrait": ["2–3 short paragraphs in plain everyday words on how they think and work."],
 
-  "drivers":   [{ "title": "short name", "body": "one or two plain sentences" }],   // 2–4
-  "decisions": [{ "title": "step name",  "body": "one or two plain sentences" }],   // 3–5 steps
-  "aphorisms": [{ "context": "one-line situational setup", "text": "a line the user really said, lightly cleaned up", "tag": "2-4 char tag" }], // optional, up to 12 items, no two saying the same thing
+  "drivers":   [{ "title": "short established term", "body": "one or two plain sentences" }],   // 2–4; title 2-4 Chinese characters or 1-3 English words
+  "decisions": [{ "title": "short established term", "body": "one or two plain sentences" }],   // 3–5 steps; same title length
+  "aphorisms": [{ "context": "one-line situational setup", "text": "a line the user really said, lightly cleaned up", "tag": "2-4 char tag" }], // optional; only cards the user picked from candidates.json, copied exactly
 
   "big_five": {
     "openness":            { "score": 0-100, "note": "one sentence of evidence", "checks": [{ "facet": "imagination", "item": "rubric check in the user's language", "score": 2, "evidence": "what they did, how often" }] },  // 6 checks, facets in rubric order; score 0/1/2 or null

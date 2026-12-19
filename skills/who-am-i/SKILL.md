@@ -15,7 +15,7 @@ Output folder: `~/who-am-i/` (or `$WHO_AM_I_HOME`). It holds `profile.html` (the
 - **Ask with the native picker when there is one.** If your environment has a built-in multiple-choice question tool (for example `AskUserQuestion` in Claude Code), use it — such pickers often allow only about 4 options, so split a longer list into two questions. Otherwise ask in chat as a short numbered list, end your turn, and continue when the user replies with a number.
 - **Never type passwords, one-time codes or payment details.** Logging in is always the user's step.
 - **Only the user's own words count as evidence.** Never invent facts, awards, jobs or events that are not in the corpus.
-- **Do not stop half-way.** After the Step 1 questions, run to the finished page unless the user asked to choose sources.
+- **Do not stop half-way.** After the Step 1 questions, run to the finished page. The only planned stops are the source questions when the user asked to choose sources, and Step 7.6, where the user picks the headline and the quote cards.
 
 ## Writing Style & Localization
 - **Mirror the user's regional voice**: Match the exact language, regional variant (e.g., zh-TW Taiwan Mandarin vs. zh-CN Mainland Mandarin), and everyday vocabulary found in the user's own chat logs.
@@ -23,7 +23,7 @@ Output folder: `~/who-am-i/` (or `$WHO_AM_I_HOME`). It holds `profile.html` (the
 - **Spoken, not report-style**: Write as if a sharp, observant friend is describing this person over coffee—plain, direct, and grounded. Avoid consultant, HR, or academic report tones.
 - **Read-aloud check before finalizing**: Mentally read every sentence aloud in the user's regional speech. If a word sounds stiff, translated, or like something a normal person from that region wouldn't say in conversation, rewrite it in plain words.
 - **Voice sample first**: before writing any string for the page, copy 10–15 lines the user typed where they explain something or give an opinion, word for word from the corpus, into `~/who-am-i/notes/_voice.md`. That file is the tone to match: their words, their sentence length, the way they put things. It stays on this computer and never goes on the page as is.
-- **Write in two passes**: first write down the facts only — dry is fine. Then rewrite every string as if sending it to a friend in the chat app people in the user's region use every day (LINE in Taiwan), with only words that come up in everyday talk and in the voice sample. A word nobody would type in that message gets replaced.
+- **Write in two passes**: first write down the facts only — dry is fine. Then rewrite every string as if sending it to a friend in the chat app people in the user's region use every day (LINE in Taiwan), with only words that come up in everyday talk and in the voice sample. A word nobody would type in that message gets replaced. The one exception is the `title` of each driver and decision card: a short established term (see Step 7).
 
 ## Step 0 — find Python
 
@@ -117,13 +117,15 @@ Use `language_detected` (or the user's language) for everything you write.
 
 ## Step 5 — read every chunk and take notes
 
-Read **every** corpus file — do not sample. **Filter out non-public sensitivity as you read:** automatically skip private emotional vulnerability, health/legal/financial specifics, personal relationships, or sensitive insecurities unsuitable for a public profile page (use general public-shareability judgment; never rely on hardcoded keyword lists). Do **not** sanitize away profanity, blunt humor, or authentic colloquial catchphrases — keep the user's real voice intact while skipping private distress. For each file write `~/who-am-i/notes/_chunks/<file name>.md` with:
+Read **every** corpus file — do not sample. **Filter out non-public sensitivity as you read:** automatically skip private emotional vulnerability, health and legal matters, exact money amounts and account details, personal relationships, or sensitive insecurities unsuitable for a public profile page (use general public-shareability judgment; never rely on hardcoded keyword lists). How they invest, how they split their money between kinds of investment and how their thinking about money changed are not private — record them, without amounts. Do **not** sanitize away profanity, blunt humor, or authentic colloquial catchphrases — keep the user's real voice intact while skipping private distress. For each file write `~/who-am-i/notes/_chunks/<file name>.md` with:
 
 - **Topics**: name · what the user was trying to do · what happened · dates.
 - **Decisions**: moments where they chose, changed or reversed something — what, the reason they gave, date.
 - **Repeated asks and pushes**: things they asked for or pushed for, each with its dates and count.
+- **Extra effort**: where they put in far more time or effort than the task needed — did it themselves instead of paying someone or buying the ready-made thing, kept at it for weeks, put up with a hassle to get it their way. What it was, how long, dates, count.
+- **Why not the ready-made way**: each time they turned down the easy or usual option (a product, a service, a shop, a shortcut, the way everyone does it), what they turned down and the reason they gave, in their own terms. Dates, count.
 - **Personality signals**: for each Big Five trait and each MBTI axis, the specific thing they said or did that bears on it (both directions), with dates and count.
-- **Turning points**: changes in life, work, beliefs or habits they stated themselves, with dates — for each, what they did (name the concrete thing: the project, the trip, the tool, the problem) and what it settled or produced. For a long effort, record each stage separately with its own date: how it started, each time the route changed or was reversed, and the final decision. A CV or autobiography from question 3 counts: take every change of field, role or direction from it with its dates.
+- **Turning points**: changes in life, work, beliefs or habits they stated themselves, with dates — for each, what they did (name the concrete thing: the project, the trip, the tool, the problem) and what it settled or produced. For a long effort, record each stage separately with its own date: how it started, each time the route changed or was reversed, and the final decision. Changes of study, job or career they mention in chats count, and so does the moment their way of investing took shape or changed. A CV or autobiography from question 3 counts: take every change of field, role or direction from it with its dates.
 
 **Record, don't judge.** Notes say what the user said or did and how many times — never what that means about them. Write "asked about baked lobster once (2026-12-03)", not "loves baked lobster". When something comes up again, add the new date and raise the count instead of writing a new line. The count is the evidence: the more times something appears, the stronger the tendency — no adjective is needed on top of it.
 
@@ -136,11 +138,20 @@ Notes are short bullet points in the user's language. Summarize calmly and clear
 Merge the chunk notes into `~/who-am-i/notes/`:
 
 - `INDEX.md` — every topic, one line each, with a link to its file and its date range.
-- One file per topic — a dated timeline. Each entry: date · goal · what they did · what went wrong · how it was solved or what they changed their mind about.
+- One file per topic — a dated timeline. Each entry: date · goal · what they did · what went wrong · how it was solved or what they changed their mind about. Keep every **extra effort** and **why not the ready-made way** from the chunk notes in the topic it belongs to, marked with those two names.
 
 Every entry keeps its dates and count from the chunk notes; merging chunks adds the counts up. Same rule as Step 5: record what was said and how many times, no judgment.
 
 These are a record of cause and effect that a future AI can search ("what did I decide about X and why"). No shopping lists, no inventories, no résumé.
+
+## Step 6.5 — what drives them, and their trait tags
+
+The topic notes say what happened; this step finds why. Write `~/who-am-i/notes/_drives.md`:
+
+1. Put every **extra effort** and **why not the ready-made way** from all topic files side by side, each with its topic and dates.
+2. Ask one question across all of them: *in work, hobbies, spending and play alike, which wants keep showing up behind the times this person chose the harder way?* Name each want in plain words and list the topics and dates it shows up in. A want is a driver only when it shows up in at least 3 different topics; fewer stays in the notes.
+3. Sort drivers from rules. A driver answers *"without this want they would not start at all"* (wanting to uncover everything about a field, refusing to settle below a quality floor, hating to do the same work twice, wanting to live better than most). A rule for choosing or finishing once they have started (experience first, test small first, start over when the direction is wrong) is a decision step, never a driver.
+4. Read `references/tags.json` — 24 pairs of opposite traits. For each pair, decide from the notes' counts whether this person clearly leans to the left end, the right end, or neither; most pairs are neither. Pick the 4–6 ends with the strongest evidence across different topics and dates, never both ends of one pair, never an end the notes show only once or twice. Write each with its evidence.
 
 ## Step 7 — write data.json
 
@@ -148,12 +159,22 @@ Write `~/who-am-i/data.json` exactly as described in `references/data-schema.md`
 
 - **Only counts make a trait.** Every sentence in portrait, drivers, decisions, keywords and the MBTI notes must rest on things the notes show happening again and again, across different dates and topics. Something that appears once or twice is a single event, never a habit, preference, trait or flaw — leave it out. Never fill a field with a guess because the schema has a slot for it; a shorter page is better than an invented one. (The timeline is the exception: a turning point happens once by nature — see **Timeline** below.)
 - **Portrait, drivers, decisions** describe the inner engine: what they want, what keeps them going, the loop they use to decide, where their life turned. Never a résumé, never a list of possessions, products or achievements.
+  - `drivers` are the drivers from Step 6.5, never a rule; each `body` names two or three of the different areas it showed up in.
+  - `decisions` are the steps of how they choose and finish, in order.
+  - Each card's `title` is a short established term, not a phrase you made up: in Chinese 2–4 characters (設定情境、推演路徑、輕度測試、打掉重練、探索未知、品味底線), in English 1–3 words (Set the scene, Map the routes, Small test, Start over). The `body` says it in plain spoken words.
 - **Write every string by Writing Style & Localization above.** Say plainly how they actually think and get things done — no lecturing, no flattery for its own sake, no résumé/bio openings (age, career-switch stories), and no forced name-dropping parallelisms ("from X, Y, to Z...").
-- **Keep the page dignified yet authentic** — people screenshot and publish it. Leave out health and mental-health details, vulnerable personal insecurities, self-harm, sex, religion, legal trouble, exact money amounts or account details, and other people's names (write "a friend", "a coworker"). Profanity and blunt humor stay in `catchphrases`, tagged with their kind; `render` leaves out the kinds the user chose in Step 1 (see the catchphrases bullet).
+- **Keep the page dignified yet authentic** — people screenshot and publish it.
+  - Never on the page: exact money amounts, salary, total assets, account details, other people's names (write "a friend", "a coworker"), complaints about employers or coworkers, health and mental-health details, vulnerable insecurities, self-harm, sex, religion, legal trouble, relationships.
+  - Allowed and expected when the notes show it: how they invest and split their money, how their thinking about money changed, wanting to earn more and live better, changes of study, job and career.
+  - Profanity and blunt humor stay in `catchphrases`, tagged with their kind; `render` leaves out the kinds the user chose in Step 1 (see the catchphrases bullet).
 - **No raw chat transcripts on the public page.** Whole sentences the user said appear only on the aphorism cards, lightly cleaned up as those rules say. Anywhere else only a short phrase of a few words that the user said again and again may be quoted as theirs (like a rule name they keep using); everything else is said in your own words, written the two-pass way above. Omit `quote` and `quotes`.
 - **Scores (strictly rubric-computed, never guessed)**: follow `references/rubric.md` — 6 Big Five checks per dimension (the IPIP-NEO facets) scored `0`/`1`/`2`, or `null` when the messages show nothing → `score = round(sum / (2 × observed) × 100)`; 6 MBTI checks per axis scored `-1`/`0`/`+1`, or `null` → `strength = 50 + round(abs(sum) / observed × 50)`. Write each check's `item` in the user's language as the rubric's check, and its `evidence` as what the user did and how often. `null` means "the chats say nothing", never "low"; talking to an AI is not talking to people, so do not score people-facing checks from how they treat an assistant. Include all 30+24 `checks` so `whoami.py validate` enforces the formula and the page's scoring popup shows the reasoning. Optionally attach a dark-cosmic MBTI archetype badge image in `mbti.image`.
-- **title**, **headline** and **keywords**: an understated, composed positioning label (at most 24 characters — avoid cringe nicknames or grandiose titles), a `headline` about how the person thinks (never biographical details, job history, or specific hobbies — keep those for portrait and timeline), and exactly 3 concise keywords.
-  - `headline`: a well-known line that fits who this person is, picked from what the analysis found — in Chinese a line of classical writing, a famous couplet or saying, or at least two idioms set side by side as a pair (never one four-character idiom on its own); in any other language a well-known saying or quote from that language (never a translation of the Chinese one). It says the same thing as the `title` and the 3 `keywords` — someone reading the three together sees one person. Never a line the user said and never a sentence you made up. No source, no explanation, no `；`, at most 28 characters in Chinese (12 words in English); `validate` rejects a semicolon and anything longer.
+- **tags**: the 4–6 tag ids from Step 6.5. They are not shown on the page; they pick the headline and keywords.
+- **title**, **headline** and **keywords**: an understated, composed positioning label (at most 24 characters — avoid cringe nicknames or grandiose titles), a `headline` about how the person thinks, and exactly 3 keywords. The headline and keywords come only from the phrase bank, never from your own head:
+  - Run `PY SCRIPT candidates --tags <the 4-6 ids>`. It ranks the bank (`references/bank.<lang>.json`) by how many of the tags each line matches and saves up to 15 headlines and 15 keywords to `~/who-am-i/candidates.json`.
+  - `keywords`: pick 3 from the keyword candidates — common idioms in Chinese, short fixed expressions in English — that together say the same thing as the title.
+  - `headline`: the user picks it in Step 7.6; until then put the first candidate.
+  - The bank exists for Chinese and English. For any other language, `candidates` says there is no bank: pick a well-known saying from that language yourself (never a translation of the Chinese one), at most 12 words, and 3 short fixed expressions.
 - **MBTI**: focus each axis `note` on concrete observable work/decision patterns.
 - **Topics**: 3–10, `share` = rough percent of their conversations, adding up to about 100.
 - **Timeline**: 8–12 points, oldest first, at the dates they really happened — do not spread them out evenly or fill quiet years. A point is a change of route, a reversal, or a final decision the user said happened; routine debugging, small fixes and progress updates are not points. The bar is not repetition — a turning point happens once.
@@ -162,13 +183,14 @@ Write `~/who-am-i/data.json` exactly as described in `references/data-schema.md`
   - `title`: what changed, as a short label — in Chinese about 6–14 characters, in English 3–6 words. Project, product and place names are welcome (they make it real): 「退掉串流、改用家庭伺服器」, "Home NAS replaces streaming".
   - `body`: **one** sentence — what they did and why they changed course, or what it settled. In Chinese about 20–42 characters, in English 12–26 words. Example: 「在桌下組一台四槽家庭伺服器，收藏和備份都放在自己家。」
   - No subject at all — never "he", "she", 他, 她, or the user's name. Say it the way the user would tell a friend what happened: no inner journey, no life story, no moral at the end, no metaphors made up by you. A phrase the user said themselves again and again may be quoted as theirs.
-  - Life before the AI chats (from a CV or autobiography): at most **one** point, as a flat fact, e.g. 「從工業設計轉做遊戲｜畢業後幫玩家社群寫平衡模組，幾年後轉成全職做遊戲。」
+  - Life before the AI chats (from a CV, an autobiography or what they said in chats): one point for each change of field, role or direction, each as a flat fact, e.g. 「沒走本科、進廚房｜畢業後沒做本科系的工作，去餐廳當學徒。」 then 「上課轉當工程師｜做到主廚後去上程式課，轉行寫程式。」
+  - Money: when their way of investing took shape or changed, that is a point like any other — the approach, never an amount.
   - Leave out employer names, school names, awards, and internal or confidential project code names.
-- **Aphorisms (situational quote cards, keep `哲理金句` heading intact)**: pick up to 12 genuinely high-signal lines across the corpus (never invent lines). Fewer is fine — never pad the list to reach a number. Every selection must obey these 5 calibrated rules:
+- **Aphorisms (situational quote cards, keep `哲理金句` heading intact)**: write up to 15 candidate cards from genuinely high-signal lines across the corpus (never invent lines), already cleaned up exactly as they would appear on the page, and save them as `aphorisms` in `~/who-am-i/candidates.json` (keep the file's other keys). Fewer is fine — never pad the list to reach a number. The user picks which go on the page in Step 7.6. Every candidate must obey these 5 calibrated rules:
   1. **Full deep corpus read — NEVER regex/keyword pre-filter**: read every extracted corpus file in full and never skip rough/profane messages ("話糙理不糙" often hides the sharpest insights).
   2. **Two-layer card (`context` + `text` + 2–4 char `tag`)**: give each card a short one-line situational `context` (when/why this was said); the page shows the `tag` and the `context` on the first line and the quote `text` on the line below. Reject lines that still need half a page of backstory or narrow domain-specific jargon to land.
-  3. **Strong contrast, imagery, or genuine personal reflection**: favor cross-domain laws, stark comparisons, or authentic worldview lines (reject generic clichés, hostile/vengeful venting, narrow AI-prompting scolding, or niche trading mechanics).
-  4. **One strongest card per concept**: after picking, compare every card with every other card. When two say the same thing — even in different words or from different topics — keep only the sharpest one.
+  3. **Strong contrast, imagery, or genuine personal reflection**: favor cross-domain laws, stark comparisons, or authentic worldview lines (reject generic clichés, narrow AI-prompting scolding, or niche trading mechanics). Profanity is never a reason to drop a line — a sharp point said angrily still counts. Drop it only when, with the profanity taken out, nothing but venting is left.
+  4. **One strongest card per concept**: after writing the candidates, compare every card with every other card. When two say the same thing — even in different words or from different topics — keep only the sharpest one.
   5. **Natural spoken phrasing (never force single-line compression)**: clean up typos, filler, mixed-language clutter, and profanity into smooth spoken language, following Writing Style & Localization.
 - `activity`, `hours`, `catchphrases`, `sources` and `stats`: copy `page_activity`, `page_hours`, `page_sources` and `page_stats` from the `extract` output as they are; for `catchphrases`, start from `page_catchphrases` (about 60 candidates, most frequent first): drop only table headers and system noise, keep the rest in the same order, and give each phrase that is profanity, a filler or a shortcut (as described in Step 1 — judge each phrase yourself, in any language) a `kind` of `profanity`, `fillers` or `shortcuts`; ordinary phrases get no `kind`. Phrases that differ only in script (simplified vs traditional characters), letter case or punctuation are one phrase: merge them, add up their counts, write the phrase in the user's own script, and keep the list sorted by count. Copy `catchphrase_ignore` from the `extract` output as it is — `render` leaves those kinds out of the page.
 - Add `{"date": today, "summary": "..."}` to `updates`.
@@ -179,9 +201,18 @@ Before validating and rendering, re-read every string in `~/who-am-i/data.json` 
 
 1. Read every sentence aloud in the user's regional speech (Writing Style & Localization) and rewrite any that sounds stiff, translated, report-like, résumé-like, name-dropping, or cringe.
 2. Confirm nothing private reached the page: no emotional vulnerability, self-doubt or a weakness they are trying to fix, no personal relationships, no complaints about employers or coworkers, and no whole chat sentences outside the aphorism cards (profanity inside `catchphrases` stays unless the user chose to leave it out). This covers every field — timeline points, aphorism `context` lines and the scoring `evidence` too. When a long effort cannot be shown in stages without breaking these rules (job hunting, trouble at work), leave it off the timeline: these rules win over the timeline rules.
-3. Confirm `title` and `headline` express high-level personality direction cleanly rather than bio details or parody nicknames, and that the `headline`, the `title` and the 3 `keywords` all say the same thing about the person.
-4. **Timeline check**: read each point aloud — if it sounds like a magazine profile, a LinkedIn post or someone telling their life story, rewrite it the way the user would say it to a friend. Check that every long effort kept on the timeline shows up as its separate stages (the 12-point cap and the tag choice in Step 7 decide which efforts are kept), and that each `body` is one sentence with no subject; at most one point from before the AI chats.
+3. Confirm `title` and `headline` express high-level personality direction cleanly rather than bio details or parody nicknames, and that the `headline`, the `title` and the 3 `keywords` all say the same thing about the person. Confirm no driver is really a rule (Step 6.5, point 3).
+4. **Timeline check**: read each point aloud — if it sounds like a magazine profile, a LinkedIn post or someone telling their life story, rewrite it the way the user would say it to a friend. Check that every long effort kept on the timeline shows up as its separate stages (the 12-point cap and the tag choice in Step 7 decide which efforts are kept), and that each `body` is one sentence with no subject. Every change of study, job or career the notes hold, and every change in how they invest, is on the timeline unless the 12-point cap pushed it out.
 5. **Public-showcase Stranger Test for every aphorism**: ask of each card, *"If a sharp stranger or hiring manager saw this on GitHub, would they think 'this person has genuine depth and taste'?"* Replace any quote that feels hostile, narrow, or embarrassing before running `render`.
+
+## Step 7.6 — the user picks the headline and the quote cards
+
+Send one message in the user's language with two numbered lists, end your turn, and wait for the reply:
+
+1. The headline candidates from `candidates.json`, one per line: the line, then a dash and its `meaning` from the bank.
+2. The quote-card candidates, one per line: `[tag]` context — text, exactly as they will appear.
+
+Ask them to reply with one headline number and any quote numbers (for example 「標題 3；金句 1 2 5 7」). Put the chosen headline and the chosen cards into `data.json` exactly as listed — `validate` checks that both match `candidates.json` word for word. If they want none of the headlines, run `candidates` again with the tags they suggest, or show the next lines of the bank for the same tags.
 
 ## Step 8 — check, render, remember
 

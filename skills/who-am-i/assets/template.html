@@ -201,23 +201,6 @@
       .nav-brand { line-height: 44px; min-width: 44px; }
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 13px;
-      color: var(--ink-dim);
-    }
-
-    .nav-links a {
-      padding: 8px 2px;
-      transition: color 0.18s ease;
-    }
-
-    .nav-links a:hover {
-      color: #ffffff;
-    }
-
     .btn-neon {
       display: inline-flex;
       align-items: center;
@@ -287,16 +270,23 @@
       background-clip: text;
     }
 
-    .stage-sub {
-      font-size: clamp(15px, 1.8vw, 18px);
-      color: var(--ink-dim);
-      margin: 0 0 44px;
-      max-width: 640px;
+    /* 每一區只有一個大標題，標題跟內容之間留一樣的距離 */
+    .wrap > .stage-title {
+      margin-bottom: 44px;
     }
 
-    /* 沒有副標的區塊，標題下面也留一樣的距離 */
-    .stage-title + :not(.stage-sub):not(.traits-sub-row) {
-      margin-top: 44px;
+    /* 標題右邊有按鈕的區塊：按鈕跟標題同一行 */
+    .stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-bottom: 44px;
+    }
+
+    .stage-head .stage-title {
+      margin: 0;
     }
 
     /* Hero Stage */
@@ -609,17 +599,6 @@
       display: none;
     }
 
-    /* Bento Rhythm + Catchphrases */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: var(--gap-card);
-    }
-
-    .col-7 { grid-column: span 7; }
-    .col-5 { grid-column: span 5; }
-    .col-6 { grid-column: span 6; }
-
     .card-kicker {
       font-size: 12px;
       font-weight: 700;
@@ -716,42 +695,34 @@
       fill: rgba(255, 255, 255, 0.72);
     }
 
-    /* Catchphrases */
+    /* 常用詞彙：橫條圖，條越長講越多次 */
     .phrase-list {
       list-style: none;
       margin: 0;
       padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .phrase-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 26px fit-content(40%) minmax(0, 1fr) auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 16px 18px;
     }
 
-    .phrase-row:first-child {
-      border-color: rgba(255, 92, 168, 0.42);
-      background: linear-gradient(90deg, rgba(244, 63, 142, 0.16), rgba(168, 85, 247, 0.08));
+    /* 每一列的字、條、次數對齊同一條線 */
+    .phrase-row {
+      display: contents;
     }
 
     .phrase-rank {
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .phrase-row:first-child .phrase-rank {
       color: #ff5ca8;
-      min-width: 24px;
     }
 
     .phrase-text {
-      flex: 1;
       min-width: 0;
       font-size: 16px;
       font-weight: 700;
@@ -759,16 +730,32 @@
       overflow-wrap: anywhere;
     }
 
+    .phrase-track {
+      height: 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .phrase-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.75), rgba(255, 92, 168, 0.9));
+    }
+
     .phrase-count {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink-dim);
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
       white-space: nowrap;
+      min-width: 44px;
+      text-align: right;
+    }
+
+    .phrase-empty {
+      grid-column: 1 / -1;
+      color: var(--ink-dim);
     }
 
     /* Big Five + MBTI */
@@ -1044,19 +1031,6 @@
       border-color: rgba(192, 132, 252, 0.55);
     }
 
-    .traits-sub-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 44px;
-    }
-
-    .traits-sub-row .stage-sub {
-      margin-bottom: 0;
-    }
-
     .rubric-btn {
       font-family: inherit;
       padding: 7px 14px;
@@ -1267,7 +1241,6 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: var(--gap-card);
-      margin-bottom: 44px;
     }
 
     .step-card {
@@ -1291,70 +1264,6 @@
     }
 
     .step-body {
-      font-size: 14.5px;
-      color: var(--ink-dim);
-      margin: 0;
-      line-height: 1.65;
-    }
-
-    .dt-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: var(--gap-card);
-    }
-
-    .dt-heading {
-      font-size: 21px;
-      font-weight: 700;
-      color: #ffffff;
-      margin: 0 0 16px;
-    }
-
-    .dt-card {
-      padding: 24px 26px;
-      position: relative;
-    }
-
-    .dt-card-driver {
-      border-top: 2px solid rgba(244, 63, 142, 0.55);
-      background: linear-gradient(160deg, rgba(244, 63, 142, 0.08), rgba(15, 14, 26, 0.78) 55%);
-    }
-
-    .dt-driver-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .dt-num-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 30px;
-      height: 24px;
-      padding: 0 8px;
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 800;
-      color: #ffffff;
-      background: linear-gradient(120deg, #f43f8e, #a855f7);
-      box-shadow: 0 0 14px rgba(244, 63, 142, 0.4);
-      flex: none;
-    }
-
-    .dt-driver-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 0;
-      background: linear-gradient(90deg, #ffffff 0%, #fbcfe8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .dt-body {
       font-size: 14.5px;
       color: var(--ink-dim);
       margin: 0;
@@ -1611,9 +1520,15 @@
     }
 
     @media (max-width: 860px) {
-      .nav-links,
       .scroll-dots {
         display: none;
+      }
+      .phrase-list {
+        grid-template-columns: 22px fit-content(38%) minmax(0, 1fr) auto;
+        gap: 14px 10px;
+      }
+      .phrase-text {
+        font-size: 15px;
       }
       .btn-neon {
         min-height: 44px;
@@ -1636,11 +1551,7 @@
       .glass-card {
         padding: 24px 20px;
       }
-      .col-7, .col-5, .col-6 {
-        grid-column: span 12;
-      }
-      .traits-grid,
-      .dt-row {
+      .traits-grid {
         grid-template-columns: 1fr;
       }
       .orbit-stage,
@@ -1705,15 +1616,6 @@
         <a href="#top" class="nav-brand" id="nav-brand">Who Am I</a>
         <select class="run-select" id="run-select" hidden></select>
       </div>
-      <div class="nav-links">
-        <a href="#portrait" data-i18n="navPortrait">簡介</a>
-        <a href="#topics" data-i18n="navTopics">常聊</a>
-        <a href="#rhythm" data-i18n="navRhythm">作息</a>
-        <a href="#traits" data-i18n="navTraits">個性</a>
-        <a href="#decisions" data-i18n="navDecisions">做決定</a>
-        <a href="#aphorisms" data-i18n="navAphorisms">金句</a>
-        <a href="#timeline" data-i18n="navTimeline">轉折</a>
-      </div>
       <button type="button" class="btn-neon" id="share-btn">下載分享卡</button>
     </div>
   </nav>
@@ -1738,8 +1640,8 @@
 
     <section class="stage" id="portrait" data-stage="1">
       <div class="wrap">
+        <h2 class="stage-title" data-i18n="portraitTitle">人物簡介</h2>
         <div class="glass-card portrait-card reveal" id="portrait-card">
-          <span class="eyebrow" data-i18n="portraitEyebrow">是個怎樣的人</span>
           <div id="portrait-container"></div>
         </div>
       </div>
@@ -1747,7 +1649,7 @@
 
     <section class="stage" id="topics" data-stage="2">
       <div class="wrap">
-        <h2 class="stage-title" data-i18n="topicsTitle">最常聊的主題</h2>
+        <h2 class="stage-title" data-i18n="topicsTitle">知識宇宙</h2>
 
         <div class="orbit-stage reveal" id="orbit-stage">
           <div class="orbit-ring" style="width:290px;height:290px"></div>
@@ -1771,45 +1673,40 @@
 
     <section class="stage" id="rhythm" data-stage="3">
       <div class="wrap">
-        <h2 class="stage-title" data-i18n="rhythmTitle">幾點在聊、最常講什麼</h2>
-        <p class="stage-sub" data-i18n="rhythmSub">照每則對話的時間和用字直接算的。</p>
-
-        <div class="bento-grid">
-          <article class="glass-card col-7 reveal">
-            <div class="hours-head">
+        <h2 class="stage-title" data-i18n="rhythmTitle">出沒時段</h2>
+        <article class="glass-card reveal">
+          <div class="hours-head">
+            <p class="card-kicker" id="hours-tz" style="margin:0"></p>
+            <div class="hours-stats">
               <div>
-                <p class="card-kicker" id="hours-tz"></p>
-                <h3 class="card-title" style="margin:0" data-i18n="hoursTitle">幾點最常在聊</h3>
+                <div class="hstat-val neon" id="peak-hour-val">--</div>
+                <div class="hstat-lbl" data-i18n="peakHourLabel">最高峰</div>
               </div>
-              <div class="hours-stats">
-                <div>
-                  <div class="hstat-val neon" id="peak-hour-val">--</div>
-                  <div class="hstat-lbl" data-i18n="peakHourLabel">最高峰</div>
-                </div>
-                <div>
-                  <div class="hstat-val cyan" id="night-owl-val">--</div>
-                  <div class="hstat-lbl" data-i18n="nightOwlLabel">半夜聊的比例</div>
-                </div>
+              <div>
+                <div class="hstat-val cyan" id="night-owl-val">--</div>
+                <div class="hstat-lbl" data-i18n="nightOwlLabel">半夜聊的比例</div>
               </div>
             </div>
-            <div class="hours-hover-bar" id="hours-hover"></div>
-            <svg class="hours-svg" id="hours-svg" viewBox="0 0 640 210" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="23"></svg>
-          </article>
-
-          <article class="glass-card col-5 reveal">
-            <p class="card-kicker" data-i18n="phrasesKicker">口頭禪</p>
-            <h3 class="card-title" data-i18n="phrasesTitle">最常講的詞</h3>
-            <ul class="phrase-list" id="phrase-list"></ul>
-          </article>
-        </div>
+          </div>
+          <div class="hours-hover-bar" id="hours-hover"></div>
+          <svg class="hours-svg" id="hours-svg" viewBox="0 0 640 210" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="23"></svg>
+        </article>
       </div>
     </section>
 
-    <section class="stage" id="traits" data-stage="4">
+    <section class="stage" id="phrases" data-stage="4">
       <div class="wrap">
-        <h2 class="stage-title" data-i18n="traitsTitle">五大人格和 MBTI</h2>
-        <div class="traits-sub-row">
-          <p class="stage-sub" data-i18n="traitsSub">從長期對話整理出的性格傾向。</p>
+        <h2 class="stage-title" data-i18n="phrasesTitle">常用詞彙</h2>
+        <article class="glass-card reveal">
+          <ul class="phrase-list" id="phrase-list"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="stage" id="traits" data-stage="5">
+      <div class="wrap">
+        <div class="stage-head">
+          <h2 class="stage-title" data-i18n="traitsTitle">性格指標</h2>
           <button type="button" class="rubric-btn" id="rubric-open-btn" hidden>ⓘ 計分依據</button>
         </div>
 
@@ -1840,30 +1737,30 @@
       </div>
     </section>
 
-    <section class="stage" id="decisions" data-stage="5">
+    <section class="stage" id="decisions" data-stage="6">
       <div class="wrap">
-        <h2 class="stage-title" data-i18n="decisionsTitle">怎麼做決定</h2>
-        <p class="stage-sub" data-i18n="decisionsSub">遇到事情時，每次都差不多這樣想。</p>
-
+        <h2 class="stage-title" data-i18n="decisionsTitle">決策模型</h2>
         <div class="steps-grid" id="decisions-grid"></div>
-
-        <h3 class="dt-heading" data-i18n="driversTitle">動力從哪來</h3>
-        <div class="dt-row" id="drivers-list"></div>
       </div>
     </section>
 
-    <section class="stage" id="aphorisms" data-stage="6">
+    <section class="stage" id="drivers" data-stage="7">
+      <div class="wrap">
+        <h2 class="stage-title" data-i18n="driversTitle">核心動力</h2>
+        <div class="steps-grid" id="drivers-list"></div>
+      </div>
+    </section>
+
+    <section class="stage" id="aphorisms" data-stage="8">
       <div class="wrap">
         <h2 class="stage-title" data-i18n="aphorismsTitle">哲理金句</h2>
-        <p class="stage-sub" data-i18n="aphorismsSub">從以前的對話挑出來，字稍微順過。</p>
         <div class="aphorism-grid" id="aphorisms-grid"></div>
       </div>
     </section>
 
-    <section class="stage" id="timeline" data-stage="7">
+    <section class="stage" id="timeline" data-stage="9">
       <div class="wrap">
-        <h2 class="stage-title" data-i18n="timelineTitle">關鍵轉折點</h2>
-        <p class="stage-sub" data-i18n="timelineSub">哪時候換了方向、做了決定。</p>
+        <h2 class="stage-title" data-i18n="timelineTitle">關鍵轉折</h2>
         <div class="tl-filter" id="timeline-filter" role="group" hidden></div>
         <div class="tl-rail reveal" id="timeline-list"></div>
       </div>
@@ -2070,13 +1967,8 @@
       ].forEach(([sel, attr, zh, en]) => document.querySelector(sel)?.setAttribute(attr, isZh ? zh : en));
 
       const L = isZh ? {
-        navPortrait: '簡介',
-        navTopics: '常聊',
-        navRhythm: '作息',
-        navTraits: '個性',
-        navDecisions: '做決定',
-        navAphorisms: '金句',
-        navTimeline: '轉折',
+        brandSuffix: '使用說明書',
+        topLabel: '開頭',
         shareBtn: '分享卡',
         shareModalTitle: '分享卡預覽',
         shareToggleCatch: '顯示最常講的口頭禪',
@@ -2086,18 +1978,14 @@
         scrollDown: '往下滑',
         heroUnit: '則提問',
         convsUnit: '段對話',
-        portraitEyebrow: '是個怎樣的人',
-        topicsTitle: '最常聊的主題',
+        portraitTitle: '人物簡介',
+        topicsTitle: '知識宇宙',
         meLabel: '我',
-        rhythmTitle: '幾點在聊、最常講什麼',
-        rhythmSub: '照每則對話的時間和用字直接算的。',
-        hoursTitle: '幾點最常在聊',
+        rhythmTitle: '出沒時段',
         peakHourLabel: '最高峰',
         nightOwlLabel: '半夜聊的比例',
-        phrasesKicker: '口頭禪',
-        phrasesTitle: '最常講的詞',
-        traitsTitle: '五大人格和 MBTI',
-        traitsSub: '從長期對話整理出的性格傾向。',
+        phrasesTitle: '常用詞彙',
+        traitsTitle: '性格指標',
         bigFiveTitle: '五大人格',
         mbtiTitle: '十六型人格',
         rubricBtn: 'ⓘ 怎麼算的',
@@ -2107,13 +1995,10 @@
         rubricUnseen: '看不出來',
         rubricPrivate: '這題不放在公開頁面',
         rubricPrivatePill: '不公開',
-        decisionsTitle: '怎麼做決定',
-        decisionsSub: '遇到事情時，每次都差不多這樣想。',
-        driversTitle: '動力從哪來',
+        decisionsTitle: '決策模型',
+        driversTitle: '核心動力',
         aphorismsTitle: '哲理金句',
-        aphorismsSub: '從以前的對話挑出來，字稍微順過。',
-        timelineTitle: '關鍵轉折點',
-        timelineSub: '哪時候換了方向、做了決定。',
+        timelineTitle: '關鍵轉折',
         generatedPrefix: '整理於 ',
         msgsUnit: ' 則',
         timesUnit: ' 次',
@@ -2132,13 +2017,8 @@
           JP: ['J 判斷', 'P 感知']
         }
       } : {
-        navPortrait: 'Portrait',
-        navTopics: 'Topics',
-        navRhythm: 'Hours',
-        navTraits: 'Traits',
-        navDecisions: 'Decisions',
-        navAphorisms: 'Quotes',
-        navTimeline: 'Timeline',
+        brandSuffix: 'User Manual',
+        topLabel: 'Top',
         shareBtn: 'Share Card',
         shareModalTitle: 'Share Card Preview',
         shareToggleCatch: 'Include catchphrase',
@@ -2148,18 +2028,14 @@
         scrollDown: 'Scroll',
         heroUnit: 'Prompts',
         convsUnit: 'Conversations',
-        portraitEyebrow: 'Who they are',
-        topicsTitle: 'Top Topics',
+        portraitTitle: 'Profile',
+        topicsTitle: 'Knowledge Map',
         meLabel: 'ME',
-        rhythmTitle: 'When they chat and what they say most',
-        rhythmSub: 'Counted straight from chat times and wording.',
-        hoursTitle: 'Busiest hours',
+        rhythmTitle: 'Active Hours',
         peakHourLabel: 'Peak',
         nightOwlLabel: 'Late night',
-        phrasesKicker: 'Catchphrases',
-        phrasesTitle: 'Most-said words',
-        traitsTitle: 'Big Five and MBTI',
-        traitsSub: 'Personality leanings pulled from months of chats.',
+        phrasesTitle: 'Common Words',
+        traitsTitle: 'Personality',
         bigFiveTitle: 'Five traits',
         mbtiTitle: 'Personality type',
         rubricBtn: "ⓘ How it's scored",
@@ -2169,13 +2045,10 @@
         rubricUnseen: 'Not seen',
         rubricPrivate: 'Not shown on a public page',
         rubricPrivatePill: 'Private',
-        decisionsTitle: 'How they decide',
-        decisionsSub: 'What they think through, again and again, when something comes up.',
-        driversTitle: 'What keeps them going',
+        decisionsTitle: 'Decision Model',
+        driversTitle: 'Core Drives',
         aphorismsTitle: 'Lines Worth Keeping',
-        aphorismsSub: 'Picked from past chats, lightly cleaned up.',
         timelineTitle: 'Turning Points',
-        timelineSub: 'When the direction changed or a call was made.',
         generatedPrefix: 'Generated ',
         msgsUnit: ' msgs',
         timesUnit: 'x',
@@ -2208,7 +2081,8 @@
         if (el) el.textContent = text;
       };
 
-      setText('nav-brand', DATA.subject || DATA.title || 'Who Am I');
+      // 左上角：名字 · 使用說明書
+      setText('nav-brand', `${DATA.subject || DATA.title || 'Who Am I'} · ${L.brandSuffix}`);
       const runSelect = document.getElementById('run-select');
       if (runSelect && RUNS && RUNS.length > 1) {
         runSelect.setAttribute('aria-label', isZh ? '看哪一次跑出來的結果' : 'Which run to show');
@@ -2540,27 +2414,36 @@
       const allPhrases = Array.isArray(DATA.catchphrases) ? DATA.catchphrases : [];
       const renderPhrases = () => {
         phraseList.textContent = '';
-        const phrases = allPhrases.slice(0, 5);
+        const phrases = allPhrases.slice(0, 10);
         if (!phrases.length) {
           const li = document.createElement('li');
-          li.className = 'phrase-row';
+          li.className = 'phrase-empty';
           li.textContent = L.noPhrases;
           phraseList.appendChild(li);
           return;
         }
+        const top = Math.max(1, ...phrases.map((p) => Number(p.count) || 0));
         phrases.forEach((p, i) => {
           const li = document.createElement('li');
           li.className = 'phrase-row';
           const rank = document.createElement('span');
           rank.className = 'phrase-rank';
-          rank.textContent = `0${i + 1}`;
+          rank.textContent = String(i + 1).padStart(2, '0');
           const txt = document.createElement('span');
           txt.className = 'phrase-text';
           txt.textContent = p.phrase || '';
+          const track = document.createElement('span');
+          track.className = 'phrase-track';
+          track.setAttribute('aria-hidden', 'true');
+          const fill = document.createElement('span');
+          fill.className = 'phrase-fill';
+          fill.style.display = 'block';
+          fill.style.width = `${Math.max(4, Math.round(((Number(p.count) || 0) / top) * 100))}%`;
+          track.appendChild(fill);
           const cnt = document.createElement('span');
           cnt.className = 'phrase-count';
-          cnt.textContent = `${p.count || 0}${L.timesUnit}`;
-          li.append(rank, txt, cnt);
+          cnt.textContent = `${fmtNum(p.count)}${L.timesUnit}`;
+          li.append(rank, txt, track, cnt);
           phraseList.appendChild(li);
         });
       };
@@ -2774,26 +2657,24 @@
         decGrid.appendChild(card);
       });
 
-      // Core drive (visual cards)
+      // 核心動力：跟決策模型同一種卡片，只是小字標編號不標步驟
       const driversEl = document.getElementById('drivers-list');
       (DATA.drivers || []).forEach((item, idx) => {
         const card = document.createElement('article');
-        card.className = 'glass-card dt-card dt-card-driver reveal';
-        const head = document.createElement('div');
-        head.className = 'dt-driver-head';
-        const num = document.createElement('span');
-        num.className = 'dt-num-pill';
-        num.textContent = `0${idx + 1}`;
-        const t = document.createElement('h4');
-        t.className = 'dt-driver-title';
-        t.textContent = item.title || '';
-        head.append(num, t);
-        const b = document.createElement('p');
-        b.className = 'dt-body';
-        b.textContent = item.body || '';
-        card.append(head, b);
+        card.className = 'glass-card step-card reveal';
+        const num = document.createElement('div');
+        num.className = 'step-num';
+        num.textContent = String(idx + 1).padStart(2, '0');
+        const title = document.createElement('h3');
+        title.className = 'step-title';
+        title.textContent = item.title || '';
+        const body = document.createElement('p');
+        body.className = 'step-body';
+        body.textContent = item.body || '';
+        card.append(num, title, body);
         driversEl.appendChild(card);
       });
+      if (!(DATA.drivers || []).length) document.getElementById('drivers').style.display = 'none';
 
 
       // Aphorisms
@@ -2959,8 +2840,8 @@
         d.type = 'button';
         d.className = 'scroll-dot' + (idx === 0 ? ' active' : '');
         // 滑鼠移上去、讀屏軟體都看得到是哪一段
-        const link = document.querySelector(`.nav-links a[href="#${st.id}"]`);
-        const name = link ? link.textContent.trim() : (isZh ? '開頭' : 'Top');
+        const heading = st.querySelector('.stage-title');
+        const name = heading ? heading.textContent.trim() : L.topLabel;
         d.title = name;
         d.setAttribute('aria-label', name);
         d.addEventListener('click', () => st.scrollIntoView({ behavior: 'smooth' }));
