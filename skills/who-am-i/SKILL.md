@@ -172,7 +172,7 @@ Write `~/who-am-i/data.json` exactly as described in `references/data-schema.md`
 - **tags**: the 4–6 tag ids from Step 6.5. They are not shown on the page; they pick the headline and keywords.
 - **title**, **headline** and **keywords**: an understated, composed positioning label (at most 24 characters — avoid cringe nicknames or grandiose titles), a `headline` about how the person thinks, and exactly 3 keywords. The headline and keywords come only from the phrase bank, never from your own head:
   - Run `PY SCRIPT candidates --tags <the 4-6 ids>`. It ranks the bank (`references/bank.<lang>.json`) by how many of the tags each line matches and saves up to 15 headlines and 15 keywords to `~/who-am-i/candidates.json`.
-  - `keywords`: pick 3 from the keyword candidates — common idioms in Chinese, short fixed expressions in English — that together say the same thing as the title.
+  - `keywords`: pick 3 from the keyword candidates — common idioms in Chinese, short fixed expressions in English — that together say the same thing as the title, never one that already appears inside the headline.
   - `headline`: the user picks it in Step 7.6; until then put the first candidate.
   - The bank exists for Chinese and English. For any other language, `candidates` says there is no bank: pick a well-known saying from that language yourself (never a translation of the Chinese one), at most 12 words, and 3 short fixed expressions.
 - **MBTI**: focus each axis `note` on concrete observable work/decision patterns.

@@ -1377,6 +1377,8 @@ def validate_data(data, corpus_text, candidates=None):
         for k in kws if isinstance(kws, list) else []:
             if _is_text(k):
                 need(_norm(k) in words, f"keyword must be a keyword line from the phrase bank: {k}")
+                if _is_text(data.get("headline")):
+                    need(_norm(k) not in _norm(data["headline"]), f"keyword repeats an idiom already in the headline: {k}")
         tags = data.get("tags")
         pairs = _tag_pairs()
         ids = {i for pr in pairs for i in pr}
