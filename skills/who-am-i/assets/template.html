@@ -258,7 +258,9 @@
       display: inline-block;
     }
 
+    /* 標題只跟字一樣寬，每個標題的漸層都從粉到紫 */
     .stage-title {
+      width: fit-content;
       font-size: clamp(32px, 4.4vw, 54px);
       font-weight: 800;
       letter-spacing: -0.025em;
@@ -1676,7 +1678,7 @@
         <h2 class="stage-title" data-i18n="rhythmTitle">出沒時段</h2>
         <article class="glass-card reveal">
           <div class="hours-head">
-            <p class="card-kicker" id="hours-tz" style="margin:0"></p>
+            <p class="card-kicker" id="hours-tz" style="margin:0;align-self:flex-start"></p>
             <div class="hours-stats">
               <div>
                 <div class="hstat-val neon" id="peak-hour-val">--</div>
@@ -2833,7 +2835,8 @@
       });
 
       // Scroll Dots
-      const stages = Array.from(document.querySelectorAll('[data-stage]'));
+      // 沒資料被藏起來的段落不給圓點
+      const stages = Array.from(document.querySelectorAll('[data-stage]')).filter((st) => getComputedStyle(st).display !== 'none');
       const dotsWrap = document.getElementById('scroll-dots');
       const dots = stages.map((st, idx) => {
         const d = document.createElement('button');
